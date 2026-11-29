@@ -14,17 +14,17 @@ GitHub's scheduler is best effort and has deferred or dropped the whole day's sl
 
 | Metric | Value |
 | --- | --- |
-| Last generated | Nov 28, 2026 at 7:17 AM ET |
-| Digest date | Saturday, November 28, 2026 |
-| Articles collected | 643 from 98 sources |
-| Sources cited in digest | 28 |
-| Google News URLs canonicalised | 553/580 |
-| Items enriched with article text | 122 |
-| Top stories / overnight / official line | 5 / 6 / 4 |
-| Word count | ~2,527 |
-| Validation attempts | 1 |
+| Last generated | Nov 29, 2026 at 7:26 AM ET |
+| Digest date | Sunday, November 29, 2026 |
+| Articles collected | 580 from 78 sources |
+| Sources cited in digest | 26 |
+| Google News URLs canonicalised | 506/518 |
+| Items enriched with article text | 136 |
+| Top stories / overnight / official line | 5 / 7 / 3 |
+| Word count | ~2,175 |
+| Validation attempts | 2 |
 | Health alerts | 0 |
-| Estimated model cost | $0.99 |
+| Estimated model cost | $1.73 |
 | Xi appeared | No |
 
 ## How It Works
