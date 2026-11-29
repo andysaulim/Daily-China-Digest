@@ -1,0 +1,457 @@
+{
+  "digest_date": "Sunday, November 29, 2026",
+  "re_line": "RE: Taiwan local elections & TAO reunification line · Kim-Xi summit watch · PBOC rate overhaul · Scarborough patrols",
+  "market_indicators": {
+    "usd_cnh": {
+      "value": "6.6542",
+      "change_pct": -0.07,
+      "as_of": "Nov 27"
+    },
+    "sse_composite": {
+      "value": "3,606.49",
+      "change_pct": 1.91,
+      "as_of": "Nov 27"
+    },
+    "brent": {
+      "value": "90.84",
+      "change_pct": 1.64,
+      "as_of": "Nov 27"
+    },
+    "usd_cny": {
+      "value": "6.6541",
+      "change_pct": -0.34,
+      "as_of": "Nov 29"
+    },
+    "hang_seng": {
+      "value": "22,694.77",
+      "change_pct": 1.27,
+      "as_of": "Nov 27"
+    },
+    "cgb_10y": {
+      "value": "—",
+      "change_pct": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "pboc_lpr": {
+      "lpr_1y": "—",
+      "lpr_5y": "—",
+      "as_of": "",
+      "unavailable": true
+    },
+    "china_cds": {
+      "value": "—",
+      "change_bps": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "gdp_yoy": {
+      "value": "—",
+      "period": "",
+      "source": "",
+      "unavailable": true
+    },
+    "china_macro": {
+      "pmi_mfg": "49.3"
+    }
+  },
+  "morning_memo": [
+    "Taiwan's ruling DPP won 10 of 22 county and city mayoralties in Nov. 28 local elections, double its tally four years ago, while the KMT held Taipei and New Taipei despite losing seats, prompting the Taiwan Affairs Office to declare reunification 'inevitable' regardless of the island's political makeup.",
+    "The PBOC issued its first overhaul of deposit and loan interest-rate rules since 1999, scrapping fixed penalty-interest markups and halving the minimum large-denomination CD purchase to 100,000 yuan, effective March 21, 2027.",
+    "South Korea's intelligence agency said it is closely monitoring preparations for a possible Kim Jong Un visit to China in early December, after Kim's Oct. 24 'lightning' trip to Dandong and a Nov. 3 Beijing visit by a senior Workers' Party official who met Cai Qi, Wang Yi and Liu Haixing."
+  ],
+  "key_stat": {
+    "number": "4.1x",
+    "label": "Jump in computer-manufacturing profit growth, Jan-Oct 2026",
+    "context": "NBS data cited by Economic Daily showed industrial profits rose 16.0 percent to 6.74 trillion yuan in the first ten months of 2026, with computer whole-machine manufacturing profit up 4.1-fold as AI-computing infrastructure investment accelerated.",
+    "source": "经济日报 (Economic Daily ZH)"
+  },
+  "prc_government": [
+    {
+      "ministry": "PBOC",
+      "ministry_chinese": "中国人民银行",
+      "official": "PBOC department head (unnamed)",
+      "action": "Halves large-denomination CD purchase minimums",
+      "document": "大额存单管理办法 (Large-Denomination CD Management Measures)",
+      "detail": "The new rules lower the minimum individual CD purchase from 200,000 to 100,000 yuan and the institutional minimum from 10 million to 5 million yuan, effective March 21, 2027, alongside expanded secondary-market transfer channels.",
+      "source_label": "PBOC ZH",
+      "url": "https://finance.sina.cn/2026-11-28/detail-inkaheph7386015.d.html"
+    },
+    {
+      "ministry": "State Council",
+      "ministry_chinese": "国务院",
+      "official": "State Council executive meeting",
+      "action": "Orders deeper capital-market stabilization, cuts margin ratio to 80%",
+      "document": null,
+      "detail": "The Nov. 27 State Council executive meeting called capital markets a matter 'bearing on the overall economic picture' for the first time and ordered deeper use of 'national team' stabilization funds; the Shanghai, Shenzhen and Beijing exchanges cut the minimum margin-financing ratio from 100 percent to 80 percent, effective Dec. 1.",
+      "source_label": "Economic Daily (经济日报)",
+      "url": "http://m.ce.cn/gp/gd/202611/t20261129_3312064.shtml"
+    }
+  ],
+  "npc_politburo": [],
+  "calendar_watch": [
+    {
+      "month": "Dec",
+      "day": 1,
+      "headline": "China cuts margin-financing ratio to 80%",
+      "detail": "The Shanghai, Shenzhen and Beijing exchanges lower the minimum margin-financing ratio from 100% to 80%, part of the State Council's Nov. 27 capital-market stabilization push."
+    },
+    {
+      "month": "Dec",
+      "day": 1,
+      "headline": "Window opens for possible Kim Jong Un-Xi Jinping summit",
+      "detail": "South Korea's NIS is monitoring preparations after Dandong hotel bookings were suspended and barriers appeared near the Yalu River Friendship Bridge."
+    },
+    {
+      "month": "Dec",
+      "day": 13,
+      "headline": "13th Nanjing Massacre National Memorial Day",
+      "detail": "Family memorial rites were held Nov. 29 ahead of the ceremony; only 20 Nanjing Massacre survivors remain alive after four more died this year."
+    },
+    {
+      "month": "Dec",
+      "day": 14,
+      "headline": "G20 Leaders' Summit opens in Doral, Miami",
+      "detail": "Xi Jinping's attendance is expected; South Korean officials say any Kim Jong Un-Xi summit in China would likely occur before this date."
+    },
+    {
+      "month": "Mar",
+      "day": 21,
+      "headline": "PBOC deposit/loan interest-rate overhaul takes effect",
+      "detail": "New rules end fixed penalty-interest markups and shift daily interest calculation to a 365-day year, replacing regulations dating to 1999."
+    }
+  ],
+  "overnight_items": [
+    {
+      "url": "https://www.afp.com/en/chinas-ageing-villages-play-host-ai-talent-hubs",
+      "source": "AFP China",
+      "category": "Technology",
+      "headline": "China's Ageing, Depopulating Villages Become AI Talent Hubs",
+      "body_text": "AFP reports rural villages facing depopulation are being repurposed as hubs attracting AI startups and talent. Local governments are using the AI boom to diversify shrinking rural economies."
+    },
+    {
+      "url": "https://apnews.com/article/pakistani-astronaut-china-space-tiangong-shenzhou-7cb5dfe7a21bc5c90cfbc0bb0c1db445",
+      "source": "AP China",
+      "category": "Diplomacy",
+      "headline": "Pakistani Leader, Army Chief Speak to First Astronaut Aboard Chinese Craft",
+      "body_text": "Pakistan's prime minister and army chief spoke with the country's first astronaut, currently aboard a Chinese spacecraft, per AP. The call highlights deepening China-Pakistan space cooperation."
+    },
+    {
+      "url": "https://www.scmp.com/news/hong-kong/law-and-crime/article/3376165/hong-kong-launch-citywide-checks-after-cigarettes-found-tuen-mun-fire-site",
+      "source": "SCMP",
+      "category": "Governance",
+      "headline": "Hong Kong to Launch Citywide Fire-Safety Checks After Tuen Mun Blaze",
+      "body_text": "Labour Secretary Chris Sun Yuk-han ordered citywide inspections of scaffolded renovation sites from Monday after cigarette butts were found at a Tuen Mun fire scene, despite a July smoking ban imposed after the Wang Fuk Court inferno, per SCMP's Sun Yu."
+    },
+    {
+      "url": "https://www.zaobao.com.sg/news/china/story20261129-10074464",
+      "source": "联合早报 (Lianhe Zaobao ZH)",
+      "category": "Politics",
+      "headline": "Inner Mongolia Party Chief Vows to Clean Up Political Ecosystem",
+      "body_text": "Wang Weizhong told the region's 12th Party Congress Nov. 27 the political ecosystem 'will certainly become clear and bright' through strict discipline, following the expulsion of former secretary Sun Shaocheng and former chairwoman Wang Lixia. He said the region would not pursue GDP 'stained with blood' or padded with false data."
+    },
+    {
+      "url": "https://www.news.cn/gangao/20261129/5ceea48782564ab5925316c2db7af601/c.html",
+      "source": "新华社 (Xinhua ZH)",
+      "category": "Diplomacy",
+      "headline": "Hong Kong Holds 2026 Honors Ceremony",
+      "body_text": "Chief Executive John Lee presented honors to 466 recipients at Government House Nov. 28-29, including three Grand Bauhinia Medals and a posthumous Gold Medal for Bravery to a firefighter killed in the Tai Po fire."
+    },
+    {
+      "url": "https://www.scmp.com/news/hong-kong/society/article/3376192/hong-kong-makes-central-asia-tourism-push-direct-flights-and-travel-deals",
+      "source": "SCMP",
+      "category": "Diplomacy",
+      "headline": "Hong Kong Pushes Central Asia Tourism With Direct Flights",
+      "body_text": "The Hong Kong Tourism Board led a delegation to Tashkent and Almaty, meeting more than 200 trade representatives, aided by new direct flight links and planned visa-free arrangements."
+    },
+    {
+      "url": "https://asia.nikkei.com/business/retail/japan-s-workman-to-open-30-taiwan-stores-by-2030-in-overseas-first",
+      "source": "Nikkei Asia China",
+      "category": "Cross-Strait",
+      "headline": "Japan's Workman to Open 30 Taiwan Stores by 2030",
+      "body_text": "Japanese workwear retailer Workman will begin its first overseas expansion in Taiwan next year, targeting 30 stores by 2030, per Nikkei Asia."
+    }
+  ],
+  "us_china": [
+    {
+      "url": "https://ec.ltn.com.tw/article/breakingnews/5657722",
+      "source": "自由財經 (Liberty Times)",
+      "headline": "Gigabyte Says Shanghai-Traced GB300 Server Was Legal Malaysia Sample",
+      "body_text": "Taiwanese server maker **Gigabyte** said the Nvidia GB300 NVL72 unit Bloomberg traced to a Shanghai data center via serial number was a sample shipped to a Malaysian customer in late 2025 under a valid US export license. It said it will keep assisting customers applying for licenses under newly expanded controls covering four Southeast Asian countries.",
+      "instrument": "Export Controls"
+    },
+    {
+      "url": "https://news.ltn.com.tw/news/world/paper/1780287",
+      "source": "自由時報 (Liberty Times)",
+      "headline": "Nvidia B300 Servers Resell in China at Four Times US List Price",
+      "body_text": "Brokers are reselling Nvidia's B300 NVL72 server for roughly $3 million in China against its $550,000 US list price, the New York Post reported, as Washington's post-Huang-affair export crackdown tightens supply. A Shenzhen trader said prices could reach *$4.5 million* within two months before supply 'completely dries up.'",
+      "instrument": "Export Controls"
+    },
+    {
+      "url": "https://www.channelnewsasia.com/world/jensen-huang-nvidia-us-congress-scrutiny-6590496",
+      "source": "CNA China",
+      "headline": "Jensen Huang to Face Three US Congressional Committees Over China Chips",
+      "body_text": "**Jensen Huang**'s reinstatement as Nvidia CEO just 11 days after resigning over affairs, including one with a suspected Chinese spy, has intensified demands from Congress for answers and tougher export controls on AI chips, per CNA. Huang is set to appear before multiple committees for questioning on China.",
+      "instrument": "Congress"
+    }
+  ],
+  "china_world": [
+    {
+      "url": "https://apnews.com/article/taiwan-nuclear-free-homeland-policy-election-ai-e4ca5bd52b6f53aed44626aa22ae4767",
+      "source": "AP China",
+      "headline": "Taiwan Votes to End 'Nuclear-Free Homeland' Policy",
+      "body_text": "Taiwanese voters approved ending the island's decades-old 'nuclear-free homeland' policy in referendums held alongside Saturday's local elections, reopening the door to nuclear power, per AP. The result follows a campaign tying energy security to cross-strait tensions.",
+      "region": "Cross-Strait"
+    },
+    {
+      "url": "https://www.japantimes.co.jp/news/2026/11/29/asia-pacific/politics/south-korea-china-intelligence-taiwan/",
+      "source": "Japan Times China",
+      "headline": "South Korea Spy Agency Denies Offering China Intel on Taiwan",
+      "body_text": "South Korea's National Intelligence Service denied a report that it provided Beijing with intelligence on Taiwan, per the Japan Times. The denial follows scrutiny of the agency amid a nominee's past advisory ties to Chinese local governments.",
+      "region": "Korea"
+    },
+    {
+      "url": "https://www.scmp.com/news/china/diplomacy/article/3376184/chinese-and-japanese-think-tanks-resume-talks-after-row-over-takaichi-remarks",
+      "source": "SCMP China",
+      "headline": "Chinese, Japanese Think Tanks Resume Talks After Takaichi Row",
+      "body_text": "Researchers from Japan's Genron NPO and Shanghai Institutes for International Studies held their first face-to-face dialogue since tensions escalated over Prime Minister **Sanae Takaichi**'s Taiwan remarks, meeting in Shanghai Nov. 27-28 with 10 Japanese and 16 Chinese participants including SIIS president Chen Dongxiao. The session was their first since the row began last November.",
+      "region": "Japan"
+    },
+    {
+      "url": "https://asia.nikkei.com/business/materials/mitsubishi-corp.-sidesteps-china-risk-with-uzbekistan-tungsten-deal",
+      "source": "Nikkei Asia China",
+      "headline": "Mitsubishi Sidesteps China Risk With Uzbekistan Tungsten Deal",
+      "body_text": "Mitsubishi Corp. will procure tungsten and antimony, two rare metals subject to Chinese export restrictions, from Uzbekistan, Nikkei reports, as Japanese firms diversify supply chains. The deal reduces reliance on Chinese sources for materials critical to defense and electronics manufacturing.",
+      "region": "Japan"
+    },
+    {
+      "url": "http://world.people.com.cn/n1/2026/1129/c1002-40842394.html",
+      "source": "人民日报国际 (People's Daily World ZH)",
+      "headline": "Chinese-Built Cameroon Road Project Opens to Traffic",
+      "body_text": "An 82-kilometer highway built by China Communications Construction Co. linking three towns and 22 villages in Cameroon's Central Region opened Nov. 26, with officials saying it created more than 900 local jobs. Cameroon's public works minister attended the ceremony alongside the trade minister.",
+      "region": "Africa"
+    },
+    {
+      "url": "https://www.taiwannews.com.tw/en/news/6482306",
+      "source": "Taiwan News",
+      "headline": "Taiwan, Guatemala Eye Expanded Semiconductor, Green-Transport Cooperation",
+      "body_text": "Taiwan and diplomatic ally Guatemala discussed expanding cooperation in semiconductors and green transportation, per Taiwan News. The talks come as Taipei seeks to deepen ties with its shrinking roster of formal allies."
+    }
+  ],
+  "top_stories": [
+    {
+      "url": "https://www.ft.com/content/bba71644-9506-4927-860a-407e9fe9e542?syn-25a6b1a6=1",
+      "source": "FT China",
+      "category_tag": "Cross-Strait",
+      "headline": "DPP Posts Best Local-Election Showing in a Decade, KMT Holds Taipei",
+      "body": "Taiwan's ruling Democratic Progressive Party won *10 of 22* county and city mayoralties in Nov. 28 local elections, double its tally four years ago, while the opposition Kuomintang took 11 seats, down from 14, retaining Taipei and New Taipei, per the FT. The DPP's narrow loss in the pivotal Taipei race denied the party an upset win that would have boosted the Taiwanese president's re-election bid.",
+      "src_line": "FT China"
+    },
+    {
+      "url": "https://finance.sina.cn/2026-11-28/detail-inkahzsv0380501.d.html?vt=4",
+      "source": "中国人民银行 (PBOC ZH)",
+      "category_tag": "PRC-Economy",
+      "headline": "PBOC Issues First Deposit-Loan Rate Overhaul Since 1999",
+      "body": "The **People's Bank of China** published new rules Nov. 27 scrapping fixed 30-50 percent penalty-interest markups in favor of bank-borrower negotiation and switching daily interest calculation from a 360-day to a 365-day year. The regulation takes effect March 21, 2027, alongside a companion measure halving the minimum large-denomination CD purchase to 100,000 yuan.",
+      "src_line": "PBOC ZH"
+    },
+    {
+      "url": "https://www.channelnewsasia.com/east-asia/philippines-challenges-chinese-vessel-over-illegal-survey-northern-province-6590451",
+      "source": "CNA China",
+      "category_tag": "Indo-Pacific",
+      "headline": "Philippine Coast Guard Challenges Chinese Survey Vessel Off Ilocos Norte",
+      "body": "The Philippine Coast Guard deployed an aircraft Nov. 28 to challenge the Chinese research vessel **Tan Suo Er Hao**, monitored roughly *49 nautical miles* northwest of Burgos town without authorization from Manila. The deep-sea vessel, operated by the Chinese Academy of Sciences, entered the Philippine EEZ Nov. 26 after departing Sanya, Hainan, and did not respond to radio challenges.",
+      "src_line": "CNA China"
+    },
+    {
+      "url": "http://www.mod.gov.cn/gfbw/qwfb/yw_214049/16502714.html",
+      "source": "国防部 (MND ZH)",
+      "category_tag": "PLA",
+      "headline": "PLA Southern Theater Command, Coast Guard Patrol Scarborough Shoal",
+      "body": "The **PLA Southern Theater Command** announced a combat-readiness patrol in the waters, airspace and surrounding areas of Huangyan Dao (Scarborough Shoal) on Nov. 29. China Coast Guard separately announced a law-enforcement patrol in the shoal's territorial waters the same day.",
+      "src_line": "MND ZH"
+    },
+    {
+      "url": "https://cn.yna.co.kr/view/MYH20261129009600881?section=video/videos",
+      "source": "韩联社中文 (Yonhap Chinese ZH)",
+      "category_tag": "Diplomacy",
+      "headline": "Seoul Monitors Possible Kim-Xi Summit Ahead of December G20",
+      "body": "South Korea's National Intelligence Service said Nov. 28 it is closely monitoring the possibility of a visit to China by **Kim Jong Un**, after Kim's same-day 'lightning' trip to Dandong via the new Yalu River bridge on Oct. 24 and a Nov. 3 Beijing visit by party official Kim Song-nam, who met Cai Qi, Wang Yi and Liu Haixing. Renovation work has been spotted at North Korea's Beijing embassy, and officials say any summit would likely occur before the Dec. 14 G20 in Miami, which Xi Jinping is expected to attend.",
+      "src_line": "Yonhap Chinese"
+    }
+  ],
+  "also_today": [
+    {
+      "url": "https://www.ft.com/content/7b8a9115-6d0a-4678-ac78-7fda5b8b7217?syn-25a6b1a6=1",
+      "source": "FT China",
+      "category": "Energy",
+      "headline": "China Builds Real-Time National Market for Solar, Wind Power",
+      "body_text": "Beijing is building a national market to trade solar and wind power in real time to cut coal consumption, per the FT.",
+      "color_bar_class": "cb-biz"
+    },
+    {
+      "url": "https://money.udn.com/money/story/5603/9909065",
+      "source": "联合报 (UDN ZH)",
+      "category": "Cross-Strait",
+      "headline": "Beijing Scholar Says Election Reshapes Lai's Governing Base",
+      "body_text": "Beijing-based scholar Zhu Songling said the vote shifts Taiwan from KMT dominance toward a blue-green balance of power.",
+      "color_bar_class": "cb-navy"
+    },
+    {
+      "url": "https://www.guancha.cn/GuoJi%C2%B7ZhanLue/2026_11_29_910377.shtml",
+      "source": "观察者网 (Guancha ZH)",
+      "category": "Diplomacy",
+      "headline": "South Korea's NIS Nominee Defends Past China Advisory Roles",
+      "body_text": "Kang Geum-sil said her unpaid advisory posts for two Chinese local governments dated to a period of friendly bilateral ties.",
+      "color_bar_class": "cb-mid"
+    },
+    {
+      "url": "https://www.news.cn/20261129/c99b4c59a7f54a46b4621d1c7bef30f1/c.html",
+      "source": "新华社 (Xinhua ZH)",
+      "category": "Governance",
+      "headline": "2.7 Million Sit China's 2027 Civil Service Exam",
+      "body_text": "The exam drew *2.704 million* candidates across 31 provinces on Nov. 29, an 88.6 percent turnout against a roughly 76-to-1 post ratio.",
+      "color_bar_class": "cb-mid"
+    },
+    {
+      "url": "https://news.cctv.com/2026/11/29/ARTI2LpkjsjJyDt3mbTtCOie261129.shtml",
+      "source": "央视新闻 (CCTV ZH)",
+      "category": "Technology",
+      "headline": "Long March 6C Rocket Launches Four Satellites From Taiyuan",
+      "body_text": "The rocket placed two Tianji Cloud Technology test satellites and two Zhongke satellites into orbit Nov. 29.",
+      "color_bar_class": "cb-tech"
+    },
+    {
+      "url": "http://www.81.cn/ss_208539/16502690.html",
+      "source": "解放军报 (PLA Daily ZH)",
+      "category": "Diplomacy",
+      "headline": "Former Japan PM Hatoyama Apologizes for Wartime Aggression",
+      "body_text": "Yukio Hatoyama apologized at an Okinawa monument unveiling Nov. 28, citing the Nanjing Massacre and the bombing of Chongqing.",
+      "color_bar_class": "cb-mid"
+    }
+  ],
+  "business_economy": [
+    {
+      "url": "https://www.yicai.com/news/103458873.html",
+      "source": "第一财经 (Yicai ZH)",
+      "headline": "NIO Delivers 170,000th All-New ES8",
+      "body_text": "NIO completed delivery of its 170,000th all-new ES8 at a center in Macau on Nov. 29, the company said.",
+      "companies": [
+        "NIO"
+      ],
+      "sector": "auto"
+    },
+    {
+      "url": "https://asia.nikkei.com/business/markets/china-debt-crunch/hong-kong-exchange-to-delist-china-evergrande-ev-unit-over-missing-earnings",
+      "source": "Nikkei Asia China",
+      "headline": "HKEX to Delist Evergrande's EV Unit Over Missing Earnings",
+      "body_text": "Hong Kong Exchanges and Clearing decided to delist bankrupt developer China Evergrande's electric-vehicle unit after it failed to publish required earnings, per Nikkei.",
+      "companies": [
+        "China Evergrande New Energy Vehicle Group",
+        "Hong Kong Exchanges and Clearing"
+      ],
+      "sector": "auto"
+    },
+    {
+      "url": "https://weekly.caixin.com/2026-11-28/102509514.html",
+      "source": "财新周刊 (Caixin Weekly ZH)",
+      "headline": "Automakers Diversify Battery Suppliers Away From CATL",
+      "body_text": "Li Auto's self-developed batteries are now made by Xinwanda and CALB, which also won Xiaomi's range-extender orders, while a Seres AITO EV now uses a Guoxuan High-Tech battery, ending CATL's exclusive supply on several models.",
+      "companies": [
+        "CATL",
+        "Li Auto",
+        "Xinwanda",
+        "CALB",
+        "Xiaomi",
+        "Seres",
+        "Guoxuan High-Tech"
+      ],
+      "sector": "auto"
+    },
+    {
+      "url": "http://world.people.com.cn/n1/2026/1129/c1002-40842417.html",
+      "source": "人民日报国际 (People's Daily World ZH)",
+      "headline": "Chinese Firm Breaks Ground on Dubai Smart Food Industrial Park",
+      "body_text": "Wenchao Group broke ground on an *88,000-square-meter* smart food park in Dubai Industrial City, with a processing center designed for roughly 236 tonnes of daily capacity, China's ambassador to the UAE said.",
+      "companies": [
+        "Wenchao Group"
+      ],
+      "sector": "manufacturing"
+    }
+  ],
+  "official_line": [
+    {
+      "body": "TAO",
+      "body_chinese": "国台办",
+      "speaker": "TAO spokesperson",
+      "role": "Taiwan Affairs Office spokesperson",
+      "topic": "Taiwan local election results",
+      "statement": "No matter how the political landscape on the island changes, it cannot change the direction and trend of cross-strait relations moving forward, still less block the historical trend that the motherland must and inevitably will be reunified.",
+      "original_zh": "无论岛内政治格局怎么变化，都改变不了两岸关系向前发展的方向和趋势，更阻挡不了祖国必须统一、也必然统一的历史大势",
+      "addressed_to": "Taiwan",
+      "tone": "firm",
+      "context": "Statement issued in response to questions on the Nov. 28 Taiwan local elections, in which the DPP posted gains but the KMT held Taipei and New Taipei.",
+      "source": "国台办 (TAO ZH)",
+      "url": "http://www.jingjiribao.cn/static/detail.jsp?id=701843"
+    },
+    {
+      "body": "PBOC",
+      "body_chinese": "中国人民银行",
+      "speaker": "PBOC department head (unnamed)",
+      "role": "PBOC official",
+      "topic": "Penalty-interest rate reform",
+      "statement": "By reasonably setting penalty-interest levels through methods such as adding basis points to the contract rate, penalty interest rates are expected to decline overall.",
+      "original_zh": "通过在合同利率上加点等形式合理确定罚息利率水平，预计罚息利率总体将有所下行",
+      "addressed_to": "domestic",
+      "tone": "routine",
+      "context": "Statement accompanies the Nov. 27 release of the new RMB Deposit and Loan Interest Rate Management Regulation, effective March 21, 2027.",
+      "source": "PBOC ZH",
+      "url": "https://finance.sina.cn/2026-11-28/detail-inkahzsv0380501.d.html?vt=4"
+    },
+    {
+      "body": "State Council",
+      "body_chinese": "国务院",
+      "speaker": "CSRC (unnamed)",
+      "role": "Securities regulator, following up on State Council meeting",
+      "topic": "Capital-market stabilization",
+      "statement": "Per Economic Daily: the regulator will 'strengthen the stabilization mechanism, expand medium- and long-term investment forces, guard against imported risk, deepen capital-market reform, and tighten full-chain supervision.'",
+      "original_zh": "完善稳市机制、壮大中长期投资力量、防范输入性风险、深化资本市场改革、强化全链条监管",
+      "addressed_to": "domestic",
+      "tone": "routine",
+      "context": "Follows the Nov. 27 State Council executive meeting that called capital markets a matter 'bearing on the overall economic picture' for the first time.",
+      "source": "经济日报 (Economic Daily ZH)",
+      "url": "http://m.ce.cn/gp/gd/202611/t20261129_3312064.shtml"
+    }
+  ],
+  "social_statements": [],
+  "personnel_changes": [
+    {
+      "position": "Yunnan Provincial Party Secretary",
+      "name": "Mo Gaoyi (莫高义)",
+      "action": "appointed",
+      "detail": "Elected party secretary at the first plenary session of Yunnan's 12th Party Congress on Nov. 29; Liu Qifan and Liu Hongjian were elected deputy secretaries, with Huang Yi named provincial discipline inspection secretary.",
+      "predecessor": null
+    },
+    {
+      "position": "Chairman, China Aircraft Owners and Pilots Association",
+      "name": "Zhang Feng (张峰)",
+      "action": "investigated",
+      "detail": "China's anti-graft body confirmed Zhang, who had led the drone-pilot licensing body for 16 years, is under disciplinary investigation; reports say he was taken away Sept. 22 over alleged revenue irregularities tied to the low-altitude economy boom.",
+      "predecessor": null
+    }
+  ],
+  "timeline_candidates": [
+    "https://cn.yna.co.kr/view/MYH20261129009600881?section=video/videos",
+    "http://www.mod.gov.cn/gfbw/qwfb/yw_214049/16502714.html",
+    "http://www.mod.gov.cn/gfbw/qwfb/yw_214049/16502718.html",
+    "https://www.channelnewsasia.com/east-asia/philippines-challenges-chinese-vessel-over-illegal-survey-northern-province-6590451",
+    "https://www.reuters.com/world/china/china-says-reunification-cannot-be-stopped-after-taiwan-election-2026-11-29/"
+  ],
+  "story_count": 100,
+  "oped_count": 9,
+  "academic_count": 0,
+  "source_count": 78,
+  "web_url": "https://andysaulim.github.io/Daily-China-Digest/2026-11-29.html",
+  "pdf_url": "https://andysaulim.github.io/Daily-China-Digest/2026-11-29.pdf",
+  "archive_url": "https://andysaulim.github.io/Daily-China-Digest/archive.html"
+}
