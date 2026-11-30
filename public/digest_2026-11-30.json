@@ -1,0 +1,623 @@
+{
+  "digest_date": "Monday, November 30, 2026",
+  "re_line": "Kim state visit to China · Nov PMI 49.4 · TAO answers Taiwan vote · coast guard patrols · Nvidia chip trail",
+  "market_indicators": {
+    "usd_cnh": {
+      "value": "6.6541",
+      "change_pct": -0.0,
+      "as_of": "Nov 30"
+    },
+    "sse_composite": {
+      "value": "3,674.49",
+      "change_pct": 3.55,
+      "as_of": "Nov 30"
+    },
+    "brent": {
+      "value": "88.73",
+      "change_pct": -2.92,
+      "as_of": "Nov 30"
+    },
+    "usd_cny": {
+      "value": "6.6409",
+      "change_pct": -0.35,
+      "as_of": "Nov 30"
+    },
+    "hang_seng": {
+      "value": "22,902.43",
+      "change_pct": 2.32,
+      "as_of": "Nov 30"
+    },
+    "cgb_10y": {
+      "value": "—",
+      "change_pct": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "pboc_lpr": {
+      "lpr_1y": "—",
+      "lpr_5y": "—",
+      "as_of": "",
+      "unavailable": true
+    },
+    "china_cds": {
+      "value": "—",
+      "change_bps": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "gdp_yoy": {
+      "value": "—",
+      "period": "",
+      "source": "",
+      "unavailable": true
+    },
+    "china_macro": {
+      "pmi_mfg": "49.4"
+    }
+  },
+  "morning_memo": [
+    "Beijing and Pyongyang announced Kim Jong Un will make a state visit to China at Xi Jinping's invitation, with South Korean intelligence telling the National Assembly he was due to leave Pyongyang by train Monday afternoon and return Dec 3.",
+    "China's official manufacturing PMI printed 49.4 in November, a second consecutive month below 50 and the fourth sub-50 reading in five months.",
+    "Beijing's Taiwan Affairs Office answered the DPP's local-election gains by restating that reunification is inevitable, and the China Coast Guard announced patrols east of Taiwan and near Kinmen."
+  ],
+  "key_stat": {
+    "number": "10",
+    "label": "Cities and counties the DPP will govern, up from 5",
+    "context": "The KMT's total falls from 14 to 11; in council races the KMT took 344 seats, down 23 from 2022, while the DPP gained 32 to reach 309.",
+    "source": "Taipei Times"
+  },
+  "prc_government": [
+    {
+      "ministry": "Ministry of Commerce",
+      "ministry_chinese": "商务部",
+      "official": null,
+      "action": "Anti-dumping duties on imported polyphenylene sulfide extended five years",
+      "document": "商务部公告 (MOFCOM announcement on continued anti-dumping duties on PPS)",
+      "detail": "From Dec 1 2026 MOFCOM will continue levying anti-dumping duties on polyphenylene sulfide originating in Japan, the United States, South Korea and Malaysia, for a term of five years.",
+      "source_label": "MOFCOM via The Paper",
+      "url": "https://www.thepaper.cn/newsDetail_forward_34593007"
+    },
+    {
+      "ministry": "Ministry of Commerce",
+      "ministry_chinese": "商务部",
+      "official": null,
+      "action": "2027 export quota tender opened for rush grass and rush grass products",
+      "document": "商务部公告2026年第64号",
+      "detail": "Announcement No. 64 of 2026 sets out the bidding process for 2027 export quotas on rush grass (蔺草) and rush grass products.",
+      "source_label": "MOFCOM",
+      "url": "https://www.mofcom.gov.cn/zwgk/zcfb/art/2026/art_c2f88cb93a9e4aab8557cda509f79803.html"
+    },
+    {
+      "ministry": "People's Bank of China",
+      "ministry_chinese": "中国人民银行",
+      "official": null,
+      "action": "Month-end net liquidity injection of 289.5 billion yuan",
+      "document": null,
+      "detail": "The central bank ran a net injection of 289.5 billion yuan into the money market at month-end, with the seven-day rate spanning the month-end up 5.2 basis points.",
+      "source_label": "PBOC via Jinrongjie",
+      "url": "https://bank.jrj.com.cn/2026/11/30172559323286.shtml"
+    },
+    {
+      "ministry": "Ministry of National Defense / China Coast Guard",
+      "ministry_chinese": "国防部",
+      "official": null,
+      "action": "Fujian Coast Guard announces law-enforcement patrol near Kinmen",
+      "document": "福建海警位金门附近海域依法开展常态执法巡查",
+      "detail": "The defense ministry website carried a notice that the Fujian Coast Guard conducted what it called a routine law-enforcement patrol in waters near Kinmen, posted the same day as a separate notice on patrols east of Taiwan.",
+      "source_label": "MND",
+      "url": "http://www.mod.gov.cn/gfbw/qwfb/yw_214049/16502944.html"
+    },
+    {
+      "ministry": "China National Intellectual Property Administration",
+      "ministry_chinese": "国务院",
+      "official": "Chen Fuli",
+      "action": "CNIPA meets Chilean industrial property delegation",
+      "document": null,
+      "detail": "Chen Fuli met Esteban Figueroa, director of Chile's industrial property office, and his delegation, according to a CNIPA notice posted Nov 30.",
+      "source_label": "CNIPA",
+      "url": "https://www.cnipa.gov.cn/art/2026/11/30/art_53_209491.html"
+    }
+  ],
+  "npc_politburo": [],
+  "calendar_watch": [
+    {
+      "month": "Dec",
+      "day": 1,
+      "headline": "Kim Jong Un expected to arrive in China via Dandong",
+      "detail": "South Korea's National Intelligence Service told the National Assembly intelligence committee Kim would pass through Dandong in the early hours of Dec 1 and return to North Korea on Dec 3."
+    },
+    {
+      "month": "Dec",
+      "day": 1,
+      "headline": "MOFCOM anti-dumping duties on PPS take effect",
+      "detail": "Continued anti-dumping duties on polyphenylene sulfide from Japan, the US, South Korea and Malaysia run for five years from Dec 1 2026."
+    },
+    {
+      "month": "Dec",
+      "day": 10,
+      "headline": "NBS November CPI and PPI",
+      "detail": "Monthly price data follow a November manufacturing PMI of 49.4 and Bloomberg reporting on renewed deflationary pressure."
+    },
+    {
+      "month": "Dec",
+      "day": 13,
+      "headline": "Nanjing Massacre National Memorial Day",
+      "detail": "Annual state commemoration (国家公祭日), typically accompanied by senior leadership attendance and historical-memory messaging aimed at Japan."
+    },
+    {
+      "month": "Dec",
+      "day": 14,
+      "headline": "G20 Leaders' Summit, Doral (Miami)",
+      "detail": "The BBC reported Xi Jinping will travel to the Florida G20 summit, where he is to meet President Donald Trump, weeks after the Shenzhen trilateral."
+    }
+  ],
+  "top_stories": [
+    {
+      "url": "https://www.reuters.com/world/china/north-koreas-kim-jong-un-visit-china-xis-invitation-2026-11-30/",
+      "source": "Reuters",
+      "category_tag": "Diplomacy",
+      "headline": "Kim Jong Un to make state visit to China at Xi's invitation",
+      "body": "**Kim Jong Un** will pay a state visit to China at **Xi Jinping**'s invitation, a spokesperson for the CCP International Department announced Monday, with KCNA carrying the same word; neither side published dates or a destination city. MOFA spokesperson **Guo Jiakun** said Xi will hold a welcome ceremony, talks and a welcome banquet for Kim. South Korea's National Intelligence Service told the National Assembly intelligence committee that Kim was expected to depart Pyongyang by train Monday afternoon, pass through Dandong early on Dec 1 and return on Dec 3.",
+      "src_line": "Reuters · Xinhua · Yonhap"
+    },
+    {
+      "url": "https://www.reuters.com/markets/asia/chinas-factory-activity-remains-contraction-november-2026-11-30/",
+      "source": "Reuters",
+      "category_tag": "PRC-Economy",
+      "headline": "Factory activity contracts again in November, fourth sub-50 print in five months",
+      "body": "China's official manufacturing PMI stood at *49.4* in November, a second straight month of contraction and the fourth in five months, with weak domestic demand and elevated production costs weighing on manufacturers. Bloomberg reported the slump arrived alongside renewed deflationary pressure; the WSJ described overall economic activity as remaining subdued through the month.",
+      "src_line": "Reuters · CNBC · Bloomberg · AP"
+    },
+    {
+      "url": "https://www.taipeitimes.com/News/front/archives/2026/11/30/2003868612",
+      "source": "Taipei Times",
+      "category_tag": "Cross-Strait",
+      "headline": "TAO says local-election result cannot halt reunification; MAC urges Beijing to respect the vote",
+      "body": "Taiwan Affairs Office spokesperson **Zhang Han** said that \"no matter how Taiwan's political landscape changes, it cannot alter the forward trajectory of cross-strait relations, much less halt the overarching historical trend that the motherland must and will inevitably be reunified,\" and restated the \"one China\" principle and the \"1992 consensus.\" The Mainland Affairs Council replied that the smooth completion of Saturday's nine-in-one elections showed the maturity of Taiwanese democracy and called on Beijing to face the results pragmatically and talk to the elected government without preconditions. The DPP picked up six cities and counties including Taichung; the KMT held Taipei, New Taipei, Taoyuan and Keelung.",
+      "src_line": "Taipei Times · TAO"
+    },
+    {
+      "url": "https://www.straitstimes.com/asia/east-asia/taiwan-condemns-post-election-chinese-coast-guard-patrol",
+      "source": "Straits Times",
+      "category_tag": "PLA",
+      "headline": "Taiwan condemns Chinese coast guard patrol days after local elections",
+      "body": "Taiwan condemned a China Coast Guard patrol conducted in the days after Saturday's vote. The PRC defense ministry website carried two notices the same day: one on \"regular law-enforcement patrols\" in waters east of Taiwan island, and a second on a Fujian Coast Guard patrol near Kinmen.",
+      "src_line": "Straits Times · PRC Ministry of National Defense"
+    },
+    {
+      "url": "https://www.cnn.com/2026/11/30/china/china-tiangong-space-station-hosts-pakistan-astronaut-intl-hnk",
+      "source": "CNN",
+      "category_tag": "Technology",
+      "headline": "Shenzhou-23 returns with first foreign astronaut to fly on a Chinese mission",
+      "body": "China's Shenzhou-23 capsule landed safely Monday carrying a Pakistani astronaut, the first foreign national to travel on China's human spaceflight program, together with two Chinese crew members. The flight to the Tiangong station comes as the United States and its partners wind down the International Space Station.",
+      "src_line": "CNN · AP · Reuters"
+    }
+  ],
+  "us_china": [
+    {
+      "url": "https://www.bloomberg.com/news/articles/2026-11-29/us-to-tighten-controls-if-chips-reached-china-hassett-says",
+      "source": "Bloomberg",
+      "headline": "Hassett: Washington will tighten controls if restricted chips reached China",
+      "body_text": "Hassett said the United States would tighten export controls if it is established that restricted chips reached China, Bloomberg reported Nov 29. The comment follows reports that banned Nvidia processors turned up in China.",
+      "instrument": "Export Controls"
+    },
+    {
+      "url": "https://www.reuters.com/world/asia-pacific/taiwans-gigabyte-says-it-did-not-introduce-alice-huang-nvidia-ceo-2026-11-30/",
+      "source": "Reuters",
+      "headline": "Gigabyte traces banned Nvidia chips reportedly in China to a Malaysian customer",
+      "body_text": "Taiwan's Gigabyte said it had traced banned Nvidia chips reportedly found in China to a Malaysian customer, Reuters reported. The company also said it did not introduce \"Alice Huang\" to the Nvidia chief executive.",
+      "instrument": "Export Controls"
+    },
+    {
+      "url": "https://asia.nikkei.com/spotlight/your-week-in-asia/jensen-huang-s-china-testimony-duterte-trial-bangkok-motor-show",
+      "source": "Nikkei Asia",
+      "headline": "Jensen Huang to face three congressional committees on China this week",
+      "body_text": "Nvidia's reinstated chief executive **Jensen Huang** will appear before three congressional committees for questioning on China, per Nikkei's week-ahead. The hearings fall in the same week as the Duterte trial at the ICC and the Bangkok motor show.",
+      "instrument": "Congress"
+    },
+    {
+      "url": "https://cn.nytimes.com/usa/20261130/trump-china-critics-nvidia/",
+      "source": "New York Times Chinese",
+      "headline": "Trump's softer China line draws bipartisan congressional anger",
+      "body_text": "**Donald Trump**'s overtures to Xi Jinping and his support for Huang's reinstatement have provoked China hawks in both parties, the NYT reported. Democrats accuse the president of placing corporate profits above national security, and Republicans may mount their own challenge to his China policy.",
+      "instrument": "Congress"
+    },
+    {
+      "url": "https://www.taipeitimes.com/News/feat/archives/2026/11/30/2003868611",
+      "source": "Taipei Times",
+      "headline": "Trump proposes new tariff round aimed at 'structural excess industrial capacity'",
+      "body_text": "The Trump administration proposed a further round of tariffs on Nov 25 against trading partners it accuses of \"structural excess industrial capacity,\" the Taipei Times reported, with Taiwan's final rate still being worked through. USTR opened Section 301 excess-capacity investigations into 16 economies, China and Taiwan among them, on Mar 11 2026.",
+      "instrument": "Tariff"
+    },
+    {
+      "url": "https://www.cnbc.com/2026/11/30/us-chip-curbs-china-ai-models.html",
+      "source": "CNBC",
+      "headline": "Closed chip loophole could widen the US-China AI model gap through 2027",
+      "body_text": "US restrictions, combined with efforts to curb model distillation, could widen the gap between leading American and Chinese AI models through 2027, CNBC reported. The curbs follow Commerce's tightening of AI chip export rules earlier this month.",
+      "instrument": "Export Controls"
+    }
+  ],
+  "china_world": [
+    {
+      "url": "https://www.scmp.com/news/china/politics/article/3376316/taipei-plans-key-dialogue-shanghai-uncertainties-remain-both-sides",
+      "source": "SCMP",
+      "headline": "Taipei prepares to host Twin City Forum with Shanghai in mid- to late December",
+      "body_text": "Taipei is preparing to host the annual Taipei-Shanghai Twin City Forum in mid- to late December following Mayor **Wayne Chiang Wan-an**'s re-election on Saturday, SCMP reported. The forum is one of the few institutionalised cross-strait channels, hosted by the two cities in turn, though uncertainties remain on both sides.",
+      "region": "Cross-Strait"
+    },
+    {
+      "url": "https://cn.yna.co.kr/view/ACK20261130001800881",
+      "source": "Yonhap (Chinese)",
+      "headline": "ROK intelligence: Kim's main purpose is economic cooperation talks with Beijing",
+      "body_text": "The National Intelligence Service assessed that Kim's principal aim is to discuss economic cooperation with China, and that Beijing may brief Pyongyang on the outcome of the US-China-Russia leaders' trilateral held around APEC. The NIS said the coordination comes ahead of the G20 summit and a US-China leaders' meeting.",
+      "region": "Korea"
+    },
+    {
+      "url": "https://www.japantimes.co.jp/news/2026/11/30/japan/politics/china-osaka-consul-general-leaves-japan/",
+      "source": "Japan Times",
+      "headline": "Chinese consul general in Osaka who threatened Takaichi leaves post",
+      "body_text": "The Chinese consul general in Osaka, who threatened the beheading of Prime Minister **Sanae Takaichi** over her Taiwan remarks, has left his post, the Japan Times reported. The post triggered a protracted diplomatic row between Tokyo and Beijing.",
+      "region": "Japan"
+    },
+    {
+      "url": "https://asia.nikkei.com/economy/trade/japan-s-china-imports-to-top-188bn-in-2026-led-by-electronics-and-autos",
+      "source": "Nikkei Asia",
+      "headline": "Japan's imports from China on track to exceed $188 billion in 2026",
+      "body_text": "Japanese merchandise imports from China are growing, with their annual value on track to pass *30 trillion yen ($188 billion)* in 2026, led by electronics and autos, Nikkei reported from trade data. The figures land during the Tokyo-Beijing standoff over Takaichi's Taiwan remarks.",
+      "region": "Japan"
+    },
+    {
+      "url": "https://www.reuters.com/markets/emerging/vietnam-china-jv-launches-automobile-factory-starts-building-chip-robotics-2026-11-30/",
+      "source": "Reuters",
+      "headline": "Vietnam-China joint venture opens auto plant, breaks ground on chip and robotics sites",
+      "body_text": "A Vietnam-China joint venture launched an automobile factory and began construction of chip and robotics plants, Reuters reported. The expansion adds to Chinese manufacturing capacity relocating into Vietnam.",
+      "region": "ASEAN"
+    },
+    {
+      "url": "https://asia.nikkei.com/politics/international-relations/papua-new-guinea-traded-taiwan-for-china-s-support-on-bougainville-marape",
+      "source": "Nikkei Asia",
+      "headline": "Marape: PNG shut Taiwan's office to secure Chinese backing on Bougainville",
+      "body_text": "Papua New Guinea's Prime Minister **James Marape** said Monday he closed Taiwan's economic office to secure China's support at the United Nations over Bougainville, Nikkei reported. Marape told Xi at APEC earlier this month that the decision \"wasn't easy.\"",
+      "region": "Australia-Pacific"
+    },
+    {
+      "url": "https://www.wsj.com/world/china/interpol-meets-in-hong-kong-despite-pushback-over-citys-pursuit-of-dissidents-3535fe4c",
+      "source": "WSJ",
+      "headline": "Interpol general assembly convenes in Hong Kong over objections on dissident pursuit",
+      "body_text": "Interpol's general assembly is meeting in Hong Kong despite pushback over the city's pursuit of dissidents, the WSJ reported. Chief Executive **John Lee** addressed the assembly, casting the city as a law-enforcement \"superconnector.\"",
+      "region": "Multilateral"
+    }
+  ],
+  "overnight_items": [
+    {
+      "url": "https://apnews.com/article/hong-kong-jimmy-lai-national-security-98a816b5faafc95119449a510c90a09c",
+      "source": "AP",
+      "category": "Legal",
+      "headline": "Hong Kong court hears government bid to seize millions from Jimmy Lai",
+      "body_text": "A Hong Kong court heard the government's application to confiscate millions in assets from jailed media proprietor **Jimmy Lai** under national security law, AP reported. The hearing runs while Interpol's general assembly meets in the same city.",
+      "url_note": null
+    },
+    {
+      "url": "https://www.scmp.com/news/hong-kong/law-and-crime/article/3376264/hong-kong-revisit-fines-data-breaches-offer-free-cybersecurity-scans",
+      "source": "SCMP",
+      "category": "Technology",
+      "headline": "Hong Kong revives shelved plan to fine privacy violators after breach surge",
+      "body_text": "The government will revive proposals empowering the privacy watchdog to levy fines, regulate data processors and cap personal-data retention, and will offer free cybersecurity scans. The privacy office said it had received *339* data-breach cases this year as of Sunday, more than a third of them, 122, from one category."
+    },
+    {
+      "url": "https://www.nytimes.com/2026/11/30/business/taiwan-chips-industrial-policy.html",
+      "source": "New York Times",
+      "category": "Technology",
+      "headline": "What Taiwan's chip experiment can teach Washington about industrial policy",
+      "body_text": "As Washington pours billions into semiconductor manufacturing, Taiwan's earlier state-led experiment at Hsinchu offers lessons in what government can and cannot accomplish, the NYT reported. The piece traces the role of **Morris Chang** and the Hsinchu science park model."
+    },
+    {
+      "url": "https://www.bloomberg.com/news/articles/2026-11-30/china-lng-imports-set-to-slide-in-november-as-high-prices-bite",
+      "source": "Bloomberg",
+      "category": "Energy",
+      "headline": "China's LNG imports set to slide in November on high prices",
+      "body_text": "Chinese LNG imports are on course to fall in November as elevated prices bite, Bloomberg reported. The pullback coincides with a second straight month of manufacturing contraction."
+    },
+    {
+      "url": "https://asia.nikkei.com/business/companies/japanese-companies-feel-heat-from-chinese-rivals-worldwide-data-shows",
+      "source": "Nikkei Asia",
+      "category": "Business",
+      "headline": "JETRO survey: Japanese firms report mounting pressure from Chinese rivals worldwide",
+      "body_text": "Japanese companies report growing competitive challenges from Chinese rivals in markets around the world, according to the latest Japan External Trade Organization findings cited by Nikkei. The survey lands as Japan's imports from China head above 30 trillion yen for 2026."
+    },
+    {
+      "url": "https://www.taipeitimes.com/News/world/archives/2026/11/30/2003868641",
+      "source": "Taipei Times",
+      "category": "Technology",
+      "headline": "Depopulated Chinese villages rebranded as AI talent hubs",
+      "body_text": "Local authorities are marketing sparsely populated localities as AI talent hubs; Caojing, about 60km south of central Shanghai, joined the list in April, offering eligible start-ups free shared office space, grants of up to *10,000 yuan* and a month of free housing. The scheme is an outgrowth of Beijing's \"AI Plus\" policy blueprint."
+    },
+    {
+      "url": "https://www.taipeitimes.com/News/taiwan/archives/2026/11/30/2003868644",
+      "source": "Taipei Times",
+      "category": "Cross-Strait",
+      "headline": "Taiwan logs 6.96 million visitor arrivals in first 10 months, up 2.12%",
+      "body_text": "The Tourism Administration recorded 6,960,426 arrivals through October, with Japan the largest source at 1,152,556 (16.6 percent), Hong Kong second at 918,072 and South Korea third at 772,979. Taiwan residents made 18,027,320 overseas trips in the same period, up 13.77 percent, with Japan the most popular destination and China second."
+    },
+    {
+      "url": "https://asia.nikkei.com/spotlight/comment/plan-b-spreads-as-countries-hedge-against-great-power-deals",
+      "source": "Nikkei Asia",
+      "category": "Diplomacy",
+      "headline": "Middle powers build 'Plan B' hedges against great-power bargains",
+      "body_text": "Nikkei reports a growing risk that the world is returning to an era in which great powers negotiate among themselves over major questions. Smaller states are building hedging strategies in response."
+    }
+  ],
+  "business_economy": [
+    {
+      "url": "https://www.reuters.com/world/chinese-banks-cut-rate-interbank-demand-deposits-sources-say-2026-11-30/",
+      "source": "Reuters",
+      "headline": "Chinese banks to cut interbank demand deposit rate to 1.25%",
+      "body_text": "Major Chinese banks will lower the rate paid on demand deposits from other financial institutions to 1.25 percent, a cut of 15 basis points, to ease cost pressure and free up capital; Chinese coverage put the annual interest saving at around *30 billion yuan*.",
+      "companies": [],
+      "sector": "finance"
+    },
+    {
+      "url": "https://www.yicai.com/news/103459967.html",
+      "source": "Yicai",
+      "headline": "ETF turnover approaches 700 billion yuan as chip ETFs hit limit-up",
+      "body_text": "Single-day ETF turnover neared 700 billion yuan with semiconductor and chip ETFs seeing a wave of limit-up moves; the SSE Composite closed at 3,674.49, up 3.55 percent, and the Hang Seng at 22,902.43, up 2.32 percent.",
+      "companies": [],
+      "sector": "finance"
+    },
+    {
+      "url": "https://www.bloomberg.com/news/articles/2026-11-30/morgan-stanley-calls-bottom-for-china-stocks-on-beijing-support",
+      "source": "Bloomberg",
+      "headline": "Morgan Stanley calls a bottom for Chinese equities on state support",
+      "body_text": "Morgan Stanley told clients it sees a bottom in Chinese stocks on the strength of Beijing's support measures, Bloomberg reported.",
+      "companies": [
+        "Morgan Stanley"
+      ],
+      "sector": "finance"
+    },
+    {
+      "url": "https://www.bloomberg.com/news/articles/2026-11-30/china-halts-real-time-etf-flow-data-that-tracked-state-buying",
+      "source": "Bloomberg",
+      "headline": "China halts real-time ETF flow data that tracked state buying",
+      "body_text": "Authorities stopped publishing the real-time ETF flow data investors had used to track state purchases of equities, Bloomberg reported.",
+      "companies": [],
+      "sector": "finance"
+    },
+    {
+      "url": "https://www.reuters.com/world/china/how-chinas-byd-laid-groundwork-first-european-car-plant-deal-2026-11-30/",
+      "source": "Reuters",
+      "headline": "How BYD laid the groundwork for its first European car plant deal",
+      "body_text": "Reuters reconstructs the negotiations behind BYD's first European car plant agreement, the carmaker's largest manufacturing commitment on the continent.",
+      "companies": [
+        "BYD"
+      ],
+      "sector": "auto"
+    },
+    {
+      "url": "https://www.bloomberg.com/news/articles/2026-11-30/solar-s-long-boom-faces-a-reckoning-as-chinese-growth-craters",
+      "source": "Bloomberg",
+      "headline": "Solar's long boom faces a reckoning as Chinese growth craters",
+      "body_text": "Global solar expansion is confronting a reckoning as Chinese installation growth collapses, Bloomberg reported.",
+      "companies": [],
+      "sector": "energy"
+    },
+    {
+      "url": "https://www.ft.com/content/4e240bc0-92bb-4b6e-9a02-ea1fe54801ab?syn-25a6b1a6=1",
+      "source": "Financial Times",
+      "headline": "China widens its lead in clinical trials as the West falls behind",
+      "body_text": "European drugmakers warn the continent risks losing out on medical innovation as China extends its lead in clinical trial volume, the FT reported.",
+      "companies": [],
+      "sector": "tech"
+    }
+  ],
+  "official_line": [
+    {
+      "body": "MOFA",
+      "body_chinese": "外交部",
+      "speaker": "Guo Jiakun",
+      "role": "MOFA spokesperson",
+      "topic": "Kim Jong Un's state visit to China",
+      "statement": "At the invitation of General Secretary and President Xi Jinping, Kim Jong Un, General Secretary of the Workers' Party of Korea and Chairman of the State Affairs Commission, will pay a state visit to China. During the state visit General Secretary Xi will hold a welcome ceremony, talks and a welcome banquet for General Secretary Kim, and exchange views on China-DPRK relations and issues of common concern.",
+      "original_zh": "应中共中央总书记、国家主席习近平邀请，朝鲜劳动党总书记、国务委员长金正恩将对中国进行国事访问。此次国事访问期间，习近平总书记将为金正恩总书记举行欢迎仪式、会谈和欢迎宴会，就中朝关系及共同关心的问题交换意见。",
+      "addressed_to": "other",
+      "tone": "routine",
+      "context": "Yonhap notes this is the first time Beijing has designated a Kim trip a \"state visit\"; his first Beijing trip in March 2018 was an \"unofficial visit.\"",
+      "source": "MOFA presser via Ifeng",
+      "url": "https://news.ifeng.com/c/8yTW26SxB30"
+    },
+    {
+      "body": "TAO",
+      "body_chinese": "国台办",
+      "speaker": "Zhang Han",
+      "role": "Taiwan Affairs Office spokesperson",
+      "topic": "Taiwan's nine-in-one local election results",
+      "statement": "No matter how Taiwan's political landscape changes, it cannot alter the forward trajectory of cross-strait relations, much less halt the overarching historical trend that the motherland must and will inevitably be reunified.",
+      "original_zh": "无论岛内政治格局怎么变化，都改变不了两岸关系向前发展的方向和趋势，更阻挡不了祖国必须统一、也必然统一的历史大势。",
+      "addressed_to": "Taiwan",
+      "tone": "firm",
+      "context": "The TAO also said peace, development, exchanges and cooperation are Taiwan's \"mainstream public opinion\" after the DPP raised its local governments from five to 10.",
+      "source": "TAO via Jingji Ribao",
+      "url": "http://www.jingjiribao.cn/static/detail.jsp?id=701843"
+    },
+    {
+      "body": "MOFA",
+      "body_chinese": "外交部",
+      "speaker": "Guo Jiakun",
+      "role": "MOFA spokesperson",
+      "topic": "Terminology on Taiwan elections",
+      "statement": "Taiwan is a province of China; there is no such thing as a 'presidential election.'",
+      "original_zh": "台湾是中国的一个省，没有什么“总统选举”。",
+      "addressed_to": "Taiwan",
+      "tone": "firm",
+      "context": "The spokesperson added that the matter is not a diplomatic question and referred reporters to the Taiwan Affairs Office response to Saturday's vote.",
+      "source": "CCTV",
+      "url": "https://news.cctv.com/2026/11/30/ARTIooiIHW5ymTpCpNDvqIfE261130.shtml"
+    },
+    {
+      "body": "MND",
+      "body_chinese": "国防部",
+      "speaker": null,
+      "role": "China Coast Guard notice carried on the defense ministry website",
+      "topic": "Coast guard patrols east of Taiwan",
+      "statement": "Per the PRC Ministry of National Defense: The China Coast Guard carried out regular law-enforcement patrols in waters east of China's Taiwan island in accordance with the law.",
+      "original_zh": "中国海警位中国台湾岛以东海域依法开展常态化执法巡查",
+      "addressed_to": "Taiwan",
+      "tone": "warning",
+      "context": "Posted the same day as a separate notice on a Fujian Coast Guard patrol near Kinmen, two days after Taiwan's local elections.",
+      "source": "MND",
+      "url": "http://www.mod.gov.cn/gfbw/qwfb/yw_214049/16502893.html"
+    },
+    {
+      "body": "Xi Jinping",
+      "body_chinese": "习近平",
+      "speaker": "Xi Jinping",
+      "role": "CCP General Secretary",
+      "topic": "Internet governance and online content",
+      "statement": "Make the internet an important front for ideological guidance, moral cultivation and cultural inheritance.",
+      "original_zh": "使互联网成为思想引领、道德培育、文化传承的重要阵地",
+      "addressed_to": "domestic",
+      "tone": "firm",
+      "context": "Qiushi published the signed article Monday; CGTN separately reported Xi calling for a resolute crackdown on online misconduct, and he issued an instruction on legal publicity and education the same day.",
+      "source": "Qiushi via MND website",
+      "url": "http://www.mod.gov.cn/gfbw/qwfb/16502905.html"
+    }
+  ],
+  "social_statements": [
+    {
+      "avatar_initials": "KT",
+      "who": "Kharis Templeman",
+      "handle_context": "Scholar, Hoover Institution, Stanford University",
+      "platform_date": "Taipei Times · Nov 30",
+      "quote_text": "That's ultimately the sign of a healthy democracy when voters are willing to consider alternatives regardless of what party they typically favor.",
+      "analyst_note": "Templeman said he was not surprised Taipei Mayor Chiang Wan-an secured a second term despite a strong challenge from the DPP's Puma Shen.",
+      "badge_class": "sb-s",
+      "url": "https://www.taipeitimes.com/News/taiwan/archives/2026/11/30/2003868631"
+    },
+    {
+      "avatar_initials": "MA",
+      "who": "Mainland Affairs Council",
+      "handle_context": "Taiwan's cross-strait policy agency",
+      "platform_date": "Taipei Times · Nov 30",
+      "quote_text": "The Beijing authorities should respect Taiwan's democratic system and the choices of Taiwanese.",
+      "analyst_note": "The statement followed the TAO's response that the election cannot halt reunification; the MAC also asked for dialogue without preconditions and on terms of equality and dignity.",
+      "badge_class": "sb-p",
+      "url": "https://www.taipeitimes.com/News/front/archives/2026/11/30/2003868612"
+    },
+    {
+      "avatar_initials": "YM",
+      "who": "Yoon Min-ho",
+      "handle_context": "Spokesperson, South Korean Ministry of Unification",
+      "platform_date": "Yonhap · Nov 30",
+      "quote_text": "The government has consistently supported dialogue between North Korea and relevant countries, and expects such dialogue to contribute to maintaining peace and stability on the Korean Peninsula.",
+      "analyst_note": "Seoul issued its position immediately after Beijing and Pyongyang announced Kim's state visit.",
+      "badge_class": "sb-p",
+      "url": "https://cn.yna.co.kr/view/ACK20261130001600881"
+    }
+  ],
+  "also_today": [
+    {
+      "url": "https://www.wsj.com/world/china/xi-jinping-purges-china-government-c6c7bd6d",
+      "source": "WSJ",
+      "category": "Politics",
+      "headline": "WSJ: Xi Jinping has made his government afraid to govern",
+      "body_text": "WSJ examines how Xi's purges have affected decision-making across the Chinese bureaucracy.",
+      "color_bar_class": "cb-mid"
+    },
+    {
+      "url": "https://www.npr.org/2026/11/30/nx-s1-6055557/top-shanghai-official-is-latest-target-of-xi-jinpings-anti-corruption-campaign",
+      "source": "NPR",
+      "category": "Politics",
+      "headline": "Top Shanghai official is latest target of the anti-corruption campaign",
+      "body_text": "NPR reports a senior Shanghai official has become the latest target of Xi Jinping's anti-corruption drive.",
+      "color_bar_class": "cb-mid"
+    },
+    {
+      "url": "https://www.economist.com/asia/2026/11/29/taiwans-ruling-party-gains-ground-in-local-elections",
+      "source": "The Economist",
+      "category": "Cross-Strait",
+      "headline": "Economist: Taiwan's ruling party gains ground in local elections",
+      "body_text": "The Economist reads Saturday's results as a gain for the governing DPP across Taiwan's local races.",
+      "color_bar_class": "cb-navy"
+    },
+    {
+      "url": "https://www.washingtonpost.com/opinions/2026/11/30/china-might-destroy-wests-aerospace-industry/",
+      "source": "Washington Post",
+      "category": "Technology",
+      "headline": "Opinion: China might destroy the West's aerospace industry",
+      "body_text": "A Washington Post opinion piece argues Chinese aerospace capacity threatens Western manufacturers.",
+      "color_bar_class": "cb-tech"
+    },
+    {
+      "url": "https://www.bloomberg.com/news/articles/2026-11-29/louis-vuitton-said-to-plan-china-chief-change-after-sales-plunge",
+      "source": "Bloomberg",
+      "category": "Economy",
+      "headline": "Louis Vuitton said to plan China CEO change after sales plunge",
+      "body_text": "Bloomberg reports LVMH's flagship brand is preparing to replace its China chief as sales weaken.",
+      "color_bar_class": "cb-biz"
+    },
+    {
+      "url": "https://www.ft.com/content/d2c73ae0-9bdc-45d9-b1b8-66ac1995ccba?syn-25a6b1a6=1",
+      "source": "Financial Times",
+      "category": "Economy",
+      "headline": "Simmons & Simmons seeks Shanghai licence as US rivals exit",
+      "body_text": "The UK firm's joint operation office application follows an exodus of US law firms from China.",
+      "color_bar_class": "cb-biz"
+    },
+    {
+      "url": "https://www.bloomberg.com/news/articles/2026-11-30/china-water-environment-extends-deadline-for-loan-restructuring",
+      "source": "Bloomberg",
+      "category": "Economy",
+      "headline": "China Water Environment extends loan restructuring deadline",
+      "body_text": "The company pushed back the deadline for its loan restructuring, Bloomberg reported.",
+      "color_bar_class": "cb-biz"
+    },
+    {
+      "url": "https://www.taiwannews.com.tw/en/news/6482475",
+      "source": "Taiwan News",
+      "category": "Maritime",
+      "headline": "Taiwan coast guard vessel completes third Pacific fisheries patrol",
+      "body_text": "The cutter returned after its third fisheries patrol mission in the Pacific, Taiwan News reported.",
+      "color_bar_class": "cb-navy"
+    },
+    {
+      "url": "https://cn.nikkei.com/politicsaeconomy/politicsasociety/64748-2026-11-30-09-20-47.html",
+      "source": "Nikkei Chinese",
+      "category": "Alliances",
+      "headline": "US asks Japan to triple host-nation support for US forces",
+      "body_text": "Washington has asked Tokyo to treble its share of the cost of stationing US forces in Japan, Nikkei reported.",
+      "color_bar_class": "cb-mid"
+    },
+    {
+      "url": "https://www.scmp.com/news/china/diplomacy/article/3376170/john-mearsheimer-jeffrey-sachs-and-zheng-yongnian-xi-trump-putin-meeting",
+      "source": "SCMP",
+      "category": "Diplomacy",
+      "headline": "Mearsheimer, Sachs and Zheng Yongnian on the Xi-Trump-Putin meeting",
+      "body_text": "SCMP convenes the three scholars to assess the first trilateral summit of the Chinese, Russian and US presidents.",
+      "color_bar_class": "cb-mid"
+    }
+  ],
+  "personnel_changes": [
+    {
+      "position": "Chinese Consul General in Osaka",
+      "name": "Not named in report",
+      "action": "rotated",
+      "detail": "The Chinese consul general in Osaka who threatened the beheading of Prime Minister Sanae Takaichi over her Taiwan remarks has left his post, the Japan Times reported.",
+      "predecessor": null
+    }
+  ],
+  "timeline_candidates": [
+    "https://www.reuters.com/world/china/north-koreas-kim-jong-un-visit-china-xis-invitation-2026-11-30/",
+    "https://cn.yna.co.kr/view/ACK20261130001800881",
+    "https://www.straitstimes.com/asia/east-asia/taiwan-condemns-post-election-chinese-coast-guard-patrol",
+    "http://www.mod.gov.cn/gfbw/qwfb/yw_214049/16502944.html",
+    "http://www.jingjiribao.cn/static/detail.jsp?id=701843",
+    "https://www.scmp.com/news/china/politics/article/3376316/taipei-plans-key-dialogue-shanghai-uncertainties-remain-both-sides",
+    "https://asia.nikkei.com/politics/international-relations/papua-new-guinea-traded-taiwan-for-china-s-support-on-bougainville-marape"
+  ],
+  "story_count": 100,
+  "oped_count": 0,
+  "academic_count": 0,
+  "source_count": 96,
+  "web_url": "https://andysaulim.github.io/Daily-China-Digest/2026-11-30.html",
+  "pdf_url": "https://andysaulim.github.io/Daily-China-Digest/2026-11-30.pdf",
+  "archive_url": "https://andysaulim.github.io/Daily-China-Digest/archive.html"
+}

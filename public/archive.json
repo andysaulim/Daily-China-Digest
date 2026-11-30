@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-11-30",
+    "filename": "2026-11-30.html",
+    "re_line": "Kim state visit to China \u00b7 Nov PMI 49.4 \u00b7 TAO answers Taiwan vote \u00b7 coast guard patrols \u00b7 Nvidia chip trail",
+    "top_stories": 5,
+    "overnight_items": 8,
+    "word_count": 3039,
+    "sources": 96,
+    "pdf": true
+  },
+  {
     "date": "2026-11-29",
     "filename": "2026-11-29.html",
     "re_line": "RE: Taiwan local elections & TAO reunification line \u00b7 Kim-Xi summit watch \u00b7 PBOC rate overhaul \u00b7 Scarborough patrols",
