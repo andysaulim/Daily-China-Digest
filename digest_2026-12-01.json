@@ -1,0 +1,540 @@
+{
+  "digest_date": "Tuesday, December 1, 2026",
+  "re_line": "Kim-Xi summit · China curbs robot exports · US warns on China risk · Stocks rally, PMI slows · Taiwan CCG patrol",
+  "market_indicators": {
+    "sse_composite": {
+      "value": "3,653.22",
+      "change_pct": 5.08,
+      "as_of": "Dec 01"
+    },
+    "usd_cnh": {
+      "value": "6.6649",
+      "change_pct": 0.2,
+      "as_of": "Dec 01"
+    },
+    "brent": {
+      "value": "89.62",
+      "change_pct": -5.27,
+      "as_of": "Dec 01"
+    },
+    "hang_seng": {
+      "value": "22,800.89",
+      "change_pct": 2.62,
+      "as_of": "Dec 01"
+    },
+    "usd_cny": {
+      "value": "6.6520",
+      "change_pct": -0.18,
+      "as_of": "Dec 01"
+    },
+    "cgb_10y": {
+      "value": "—",
+      "change_pct": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "pboc_lpr": {
+      "lpr_1y": "—",
+      "lpr_5y": "—",
+      "as_of": "",
+      "unavailable": true
+    },
+    "china_cds": {
+      "value": "—",
+      "change_bps": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "gdp_yoy": {
+      "value": "—",
+      "period": "",
+      "source": "",
+      "unavailable": true
+    },
+    "china_macro": {
+      "retail": "+0.3%"
+    }
+  },
+  "morning_memo": [
+    "Kim Jong Un arrived in Beijing by armored train for North Korea's first state visit to China in 44 years, meeting Xi Jinping at the Great Hall of the People.",
+    "China imposed export controls on advanced humanoid and legged robots via MOFCOM/Customs Announcement No. 63, sending Unitree shares plunging.",
+    "The Trump administration issued a formal advisory warning US companies of 'heightened risks' doing business in China, a day before Nvidia CEO Jensen Huang's congressional testimony on chip access."
+  ],
+  "key_stat": {
+    "number": "44 years",
+    "label": "Gap since North Korea's last state visit to China",
+    "context": "Kim Jong Un's Monday visit is the North's first state visit to China in 44 years per Korea JoongAng Daily, and his first state visit abroad in 15 years in power, per Reuters.",
+    "source": "Reuters / Korea JoongAng Daily"
+  },
+  "prc_government": [
+    {
+      "ministry": "Foreign Ministry",
+      "ministry_chinese": "外交部",
+      "official": "Mao Ning, MOFA spokesperson",
+      "action": "Extends unilateral visa-free entry for 49 countries to end-2028",
+      "document": "外交部：中方决定将对49国单免政策延长至2028年12月31日",
+      "detail": "At the Dec 1 regular briefing, MOFA spokesperson Mao Ning said China will extend its unilateral visa-free policy for 49 countries through December 31, 2028.",
+      "source_label": "MOFA ZH",
+      "url": "https://m.sohu.com/a/1108877069_116062?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334"
+    },
+    {
+      "ministry": "PBOC",
+      "ministry_chinese": "中国人民银行",
+      "official": null,
+      "action": "Conducts CNY1.397 trillion overnight reverse repo operation",
+      "document": "央行开展13970亿元隔夜逆回购操作",
+      "detail": "The PBOC conducted a CNY1.397 trillion overnight reverse repo operation on Dec 1, state media reported, amid a renewed equity rally following the State Council's stock-market support pledge.",
+      "source_label": "PBOC ZH",
+      "url": "http://www.eeo.com.cn/2026/1201/1108630.shtml"
+    },
+    {
+      "ministry": "Ministry of National Defense / CMC",
+      "ministry_chinese": "国防部",
+      "official": null,
+      "action": "CMC approves directive on restoring military's 'fine traditions'",
+      "document": "《关于恢复和弘扬人民军队优良传统的意见》",
+      "detail": "The Central Military Commission approved, and its General Office issued, an 'Opinion on Restoring and Promoting the People's Army's Fine Traditions'; specifics of the directive were not detailed in available text.",
+      "source_label": "MND ZH",
+      "url": "http://www.mod.gov.cn/gfbw/qwfb/16503187.html"
+    },
+    {
+      "ministry": "Commerce Ministry",
+      "ministry_chinese": "商务部",
+      "official": null,
+      "action": "Opens consultation on EU carbon border mechanism's impact on China trade",
+      "document": "商务部公告2026年第66号",
+      "detail": "MOFCOM issued Announcement No. 66 of 2026 soliciting public comment on the impact of the EU's Carbon Border Adjustment Mechanism and its proposed expanded scope on Chinese trade.",
+      "source_label": "MOFCOM ZH",
+      "url": "https://www.mofcom.gov.cn/zcfb/gpmy/art/2026/art_40efe8bb9754445094a38201af6ced78.html"
+    }
+  ],
+  "npc_politburo": [],
+  "calendar_watch": [
+    {
+      "month": "Dec",
+      "day": 10,
+      "headline": "Politburo expected to set 2027 economic agenda",
+      "detail": "Per Sinocism, the Politburo typically meets in the first ten days of December to shape the Central Economic Work Conference agenda, which usually convenes the second week of December; no November Politburo meeting was announced this year."
+    },
+    {
+      "month": "Dec",
+      "day": 13,
+      "headline": "Nanjing Massacre National Memorial Day",
+      "detail": "China's annual commemoration falls amid a fresh dispute with Japan over Nagasaki's reported plan to rename the Nanjing Massacre the 'Nanjing Incident.'"
+    },
+    {
+      "month": "Dec",
+      "day": 14,
+      "headline": "G20 Leaders' Summit opens, Doral (Miami)",
+      "detail": "The US hosts the G20 summit Dec 14-15; Xi Jinping's attendance has not been confirmed in available reporting."
+    },
+    {
+      "month": "Dec",
+      "day": 20,
+      "headline": "PBOC monthly LPR setting",
+      "detail": "The PBOC's one- and five-year Loan Prime Rates are set on the 20th of each month; no figures were collected today."
+    },
+    {
+      "month": "Jan",
+      "day": 15,
+      "headline": "Section 232 semiconductor tariff first anniversary",
+      "detail": "The 25% Section 232 tariff on certain advanced logic chips (e.g. Nvidia H200, AMD MI325X class), in force since Jan 15 2026, reaches its one-year mark."
+    }
+  ],
+  "overnight_items": [
+    {
+      "url": "https://www.ft.com/content/f40035b1-c9ad-4ae5-972f-78a03acb7cd9?syn-25a6b1a6=1",
+      "source": "FT China",
+      "category": "Politics",
+      "headline": "The mysterious downfall of Shanghai's party boss",
+      "body_text": "The FT examines the 'mysterious downfall' of Chen Jining, Shanghai's party secretary, who had been seen as a model technocrat on track for the top echelons of Chinese leadership. The report does not detail the specific circumstances of his removal."
+    },
+    {
+      "url": "https://www.economist.com/china/2026/11/30/chinas-ai-entrepreneurs-are-trying-to-leave-the-country",
+      "source": "Economist China",
+      "category": "Technology",
+      "headline": "China's AI entrepreneurs are trying to leave the country",
+      "body_text": "The Economist reports Chinese AI entrepreneurs are increasingly seeking to relocate or expand abroad. The trend comes as Beijing simultaneously tightens outbound investment oversight and chip-related export controls."
+    },
+    {
+      "url": "https://www.economist.com/china/2026/11/30/xi-jinpings-purges-unnerve-officials-and-puzzle-everyone-else",
+      "source": "Economist China",
+      "category": "Politics",
+      "headline": "Xi Jinping's purges unnerve officials and puzzle everyone else",
+      "body_text": "The Economist reports a wave of purges under Xi Jinping has unsettled Chinese officials, following the Shanghai party secretary's removal and other personnel upheavals. The rationale behind the purges remains unclear even to insiders quoted."
+    },
+    {
+      "url": "https://www.cnbc.com/video/2026/12/01/xpeng-president-brian-gu-china-ev-ai-robotaxis.html",
+      "source": "CNBC China",
+      "category": "Technology",
+      "headline": "Xpeng lays out AI strategy spanning robots, chips, EVs",
+      "body_text": "Xpeng President Brian Gu told CNBC the company is expanding beyond cars into AI, robotaxis and humanoid robots, including self-developed AI chips. He said driverless taxis could scale commercially within three to five years."
+    },
+    {
+      "url": "https://www.reuters.com/business/autos-transportation/toyota-hyundai-risk-getting-squeezed-by-made-europe-rules-aimed-china-2026-12-01/",
+      "source": "Reuters China",
+      "category": "Trade",
+      "headline": "Toyota, Hyundai risk being squeezed by EU 'Made in Europe' rules",
+      "body_text": "Reuters reports Toyota and Hyundai risk being squeezed by new EU 'Made in Europe' content rules designed to target Chinese automakers. The rules could complicate both companies' European manufacturing strategies."
+    },
+    {
+      "url": "https://www.bloomberg.com/news/articles/2026-12-01/how-china-manages-the-yuan-exchange-rates-currency-tools-explained",
+      "source": "Bloomberg China",
+      "category": "Finance",
+      "headline": "Why China wants to slow the yuan's rise",
+      "body_text": "Bloomberg examines why Beijing is seeking to slow the yuan's appreciation and the currency-management tools the PBOC has at its disposal. The yuan has strengthened in recent sessions against the dollar."
+    },
+    {
+      "url": "https://www.bloomberg.com/news/articles/2026-12-01/macau-gaming-slump-extends-as-china-curbs-travel-for-summit",
+      "source": "Bloomberg China",
+      "category": "Economy",
+      "headline": "Macau gaming slump extends as China curbs travel for summit",
+      "body_text": "Macau's gaming revenue slump extended as China curbed travel around a diplomatic summit, Bloomberg reported. The travel restrictions compound existing weakness in Macau's casino sector."
+    },
+    {
+      "url": "https://www.channelnewsasia.com/business/hong-kong-october-retail-sales-up-03-year-earlier-smallest-in-18-months-6595706",
+      "source": "CNA China",
+      "category": "Economy",
+      "headline": "Hong Kong October retail sales growth smallest in 18 months",
+      "body_text": "Hong Kong's October retail sales rose *0.3%* year-on-year to HK$35.3 billion, the smallest increase in 18 months, per government data cited by CNA. Sales volume fell *1.7%* from a year earlier."
+    }
+  ],
+  "us_china": [
+    {
+      "url": "https://www.reuters.com/world/china/megaspeed-records-reveal-13-billion-nvidia-deals-with-alibaba-unit-inspur-linked-2026-12-01/",
+      "source": "Reuters China",
+      "headline": "Megaspeed records show $13B in Nvidia deals with Alibaba, Inspur-linked supplier",
+      "body_text": "Reuters reviewed records showing Chinese server maker Megaspeed struck *$13 billion* in deals involving Nvidia chips with an Alibaba unit and an Inspur-linked supplier. The findings add to scrutiny of how advanced US chips are reaching Chinese customers despite export controls.",
+      "instrument": "Export Controls"
+    },
+    {
+      "url": "https://asia.nikkei.com/business/tech/semiconductors/nvidia-chief-faces-congress-over-alice-huang-and-china-chip-flows",
+      "source": "Nikkei Asia China",
+      "headline": "Nvidia's Jensen Huang testifies before Congress on China chip flows",
+      "body_text": "**Jensen Huang** appears on Capitol Hill Tuesday facing questions about his relationship with Alice Huang and chip flows to China, per Nikkei Asia. Bloomberg previously reported two Chinese firms installed Nvidia Blackwell semiconductors in a Shanghai data center linked to Huang's associate, per the Taipei Times.",
+      "instrument": "Congress"
+    },
+    {
+      "url": "https://www.taipeitimes.com/News/biz/archives/2026/12/01/2003868653",
+      "source": "Taipei Times (direct)",
+      "headline": "Hassett says US will 'tighten up' export controls if advanced chips reached China",
+      "body_text": "National Economic Council Director **Kevin Hassett** told CNN controls would be \"tightened up\" if confirmed that top-tier chips reached Chinese hands. He said any diverted chips would \"soon be outdated\" and next-generation chip sales would face more rigorous scrutiny.",
+      "instrument": "Export Controls"
+    },
+    {
+      "url": "https://www.wsj.com/politics/policy/rubio-navigates-nvidia-scandal-as-both-china-hawk-and-trump-loyalist-e7ae295e",
+      "source": "WSJ China",
+      "headline": "Rubio balances China-hawk, Trump-loyalist roles amid Nvidia scandal",
+      "body_text": "The WSJ reports Secretary of State **Marco Rubio** is navigating the Jensen Huang controversy as both a China hawk and a Trump loyalist. The scandal has intensified congressional scrutiny of US-China chip policy ahead of Huang's testimony.",
+      "instrument": "Diplomacy"
+    },
+    {
+      "url": "https://www.reuters.com/world/state-says-chinese-battery-company-reaches-settlement-over-failed-michigan-2026-11-30/",
+      "source": "Reuters China",
+      "headline": "Michigan settles with China's Gotion, drops $24M repayment claim",
+      "body_text": "Michigan reached a settlement with Chinese battery company Gotion over a scrapped EV plant, dropping a *$24 million* repayment claim, per Reuters. The deal closes a dispute over state incentives tied to the cancelled project.",
+      "instrument": "Investment"
+    },
+    {
+      "url": "https://www.ft.com/content/29cbb76b-4482-4515-913b-3f0fb090f20f?syn-25a6b1a6=1",
+      "source": "FT China",
+      "headline": "Nscale's Chinese AI deals face scrutiny amid new US chip controls",
+      "body_text": "The FT reports UK-based neocloud Nscale's lease agreements with Chinese customers are \"more extensive than previously understood,\" drawing scrutiny amid tightened US chip export controls. The disclosure adds to concerns over indirect Chinese access to advanced computing capacity.",
+      "instrument": "Export Controls"
+    }
+  ],
+  "china_world": [
+    {
+      "url": "https://www.reuters.com/world/china/china-hosts-taiwan-opposition-after-election-setback-repeats-call-reunification-2026-11-30/",
+      "source": "Reuters China",
+      "headline": "Beijing hosts Taiwan opposition delegation, renews reunification call",
+      "body_text": "China hosted a delegation from Taiwan's opposition after the island's Nov 28 local elections, with Beijing repeating its call for 'reunification,' per Reuters. The visit follows TAO framing that the election results would not stop the push toward unification.",
+      "region": "Cross-Strait"
+    },
+    {
+      "url": "https://www.taiwannews.com.tw/en/news/6483160",
+      "source": "Taiwan News",
+      "headline": "KMT chair Cheng Li-wun faces resignation calls after election losses",
+      "body_text": "Taiwan's KMT Chair **Cheng Li-wun** faces mounting pressure to resign following the party's setbacks in the Nov 28 nine-in-one local elections, per Taiwan News.",
+      "region": "Cross-Strait"
+    },
+    {
+      "url": "https://www.scmp.com/news/china/military/article/3376324/pla-daily-slams-japans-push-accelerate-military-expansion-near-taiwan",
+      "source": "SCMP China",
+      "headline": "PLA Daily slams Japan's push to accelerate military expansion near Taiwan",
+      "body_text": "The PLA Daily devoted a full page to three articles criticizing Japan's planned revisions to its national security documents, warning Tokyo risks fueling regional tensions. The paper argued Japan's growing emphasis on sustaining prolonged combat marks a further shift in its defense posture.",
+      "region": "Japan"
+    },
+    {
+      "url": "https://www.sohu.com/a/1108905400_267106?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334",
+      "source": "外交部发言人 (MOFA presser ZH)",
+      "headline": "MOFA rebukes Nagasaki plan to rename Nanjing Massacre 'Nanjing Incident'",
+      "body_text": "China's Foreign Ministry criticized a reported plan by Nagasaki to refer to the Nanjing Massacre as the 'Nanjing Incident.' The dispute surfaces ahead of China's Dec 13 Nanjing Massacre National Memorial Day.",
+      "region": "Japan"
+    },
+    {
+      "url": "https://www.bloomberg.com/news/articles/2026-12-01/uk-minister-s-trip-to-china-hong-kong-risks-friction-with-eu",
+      "source": "Bloomberg China",
+      "headline": "UK minister's China, Hong Kong trip risks friction with EU",
+      "body_text": "Bloomberg reports a planned UK ministerial trip to China and Hong Kong risks friction with the EU. The visit comes amid broader European divisions over China engagement.",
+      "region": "Europe"
+    },
+    {
+      "url": "https://asia.nikkei.com/business/travel-leisure/taiwan-and-india-kick-start-direct-flights-after-more-than-6-year-hiatus",
+      "source": "Nikkei Asia China",
+      "headline": "Taiwan and India resume direct flights after six-year hiatus",
+      "body_text": "Direct flights between Taiwan and India resumed Tuesday, giving travelers a nonstop link for the first time in more than six years, per Nikkei Asia.",
+      "region": "India"
+    },
+    {
+      "url": "https://fec.mofcom.gov.cn/article/xwdt/xwdtqtzx/xwtzhzcj/202612/9717.html",
+      "source": "商务部 (MOFCOM ZH)",
+      "headline": "China-ASEAN free trade upgrade protocol takes effect",
+      "body_text": "MOFCOM published an observation piece saying the China-ASEAN Free Trade Area 3.0 upgrade protocol is 'releasing new momentum for regional economic cooperation' as it enters into force. CGTN separately described the protocol as ushering in 'a new era of China-ASEAN integration.'",
+      "region": "ASEAN"
+    },
+    {
+      "url": "https://www.ft.com/content/bf82d588-e242-433a-a6cd-bad504bd8eb8",
+      "source": "FT China",
+      "headline": "South Korea's exports hit $1 trillion on AI chip demand",
+      "body_text": "Soaring chip demand from Samsung and SK Hynix helped South Korea's annual exports reach *$1 trillion* for the first time, per the FT, putting it in the same export tier as the US, China and Germany.",
+      "region": "Korea"
+    },
+    {
+      "url": "https://cn.nytimes.com/business/20261201/chinese-electric-vehicles-argentina/",
+      "source": "纽约时报中文网 (NYT Chinese ZH)",
+      "headline": "Chinese EV brands shake up Argentina's auto market",
+      "body_text": "Chinese brand vehicle sales have risen sharply in Argentina since tariffs on electric and hybrid vehicles were cut last year, per NYT Chinese, eroding established automakers' sales and profits as in other markets worldwide.",
+      "region": "Latin America"
+    }
+  ],
+  "top_stories": [
+    {
+      "url": "https://www.reuters.com/world/china/north-korean-leader-kim-makes-first-state-visit-china-after-15-years-power-2026-12-01/",
+      "source": "Reuters China",
+      "category_tag": "Diplomacy",
+      "headline": "Kim Jong Un makes North Korea's first state visit to China in 44 years",
+      "body": "**Kim Jong-un** arrived in Beijing by armored train Monday and met **Xi Jinping** at the Great Hall of the People, marking North Korea's first state visit to China in *44 years*, per Reuters and Korea JoongAng Daily. Chinese state media reported Kim pledging China as the North's \"top strategic partner\"; the Ministry of National Defense confirmed Xi held a welcoming ceremony and talks. The visit is Kim's first state visit abroad in his 15 years in power, per Reuters.",
+      "src_line": "Reuters, AP, WSJ, Korea JoongAng Daily"
+    },
+    {
+      "url": "https://www.reuters.com/world/china-impose-export-controls-some-legged-robots-related-items-2026-11-30/",
+      "source": "Reuters China",
+      "category_tag": "Technology",
+      "headline": "China imposes export controls on humanoid, legged robots",
+      "body": "China's Commerce Ministry and Customs administration issued Announcement No. 63 of 2026, placing export controls on select legged-robot-related items and underlying technology with possible military applications, per Reuters and the FT. Shares in humanoid-robot maker Unitree plunged on the news. Bloomberg said the move shows **Xi Jinping** \"has cards to play\" as AI and robotics talks with Washington continue.",
+      "src_line": "Reuters, Bloomberg, FT, CNBC"
+    },
+    {
+      "url": "https://www.washingtonpost.com/national-security/2026/11/30/trump-administration-issues-warning-about-dangers-doing-business-china/",
+      "source": "WaPo China",
+      "category_tag": "US-China",
+      "headline": "Trump administration warns US firms of 'heightened risks' doing business in China",
+      "body": "The US government issued an advisory Sunday warning American companies that new Chinese rules on supply chains and compliance with foreign laws have created \"heightened risks,\" with the FT reporting Washington said the rules \"fundamentally altered the landscape.\" The warning lands a day before Nvidia CEO **Jensen Huang** testifies before Congress on China chip-access concerns tied to the Alice Huang affair.",
+      "src_line": "CNN, WaPo, FT, Bloomberg, WSJ"
+    },
+    {
+      "url": "https://sinocism.com/p/kim-jong-un-to-make-state-visit-to",
+      "source": "Sinocism",
+      "category_tag": "PRC-Economy",
+      "headline": "Chinese stocks rally on State Council support pledge as factory growth slows",
+      "body": "The SSE Composite rose *5.08%* and the Hang Seng *2.62%* after the State Council's weekly executive meeting readout pledged \"significantly more policy support\" for equities, released while markets were still open Friday, per Sinocism. A private PMI showed China's factory activity expanding at its slowest pace in three months in November, per Reuters, while Morgan Stanley said Chinese stocks have \"bottomed,\" per CNBC. Bloomberg separately reported regulators warned funds against heavy selling after a prior stock-market rout.",
+      "src_line": "Sinocism, Reuters, CNBC, Bloomberg"
+    },
+    {
+      "url": "https://www.taipeitimes.com/News/taiwan/archives/2026/12/01/2003868682",
+      "source": "Taipei Times (direct)",
+      "category_tag": "Cross-Strait",
+      "headline": "Taiwan condemns China Coast Guard patrol off its east coast",
+      "body": "Taiwan's government condemned a China Coast Guard patrol Monday as a breach of international law, after its Coast Guard Administration detected two CCG ships, one *186 nautical miles* east of Green Island, the other 53 nautical miles east of Orchid Island. Ocean Affairs Council Deputy Minister **Raymond Sung** said \"China cannot acquire jurisdiction that did not previously exist through repeated declarations or forced intervention\"; the paper said China has publicized at least seven such patrols since June.",
+      "src_line": "Taipei Times"
+    }
+  ],
+  "also_today": [
+    {
+      "url": "https://www.wsj.com/world/china/the-gap-between-chinas-military-spectacle-and-battlefield-reality-3e32e7ed",
+      "source": "WSJ China",
+      "category": "PLA",
+      "headline": "The gap between China's military spectacle and battlefield reality",
+      "body_text": "WSJ examines the gap between China's military parades and showcases and the PLA's actual battlefield readiness.",
+      "color_bar_class": "cb-red"
+    },
+    {
+      "url": "https://www.cnbc.com/2026/11/30/cnbcs-the-china-connection-newsletter-world-after-nvidia.html",
+      "source": "CNBC China",
+      "category": "Technology",
+      "headline": "CNBC: 'World after Nvidia', China AI firms face new urgency",
+      "body_text": "China's AI companies face greater urgency to adopt Beijing's self-sufficiency push after Nvidia's recent turmoil, per CNBC.",
+      "color_bar_class": "cb-tech"
+    },
+    {
+      "url": "https://chinadigitaltimes.net/2026/11/translations-about-downgraded-consumption-its-hu-xijin-not-consumers-who-is-the-real-sob-story/",
+      "source": "China Digital Times",
+      "category": "Economy",
+      "headline": "Translated: online pushback on China's 'downgraded consumption' narrative",
+      "body_text": "China Digital Times translates social media pushback arguing commentator **Hu Xijin**, not consumers, is the \"real sob story\" amid debate over slowing spending.",
+      "color_bar_class": "cb-biz"
+    },
+    {
+      "url": "https://cn.nytimes.com/business/20261201/taiwan-chips-industrial-policy/",
+      "source": "纽约时报中文网 (NYT Chinese ZH)",
+      "category": "Technology",
+      "headline": "NYT Chinese: the business and policy behind Taiwan's chip miracle",
+      "body_text": "NYT Chinese profiles Hsinchu Science Park's rise as core to Taiwan's semiconductor industry, crediting both business acumen and government support.",
+      "color_bar_class": "cb-tech"
+    },
+    {
+      "url": "https://www.reuters.com/business/healthcare-pharmaceuticals/summits-lung-cancer-drug-cuts-risk-disease-progression-late-stage-trial-2026-11-30/",
+      "source": "Reuters China",
+      "category": "Economy",
+      "headline": "China-licensed lung cancer drug rivals Keytruda in late-stage trial",
+      "body_text": "Summit Therapeutics' China-licensed lung cancer drug showed results rivaling Merck's Keytruda in a late-stage trial, per Reuters.",
+      "color_bar_class": "cb-biz"
+    },
+    {
+      "url": "https://www.cnn.com/2026/11/30/science/video/china-space-landing-pakistan-astronaut-vrtc-ldn-digvid",
+      "source": "CNN China",
+      "category": "Technology",
+      "headline": "Rare foreign media access to China's Gobi Desert spacecraft landing site",
+      "body_text": "CNN was among a small group of foreign media granted access to cover a Chinese crewed spacecraft's return to its Gobi Desert landing site.",
+      "color_bar_class": "cb-tech"
+    }
+  ],
+  "business_economy": [
+    {
+      "url": "https://www.cnbc.com/2026/12/01/china-investment-trump-nvidia-business-risks-.html",
+      "source": "CNBC China",
+      "headline": "China tightens enforcement of outbound investment rules",
+      "body_text": "China has begun enforcing tougher outbound investment rules, giving Beijing broader oversight of capital, technology and talent leaving the country, per CNBC.",
+      "companies": [],
+      "sector": "macro"
+    },
+    {
+      "url": "https://www.bloomberg.com/news/articles/2026-11-30/china-cracks-down-on-cross-border-betting-to-curb-capital-flight",
+      "source": "Bloomberg China",
+      "headline": "China cracks down on cross-border betting to curb capital flight",
+      "body_text": "Bloomberg reports Beijing is cracking down on cross-border betting platforms as part of efforts to curb capital flight.",
+      "companies": [],
+      "sector": "finance"
+    },
+    {
+      "url": "https://www.bloomberg.com/news/articles/2026-12-01/chinese-lgfv-offers-higher-yield-after-bond-sale-falls-through",
+      "source": "Bloomberg China",
+      "headline": "Chinese LGFV raises yield after bond sale falters",
+      "body_text": "A Chinese local government financing vehicle had to offer a higher yield after its bond sale initially fell through, Bloomberg reported.",
+      "companies": [],
+      "sector": "finance"
+    },
+    {
+      "url": "https://www.bloomberg.com/news/articles/2026-12-01/chinese-stock-margin-purchases-rise-at-fastest-pace-since-2024",
+      "source": "Bloomberg China",
+      "headline": "Chinese stock margin purchases rise at fastest pace since 2024",
+      "body_text": "Margin purchases of Chinese stocks rose at their fastest pace since 2024, per Bloomberg, as the SSE Composite and Hang Seng rallied on Beijing's market-support pledge.",
+      "companies": [],
+      "sector": "finance"
+    },
+    {
+      "url": "https://www.bloomberg.com/news/articles/2026-12-01/chinese-property-stocks-soar-as-traders-eye-fresh-stimulus",
+      "source": "Bloomberg China",
+      "headline": "Chinese property stocks soar on fresh stimulus hopes",
+      "body_text": "Chinese property stocks surged as traders anticipated fresh stimulus measures, Bloomberg reported, part of the broader equity rally following the State Council's support pledge.",
+      "companies": [],
+      "sector": "property"
+    },
+    {
+      "url": "https://www.bloomberg.com/news/articles/2026-12-01/china-may-struggle-to-sustain-fuel-export-surge-through-year-end",
+      "source": "Bloomberg China",
+      "headline": "China may struggle to sustain fuel-export surge through year-end",
+      "body_text": "Bloomberg reports China's recent surge in fuel exports may be difficult to sustain through year-end.",
+      "companies": [],
+      "sector": "energy"
+    }
+  ],
+  "official_line": [
+    {
+      "body": "MOFA",
+      "body_chinese": "外交部",
+      "speaker": "Mao Ning",
+      "role": "MOFA spokesperson",
+      "topic": "US business-environment criticism",
+      "statement": "Per MOFA: China 'firmly opposes' the US mischaracterization of China's business environment, rejecting claims that conditions for American firms have 'significantly deteriorated.'",
+      "original_zh": null,
+      "addressed_to": "US",
+      "tone": "firm",
+      "context": "Statement follows the Trump administration's advisory warning US companies of heightened business risks in China.",
+      "source": "外交部发言人 (MOFA presser ZH)",
+      "url": "https://news.youth.cn/gj/202612/t20261201_16992956.htm"
+    },
+    {
+      "body": "TAO",
+      "body_chinese": "国台办",
+      "speaker": "MOFA spokesperson",
+      "role": "Foreign Ministry",
+      "topic": "Taiwan's local elections / 'presidential election' framing",
+      "statement": "Per MOFA: this is not a diplomatic matter, Taiwan is 'a province of China,' and there is no such thing as a 'presidential election' there.",
+      "original_zh": null,
+      "addressed_to": "Taiwan",
+      "tone": "firm",
+      "context": "Statement follows Taiwan's Nov 28 local elections and reference by a foreign report to a Taiwan 'presidential election.'",
+      "source": "国台办 (TAO ZH)",
+      "url": "https://news.qq.com/rain/a/20261130A0BCGW00"
+    },
+    {
+      "body": "MOFA",
+      "body_chinese": "外交部",
+      "speaker": "MOFA spokesperson",
+      "role": "Foreign Ministry",
+      "topic": "Nagasaki's reported Nanjing Massacre renaming",
+      "statement": "Per MOFA: China 'firmly opposes' a reported Nagasaki plan to rename the Nanjing Massacre the 'Nanjing Incident,' calling any distortion of the historical record unacceptable.",
+      "original_zh": null,
+      "addressed_to": "Japan",
+      "tone": "warning",
+      "context": "Statement comes ahead of China's Dec 13 Nanjing Massacre National Memorial Day.",
+      "source": "外交部发言人 (MOFA presser ZH)",
+      "url": "https://www.sohu.com/a/1108905400_267106?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334"
+    }
+  ],
+  "social_statements": [
+    {
+      "avatar_initials": "KH",
+      "who": "Kevin Hassett",
+      "handle_context": "Director, National Economic Council",
+      "platform_date": "CNN State of the Union, cited by Taipei Times · Dec 1, 2026",
+      "quote_text": "To the extent that the greatest chips, the latest chips, did a few of them get over into bad hands, or through data centers, that they indirectly got them into bad hands, is something that, absolutely, that has to be tightened up if that's true.",
+      "analyst_note": "Hassett's comments came ahead of Nvidia CEO Jensen Huang's Capitol Hill testimony and stopped short of confirming diversion of current-model chips to China.",
+      "badge_class": "sb-p",
+      "url": "https://www.taipeitimes.com/News/biz/archives/2026/12/01/2003868653"
+    },
+    {
+      "avatar_initials": "RS",
+      "who": "Raymond Sung",
+      "handle_context": "Deputy Minister, Ocean Affairs Council, Taiwan",
+      "platform_date": "Taipei Times · Dec 1, 2026",
+      "quote_text": "China cannot acquire jurisdiction that did not previously exist through repeated declarations or forced intervention.",
+      "analyst_note": "Statement followed detection of two China Coast Guard ships off Taiwan's east coast, one 186 nautical miles from Green Island.",
+      "badge_class": "sb-r",
+      "url": "https://www.taipeitimes.com/News/taiwan/archives/2026/12/01/2003868682"
+    }
+  ],
+  "personnel_changes": [
+    {
+      "position": "Shanghai Party Secretary",
+      "name": "Chen Jining",
+      "action": "dismissed",
+      "detail": "The FT reports on the 'mysterious downfall' of Chen Jining, who had been seen as a model technocrat on track for the top echelons of Chinese leadership; specifics of his removal were not detailed in available reporting.",
+      "predecessor": null
+    }
+  ],
+  "timeline_candidates": [
+    "https://www.reuters.com/world/china/north-korean-leader-kim-makes-first-state-visit-china-after-15-years-power-2026-12-01/",
+    "https://www.taipeitimes.com/News/taiwan/archives/2026/12/01/2003868682",
+    "https://www.reuters.com/world/china/china-hosts-taiwan-opposition-after-election-setback-repeats-call-reunification-2026-11-30/"
+  ],
+  "story_count": 98,
+  "oped_count": 2,
+  "academic_count": 0,
+  "source_count": 127,
+  "web_url": "https://andysaulim.github.io/Daily-China-Digest/2026-12-01.html",
+  "pdf_url": "https://andysaulim.github.io/Daily-China-Digest/2026-12-01.pdf",
+  "archive_url": "https://andysaulim.github.io/Daily-China-Digest/archive.html"
+}

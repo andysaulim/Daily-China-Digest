@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-01",
+    "filename": "2026-12-01.html",
+    "re_line": "Kim-Xi summit \u00b7 China curbs robot exports \u00b7 US warns on China risk \u00b7 Stocks rally, PMI slows \u00b7 Taiwan CCG patrol",
+    "top_stories": 5,
+    "overnight_items": 8,
+    "word_count": 2556,
+    "sources": 127,
+    "pdf": true
+  },
+  {
     "date": "2026-11-30",
     "filename": "2026-11-30.html",
     "re_line": "Kim state visit to China \u00b7 Nov PMI 49.4 \u00b7 TAO answers Taiwan vote \u00b7 coast guard patrols \u00b7 Nvidia chip trail",
