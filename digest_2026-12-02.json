@@ -1,0 +1,569 @@
+{
+  "digest_date": "Wednesday, December 2, 2026",
+  "re_line": "Kim-Xi summit · Huang's Nvidia testimony · Beijing rejects US business-risk warning · PLA space weapon test",
+  "market_indicators": {
+    "brent": {
+      "value": "96.27",
+      "change_pct": 1.75,
+      "as_of": "Dec 02"
+    },
+    "usd_cny": {
+      "value": "6.6488",
+      "change_pct": -0.23,
+      "as_of": "Dec 02"
+    },
+    "sse_composite": {
+      "value": "3,667.76",
+      "change_pct": 5.49,
+      "as_of": "Dec 02"
+    },
+    "usd_cnh": {
+      "value": "6.6628",
+      "change_pct": -0.02,
+      "as_of": "Dec 02"
+    },
+    "hang_seng": {
+      "value": "22,663.35",
+      "change_pct": 3.17,
+      "as_of": "Dec 02"
+    },
+    "cgb_10y": {
+      "value": "—",
+      "change_pct": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "pboc_lpr": {
+      "lpr_1y": "—",
+      "lpr_5y": "—",
+      "as_of": "",
+      "unavailable": true
+    },
+    "china_cds": {
+      "value": "—",
+      "change_bps": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "gdp_yoy": {
+      "value": "—",
+      "period": "",
+      "source": "",
+      "unavailable": true
+    },
+    "china_macro": {
+      "cpi_yoy": "+0.7%",
+      "retail": "+0.3%",
+      "pmi_mfg": "49.4"
+    }
+  },
+  "morning_memo": [
+    "Kim Jong Un held North Korea's first state visit to China in 44 years, meeting Xi Jinping for talks, then tea and lunch at Zhongnanhai, with Kim calling China ties North Korea's 'primary strategic task.'",
+    "Nvidia CEO Jensen Huang told House committees in closed-door testimony that Nvidia chips had been diverted to China, reversing earlier denials, while separately denying he believed Alice Huang was a Chinese spy.",
+    "Beijing rejected a new US business-risk advisory warning American firms of 'higher risks' under China's export-control and sanctions rules, with MOFCOM calling the criticism a 'double standard.'"
+  ],
+  "key_stat": {
+    "number": "44 years",
+    "label": "Gap since North Korea's last state visit to China",
+    "context": "Korea JoongAng Daily and El País both reported Kim Jong Un's Dec 1-2 Beijing trip as the first North Korean state visit to China in 44 years.",
+    "source": "Korea JoongAng Daily"
+  },
+  "prc_government": [
+    {
+      "ministry": "PBOC",
+      "ministry_chinese": "中国人民银行",
+      "official": "People's Bank of China",
+      "action": "Revises large-denomination certificate of deposit rules, lowers entry threshold",
+      "document": "大额存单管理办法 (Administrative Measures for Large-Denomination Certificates of Deposit)",
+      "detail": "PBOC's first revision in a decade cuts the individual large-denomination CD threshold to *RMB 100,000* from a prior RMB 200,000 level and broadens transfer channels, effective Mar 21, 2027, per Sohu.",
+      "source_label": "PBOC ZH",
+      "url": "https://m.sohu.com/a/1109401854_121118712?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334"
+    },
+    {
+      "ministry": "PBOC",
+      "ministry_chinese": "中国人民银行",
+      "official": "People's Bank of China",
+      "action": "Conducts RMB706 billion overnight reverse repo operation",
+      "document": null,
+      "detail": "The PBOC injected *RMB 706 billion* via overnight reverse repos on Dec 2 in a routine liquidity operation, per China Youth Daily.",
+      "source_label": "PBOC ZH",
+      "url": "https://news.youth.cn/jsxw/202612/t20261202_16994153.htm"
+    },
+    {
+      "ministry": "MOFA",
+      "ministry_chinese": "外交部",
+      "official": "Mao Ning, MOFA spokesperson",
+      "action": "Announces Luxembourg deputy PM's Dec 3-7 China visit",
+      "document": null,
+      "detail": "Mao Ning announced that Luxembourg Deputy Prime Minister and Minister of Foreign and Foreign Trade Affairs Xavier Bettel will visit China Dec 3-7 and attend the 2026 Zhengzhou-Luxembourg 'Air Silk Road' International Cooperation Forum.",
+      "source_label": "MOFA presser ZH",
+      "url": "https://news.ifeng.com/c/8yWr4Q3Gdwy"
+    },
+    {
+      "ministry": "State Council",
+      "ministry_chinese": "国务院",
+      "official": "Li Qiang, Premier",
+      "action": "Holds '1+10' dialogue with heads of major international economic organizations",
+      "document": null,
+      "detail": "Li Qiang met heads of major international economic organizations in a '1+10' dialogue format; MOFA separately said Li expressed confidence China will meet its 2026 economic targets.",
+      "source_label": "MOFA presser ZH",
+      "url": "https://www.mfa.gov.cn/web/sp_683685/wjbfyrlxjzh_683691/202612/t20261202_12071880.shtml"
+    }
+  ],
+  "npc_politburo": [],
+  "calendar_watch": [
+    {
+      "month": "Dec",
+      "day": 3,
+      "headline": "Luxembourg deputy PM Bettel visits China",
+      "detail": "Xavier Bettel visits China Dec 3-7 and attends the 2026 Zhengzhou-Luxembourg 'Air Silk Road' International Cooperation Forum, per MOFA."
+    },
+    {
+      "month": "Dec",
+      "day": 13,
+      "headline": "Nanjing Massacre National Memorial Day",
+      "detail": "China's annual national memorial day commemorating victims of the 1937 Nanjing Massacre."
+    },
+    {
+      "month": "Dec",
+      "day": 14,
+      "headline": "G20 Leaders' Summit opens in Doral",
+      "detail": "The US hosts the G20 Leaders' Summit Dec 14-15 in Doral, Florida; Xi Jinping's attendance was not addressed in today's reporting."
+    },
+    {
+      "month": "Mar",
+      "day": 21,
+      "headline": "PBOC's revised large-denomination CD rules take effect",
+      "detail": "China's new Administrative Measures for Large-Denomination Certificates of Deposit lower the individual entry threshold and expand transfer channels."
+    },
+    {
+      "month": "Jan",
+      "day": 15,
+      "headline": "Section 232 semiconductor tariff marks first anniversary",
+      "detail": "The US 25% Section 232 tariff on certain advanced logic chips (e.g. Nvidia H200, AMD MI325X class) reaches its one-year mark in Jan 2027."
+    }
+  ],
+  "overnight_items": [
+    {
+      "url": "https://www.cnbc.com/2026/12/01/nvidia-jensen-huang-congress-china-testimony.html",
+      "source": "CNBC China",
+      "category": "Technology",
+      "headline": "Huang Tells Congress He Didn't Believe Alice Huang Was a Chinese Spy",
+      "body_text": "**Jensen Huang** testified he did not believe Alice Huang was a Chinese intelligence asset during their interactions, ahead of closed-door testimony to House committees. His opening statement addressed the relationship separately from questions about chip diversion to China."
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOeDFNTmIxNHRWc21NU0VHVHhLbnhaUWdFaWY1TVdWWEFlR284N2ZmSlBNM3hpd01ubjZjQUppUVhJVjl1YXNyMFpBWUV5cU5CajIyVC1SR29jSVE0YjRfZTNCS3AxOEJwNFlVUjdMTkMtSmtqeV9JeUhmN2FCOFd6dFZnRHc2VjZYaUlRbnVQRk9fRFBfSHpIZlJ5Q0RFWUNCOHc?oc=5",
+      "source": "AP China",
+      "category": "Technology",
+      "headline": "Huang's Case That Chip Sales to China Help the US Draws Skeptics",
+      "body_text": "**Jensen Huang** has argued that selling Nvidia chips to China benefits the US by keeping Chinese developers on American technology, AP reported. Critics counter that the sales risk accelerating China's AI and military capabilities."
+    },
+    {
+      "url": "https://www.bloomberg.com/news/articles/2026-12-01/xi-s-robot-curbs-show-trump-that-china-has-more-cards-to-play",
+      "source": "Bloomberg China",
+      "category": "Technology",
+      "headline": "Xi's Robot Export Curbs Show Trump China Has More Cards to Play",
+      "body_text": "China's restrictions on robotics exports demonstrate Beijing retains leverage in trade talks with Washington, Bloomberg reported. The curbs follow a pattern of China using targeted export controls as counter-pressure against US chip restrictions."
+    },
+    {
+      "url": "https://www.economist.com/international/2026/12/01/china-fears-being-caught-in-the-crossfire-of-american-politics",
+      "source": "Economist China",
+      "category": "Diplomacy",
+      "headline": "China Fears Being Caught in the Crossfire of American Politics",
+      "body_text": "China worries about being swept into domestic US political battles, The Economist reported. Beijing's concerns extend to how the Nvidia espionage scandal could further harden congressional attitudes."
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOTXcwQTZONGlCYlpoT1JxYU5aZThMb3lXSzhPQ1c0d21jUE0yUkhvbThuVW11WC1Tei02alRYa2lHRk1fSVQxNXpjblc1QTRjekxjbXE1ekdvQ0VzZm56VlRKWXAyWUNqVTdHeEhhNDQxU0kwbC1hRHNzZlRNVVc5dW05QW9XeTVGUWVBVGliTjJmMjRyZzJpYzZrcW9KWlZRMF9QMnpJa1VFMThSTWJzM05nTHp0ZjA?oc=5",
+      "source": "Economist China",
+      "category": "PRC-Economy",
+      "headline": "China's Communists Have Too Much Faith in the Stock Market",
+      "body_text": "The Economist argued Beijing's confidence in the stock market as a policy lever is overstated, as the SSE Composite and Hang Seng both post sharp gains. The piece questions whether equity rallies can substitute for structural reform."
+    },
+    {
+      "url": "https://www.bloomberg.com/news/articles/2026-12-01/hong-kong-family-offices-challenge-private-equity-in-race-for-capital",
+      "source": "Bloomberg China",
+      "category": "Finance",
+      "headline": "Hong Kong's Family Offices Emerge as Hotbed for Deals, Hiring",
+      "body_text": "Hong Kong's family offices are increasingly competing with private equity firms for deals and talent, Bloomberg reported. The trend reflects wealthy families moving capital into the city amid broader Asia-Pacific asset reallocation."
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQU0xuejNYRUx4cGlZVUFSYnU5bzRiejFHYWxqdlZqZS0ycDZoZnhzcGlSZm10NDV1clFKMWRIcVJreUFPQlpXS3Y2MmwwT3NXdVhFcjNXQXZBa0lhTW9Vd3laQTNuQjk1LUdJZXFxbW9DSG1XbU9DdHQ5LUVEbEd5SjJqN3c5cXJYaU9oRXp4MW5NOUI3X3Jyc3ptaWFaaWRUOHNVZHFYSXJ4Zw?oc=5",
+      "source": "Reuters China",
+      "category": "Finance",
+      "headline": "Volatile Times Drive Investors Into Chinese Hedge Funds",
+      "body_text": "Global market volatility is pushing investors toward Chinese hedge funds, Reuters reported, as managers seek uncorrelated returns. The inflows coincide with this week's rally in Chinese equities."
+    },
+    {
+      "url": "https://sinocism.com/p/kim-xi-meeting-micro-drama-rectification",
+      "source": "Sinocism",
+      "category": "Diplomacy",
+      "headline": "Sinocism: Kim-Xi Meeting, Micro-Drama Rectification, Latest Qiushi Issue",
+      "body_text": "Sinocism's roundup covers **Kim Jong Un**'s Beijing talks with **Xi Jinping**, Beijing's displeasure with the US business-risk advisory, a crackdown on 'micro-dramas,' and the newest issue of party journal Qiushi."
+    }
+  ],
+  "us_china": [
+    {
+      "url": "https://www.nytimes.com/2026/12/01/business/nvidia-china-ai-chips.html",
+      "source": "NYT Asia (direct)",
+      "headline": "Nearly 400 Servers With Restricted Nvidia Chips Traced to Alice Huang-Linked Firms",
+      "body_text": "Corporate filings show nearly *400 servers* equipped with some of Nvidia's most powerful AI chips ended up at Chinese companies tied to **Alice Huang** and her family, per NYT. The filings name Megaspeed International, Super Micro Computer and Gigabyte Technology among the entities involved.",
+      "instrument": "Export Controls"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOeG10Z2lrM0hYR25tU2dLMW1FaEhxSHljR2llellXMDJYc25MTDRLVWhSMmttdERqX3hHTlFGaTZ2VXA1b0Q5Z2FkSFVDTnVvSlp4VlZ2Vnc5dFFza1dSb1hZYzZFWjJsUUtPZFVvU3ZUQ1d3anh4RDhLMFl1akVZOHVpZ1ZMLVdsdzhvakxPeHdEZjNVSzNaWWpkel8wQ0lHTFc1NV9uRVlibUg1RVhoZnZ5SEFuRHJnUmtyaHc5N0EwSWVlWlU4TFdla3NZTHotOFNB?oc=5",
+      "source": "Reuters China",
+      "headline": "Tencent, Alibaba, ByteDance Shift Nvidia Budgets to Domestic Chips After US Curbs",
+      "body_text": "**Tencent**, **Alibaba** and **ByteDance** are shifting planned Nvidia spending toward domestic chipmakers following US export curbs, Reuters reported, citing sources. The shift marks a move away from reliance on Nvidia's China-specific chip lineup.",
+      "instrument": "Export Controls"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPZG91R3lmdzBtUnBxcXdjSnZwV0NLMW1wck13SktXLWUtcFZicDJRZk03NllhVi1xSG9sMDk4N1NOY3VzZkhjSXEtZ1ZXakRzcVJwWWhOSVlVdTVZUTFxZFNXY3BDYTFweHJEMlE2c3BGZDZVaWpDR1kwTTVkNTNsLV9zV2YwNlFtNHNiVlFJU2ZPQWc5TWo2Z1RTWkUwTTFDcDYzQ2xmOFUxcUVQa01uR253Zkp2RmNNeEctd0E1ejRzZw?oc=5",
+      "source": "Reuters China",
+      "headline": "US Says Taiwan Must Exercise Democracy Free of Chinese Intimidation",
+      "body_text": "The US reiterated that Taiwan must be able to exercise its democracy free from Chinese intimidation, per Reuters, days after Taiwan's nine-in-one local elections. The statement came as Taiwan's defense ministry reported no signs of major PLA exercises following the vote.",
+      "instrument": "Diplomacy"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOeU93UkxmWVRVMXpoeDk5S0tFbjAtRzZuZ3NVbUpyV0FaTUtCU2hTanFHM3lIU1kyMkxBZVFFNDlPQTFBVy1wQ0VZalpnLWJxRmtsckxjOVI3NGNXVGJCSGxEUHczYVJFQnY1TkJzXzNBMTg3QjRrRHJXZ3FNS2JMVlRoRjVldnZhOFpjRFNlSXRCVWZGM1dXUVp5TlZlbkNVUGswS2w4dmRJc1gzazluN3VYZ256OU5GRnpmSmt3?oc=5",
+      "source": "WSJ China",
+      "headline": "China, Others Face Higher US Tariffs Over Industrial Subsidies",
+      "body_text": "China and other economies face higher US tariffs tied to industrial subsidies, WSJ reported. The report follows USTR's 2026 structural-excess-capacity investigations into China and more than a dozen other economies.",
+      "instrument": "Tariff"
+    },
+    {
+      "url": "https://www.cnbc.com/2026/12/01/aws-ergo-open-weight-ai-model.html",
+      "source": "CNBC China",
+      "headline": "Amazon Releases Open-Weight AI Model as Possible China-Use Disclosure Rule Looms",
+      "body_text": "Amazon released an open-weight AI model, CNBC reported, weeks after a report said the Trump administration is weighing requiring companies to disclose use of Chinese generative models. The move comes as Washington debates mandatory disclosure rules for AI firms using Chinese-made models.",
+      "instrument": "Export Controls"
+    },
+    {
+      "url": "https://www.economist.com/business/2026/12/01/americas-new-chip-controls-will-hit-chinas-ai-industry-hard",
+      "source": "Economist China",
+      "headline": "America's New Chip Controls Will Hit China's AI Industry Hard",
+      "body_text": "New US chip controls will hit China's AI sector hard, The Economist reported, as Beijing's AI champions scramble for alternatives. The piece comes as Tencent, Alibaba and ByteDance reportedly redirect Nvidia budgets toward domestic chipmakers.",
+      "instrument": "Export Controls"
+    }
+  ],
+  "china_world": [
+    {
+      "url": "https://www.taipeitimes.com/News/taiwan/archives/2026/12/02/2003868741",
+      "source": "Taipei Times",
+      "headline": "Taiwan Again Excluded From Interpol's Hong Kong General Assembly",
+      "body_text": "Taiwan was excluded again from Interpol's 94th General Assembly, held this week in Hong Kong, the foreign ministry said. Interpol's secretariat said it cannot grant Taiwan observer status because China is a member; Taipei has sought reinstatement since losing its membership in 1984.",
+      "region": "Cross-Strait"
+    },
+    {
+      "url": "https://www.reuters.com/business/aerospace-defense/beijings-warm-welcome-kim-jong-un-belies-tensions-over-russia-trump-2026-12-02/",
+      "source": "Reuters China",
+      "headline": "Beijing's Warm Welcome for Kim Belies Tensions Over Russia, Trump",
+      "body_text": "Beijing's lavish reception for **Kim Jong Un** masks underlying tensions over North Korea's tilt toward Russia and Pyongyang's bid for leverage with Washington, per Reuters. Kim's visit is his first state trip to China since taking power.",
+      "region": "Korea"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQN1pCb0daSDhvMjNGNnNnY0w4WGotYWU1YTk2UEJ2WFMtWlFHWXo2dzZtYmc4WjdwYVVaZ0F0U0xKWml5alpBbkJGLTZEcTIwLXBWWFlfSVFpTk9TUFNkVDVXNm05R1ljaW15REVQWHpPUjFMMVpjeXl0U3BRZ2tQdTV0YXJtTlJHcWkxcHJqajNlWjFaTHgzT3BMdTgzeDlMMG1LeFE5ODgxQldZR1M1UmNkcw?oc=5",
+      "source": "Reuters China",
+      "headline": "Busy Bridge Traffic Shows Importance of Chinese Trade to North Korea",
+      "body_text": "Traffic across the China-North Korea border bridge underscores Beijing's role as Pyongyang's dominant trade partner, Reuters reported. The report coincides with Kim's first state visit to China.",
+      "region": "Korea"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQcFBxY3FGTmFyWkFRZXJWaE9zS1lIZlY2TXliUG1Kdml2Y3lkMjYzbDc0djJqOUpwMW1QQW5GLXZmUGgweGxEbkdJU0VCZDVlT3B6Q2ZFNXlFbGpJbDktSlUtVFlFZ19lZ0p3WWVHVXYwdnhYN1Z4THJYNUFJSm1NTnBDX2tUM3RhbWpKMEJwcXAxdENRNmtfRE9vZUhsWEJRdDF0YW5IdWdtSFItRmJtQWJ2QUN1Zmc1blE?oc=5",
+      "source": "Bloomberg China",
+      "headline": "America's Taiwan Strategy Hinges on Friendly Philippine Politics",
+      "body_text": "US plans for defending Taiwan rely heavily on access through the Philippines, Bloomberg reported, making Manila's political stability a factor in Washington's Indo-Pacific posture. Any shift in Philippine politics could complicate US basing and logistics plans.",
+      "region": "ASEAN"
+    },
+    {
+      "url": "https://www.ft.com/content/c2955d86-143c-471e-8e0a-78293103c9b0?syn-25a6b1a6=1",
+      "source": "FT China",
+      "headline": "UK Summons Chinese Ambassador Over Embassy Guards' Alleged Stun Gun Use",
+      "body_text": "The UK summoned China's ambassador after police dropped an investigation into security officers who appeared to brandish illegal stun weapons during protests outside the Chinese embassy, per FT. The incident adds to friction over China's planned new London embassy.",
+      "region": "Europe"
+    },
+    {
+      "url": "https://money.udn.com/money/story/5603/9915748",
+      "source": "联合报 (UDN ZH)",
+      "headline": "Brazil Extends Visa-Free Entry for Chinese Citizens to 2028",
+      "body_text": "Brazil extended its visa-free policy for Chinese passport holders to *Dec 31, 2028*, per Xinhua via UDN, after first offering it from May to December 2026. Russia's Kremlin spokesman separately said Moscow will reciprocally extend its visa-free policy for Chinese citizens.",
+      "region": "Latin America"
+    },
+    {
+      "url": "https://www.nytimes.com/2026/12/02/business/energy-environment/us-strait-of-hormuz-china.html",
+      "source": "NYT Asia (direct)",
+      "headline": "US Works to Keep Hormuz Open While China's Oil Imports Rise",
+      "body_text": "China's oil imports through the Strait of Hormuz are higher than before the recent conflict, even as the US works to keep the strait open, per NYT. Oil flows to India and South Korea have also rebounded, the report said.",
+      "region": "Middle East"
+    }
+  ],
+  "top_stories": [
+    {
+      "url": "https://apnews.com/article/china-north-korea-kim-xi-visit-beijing-26580317d2bd9f68709ebd09b1634b0a",
+      "source": "AP China",
+      "category_tag": "Diplomacy",
+      "headline": "Xi Hosts Kim for First North Korean State Visit to China in 44 Years",
+      "body": "**Xi Jinping** gave **Kim Jong Un** a lavish welcome in Beijing on North Korea's first state visit to China in *44 years*, pledging closer economic ties, according to AP. The visit continued Wednesday with tea and lunch at Zhongnanhai between the two leaders and their wives, per Xinhua.",
+      "src_line": "AP News · Dec 2, 2026"
+    },
+    {
+      "url": "https://www.ft.com/content/efe15b29-ac21-474b-aa6a-9f64c636a450?syn-25a6b1a6=1",
+      "source": "FT China",
+      "category_tag": "Technology",
+      "headline": "Nvidia's Huang Admits Chips Were Smuggled Into China Under Questioning",
+      "body": "**Jensen Huang** told the House Foreign Affairs and China Select Committees that Nvidia chips had been diverted to China despite export controls, reversing earlier denials, per FT. Lawmakers accused the Nvidia chief of being naive about US national-security concerns during the closed-door hearing.",
+      "src_line": "Financial Times · Dec 2, 2026"
+    },
+    {
+      "url": "https://apnews.com/article/china-us-business-companies-ef2babf045090e4be4df2f24b42e9b6b",
+      "source": "AP China",
+      "category_tag": "US-China",
+      "headline": "Beijing Rejects US Business-Risk Advisory, Calls It a Distortion",
+      "body": "China pushed back after the US government issued an advisory warning American firms of 'higher risks' from China's export-control and sanctions rules, per AP and Reuters. **MOFCOM** called the US criticism of its regulatory moves a complete reversal of right and wrong and a double standard, per FT Chinese.",
+      "src_line": "AP News · Dec 2, 2026"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQOU1tdDN2VlRUX0ZvR2lqWi0xd3UxX0plTzY1Y1VvS1hUcEVzemFWSTNZUjJVWW9ZdEtpMTdJUE5iYnFTb01wS2J2Z3dEdFd6QUVqMTk2NUlSMHlnaE5nQVc3ajZJSHViYVpLTEluaV81cFIyb0FvX1lES0R5SDY4bFdkNlktYUxvTmZvck9SYzRtWW1aRTR1bnpFSWUwY1lBZlJmX3RrVDNta1F0TnI2dFF2bEY?oc=5",
+      "source": "Reuters China",
+      "category_tag": "PLA",
+      "headline": "China Tested New Space Weapon in Orbit in October, Sources Say",
+      "body": "China tested a new space weapon in orbit in October, Reuters reported, citing sources, with a separate Pentagon disclosure also surfacing this week. No further technical details were disclosed.",
+      "src_line": "Reuters · Dec 2, 2026"
+    },
+    {
+      "url": "https://www.taipeitimes.com/News/taiwan/archives/2026/12/02/2003868736",
+      "source": "Taipei Times",
+      "category_tag": "Cross-Strait",
+      "headline": "Taiwan Detects No Signs of Major PLA Drills After Coast Guard Patrols",
+      "body": "Taiwan's Ministry of National Defense said it has detected no signs the PLA is preparing large-scale drills, a day after the China Coast Guard launched a new round of 'law enforcement patrols' east of Taiwan following Saturday's nine-in-one local elections. The **DPP** doubled its local government leadership posts to 10 in those elections.",
+      "src_line": "Taipei Times · Dec 2, 2026"
+    },
+    {
+      "url": "https://www.wsj.com/economy/chinas-economic-activity-remained-subdued-in-november-67e46d6e",
+      "source": "WSJ China",
+      "category_tag": "PRC-Economy",
+      "headline": "China's Economic Activity Remained Subdued in November",
+      "body": "China's economic activity stayed subdued in November, WSJ reported, as official data pointed to continued softness. The manufacturing PMI stood at *49.4*, in contraction territory, while CPI rose +0.7% year-on-year and retail sales grew +0.3%.",
+      "src_line": "WSJ · Dec 2, 2026"
+    }
+  ],
+  "also_today": [
+    {
+      "url": "https://www.scmp.com/tech/tech-trends/article/3376558/deepseek-open-sources-code-run-ai-models-huawei-chips-amid-us-nvidia-scrutiny",
+      "source": "SCMP",
+      "category": "Technology",
+      "headline": "DeepSeek Open-Sources Code to Run AI Models on Huawei Chips",
+      "body_text": "DeepSeek open-sourced inference code letting its DeepSeek V4.1 Flash model run on Huawei's Ascend chips amid tightened US export controls.",
+      "color_bar_class": "cb-tech"
+    },
+    {
+      "url": "https://www.ft.com/content/b3cf3554-02f6-4ce2-9e3b-2705d1a4ff60?syn-25a6b1a6=1",
+      "source": "FT China",
+      "category": "Economy",
+      "headline": "How Buffett Called Japan's Rally and BYD's Rise",
+      "body_text": "FT examines how Warren Buffett's early bets on Japanese trading houses and BYD paid off handsomely.",
+      "color_bar_class": "cb-biz"
+    },
+    {
+      "url": "https://www.qstheory.cn/20261202/4909e0bc39694a73828f98288c0668af/c.html",
+      "source": "求是 (Qiushi ZH)",
+      "category": "Diplomacy",
+      "headline": "Xi Qiushi Essay Calls for Crackdown on 'Internet Chaos'",
+      "body_text": "Xi Jinping's latest Qiushi essay calls for cutting the 'interest chains' behind online disorder and building a cleaner internet space.",
+      "color_bar_class": "cb-mid"
+    },
+    {
+      "url": "http://www.mod.gov.cn/gfbw/qwfb/16503334.html",
+      "source": "国防部 (MND ZH)",
+      "category": "Diplomacy",
+      "headline": "Xi Writes to International 'Friends of Understanding China'",
+      "body_text": "Xi Jinping replied to a letter from over 30 former foreign leaders and scholars, urging continued support for the 'Understanding China' conference in Guangzhou.",
+      "color_bar_class": "cb-mid"
+    },
+    {
+      "url": "https://www.bloomberg.com/news/articles/2026-12-02/palm-oil-rises-as-chinese-and-indian-buying-boost-sentiment",
+      "source": "Bloomberg China",
+      "category": "Economy",
+      "headline": "Palm Oil Rises as Chinese, Indian Buying Boosts Sentiment",
+      "body_text": "Palm oil prices rose on increased Chinese and Indian purchases, Bloomberg reported.",
+      "color_bar_class": "cb-biz"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQUUNja3dwc3ZOdG9DenJRQUJ1cHE0NU1RdE1zR0ZuQVVUSk9XYnVKbWpIdmd1ZVFoV01xUENxeXEybVRvZFNLYUI5aEp1Z3lrX2ZtWE1WdVRTUU1HdUpOTUFCRVV2M1ZXZkN2bHF2N2s0ME8zdXJpbDFDYklYaXhDR245ajZGXzdHYjV0RDBNbUZDVGQtdk5PYlY4c3UwcHhGTmZDbXdFM3VLQU8zajRMTU9kMA?oc=5",
+      "source": "Bloomberg China",
+      "category": "Economy",
+      "headline": "Soybean Spread Flips to Premium on China Sales, US Crush Pickup",
+      "body_text": "US soybean spreads flipped to a premium as China resumed purchases and domestic crush activity picked up, Bloomberg reported.",
+      "color_bar_class": "cb-biz"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQR2x2UnpPVHJLZjF3cWpReHpiejFXMVNYUG9uOXlSR2lvcmVlNEZzbkRNRTJpdmVRUmNxb29XZUhfbW5wSkM4b3BkOEhpR2lWNVZ4TlhyMXFhWTVVem9RcTBndWR1WU5LcGF5ZnBuWU9aRVNFMWN6bUpoT0d3aTVzeDExenltTWlnMW0zUmxBYjJPbU9uNmVkMGotVDJsTUxOSVluN0NXN3BDQzN5X3c1LTJB?oc=5",
+      "source": "Reuters China",
+      "category": "Economy",
+      "headline": "Volvo Cars Sales Drop 17% as China, US Demand Drags",
+      "body_text": "Volvo Cars' September-November sales fell *17 percent* as demand weakened in both China and the US, Reuters reported.",
+      "color_bar_class": "cb-biz"
+    },
+    {
+      "url": "https://www.ft.com/content/23d9e67e-d274-4065-a10e-005d265b7cea?syn-25a6b1a6=1",
+      "source": "FT China",
+      "category": "Diplomacy",
+      "headline": "UK Postgraduate Courses Now Filled Almost Entirely by Chinese Students",
+      "body_text": "Chinese nationals make up more than *90 percent* of enrollment on roughly 20 UK postgraduate programs annually, FT reported.",
+      "color_bar_class": "cb-mid"
+    }
+  ],
+  "business_economy": [
+    {
+      "url": "https://www.bloomberg.com/news/articles/2026-12-01/byd-monthly-sales-rise-to-two-year-high-as-exports-surge",
+      "source": "Bloomberg China",
+      "headline": "BYD Monthly Sales Rise to Two-Year High as Exports Surge",
+      "body_text": "**BYD**'s monthly sales climbed to a two-year high in November as exports surged, Bloomberg reported.",
+      "companies": [
+        "BYD"
+      ],
+      "sector": "auto"
+    },
+    {
+      "url": "https://www.nytimes.com/2026/12/01/business/ford-germany-automobiles-cologne.html",
+      "source": "NYT Asia (direct)",
+      "headline": "Ford to End Nearly a Century of Car Production in Germany",
+      "body_text": "**Ford** plans to stop making cars in Cologne after almost a century, citing falling European sales as Chinese brands expand with cheaper EVs and hybrids, per NYT. BYD and Geely were named among the competitive pressures.",
+      "companies": [
+        "Ford",
+        "BYD",
+        "Volkswagen",
+        "Mercedes-Benz",
+        "Tesla",
+        "Zhejiang Geely Holding Group"
+      ],
+      "sector": "auto"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOcXVKWi1DXzNBS2lyQnJBMFRCS0lrQVZtTndVMkRLajNHVEwwSmQza3dtQmd0VEhOUlV1cnFNZy05VDZNbzFUYjB2QV9mRi14bXNkTnhFUXB5YU10VTBFbDFZR0VOOWM3ZzVQTEpPRGthM0dESGg2djhJVmFoZVNKUEdkbXdoS1lNUEE5WlhFbXQ?oc=5",
+      "source": "WSJ China",
+      "headline": "Copper Trade Flow Flips to China From US",
+      "body_text": "Global copper trade flows have flipped toward China and away from the US, WSJ reported, as price arbitrage reshapes shipping patterns.",
+      "companies": [],
+      "sector": "manufacturing"
+    },
+    {
+      "url": "https://www.bloomberg.com/news/articles/2026-12-02/china-bond-yields-resume-grind-lower-on-weak-data-rate-cut-hope",
+      "source": "Bloomberg China",
+      "headline": "China Bond Yields Resume Grind Lower on Weak Data, Rate-Cut Hope",
+      "body_text": "China's bond yields resumed their decline on weak economic data and rising hopes of further PBOC easing, Bloomberg reported.",
+      "companies": [],
+      "sector": "macro"
+    },
+    {
+      "url": "https://www.caixinglobal.com/2026-12-02/hong-kong-plans-to-pay-640-million-annual-guangdong-water-bill-in-yuan-102510679.html",
+      "source": "Caixin Global",
+      "headline": "Hong Kong to Pay $640 Million Annual Guangdong Water Bill in Yuan",
+      "body_text": "Hong Kong plans to pay its *$640 million* annual water-supply bill to Guangdong province in yuan rather than Hong Kong dollars, Caixin reported.",
+      "companies": [],
+      "sector": "finance"
+    },
+    {
+      "url": "https://www.reuters.com/business/autos-transportation/chinese-car-brands-could-take-25-uk-market-share-2027-cox-automotive-says-2026-12-02/",
+      "source": "Reuters China",
+      "headline": "Chinese Car Brands Could Take 25% of UK Market by 2027",
+      "body_text": "Chinese automakers could capture *25 percent* of UK car sales in 2027, Cox Automotive forecast, per Reuters.",
+      "companies": [],
+      "sector": "auto"
+    },
+    {
+      "url": "https://www.wsj.com/business/deals/veolia-buys-majority-stake-in-chinas-n-tech-in-218-million-deal-9d1ee45b",
+      "source": "WSJ China",
+      "headline": "Veolia Buys Majority Stake in China's N-Tech for $218 Million",
+      "body_text": "France's **Veolia** agreed to buy a majority stake in China's N-Tech in a *$218 million* deal, WSJ reported.",
+      "companies": [
+        "Veolia",
+        "N-Tech"
+      ],
+      "sector": "manufacturing"
+    }
+  ],
+  "official_line": [
+    {
+      "body": "MOFCOM",
+      "body_chinese": "商务部",
+      "speaker": "MOFCOM spokesperson",
+      "role": "Ministry of Commerce spokesperson",
+      "topic": "US business-risk advisory",
+      "statement": "The US's criticism of China's legitimate moves to improve its laws and regulations is a complete reversal of right and wrong, a double standard.",
+      "original_zh": "美方对中国完善法律法规的正当做法横加指责，完全是颠倒黑白，双重标准。",
+      "addressed_to": "US",
+      "tone": "firm",
+      "context": "The US government issued a business-risk advisory warning American firms of 'higher risks' under China's export-control and sanctions rules, prompting MOFCOM's rebuttal.",
+      "source": "FT中文网 (FT Chinese ZH)",
+      "url": "https://ai.ftchinese.com/interactive/24cfebc7-5635-4ccb-93e9-396f1298ecbb"
+    },
+    {
+      "body": "TAO",
+      "body_chinese": "国台办",
+      "speaker": "Zhu Fenglian",
+      "role": "TAO spokesperson",
+      "topic": "Cross-Strait risk through 2028",
+      "statement": "No matter how the island's political landscape changes, it cannot change the direction and trend of cross-strait relations moving forward.",
+      "original_zh": "无论岛内政治格局怎么变化，都改变不了两岸关系向前发展的方向和趋势",
+      "addressed_to": "Taiwan",
+      "tone": "firm",
+      "context": "A Taiwanese reporter asked TAO about cross-strait risk between Saturday's nine-in-one elections and 2028 at the Dec 2 regular press briefing.",
+      "source": "国台办 (TAO ZH)",
+      "url": "https://m.sohu.com/a/1109447157_163278?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334"
+    },
+    {
+      "body": "TAO",
+      "body_chinese": "国台办",
+      "speaker": "Zhu Fenglian",
+      "role": "TAO spokesperson",
+      "topic": "Shen Boyang / Taiwan Democracy Lab US funding",
+      "statement": "Per TAO: Shen Boyang is a pawn planted by external forces in Taiwan.",
+      "original_zh": "沈伯洋是外部势力安插在台湾的一枚棋子",
+      "addressed_to": "Taiwan",
+      "tone": "firm",
+      "context": "Taiwanese media reported that DPP legislator Shen Boyang's Taiwan Democracy Lab received large grants from the US Open Society (Soros) Foundation.",
+      "source": "国台办 (TAO ZH)",
+      "url": "https://www.aseantop.com/post/36128"
+    },
+    {
+      "body": "MOFA",
+      "body_chinese": "外交部",
+      "speaker": "Mao Ning",
+      "role": "MOFA spokesperson",
+      "topic": "China's integration with world economy",
+      "statement": "Per MOFA: No matter how the external environment changes, China's resolve to integrate its economy into the world economy and pursue shared development with the world will not change.",
+      "original_zh": "无论外部环境如何变化，中国经济融入世界经济、与世界共同发展的决心不会变",
+      "addressed_to": "other",
+      "tone": "conciliatory",
+      "context": "Statement made amid the dispute over the US business-risk advisory and broader tariff tensions covered in today's briefing.",
+      "source": "外交部发言人 (MOFA presser ZH)",
+      "url": "https://www.sohu.com/a/1109368885_163278"
+    }
+  ],
+  "social_statements": [
+    {
+      "avatar_initials": "EC",
+      "who": "Elbridge Colby",
+      "handle_context": "US Under Secretary of Defense for Policy",
+      "platform_date": "SCMP · Dec 2, 2026",
+      "quote_text": "We are not pursuing the strangulation of China. We are not pursuing our own attempt at regime change, et cetera, et cetera.",
+      "analyst_note": "Colby made the remarks at a Washington discussion days before a planned Trump-Xi meeting, per SCMP.",
+      "badge_class": "sb-r",
+      "url": "https://www.scmp.com/news/china/military/article/3376536/us-not-pursuing-strangulation-china-top-pentagon-official-says"
+    }
+  ],
+  "personnel_changes": [],
+  "timeline_candidates": [
+    "https://apnews.com/article/china-north-korea-kim-xi-visit-beijing-26580317d2bd9f68709ebd09b1634b0a",
+    "https://www.taipeitimes.com/News/taiwan/archives/2026/12/02/2003868736",
+    "https://news.google.com/rss/articles/CBMitAFBVV95cUxQOU1tdDN2VlRUX0ZvR2lqWi0xd3UxX0plTzY1Y1VvS1hUcEVzemFWSTNZUjJVWW9ZdEtpMTdJUE5iYnFTb01wS2J2Z3dEdFd6QUVqMTk2NUlSMHlnaE5nQVc3ajZJSHViYVpLTEluaV81cFIyb0FvX1lES0R5SDY4bFdkNlktYUxvTmZvck9SYzRtWW1aRTR1bnpFSWUwY1lBZlJmX3RrVDNta1F0TnI2dFF2bEY?oc=5",
+    "https://news.google.com/rss/articles/CBMiswFBVV95cUxQN1pCb0daSDhvMjNGNnNnY0w4WGotYWU1YTk2UEJ2WFMtWlFHWXo2dzZtYmc4WjdwYVVaZ0F0U0xKWml5alpBbkJGLTZEcTIwLXBWWFlfSVFpTk9TUFNkVDVXNm05R1ljaW15REVQWHpPUjFMMVpjeXl0U3BRZ2tQdTV0YXJtTlJHcWkxcHJqajNlWjFaTHgzT3BMdTgzeDlMMG1LeFE5ODgxQldZR1M1UmNkcw?oc=5"
+  ],
+  "story_count": 100,
+  "oped_count": 3,
+  "academic_count": 0,
+  "source_count": 131,
+  "web_url": "https://andysaulim.github.io/Daily-China-Digest/2026-12-02.html",
+  "pdf_url": "https://andysaulim.github.io/Daily-China-Digest/2026-12-02.pdf",
+  "archive_url": "https://andysaulim.github.io/Daily-China-Digest/archive.html"
+}
