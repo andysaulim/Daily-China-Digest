@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-02",
+    "filename": "2026-12-02.html",
+    "re_line": "Kim-Xi summit \u00b7 Huang's Nvidia testimony \u00b7 Beijing rejects US business-risk warning \u00b7 PLA space weapon test",
+    "top_stories": 6,
+    "overnight_items": 8,
+    "word_count": 2465,
+    "sources": 131,
+    "pdf": true
+  },
+  {
     "date": "2026-12-01",
     "filename": "2026-12-01.html",
     "re_line": "Kim-Xi summit \u00b7 China curbs robot exports \u00b7 US warns on China risk \u00b7 Stocks rally, PMI slows \u00b7 Taiwan CCG patrol",
