@@ -1,0 +1,584 @@
+{
+  "digest_date": "Thursday, December 3, 2026",
+  "re_line": "Nvidia hearing & chip-diversion claims · PRC space-weapon test · China-Japan ECS patrols · Kim ends Beijing visit",
+  "market_indicators": {
+    "hang_seng": {
+      "value": "22,536.62",
+      "change_pct": 1.39,
+      "as_of": "Dec 03"
+    },
+    "usd_cny": {
+      "value": "6.6479",
+      "change_pct": -0.24,
+      "as_of": "Dec 03"
+    },
+    "brent": {
+      "value": "90.91",
+      "change_pct": -4.97,
+      "as_of": "Dec 03"
+    },
+    "usd_cnh": {
+      "value": "6.6591",
+      "change_pct": -0.03,
+      "as_of": "Dec 03"
+    },
+    "sse_composite": {
+      "value": "3,664.02",
+      "change_pct": 1.6,
+      "as_of": "Dec 03"
+    },
+    "cgb_10y": {
+      "value": "—",
+      "change_pct": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "pboc_lpr": {
+      "lpr_1y": "—",
+      "lpr_5y": "—",
+      "as_of": "",
+      "unavailable": true
+    },
+    "china_cds": {
+      "value": "—",
+      "change_bps": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "gdp_yoy": {
+      "value": "—",
+      "period": "",
+      "source": "",
+      "unavailable": true
+    },
+    "china_macro": {
+      "cpi_yoy": "+0.7%",
+      "pmi_mfg": "49.4"
+    }
+  },
+  "morning_memo": [
+    "Nvidia CEO Jensen Huang denied knowingly diverting chips to China's Megaspeed ahead of his first public Senate Banking Committee testimony, as lawmakers separately alleged an accused Chinese spy sought a job from him and that Nvidia kept key Mellanox tech outside the US to win Beijing's merger approval.",
+    "The Pentagon said China recently tested a space-based weapon in low-Earth orbit, hours after Beijing's Eastern Theatre Command ran East China Sea air patrols it called a response to Japanese 'provocations.'",
+    "Kim Jong Un wrapped up his first state visit to China in 44 years with a Tianjin side trip hosted by Wang Huning, as Seoul said Beijing has still not accepted North Korea's self-declared nuclear status."
+  ],
+  "key_stat": {
+    "number": "$135M",
+    "label": "CXMT's bet on homegrown AI chip design",
+    "context": "ChangXin Memory Technologies will pay 900 million yuan for a 20% stake in ASR Microelectronics' custom chip unit, expanding beyond memory into edge AI chips as US export curbs tighten.",
+    "source": "SCMP"
+  },
+  "prc_government": [
+    {
+      "ministry": "People's Bank of China",
+      "ministry_chinese": "中国人民银行",
+      "official": "PBOC (institutional announcement)",
+      "action": "Conducts ¥800 billion 3-month buyout reverse repo",
+      "document": "PBOC Dec. 4 buyout reverse repo announcement",
+      "detail": "The PBOC will run a fixed-rate, multiple-price *¥800 billion* buyout reverse repo operation on Dec. 4 with a 91-day tenor maturing March 5, 2027, to keep banking-system liquidity ample.",
+      "source_label": "PBOC ZH",
+      "url": "https://m.sohu.com/a/1109965892_632979?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334"
+    },
+    {
+      "ministry": "Ministry of Commerce",
+      "ministry_chinese": "商务部",
+      "official": "MOFCOM Service Trade Department head",
+      "action": "Briefs on Jan-Oct 2026 service trade data",
+      "document": "Briefing on 2026 Jan-Oct service trade development",
+      "detail": "MOFCOM's service trade department head presented China's January-October 2026 service trade performance at a routine briefing; specific figures were not detailed in available reporting.",
+      "source_label": "MOFCOM",
+      "url": "https://www.mofcom.gov.cn/syxwfb/art/2026/art_c4021cd87bd24f20a0b0838b9a5a9ade.html"
+    },
+    {
+      "ministry": "Central Military Commission",
+      "ministry_chinese": "中央军委",
+      "official": "Central Military Commission",
+      "action": "Issues measures on PLA personnel selection and appointment",
+      "document": "《关于加强和改进选人用人工作的若干措施》(Several Measures on Strengthening and Improving Personnel Selection and Appointment)",
+      "detail": "The CMC issued new measures governing how the PLA selects and appoints personnel as part of broader military governance reform; specific provisions were not detailed in the notice.",
+      "source_label": "MND ZH",
+      "url": "http://www.mod.gov.cn/gfbw/qwfb/16503593.html"
+    },
+    {
+      "ministry": "Ministry of National Defense",
+      "ministry_chinese": "国防部",
+      "official": "Ministry of National Defense",
+      "action": "Releases 17,000 jobs earmarked for discharged veterans",
+      "document": null,
+      "detail": "The MND said *17,000* positions have been directionally released to support high-quality employment for military veterans transitioning to civilian life.",
+      "source_label": "MND ZH",
+      "url": "http://www.mod.gov.cn/gfbw/gffw/16503648.html"
+    }
+  ],
+  "npc_politburo": [],
+  "calendar_watch": [
+    {
+      "month": "Dec",
+      "day": 13,
+      "headline": "Nanjing Massacre National Memorial Day (国家公祭日)",
+      "detail": "Annual state commemoration marking the start of the 1937 Nanjing Massacre."
+    },
+    {
+      "month": "Dec",
+      "day": 14,
+      "headline": "G20 Leaders' Summit, Doral (Miami)",
+      "detail": "US-hosted summit runs Dec. 14-15; Xi Jinping attendance to be confirmed."
+    },
+    {
+      "month": "Dec",
+      "day": 16,
+      "headline": "India-EU Free Trade Agreement signing, Brussels",
+      "detail": "MOFCOM flagged the planned signing in its Dec. 3 reporting on regional trade developments."
+    },
+    {
+      "month": "Jan",
+      "day": 15,
+      "headline": "Section 232 semiconductor tariff first anniversary",
+      "detail": "The 25% Section 232 tariff on advanced-logic chips (e.g., Nvidia H200, AMD MI325X class) took effect Jan. 15, 2026; BIS advanced-computing rule anniversaries also fall in January 2027."
+    }
+  ],
+  "overnight_items": [
+    {
+      "url": "https://sinocism.com/p/day-2-of-kims-prc-visit-premier-lis",
+      "source": "Sinocism",
+      "category": "Diplomacy",
+      "headline": "Sinocism rounds up Kim's Beijing visit, Li Qiang's '1+10' dialogue, new chemicals SOE",
+      "body_text": "Sinocism's Dec. 3 newsletter covers day two of **Kim Jong Un**'s China visit, Premier **Li Qiang**'s '1+10' dialogue with international economic organizations, a newly formed state chemicals conglomerate, and a Central Committee member's downfall. It also tracks fallout from the Nvidia congressional hearings as 'Nvidia-gate.'"
+    },
+    {
+      "url": "https://www.washingtonpost.com/world/2026/12/02/hong-kong-interpol-meng-hongwei/bf4139ea-eec1-11f1-9a60-dca748881cec_story.html",
+      "source": "WaPo (via AP)",
+      "category": "Diplomacy",
+      "headline": "Wife of jailed ex-Interpol president urges proof-of-life demand from China",
+      "body_text": "The wife of jailed former Interpol president **Meng Hongwei** urged the international police body to demand proof from China that he is alive, according to AP reporting carried by the Washington Post. The report did not include further comment from Beijing on Meng's current status."
+    },
+    {
+      "url": "https://www.reuters.com/business/energy/chinese-clean-energy-firm-pcg-power-brings-new-investors-it-seeks-capitalize-on-2026-12-02/",
+      "source": "Reuters",
+      "category": "Energy",
+      "headline": "Chinese clean energy firm PCG Power brings in new investors for AI boom",
+      "body_text": "PCG Power, a Chinese clean energy company, brought in new investors as it seeks to capitalize on rising power demand from AI data centers, Reuters reported. Terms of the investment were not disclosed in the report."
+    },
+    {
+      "url": "https://www.bloomberg.com/news/articles/2026-12-01/us-copper-imports-plunge-as-tariff-driven-trade-loses-steam",
+      "source": "Bloomberg",
+      "category": "Energy",
+      "headline": "US copper imports plunge as trade flows shift toward China",
+      "body_text": "US copper imports have fallen sharply as tariff-driven trade patterns lose steam, with flows increasingly redirected toward China, Bloomberg reported. The shift follows the 50% Section 232 copper tariff in effect since August 2025."
+    },
+    {
+      "url": "https://www.bloomberg.com/news/articles/2026-12-03/china-bond-redemption-drives-fund-losses-record-etf-outflows",
+      "source": "Bloomberg",
+      "category": "PRC-Economy",
+      "headline": "China bond redemption wave drives fund losses, record ETF outflows",
+      "body_text": "Chinese bond funds posted losses and domestic ETFs saw record outflows after a wave of redemptions, Bloomberg reported. The episode highlights stress building in China's fixed-income market."
+    },
+    {
+      "url": "https://www.reuters.com/world/us/slammed-by-china-shock-north-carolina-area-is-growing-again-rural-areas-rebound-2026-12-02/",
+      "source": "Reuters",
+      "category": "PRC-Economy",
+      "headline": "North Carolina area once hit by 'China shock' sees rural rebound",
+      "body_text": "A North Carolina region previously hit hard by Chinese import competition is growing again, Reuters reported, as rural areas of the US rebound. The piece traces the long tail of the original 2000s-era manufacturing shock."
+    },
+    {
+      "url": "https://www.reuters.com/world/chinas-byd-increase-investment-hungary-expand-bus-factory-2026-12-03/",
+      "source": "Reuters",
+      "category": "PRC-Economy",
+      "headline": "BYD to expand Hungary bus factory, increase investment",
+      "body_text": "China's BYD will increase investment in Hungary and expand its bus factory there, Reuters reported. The move deepens BYD's European manufacturing footprint alongside its passenger-car plant plans."
+    },
+    {
+      "url": "https://asia.nikkei.com/business/automobiles/mexico-keeps-byd-roadblocked-as-vinfast-reaches-deal-for-nissan-plant",
+      "source": "Nikkei Asia",
+      "category": "PRC-Economy",
+      "headline": "Mexico keeps BYD roadblocked as VinFast secures former Nissan plant",
+      "body_text": "Chinese automakers bidding for Nissan's shuttered Mexico assembly plant appear to have lost out to Vietnam's VinFast, Nikkei reported. Mexico has maintained informal barriers to Chinese EV makers entering its market."
+    }
+  ],
+  "us_china": [
+    {
+      "url": "https://www.reuters.com/world/us/us-house-set-vote-chinese-car-ban-next-week-2026-12-02/",
+      "source": "Reuters",
+      "headline": "US House set to vote next week on Chinese car ban",
+      "body_text": "The House plans a vote next week on legislation that would bar Chinese automakers from entering the US market entirely, Reuters reported. The bill would be a landmark first full-market ban targeting one country's auto industry.",
+      "instrument": "Congress"
+    },
+    {
+      "url": "https://www.bloomberg.com/news/articles/2026-12-03/alleged-chinese-spy-asked-huang-for-an-nvidia-job-lawmaker-says",
+      "source": "Bloomberg",
+      "headline": "Alleged Chinese spy asked Huang for Nvidia job, lawmaker says",
+      "body_text": "A lawmaker told the Senate hearing that a suspected Chinese intelligence operative once asked **Jensen Huang** for a job at Nvidia, Bloomberg reported. The claim surfaced alongside testimony from Nvidia's general counsel on the company's internal review of China-related contacts.",
+      "instrument": "Legal"
+    },
+    {
+      "url": "https://www.reuters.com/legal/litigation/nvidia-agreed-keep-key-tech-outside-us-secure-chinas-approval-mellanox-deal-2026-12-03/",
+      "source": "Reuters",
+      "headline": "Nvidia agreed to keep key tech outside US to win China's Mellanox approval, lawmaker says",
+      "body_text": "A lawmaker said Nvidia agreed to keep certain technology outside the United States to secure Beijing's approval of its Mellanox acquisition, Reuters reported. The disclosure adds to scrutiny of Nvidia's past concessions to Chinese regulators ahead of Thursday's hearing.",
+      "instrument": "Export Controls"
+    },
+    {
+      "url": "https://www.reuters.com/legal/government/nvidia-lawyer-says-chinese-tech-giants-gave-us-government-feedback-planned-chip-2026-12-03/",
+      "source": "Reuters",
+      "headline": "Nvidia lawyer says Chinese tech giants gave feedback on planned chip-sale guardrails",
+      "body_text": "Nvidia's lawyer told Congress that Chinese technology companies provided input to the US government on proposed guardrails for chip sales to China, Reuters reported. The testimony came during the same Senate Banking Committee hearing examining Nvidia's China dealings.",
+      "instrument": "Export Controls"
+    },
+    {
+      "url": "https://www.bloomberg.com/news/articles/2026-12-03/dutch-lawmakers-urge-us-to-stop-bill-curbing-asml-china-exports",
+      "source": "Bloomberg",
+      "headline": "Dutch lawmakers urge US to stop bill curbing ASML's China exports",
+      "body_text": "Dutch lawmakers asked Washington to drop legislation restricting ASML's chipmaking equipment exports to China, Bloomberg reported. ASML, the sole maker of extreme ultraviolet lithography machines, already operates under Dutch export licensing curbs on China sales.",
+      "instrument": "Export Controls"
+    },
+    {
+      "url": "https://www.ft.com/content/4773cec0-58ed-45bf-b656-30a035578ff1?syn-25a6b1a6=1",
+      "source": "FT",
+      "headline": "US biotechs break with Big Pharma to back Trump curbs on China investment",
+      "body_text": "About ten small US biotech firms and investors are forming a group called Cures for America to back Trump administration curbs on investment in Chinese drug developers, the FT reported. Large pharmaceutical companies increasingly rely on China for cheaper, faster drug development, splitting the industry.",
+      "instrument": "Investment"
+    },
+    {
+      "url": "https://www.cnn.com/2026/12/02/politics/video/ebof-rep-richard-neal-nvidia-jensen-huang-testimony-trump-china",
+      "source": "CNN",
+      "headline": "Rep. Neal calls reported Trump demand for Nvidia stake in China sales 'stunning'",
+      "body_text": "Rep. **Richard Neal**, top Democrat on the House Ways and Means Committee, called reports that the Trump administration sought a stake in Nvidia's China chip sales a 'scheme' allowing advanced chips to reach firms linked to China's government and military, per CNN. He raised the claim ahead of Huang's Senate testimony.",
+      "instrument": "Congress"
+    },
+    {
+      "url": "https://www.afp.com/en/us-lawmaker-says-nvidia-chief-acknowledged-some-chips-diverted-china",
+      "source": "AFP",
+      "headline": "Lawmaker says Nvidia chief acknowledged some chips 'diverted' to China",
+      "body_text": "A US lawmaker said **Jensen Huang** acknowledged during questioning that some Nvidia chips had been 'diverted' to China, AFP reported, a characterization Huang publicly disputed. The claim centers on Singapore-based Megaspeed, which Huang said he did not believe was rerouting chips to Chinese customers.",
+      "instrument": "Congress"
+    }
+  ],
+  "china_world": [
+    {
+      "url": "https://www.taipeitimes.com/News/taiwan/archives/2026/12/03/2003868801",
+      "source": "Taipei Times",
+      "headline": "Beijing adds 40 Taitung exporters to atemoya list after KMT win, DPP says",
+      "body_text": "China's Taiwan Affairs Office added 40 Taitung-based packagers to its approved atemoya export list, citing a need to suppress 'Taiwan independence' and promote the '1992 consensus.' DPP lawmakers called the move election interference after Taitung elected a KMT county commissioner in last week's local vote.",
+      "region": "Cross-Strait"
+    },
+    {
+      "url": "https://www.taipeitimes.com/News/taiwan/archives/2026/12/03/2003868798",
+      "source": "Taipei Times",
+      "headline": "Japan names Koichi Ito as new top envoy to Taiwan",
+      "body_text": "Former Japanese ambassador to Greece Koichi Ito was named Tokyo's new chief representative in Taipei, returning to a post he held in a junior role from 2005 to 2008. The Japan-Taiwan Exchange Association, which represents Tokyo's interests absent formal diplomatic ties, announced the appointment.",
+      "region": "Cross-Strait"
+    },
+    {
+      "url": "https://www.reuters.com/world/china/south-korea-says-china-is-unlikely-have-accepted-north-koreas-nuclear-status-2026-12-03/",
+      "source": "Reuters",
+      "headline": "South Korea says China unlikely to have accepted North Korea's nuclear status",
+      "body_text": "Seoul assesses that Beijing has not accepted North Korea as a nuclear weapons state, Yonhap reported. Seoul's assessment follows a series of meetings this week between **Kim Jong Un** and **Xi Jinping** in Beijing.",
+      "region": "Korea"
+    },
+    {
+      "url": "https://www.bloomberg.com/news/articles/2026-12-03/forrest-says-china-iron-ore-dispute-may-hurt-australia-s-economy",
+      "source": "Bloomberg",
+      "headline": "Fortescue's Forrest warns China iron ore dispute risks Australian economy",
+      "body_text": "Andrew Forrest said an ongoing dispute with China over iron ore pricing and sales arrangements risks damaging Australia's economy, Bloomberg reported. Iron ore is Australia's largest export and China its largest buyer.",
+      "region": "Australia-Pacific"
+    },
+    {
+      "url": "https://www.reuters.com/markets/asia/nigeria-lawmakers-launch-probe-into-chinese-retailers-over-threat-local-trade-2026-12-02/",
+      "source": "Reuters",
+      "headline": "Nigeria lawmakers launch probe into Chinese retailers over threat to local trade",
+      "body_text": "Nigerian lawmakers opened an investigation into Chinese retail operators they say threaten local trade and jobs, Reuters reported. The probe adds to a string of recent African pushback against Chinese retail expansion.",
+      "region": "Africa"
+    },
+    {
+      "url": "https://www.bloomberg.com/news/articles/2026-12-02/senegal-creditor-group-convenes-with-china-france-as-co-chairs",
+      "source": "Bloomberg",
+      "headline": "China, France co-chair Senegal creditor group amid debt talks",
+      "body_text": "A creditor committee for Senegal convened with China and France as co-chairs, Bloomberg reported, as Dakar works through debt restructuring talks. China is a major bilateral lender to Senegal alongside Paris Club members.",
+      "region": "Africa"
+    },
+    {
+      "url": "https://www.bloomberg.com/news/articles/2026-12-02/macron-rallies-european-firms-to-challenge-us-and-china-in-ai",
+      "source": "Bloomberg",
+      "headline": "Macron rallies European firms to challenge US and China in AI",
+      "body_text": "French President Emmanuel Macron called on European companies to compete more aggressively against US and Chinese AI developers, Bloomberg reported. The appeal reflects European concern about dependence on American and Chinese AI infrastructure.",
+      "region": "Europe"
+    }
+  ],
+  "top_stories": [
+    {
+      "url": "https://www.cnbc.com/2026/12/03/jensen-huang-nvidia-congress-testimony.html",
+      "source": "CNBC",
+      "category_tag": "Technology",
+      "headline": "Huang denies knowingly diverting chips to China ahead of first public Senate testimony",
+      "body": "Nvidia CEO **Jensen Huang** said he 'did not believe Megaspeed was diverting chips to China' ahead of his first public testimony before the Senate Banking Committee Thursday. Nvidia's chief legal officer separately told lawmakers an alleged Chinese intelligence operative had asked Huang for a job, while a lawmaker said Nvidia agreed to keep key Mellanox technology outside the US to secure Beijing's approval of that acquisition.",
+      "src_line": "CNBC, Reuters, Bloomberg"
+    },
+    {
+      "url": "https://www.cnbc.com/2026/12/03/nvidia-china-iran-satellite-attack.html",
+      "source": "CNBC",
+      "category_tag": "Sanctions",
+      "headline": "Nvidia chips trained Iranian satellite's AI, which then attacked US bases",
+      "body": "**Nvidia** chips helped train the AI aboard a Chinese-built satellite that Iran then used to attack US military bases, according to documents reviewed by CNBC. The satellite was owned by an Iranian entity, raising questions about how US-origin AI hardware reaches adversary military programs through Chinese intermediaries.",
+      "src_line": "CNBC"
+    },
+    {
+      "url": "https://www.cnn.com/2026/12/02/politics/pentagon-says-china-tested-new-space-weapon",
+      "source": "CNN",
+      "category_tag": "PLA",
+      "headline": "Pentagon says China tested a space-based weapon in low-Earth orbit",
+      "body": "The Pentagon said China recently conducted a test of a space-based weapon in low-Earth orbit, a US official told reporters, calling it part of Beijing's effort to build capabilities that threaten US national security interests. The disclosure follows a separate expansion of PLA activity in the East China Sea this week.",
+      "src_line": "CNN, Washington Post, Bloomberg"
+    },
+    {
+      "url": "https://www.bloomberg.com/news/articles/2026-12-02/china-holds-air-patrols-in-east-china-sea-in-response-to-japan",
+      "source": "Bloomberg",
+      "category_tag": "Indo-Pacific",
+      "headline": "PLA runs East China Sea air patrols, calls it response to Japanese 'provocations'",
+      "body": "The PLA Eastern Theatre Command ran combat-readiness air patrols over the East China Sea, calling them 'a necessary response to a series of recent infringements and provocations by the Japanese side.' Japan's government said it would 'stay alert' following the patrols, Reuters reported.",
+      "src_line": "Bloomberg, Reuters, SCMP"
+    },
+    {
+      "url": "https://cn.yna.co.kr/view/ACK20261203000200881",
+      "source": "Yonhap (via KCNA)",
+      "category_tag": "Diplomacy",
+      "headline": "Kim Jong Un ends first state visit to China with Tianjin trip hosted by Wang Huning",
+      "body": "**Kim Jong Un** left Beijing by special train for Tianjin on Dec. 2, touring the city's urban planning exhibition hall and Ancient Culture Street with **Wang Huning** before departing for Pyongyang that evening, Yonhap reported citing KCNA. Politburo Standing Committee member **Cai Qi**, Foreign Minister **Wang Yi** and International Department head Liu Haixing saw Kim off in Beijing, in the first North Korean state visit to China in 44 years.",
+      "src_line": "Yonhap (via KCNA)"
+    },
+    {
+      "url": "https://www.taipeitimes.com/News/front/archives/2026/12/03/2003868787",
+      "source": "Taipei Times",
+      "category_tag": "Cross-Strait",
+      "headline": "US urges China to end Taiwan coercion after DPP election gains",
+      "body": "The US State Department said Taiwanese 'must be able to exercise their democratic rights free from Beijing's intimidation and coercion,' congratulating Taiwan on local elections in which the ruling DPP more than doubled the cities and counties it controls. The statement followed a China Coast Guard patrol east of Taiwan the day after the vote, which Beijing said was to protect the 'legitimate rights and interests...of Chinese people, including Taiwan compatriots.'",
+      "src_line": "Taipei Times"
+    }
+  ],
+  "also_today": [
+    {
+      "url": "https://www.taiwannews.com.tw/en/news/6483756",
+      "source": "Taiwan News",
+      "category": "Cross-Strait",
+      "headline": "KMT chair Cheng Li-wun apologizes for election defeats, dodges resignation question",
+      "body_text": "KMT Chairwoman **Cheng Li-wun** apologized for the party's local election losses but declined to address calls for her resignation.",
+      "color_bar_class": "cb-navy"
+    },
+    {
+      "url": "https://asia.nikkei.com/business/tech/semiconductors/nissan-chemical-to-make-materials-in-china-for-local-chip-production",
+      "source": "Nikkei Asia",
+      "category": "Technology",
+      "headline": "Nissan Chemical to make semiconductor materials in China for local chipmakers",
+      "body_text": "Japan's Nissan Chemical plans to manufacture chipmaking materials in China, betting on Beijing's push for domestic semiconductor production.",
+      "color_bar_class": "cb-tech"
+    },
+    {
+      "url": "https://www.scmp.com/business/china-business/article/3376686/hong-kong-rises-no-2-destination-globally-mainland-chinese-investment-report",
+      "source": "SCMP",
+      "category": "PRC-Economy",
+      "headline": "Hong Kong climbs to No. 2 destination for mainland Chinese investment",
+      "body_text": "Hong Kong rose to second place globally for mainland Chinese outbound investment, up from fourth, as Singapore kept the top spot, per EIU.",
+      "color_bar_class": "cb-biz"
+    },
+    {
+      "url": "http://www.mod.gov.cn/gfbw/jswj/16503600.html",
+      "source": "MND ZH",
+      "category": "PLA",
+      "headline": "PLA Navy hospital ship Jixiang Fangzhou visits Namibia",
+      "body_text": "China's naval hospital ship made a port call in Namibia, the Ministry of National Defense announced, part of ongoing overseas goodwill deployments.",
+      "color_bar_class": "cb-red"
+    },
+    {
+      "url": "https://www.channelnewsasia.com/business/stellantis-considering-partnership-chinese-automaker-in-germany-le-monde-says-6602041",
+      "source": "CNA",
+      "category": "PRC-Economy",
+      "headline": "Stellantis explores Chinese automaker partnership for German Opel plant",
+      "body_text": "Stellantis is considering sharing its Opel plant in Eisenach, Germany with a Chinese automaker, Le Monde reported, after GAC visited the site four times.",
+      "color_bar_class": "cb-biz"
+    },
+    {
+      "url": "https://www.scmp.com/business/markets/article/3376740/hkex-weighs-15-1/2-hour-trading-day-amid-turf-war-over-nasdaqs-nearly-round-clock-plan",
+      "source": "SCMP",
+      "category": "PRC-Economy",
+      "headline": "HKEX weighs extending trading day to 15.5 hours amid Nasdaq competition",
+      "body_text": "Hong Kong's exchange operator floated extending trading hours to as much as 15.5 hours a day, responding to Nasdaq's near round-the-clock plan.",
+      "color_bar_class": "cb-biz"
+    }
+  ],
+  "business_economy": [
+    {
+      "url": "https://www.bloomberg.com/news/articles/2026-12-03/china-central-bank-chief-touts-sound-financing-for-nation-s-ai",
+      "source": "Bloomberg",
+      "headline": "PBOC governor Pan Gongsheng pledges 'moderately loose' policy, flags AI financing risks",
+      "body_text": "**Pan Gongsheng** told a PBOC-IMF high-level meeting China will keep a 'moderately loose' monetary stance while studying AI's impact on growth and financial stability. He said China's major AI model developers rely more on equity than debt financing, calling the structure comparatively healthy.",
+      "companies": [
+        "PBOC"
+      ],
+      "sector": "finance"
+    },
+    {
+      "url": "https://www.reuters.com/business/finance/chinas-services-activity-growth-quickens-employment-falls-private-pmi-shows-2026-12-03/",
+      "source": "Reuters",
+      "headline": "China's services activity accelerates but employment falls, private PMI shows",
+      "body_text": "A private-sector survey found China's services activity growth quickened in November even as employment in the sector contracted, Reuters reported.",
+      "companies": [],
+      "sector": "macro"
+    },
+    {
+      "url": "https://www.scmp.com/tech/tech-war/article/3376671/chinas-memory-giant-cxmt-bets-domestic-ai-chip-design-us-tightens-curbs",
+      "source": "SCMP",
+      "headline": "CXMT to buy 20% of AI chip designer for *$135 million* as curbs bite",
+      "body_text": "ChangXin Memory Technologies will invest 900 million yuan (*$135 million*) for a 20 percent stake in the custom chip unit of Shanghai-listed ASR Microelectronics, expanding into edge AI chip design as US export restrictions tighten.",
+      "companies": [
+        "ChangXin Memory Technologies",
+        "ASR Microelectronics"
+      ],
+      "sector": "tech"
+    },
+    {
+      "url": "https://www.bloomberg.com/news/articles/2026-12-03/china-forms-specialty-chemicals-giant-to-bolster-supply-chains",
+      "source": "Bloomberg",
+      "headline": "China forms specialty chemicals giant to bolster supply chains",
+      "body_text": "Beijing created a new state-backed specialty chemicals conglomerate aimed at strengthening domestic supply chains, Bloomberg reported.",
+      "companies": [],
+      "sector": "manufacturing"
+    },
+    {
+      "url": "https://www.reuters.com/business/autos-transportation/teslas-november-china-made-ev-sales-fall-11-year-year-2026-12-02/",
+      "source": "Reuters",
+      "headline": "Tesla's China-made EV sales fall *1.1 percent* year-on-year in November",
+      "body_text": "Tesla's China-made EV sales fell *1.1 percent* year-on-year in November, Reuters reported, amid intensifying domestic EV competition.",
+      "companies": [
+        "Tesla"
+      ],
+      "sector": "auto"
+    },
+    {
+      "url": "https://www.bloomberg.com/news/articles/2026-12-03/chinese-data-storage-firm-memblaze-is-said-to-mull-hong-kong-ipo",
+      "source": "Bloomberg",
+      "headline": "Data storage firm Memblaze weighs Hong Kong IPO",
+      "body_text": "Chinese data storage company Memblaze is considering a Hong Kong listing, people familiar with the matter told Bloomberg.",
+      "companies": [
+        "Memblaze"
+      ],
+      "sector": "tech"
+    },
+    {
+      "url": "https://www.hkej.com/instantnews/china/article/4582532/%E9%9B%85%E5%B1%85%E6%A8%82%E6%93%9A%E5%A0%B1%E6%98%8E%E5%8F%AC%E9%96%8B%E5%82%B5%E6%AC%8A%E4%BA%BA%E9%9B%BB%E8%A9%B1%E6%9C%83%E8%AD%B0",
+      "source": "HKEJ",
+      "headline": "Agile Group to hold creditor call on offshore debt restructuring",
+      "body_text": "Agile Group invited creditors to a Friday call on its offshore debt restructuring, after lenders holding *11.6 percent* of restructuring-scope debt signed a support agreement on Nov. 16. Agile is offering a consent fee of up to 0.2 percent of eligible debt.",
+      "companies": [
+        "Agile Group"
+      ],
+      "sector": "property"
+    }
+  ],
+  "official_line": [
+    {
+      "body": "TAO",
+      "body_chinese": "国台办",
+      "speaker": "Zhu Fenglian",
+      "role": "TAO spokesperson",
+      "topic": "Taipei 101 labeled 'Chinese Taipei' in Jay Chou travel show",
+      "statement": "The labeling in question is accurate and standard. Taiwan is part of China, and compatriots on both sides of the Strait belong to the same Chinese nation.",
+      "original_zh": "相关标注规范无误。台湾是中国的一部分，两岸同胞同属中华民族，都是中国人。",
+      "addressed_to": "Taiwan",
+      "tone": "firm",
+      "context": "A reporter asked about public reaction after singer Jay Chou's travel show labeled Taipei 101 'Chinese Taipei' in promotional material, which some Taiwanese media called 'taking advantage of Taiwan.'",
+      "source": "Sohu / TAO",
+      "url": "https://m.sohu.com/a/1109634377_253235?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334"
+    },
+    {
+      "body": "MOFA",
+      "body_chinese": "外交部",
+      "speaker": "Mao Ning",
+      "role": "MOFA spokesperson",
+      "topic": "Response to Huang's admission some Nvidia chips reached China",
+      "statement": "Per MOFA: China's position on US export controls on chip exports to China is consistent.",
+      "original_zh": "中方对于美国对华出口芯片管制的立场是一贯的",
+      "addressed_to": "US",
+      "tone": "firm",
+      "context": "The comment followed Nvidia CEO Jensen Huang's acknowledgment to Congress that some chips reached China, ahead of his Senate Banking Committee testimony.",
+      "source": "36kr / MOFA presser",
+      "url": "https://36kr.com/newsflashes/4096177901715970"
+    },
+    {
+      "body": "MOFA",
+      "body_chinese": "外交部",
+      "speaker": "Mao Ning",
+      "role": "MOFA spokesperson",
+      "topic": "Politicization of US-China economic and trade issues",
+      "statement": "Per MOFA: China hopes the US side will stop politicizing economic and trade issues.",
+      "original_zh": "希望美方停止将经贸问题政治化",
+      "addressed_to": "US",
+      "tone": "firm",
+      "context": "The remark came during the Dec. 3 MOFA press briefing amid continued US export-control scrutiny of Chinese chip buyers.",
+      "source": "36kr / MOFA presser",
+      "url": "https://www.36kr.com/newsflashes/4096177243505157"
+    },
+    {
+      "body": "MOFA",
+      "body_chinese": "外交部",
+      "speaker": "Mao Ning",
+      "role": "MOFA spokesperson",
+      "topic": "Outcome of Kim Jong Un's state visit to China",
+      "statement": "The top leaders of the two parties and two countries engaged in extensive, in-depth exchanges, jointly charting the top-level design and strategic guidance for China-DPRK relations; the visit achieved complete success.",
+      "original_zh": "中朝两党两国最高领导人进行了长时间的深入交流，共同为中朝关系作出顶层设计和战略指引，访问取得圆满成功",
+      "addressed_to": "other",
+      "tone": "conciliatory",
+      "context": "The assessment followed Kim Jong Un's state visit to Beijing and Tianjin, the first by a North Korean leader to China in 44 years.",
+      "source": "Sohu / MOFA presser",
+      "url": "https://m.sohu.com/a/1109866152_180220?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334"
+    },
+    {
+      "body": "PBOC",
+      "body_chinese": "中国人民银行",
+      "speaker": "Pan Gongsheng",
+      "role": "PBOC Governor",
+      "topic": "AI financing and monetary policy stance",
+      "statement": "Per PBOC Governor Pan Gongsheng: the central bank will keep implementing a 'moderately loose' monetary policy to foster an appropriate monetary and financial environment for stable growth, high-quality development and smooth financial markets.",
+      "original_zh": "人行將堅持實施適度寬鬆的貨幣政策，為經濟穩定增長、高質量發展和金融市場平穩運行營造適宜的貨幣金融環境。",
+      "addressed_to": "domestic",
+      "tone": "routine",
+      "context": "Pan made the remarks at a PBOC-IMF high-level meeting on AI, monetary policy and financial stability held Dec. 3.",
+      "source": "HKEJ",
+      "url": "https://www.hkej.com/instantnews/china/article/4582526/%E4%BA%BA%E8%A1%8C%3A%E9%80%B2%E4%B8%80%E6%AD%A5%E5%AE%8C%E5%96%84AI%E4%BC%81%E6%A5%AD%E8%9E%8D%E8%B3%87"
+    }
+  ],
+  "social_statements": [
+    {
+      "avatar_initials": "JH",
+      "who": "Jensen Huang",
+      "handle_context": "Nvidia CEO",
+      "platform_date": "CNBC · Dec 3, 2026",
+      "quote_text": "I did not believe Megaspeed was diverting chips to China",
+      "analyst_note": "Huang made the statement ahead of his first public testimony before the Senate Banking Committee on Thursday.",
+      "badge_class": "sb-r",
+      "url": "https://www.cnbc.com/2026/12/03/jensen-huang-nvidia-congress-testimony.html"
+    },
+    {
+      "avatar_initials": "US",
+      "who": "US Department of State",
+      "handle_context": "Official statement on Taiwan elections",
+      "platform_date": "Taipei Times · Dec 3, 2026",
+      "quote_text": "Beijing should cease its military, diplomatic, and economic pressure against Taiwan and engage its democratically elected authorities in meaningful dialogue. The people on Taiwan must be able to exercise their democratic rights free from Beijing's intimidation and coercion.",
+      "analyst_note": "The statement congratulated Taiwan on local elections in which the ruling DPP more than doubled the cities and counties it controls, and denied US interference in the vote.",
+      "badge_class": "sb-p",
+      "url": "https://www.taipeitimes.com/News/front/archives/2026/12/03/2003868787"
+    }
+  ],
+  "personnel_changes": [],
+  "timeline_candidates": [
+    "https://cn.yna.co.kr/view/ACK20261203000200881",
+    "https://www.bloomberg.com/news/articles/2026-12-02/china-holds-air-patrols-in-east-china-sea-in-response-to-japan",
+    "https://www.cnn.com/2026/12/02/politics/pentagon-says-china-tested-new-space-weapon",
+    "https://www.taipeitimes.com/News/taiwan/archives/2026/12/03/2003868801",
+    "https://www.taipeitimes.com/News/front/archives/2026/12/03/2003868787"
+  ],
+  "story_count": 100,
+  "oped_count": 0,
+  "academic_count": 0,
+  "source_count": 124,
+  "web_url": "https://andysaulim.github.io/Daily-China-Digest/2026-12-03.html",
+  "pdf_url": "https://andysaulim.github.io/Daily-China-Digest/2026-12-03.pdf",
+  "archive_url": "https://andysaulim.github.io/Daily-China-Digest/archive.html"
+}
