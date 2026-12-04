@@ -20,6 +20,8 @@ whose name starts with "render:" belongs to the renderer and one starting
 import base64
 import html as _html
 import json
+import os
+from pathlib import Path
 import re
 import sys
 import traceback
@@ -593,6 +595,7 @@ def test_digest_module():
     # The prompt refers to tags, never to an outlet by name: naming a paper the
     # collector does not collect invites the model to recall it.
     static = (sysp + "\n" + digest.build_user_prompt({}, TODAY_STR)).lower()
+    static = static.replace("china daily brief", "")   # the masthead, not the newspaper
     named = [n for n in (
         "reuters", "bloomberg", "associated press", "agence france", "xinhua", "global times",
         "people's daily", "china daily", "cgtn", "caixin", "south china morning post", "scmp",
@@ -658,7 +661,7 @@ def test_ranker():
           and any(a["lang"] == "ZH-TW" for a in sel["press"]["taiwan"]))
     check("wires and PRC media are separate context groups",
           all(a["region"] == "wire" for a in sel["wire"])
-          and all(a["region"] == "prc" for a in sel["prc_press"] + sel["prc_government"]))
+          and all(a["region"] == "prc" for a in sel["beijing_media"] + sel["beijing_statements"]))
 
     prompt = digest.build_user_prompt(payload, TODAY_STR)
     pos = lambda u: prompt.find(u)
@@ -1552,8 +1555,254 @@ def test_fixture_files():
           and run._PP_STATS.get("urls_repaired") == 0, str(run._PP_STATS))
 
 
+_SYL = ("ba", "ko", "mi", "ta", "ne", "ru", "so", "li", "du", "ga", "pe", "vo", "ha", "zi", "mu")
+_WORD_N = [0]
+
+
+def _fresh_words(k):
+    """k pseudo-words no earlier call has used. podcast.build_script drops an
+    item that repeats an earlier one's wording (a listener cannot skip it), so
+    a fixture built from one small vocabulary is mostly dropped as repeats."""
+    out = []
+    for _ in range(k):
+        n = _WORD_N[0] = _WORD_N[0] + 1
+        out.append(_SYL[n % 15] + _SYL[(n // 15) % 15] + _SYL[(n // 225) % 15] + "n")
+    return " ".join(out).capitalize() + "."
+
+
+def _audio_fixture():
+    """The illustrative digest with every list populated, originals in five
+    scripts, and a market strip with one figure that did not resolve."""
+    d = json.load(open("demo_digest.json", encoding="utf-8"))
+    d["digest_date"] = "2026-01-01"
+    d["market_indicators"] = {
+        "sse_composite": {"value": "3,664.02", "change_pct": 1.6},
+        "hang_seng": {"value": "—", "unavailable": True},
+        "usd_cny": {"value": "6.6479", "change_pct": -0.24},
+        "brent": {"unavailable": True},
+    }
+    # The demo's placeholder bodies are identical, which the script rightly
+    # treats as one story told many times. Give each item its own words.
+    import wordcount
+    for sec in wordcount.REGION_SECTIONS + ("also_today",):
+        for it in d[sec]:
+            it["body_text"] = _fresh_words(18)
+    for it in d["top_stories"]:
+        it["body"] = _fresh_words(40)
+    return d
+
+
+def _max_caps_digest():
+    """Every list at its cap, bodies at about the prompt's own length."""
+    import wordcount
+    u = _fresh_words
+    d = _audio_fixture()
+    cap = lambda s: wordcount.SECTION_CAPS[s][1]
+    d["top_stories"] = [{"headline": u(8), "body": f"Topstory{i} " + u(70), "category_tag": "Taiwan",
+                         "source": f"Outlet {i}", "url": f"https://example.org/t/{i}"}
+                        for i in range(cap("top_stories"))]
+    for sec in wordcount.REGION_SECTIONS:
+        d[sec] = [{"headline": u(9), "body_text": u(45), "source": f"Outlet {i}", "kicker": "Topic",
+                   "country": "Vietnam", "url": f"https://example.org/{sec}/{i}"}
+                  for i in range(cap(sec))]
+    d["editorials"] = [{"headline": u(8), "quote": u(35), "source": f"Paper {i}", "country": "India",
+                        "url": f"https://example.org/e/{i}"} for i in range(cap("editorials"))]
+    d["official_line"] = [{"speaker": f"Speaker{i}", "role": "spokesperson", "topic": u(4),
+                           "statement": f"Statementmark{i} " + u(30), "original_zh": "范例原文。",
+                           "context": u(12), "source": "Ministry", "url": f"https://example.org/o/{i}"}
+                          for i in range(cap("official_line"))]
+    d["also_today"] = [{"headline": u(9), "body_text": u(14), "source": f"Wire {i}",
+                        "category": "India", "url": f"https://example.org/w/{i}"}
+                       for i in range(cap("also_today"))]
+    d["calendar_watch"] = [{"month": "Jan", "day": str(10 + i), "headline": u(6), "detail": u(12)}
+                           for i in range(cap("calendar_watch"))]
+    return d
+
+
+def test_audio():
+    section("audio edition: run.py wiring + podcast.py / listen.py (offline)")
+    import copy, tempfile, wordcount
+    import xml.etree.ElementTree as ET
+
+    # ── run.py wiring (pipeline) ──────────────────────────────────────────
+    src = open("run.py", encoding="utf-8").read()
+    call = src.find("podcast.attach(digest, PUBLIC_DIR")
+    rend = src.find("html = render_html(digest)")
+    check("run.py calls podcast.attach exactly once", src.count("podcast.attach(") == 1)
+    check("the audio is attached BEFORE the render, so the email can link it",
+          0 < call < rend, f"{call} vs {rend}")
+    gate = src[src.rfind("\n    if ", 0, call):call]
+    check("audio gated on a passed validation, a live run, a send and an archive",
+          all(t in gate for t in ("validation_passed", "not test_mode", "not args.no_send",
+                                  "not args.no_archive")), gate.strip()[:160])
+    block = src[call:rend]
+    check("the audio call sits in a try that swallows every failure",
+          "try:" in gate and "except Exception" in block and "exit_code" not in block
+          and "sys.exit" not in block and "raise" not in block)
+    check("audio metrics are copied into metrics.jsonl",
+          all(k in block for k in ("audio_seconds", "audio_bytes", "tts_provider", "tts_model",
+                                   "tts_voice", "tts_chars", "script_words")))
+    send = src.find("send_digest(", rend)
+    check("no second audio hook after the send",
+          "podcast.attach" not in src[rend:] and "# AUDIO HOOK" not in src
+          and (send < 0 or "import podcast" not in src[send:]))
+
+    # ── podcast.py / listen.py (audio owner) ──────────────────────────────
+    try:
+        import podcast, listen
+        check("audio: podcast and listen import", True)
+    except Exception as e:                                   # noqa: BLE001
+        check("audio: podcast and listen import", False, f"{type(e).__name__}: {e}")
+        return
+
+    fx = _audio_fixture()
+    saved = {k: os.environ.pop(k, None) for k in ("ELEVENLABS_API_KEY", "OPENAI_API_KEY", "TTS_PROVIDER")}
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            d = copy.deepcopy(fx)
+            try:
+                rec = podcast.attach(d, Path(tmp), "https://x.invalid", "2026-01-01")
+                raised = ""
+            except Exception as e:                           # noqa: BLE001
+                rec, raised = "raised", f"{type(e).__name__}: {e}"
+            check("audio: no voice key means no audio, no error, no stray fields",
+                  rec is None and not any(k in d for k in ("audio_url", "listen_url", "audio_minutes")),
+                  raised or str(rec))
+            check("audio: an empty digest attaches nothing",
+                  podcast.attach({}, Path(tmp), "", "2026-01-01") is None)
+            check("audio: a keyless run writes no file", not any(Path(tmp).rglob("*.mp3")))
+    finally:
+        for k, v in saved.items():
+            if v is not None:
+                os.environ[k] = v
+
+    s = podcast.build_script(fx)
+    check("audio: the assembled script has no problems", podcast.script_problems(s, fx) == [],
+          str(podcast.script_problems(s, fx))[:200])
+    bad = [t for t in ("http", "www.", "*", "—") if t in s]
+    check("audio: no link, markdown or em dash is spoken", not bad, str(bad))
+    check("audio: nothing outside Latin script is spoken", not podcast._NON_LATIN.search(s),
+          str(podcast._NON_LATIN.findall(s))[:80])
+    originals = [it[f] for sec in wordcount.ITEM_SECTIONS for it in fx.get(sec) or []
+                 for f in ("original_headline", "original_quote", "original_zh") if it.get(f)]
+    check("audio: the fixture carries originals in Latin and non-Latin scripts",
+          len(originals) >= 6 and any(o.isascii() or "ề" in o or "Judul" in o for o in originals))
+    spoken = [o for o in originals if o in s]
+    check("audio: no original-language field is read aloud", not spoken, str(spoken)[:120])
+
+    cues = [podcast.CUE_MEMO, podcast.CUE_CHINA, podcast.CUE_TAIWAN_GOV, podcast.CUE_TAIWAN_PRESS,
+            podcast.CUE_INDIA_GOV, podcast.CUE_INDIA_PRESS, podcast.CUE_SEA_GOV,
+            podcast.CUE_SEA_PRESS, podcast.CUE_EDITORIALS, podcast.CUE_BEIJING,
+            podcast.CUE_ROUNDUP, podcast.CUE_AHEAD, podcast.CUE_MARKETS, podcast.CLOSE_LEAD]
+    pos = [s.find(c) for c in cues]
+    check("audio: every section cue is spoken", all(p >= 0 for p in pos),
+          ", ".join(c for c, p in zip(cues, pos) if p < 0))
+    check("audio: the cues are in the brief's order", pos == sorted(pos), str(pos))
+
+    big = _max_caps_digest()
+    sb = podcast.build_script(big)
+    check("audio: at maximum caps the script stays inside the word budget",
+          len(sb.split()) <= podcast.AUDIO_WORDS + 40, f"{len(sb.split())} > {podcast.AUDIO_WORDS}+40")
+    check("audio: every top story is spoken at maximum caps",
+          all(f"Topstory{i}" in sb for i in range(len(big["top_stories"]))))
+    check("audio: every Beijing statement is spoken at maximum caps",
+          all(f"Statementmark{i}" in sb for i in range(len(big["official_line"]))))
+    check("audio: no regional list is silent at maximum caps",
+          all(c in sb for c in cues[2:8]), ", ".join(c for c in cues[2:8] if c not in sb))
+    check("audio: the max-caps script has no problems", podcast.script_problems(sb, big) == [],
+          str(podcast.script_problems(sb, big))[:200])
+
+    ml = " ".join(podcast.market_lines(fx))
+    check("audio: resolved market figures are spoken", "Shanghai Composite" in ml and "yuan" in ml)
+    check("audio: an unavailable figure is never spoken", "Hang Seng" not in ml and "Brent" not in ml, ml)
+    dark = copy.deepcopy(fx)
+    dark["market_indicators"] = {k: {"unavailable": True} for k in fx["market_indicators"]}
+    check("audio: no market segment when nothing resolved",
+          podcast.market_lines(dark) == [] and podcast.CUE_MARKETS not in podcast.build_script(dark))
+
+    check("audio: the voice settings are the house ones",
+          podcast.DEFAULT_ELEVEN_VOICE == "68sMPAsdt7bCNPLgaEmA"
+          and tuple(podcast.ELEVEN_MODELS) == ("eleven_v4", "eleven_v3", "eleven_multilingual_v2")
+          and podcast.SPOKEN_WPM == 155 and podcast.PAUSE_PARAGRAPH == 0.6
+          and podcast.PAUSE_SEGMENT == 1.2 and podcast.ELEVEN_SPEED == 0.95
+          and podcast.MIN_COVERAGE == 0.8 and podcast.PUBLISH_COVERAGE == 0.75
+          and podcast.FEED_EPISODES == 30)
+    sp = podcast.speakable("PLA, MAC, MEA, TAO in the EEZ; ASEAN, KMT, DPP")
+    missing = [t for t in ("People's Liberation Army", "Mainland Affairs Council",
+                           "Ministry of External Affairs", "Taiwan Affairs Office",
+                           "exclusive economic zone", "ASEAN", "KMT", "DPP") if t not in sp]
+    check("audio: abbreviations are expanded, party names kept", not missing, f"{missing} in {sp!r}")
+    check("audio: initialisms are spelled for the voice",
+          podcast.for_voice("KMT DPP") == "K.M.T. D.P.P.", podcast.for_voice("KMT DPP"))
+
+    import inspect
+    bsrc = inspect.getsource(podcast.build_script) + repr(podcast.REGION_SECTIONS)
+    unread = [k for k in wordcount.ITEM_SECTIONS
+              if f'"{k}"' not in bsrc and f"'{k}'" not in bsrc]
+    check("audio: build_script reads every list in the schema", not unread, ", ".join(unread))
+    titled = " ".join(lead for lead, _ in listen._LEAD_TITLES)
+    untitled = [c for c in cues if c != podcast.CUE_CHINA
+                and not any(c.startswith(lead) for lead, _ in listen._LEAD_TITLES)]
+    check("audio: every cue has a chapter title", not untitled and titled, ", ".join(untitled))
+
+    ep = {"date": "2026-01-01", "file": "digest_2026-01-01.mp3", "seconds": 600, "bytes": 1000,
+          "title": "Example subject line", "summary": "Example."}
+    try:
+        feed = podcast._feed_xml([ep], "https://x.invalid")
+        ET.fromstring(feed.encode("utf-8"))
+        ok, why = True, ""
+    except Exception as e:                                   # noqa: BLE001
+        feed, ok, why = "", False, f"{type(e).__name__}: {e}"
+    check("audio: the podcast feed is well-formed XML", ok, why)
+    check("audio: the feed carries the masthead and stays unlisted",
+          "<title>China Daily Brief</title>" in feed
+          and "<itunes:author>CSIS Freeman Chair</itunes:author>" in feed
+          and "<itunes:block>Yes</itunes:block>" in feed)
+    try:
+        page = listen.render_page(date_slug="2026-01-01", digest=fx, web_base="https://x.invalid",
+                                  minutes=10, chapters=None, chunks=None, script=s,
+                                  notes=listen.show_notes(fx), episodes=[ep])
+        why = ""
+    except Exception as e:                                   # noqa: BLE001
+        page, why = "", f"{type(e).__name__}: {e}"
+    check("audio: the player page renders", len(page) > 2000, why)
+    check("audio: nothing of the Korea edition is left in the page or the feed",
+          "Korea" not in page and "Korea" not in feed)
+
+
+def test_style_strip():
+    section("run.py: emphasis only where the renderer converts it")
+    import run
+    d = {"re_line": "**Bold** subject",
+         "morning_memo": ["**Name** did *41* things.", "b", "c"],
+         "key_stat": {"number": "*41*", "label": "**label**", "context": "ctx"},
+         "top_stories": [{"headline": "**Head**line", "body": "**Name** said *41*.",
+                          "src_line": "*Outlet*", "so_what": "**Vote** on Dec 9."}],
+         "sea_press": [{"headline": "H *x*", "body_text": "**Name** kept.", "kicker": "**K**"}],
+         "editorials": [{"headline": "E", "quote": "A **quoted** line."}],
+         "official_line": [{"speaker": "**S**", "statement": "*said*", "context": "**ctx**",
+                            "original_zh": "原文"}],
+         "also_today": [{"headline": "**W**", "body_text": "*kept*"}],
+         "calendar_watch": [{"headline": "**C**", "detail": "*d*"}]}
+    run._strip_style(d)
+    flat = json.dumps({k: v for k, v in d.items()}, ensure_ascii=False)
+    kept = [d["top_stories"][0]["body"], d["sea_press"][0]["body_text"],
+            d["also_today"][0]["body_text"], d["morning_memo"][0]]
+    check("emphasis survives in body, body_text and the memo",
+          kept == ["**Name** said *41*.", "**Name** kept.", "*kept*", "**Name** did *41* things."],
+          str(kept))
+    for k in kept:
+        flat = flat.replace(json.dumps(k, ensure_ascii=False), "")
+    check("no asterisk survives in any other field", "*" not in flat, flat[:300])
+    check("the words inside stripped emphasis survive",
+          d["official_line"][0]["context"] == "ctx" and d["top_stories"][0]["headline"] == "Headline"
+          and d["editorials"][0]["quote"] == "A quoted line." and d["re_line"] == "Bold subject")
+    check("an original-language field is untouched", d["official_line"][0]["original_zh"] == "原文")
+
+
 _OWNERS = (("render:", "renderer (render.py / web_page.py / archive_page.py)"),
-           ("feeds:", "feeds (collect.py / list_sources.py / SOURCES.md)"))
+           ("feeds:", "feeds (collect.py / list_sources.py / SOURCES.md)"),
+           ("audio:", "audio (podcast.py / listen.py)"))
 
 
 def _owner(failure: str) -> str:
@@ -1570,7 +1819,7 @@ if __name__ == "__main__":
               test_length_trim_and_caps, test_word_count_is_one_definition, test_state_merge,
               test_email_size_guard, test_archive_and_pdf, test_health, test_cost_report,
               test_workflow_and_docs, test_subject_line, test_cost_is_recorded,
-              test_fixture_files):
+              test_fixture_files, test_audio, test_style_strip):
         try:
             t()
         except Exception as e:                               # noqa: BLE001

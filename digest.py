@@ -508,8 +508,8 @@ PROMPT_CAPS = {
     "government": 15,       # per region
     "press": 30,            # per region
     "editorial": 6,         # per region; their own allowance, or news crowds them out
-    "prc_government": 15,
-    "prc_press": 8,
+    "beijing_statements": 15,
+    "beijing_media": 8,
     "wire": 15,
 }
 _SUMMARY_CHARS = 1800       # fulltext.py appends real article text; 800 cut it back off
@@ -521,7 +521,7 @@ def select_for_prompt(payload: dict) -> dict:
 
     Returns {"government": {region: [...]}, "press": {region: [...]},
              "editorial": {region: [...]},
-             "prc_government": [...], "prc_press": [...], "wire": [...]}.
+             "beijing_statements": [...], "beijing_media": [...], "wire": [...]}.
     Articles tagged editorial are a group of their own and are NOT in "press".
     """
     seen, arts = set(), []
@@ -547,10 +547,10 @@ def select_for_prompt(payload: dict) -> dict:
             [a for a in mine if kind_of(a) == "press" and a.get("editorial")],
             PROMPT_CAPS["editorial"], by_country)
     prc = [a for a in arts if region_of(a) == "prc"]
-    out["prc_government"] = rank_for_prompt(
-        [a for a in prc if kind_of(a) == "government"], PROMPT_CAPS["prc_government"])
-    out["prc_press"] = rank_for_prompt(
-        [a for a in prc if kind_of(a) == "press"], PROMPT_CAPS["prc_press"])
+    out["beijing_statements"] = rank_for_prompt(
+        [a for a in prc if kind_of(a) == "government"], PROMPT_CAPS["beijing_statements"])
+    out["beijing_media"] = rank_for_prompt(
+        [a for a in prc if kind_of(a) == "press"], PROMPT_CAPS["beijing_media"])
     out["wire"] = rank_for_prompt(
         [a for a in arts if region_of(a) == "wire"], PROMPT_CAPS["wire"])
     return out
@@ -561,7 +561,7 @@ def prompt_urls(payload: dict) -> set:
     sel = select_for_prompt(payload)
     groups = (list(sel["government"].values()) + list(sel["press"].values())
               + list(sel["editorial"].values())
-              + [sel["prc_government"], sel["prc_press"], sel["wire"]])
+              + [sel["beijing_statements"], sel["beijing_media"], sel["wire"]])
     return {a.get("url") for g in groups for a in g if a.get("url")}
 
 
@@ -712,12 +712,12 @@ BLOCK C: PRC GOVERNMENT STATEMENTS (region "prc", kind "government")
 These feed official_line, and ONLY for statements about Taiwan, India,
 Southeast Asia or the South China Sea. Everything else here is out of scope.
 
-{_article_json(sel["prc_government"])}
+{_article_json(sel["beijing_statements"])}
 
 {_RULE}
 BLOCK D: PRC MEDIA (region "prc", kind "press"), CONTEXT ONLY
 {_RULE}
-{_article_json(sel["prc_press"], _CONTEXT_SUMMARY_CHARS)}
+{_article_json(sel["beijing_media"], _CONTEXT_SUMMARY_CHARS)}
 
 {_RULE}
 BLOCK E: INTERNATIONAL WIRES (region "wire"), CONTEXT FOR top_stories ONLY

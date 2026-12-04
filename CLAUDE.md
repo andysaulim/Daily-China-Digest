@@ -1,16 +1,68 @@
 # China Daily Brief: operating notes
 
-Automated daily China intelligence brief for the CSIS Korea Chair. Sibling of the
-Korea, Japan and Australia-Pacific briefs; this file is the ops memory the other
-three keep in `CLAUDE.md` / `AUDIT` / `CHANGES_MEMO`.
+Automated daily brief for the CSIS Freeman Chair in China Studies. The question it
+answers every morning: how do the media and governments of Taiwan, India and
+Southeast Asia report what China is doing? Sibling of the Korea, Japan and
+Australia-Pacific briefs. It replaced the general China brief on Dec 4 2026.
+
+## The Dec 2026 rebuild (read this first; it overrides older bullets below)
+
+- **Aim and sections.** `top_stories` (3-5), then three regions, each split into
+  Government and Press: `taiwan_government`/`taiwan_press`, `india_government`/
+  `india_press`, `sea_government`/`sea_press`. Then `editorials` (a quoted line from a
+  regional leader column, with `original_quote` in the source language), `official_line`
+  ("What Beijing Said", verbatim with `original_zh`), `also_today` (the wire) and
+  `calendar_watch`. Caps and the section list live in `wordcount.py` and nowhere else.
+- **Gone:** `us_china`, `china_world`, `business_economy`, `overnight_items`,
+  `social_statements`, `prc_government`, `npc_politburo`, `personnel_changes`, the expert
+  watchlist, think-tank and journal feeds. Older bullets that name them are history.
+- **Feeds.** 341 in `collect.FEEDS`, each tagged `region` (taiwan, india, sea, prc, wire),
+  `kind` (government, press), `country`, `lang`, `state_linked`, `editorial`. 182 are not
+  in English, across 22 languages. Native RSS first, Google News as fallback. 116 native
+  URLs are marked `# unverified` in `collect.py` because the build container could not
+  reach them; `feed_health.json` after the first CI runs says which are dead.
+- **Vernacular items** carry `lang` and `original_headline`. The URL gate tries the
+  original headline first. Original-language fields are not counted as words.
+- **Government and press are never blended.** A ministry statement reported by a paper is
+  a government item with `relayed: true` and `source` set to the paper. State-linked
+  outlets are labeled "(state-linked)" in the source line.
+- **No outlet more than twice in a press list** (`run.PRESS_SOURCE_CAP`); overflow moves
+  to `also_today`. The lists exist to show the spread of outlets.
+- **Length.** Prompt asks for 2,000-3,000; the code ceiling is 3,250 (`run.WORD_TARGET_HIGH`,
+  set Oct 15). `WORD_FLOOR_CRITICAL` is 1,200 until the new feeds have a week of history;
+  raise it back toward 1,600 after that. Trim order: `editorials` (floor 0), `also_today`
+  (4), `sea_press` (2), `india_press` (1), `taiwan_press` (2), then the three government
+  lists (0). `top_stories` and `official_line` are never trimmed.
+- **Design is a port of the Korea brief, in red.** `render.py` and `web_page.py` were
+  generated ONCE from the Korea repo by a script that rotated every blue to red (ground
+  `#7A0A12`) and injected the regional sections. They are now edited here directly; do not
+  expect them to track Korea. `DESIGN = "v2"`. The archive page is
+  `web_page.build(digest, email_html, date_slug)` with the email HTML as fallback.
+  `linkutil.py` stands in for Korea's `links.py`. A lot of dormant Korea-only code remains
+  in `render.py` and can be pruned. Fonts and the wordmark are in `assets/` and are copied
+  to `public/assets/` by the workflow. Red is both the brand color and the alarm color.
+- **Emphasis.** `run._strip_style` removes `**` everywhere except `body`, `body_text` and
+  `morning_memo`; the renderer converts it to the underline in those and in Beijing
+  statements and editorial quotes.
+- **Audio edition.** `podcast.py` assembles the script from the printed digest (no model
+  pass, about 1,700 spoken words), synthesizes with ElevenLabs in the same voice as the
+  Korea brief, and `podcast.attach` sets `audio_url`, `listen_url`, `audio_minutes` before
+  `render_html`. Live runs only, after validation, never in a test send, and it never
+  raises: no `ELEVENLABS_API_KEY` means a brief without audio. `listen.py` builds the
+  listen page; `audio.yml` rebuilds audio on demand.
+- **Baselines.** `_POLITICAL_LEADERS` holds PRC, MOFA spokespersons and Taiwan only. No
+  India or Southeast Asia officeholders were added because none were verified. Add them at
+  the next quarterly check and bump `BASELINES_VERIFIED_AS_OF` (still 2026-09-05).
+- **Never run from here:** the model prompt, the feeds, SMTP and speech synthesis were not
+  exercised in the build. The first `test` dispatch is the real test.
 
 ## Pipeline
 
 ```
 collect.py  ->  resolve.py  ->  fulltext.py  ->  digest.py  ->  run.py post-process
-269 feeds       Google News     article body     Sonnet 5,       URL gate, dedup,
-(56 ZH)         -> real URLs    for the model    Opus 5 retry    ledger, style
-     -> validate (CRITICAL blocks) -> trackers -> render.py -> archive -> send_email.py
+341 feeds       Google News     article body     Sonnet 5,       URL gate, dedup,
+(182 non-EN)    -> real URLs    for the model    Opus 5 retry    ledger, style
+     -> validate (CRITICAL blocks) -> podcast.py (live only) -> render.py -> web_page.py archive -> send_email.py
                                                                        -> ledger, last_sent.txt, metrics.jsonl
 ```
 
