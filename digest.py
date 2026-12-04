@@ -87,7 +87,7 @@ THE TAGS ON EVERY INPUT ARTICLE (use these, not your knowledge of who an outlet 
 - "region": "taiwan", "india", "sea" (Southeast Asia), "prc" (PRC government and PRC media) or "wire" (international wire services and global outlets).
 - "kind": "government" (the ministry or agency's own site or its own words) or "press".
 - "country": for region "sea", which country the source is in (or "ASEAN"); otherwise "Taiwan", "India" or "China".
-- "lang": "EN", or the language tag of the source article ("ZH-TW", "ZH", "HI", "VI", "ID", "MS", "TH", "TL", "KM", "MY", "TA", "BN" and others).
+- "lang": "EN", or the language tag of the source article ("ZH-TW", "ZH", "HI", "VI", "ID", "MS", "TH", "TL", "KM", "MY", "LO", "PT", "TET", "TA", "BN" and others).
 - "state_linked": true when the outlet has PRC ownership or a content-sharing arrangement with PRC state media.
 - "government_primary": true on a kind "government" article that is the ministry's or agency's OWN page. "relayed": true on a kind "government" article that is a press outlet's report of what the ministry said.
 - "publisher": when present, the outlet that actually published the article (the "source" is then the name of the feed that found it). Attribute the article to the publisher.
@@ -768,6 +768,7 @@ PROMPT_CAPS = {
     "beijing_statements": 12,
     "beijing_media": 6,
     "wire": 10,
+    "visits": 14,           # the collector's visit feeds, both directions (Block F)
 }
 # Southeast Asia's own allowances; any group not named here uses PROMPT_CAPS.
 PROMPT_CAPS_SEA = {"government": 20, "press": 42, "editorial": 10}
@@ -804,6 +805,11 @@ def select_for_prompt(payload: dict) -> dict:
 
     groups = story_groups(arts)
     out = {"government": {}, "press": {}, "editorial": {}, "story_groups": groups}
+    # The collector's visit feeds (official travel, both directions) are a
+    # block of their own, the input for prc_visits. They are taken out of the
+    # other groups so a travel notice does not also cost a regional slot.
+    out["visits"] = rank_for_prompt([a for a in arts if a.get("visit")], PROMPT_CAPS["visits"])
+    arts = [a for a in arts if not a.get("visit")]
     for region in REGIONAL_REGIONS:
         mine = [a for a in arts if region_of(a) == region]
         by_country = region == "sea"
@@ -833,7 +839,8 @@ def prompt_urls(payload: dict) -> set:
     sel = select_for_prompt(payload)
     groups = (list(sel["government"].values()) + list(sel["press"].values())
               + list(sel["editorial"].values())
-              + [sel["beijing_statements"], sel["beijing_media"], sel["wire"]])
+              + [sel["beijing_statements"], sel["beijing_media"], sel["wire"],
+                 sel.get("visits") or []])
     return {a.get("url") for g in groups for a in g if a.get("url")}
 
 
@@ -862,7 +869,7 @@ def _article_json(articles: list, summary_chars: int = _SUMMARY_CHARS,
             "lang": a.get("lang") or "EN",
         }
         for optional in ("country", "publisher", "state_linked", "government_primary",
-                         "relayed", "editorial", "flagged_journalist",
+                         "relayed", "editorial", "visit", "flagged_journalist",
                          "prestige_outlet", "seen_before"):
             if a.get(optional):
                 item[optional] = a[optional]
@@ -1016,6 +1023,16 @@ BLOCK D: PRC MEDIA (region "prc", kind "press"), CONTEXT ONLY
 BLOCK E: INTERNATIONAL WIRES (region "wire"), CONTEXT FOR top_stories ONLY
 {_RULE}
 {_article_json(sel["wire"], _CONTEXT_SUMMARY_CHARS)}
+
+{_RULE}
+BLOCK F: OFFICIAL TRAVEL ("visit": true; visit notices and reports, both directions)
+{_RULE}
+The first place to look for prc_visits: "at the invitation of" notices from
+Beijing and the host government's or host press's own announcement. An article
+here may be the source of a prc_visits entry whatever its region tag. It is not
+an item for the six regional lists unless the trip produced a separate story.
+
+{_article_json(sel["visits"], _CONTEXT_SUMMARY_CHARS)}
 
 Do NOT return a per-article list or echo the corpus back. Output only the digest
 object described under DIGEST SYNTHESIS.

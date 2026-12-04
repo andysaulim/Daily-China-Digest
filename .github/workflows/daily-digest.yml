@@ -70,7 +70,7 @@ jobs:
     # regenerations (one on Opus) can reach 20 minutes. A timeout kill is the
     # worst failure here: the run is marked failed, which a catch-up cron reads
     # as licence to try again from scratch.
-    timeout-minutes: 45
+    timeout-minutes: 60
 
     steps:
       - name: Checkout repo
@@ -270,7 +270,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add xi_tracker.json xinhua_tracker.json bp_tracker.json \
+          git add xi_tracker.json xinhua_tracker.json bp_tracker.json visits_tracker.json \
                   published_ledger.json last_sent.txt url_cache.json feed_health.json \
                   metrics.jsonl public/ README.md 2>/dev/null || true
           if git diff --staged --quiet; then
@@ -294,7 +294,7 @@ jobs:
             git reset -q --mixed "origin/${BRANCH}" 2>/dev/null || true
             git checkout -q "origin/${BRANCH}" -- feed_health.json url_cache.json metrics.jsonl 2>/dev/null || true
             python merge_state.py "$SNAP"
-            git add xi_tracker.json xinhua_tracker.json bp_tracker.json \
+            git add xi_tracker.json xinhua_tracker.json bp_tracker.json visits_tracker.json \
                     published_ledger.json last_sent.txt url_cache.json feed_health.json \
                     metrics.jsonl public/ README.md 2>/dev/null || true
             git commit -q -m "Daily China Digest run $(date -u +%Y-%m-%d) [skip ci]" || true

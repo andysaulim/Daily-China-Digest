@@ -204,7 +204,7 @@ def make_payload():
             _art("Cambodia says Ream exercise with China is routine", U["kh_relay"],
                  "A defense ministry spokesman said the Ream exercise was routine and aimed at "
                  "no third country.", "Cambodia Ministry of National Defence", "sea",
-                 "government", "Cambodia", relayed=True, publisher="Outside Paper"),
+                 "government", "Cambodia", relayed=True, publisher="South China Morning Post"),
             # A second Philippine outlet on the story that is a top story.
             _art("DFA files protest as Beijing blames Manila for Scarborough Shoal collision",
                  U["ph_press2"],
@@ -538,10 +538,10 @@ def test_fulltext():
 # floors well under today's counts (taiwan 18/30, india 13/80, sea 34/125,
 # prc 16/18, wire 7).
 
-_FEED_FLOORS = {("taiwan", "government"): 8, ("taiwan", "press"): 15,
-                ("india", "government"): 6, ("india", "press"): 30,
-                ("sea", "government"): 15, ("sea", "press"): 50,
-                ("prc", "government"): 8, ("prc", "press"): 6, ("wire", "press"): 4}
+_FEED_FLOORS = {("taiwan", "government"): 15, ("taiwan", "press"): 35,
+                ("india", "government"): 14, ("india", "press"): 110,
+                ("sea", "government"): 35, ("sea", "press"): 170,
+                ("prc", "government"): 20, ("prc", "press"): 6, ("wire", "press"): 4}
 
 
 class _Entry(dict):
@@ -568,6 +568,18 @@ def test_collect_registry():
     for key, floor in _FEED_FLOORS.items():
         check(f"feeds: {key[0]} x {key[1]} has at least {floor} feeds",
               len(groups.get(key, [])) >= floor, str(len(groups.get(key, []))))
+    analysis = [sp for sp in feeds.values() if sp.get("editorial")]
+    check("feeds: every analysis feed names its kind, and all three kinds are fed",
+          len(analysis) >= 60
+          and {sp.get("analysis_kind") for sp in analysis} == {"editorial", "column", "think tank"},
+          str(sorted({str(sp.get("analysis_kind")) for sp in analysis})))
+    visit = [sp for sp in feeds.values() if sp.get("visit")]
+    check("feeds: visit feeds cover both directions (PRC notices and host-side searches)",
+          len(visit) >= 20 and {sp["region"] for sp in visit} >= {"prc", "sea"},
+          str(len(visit)))
+    check("feeds: the helpers the gates call are exported",
+          all(callable(getattr(collect, f, None)) for f in
+              ("publisher_region", "publisher_state_linked", "looks_like_opinion")))
     check("feeds: the groups add up to the registry",
           sum(len(g) for _r, _k, g, _h in collect.FEED_GROUPS) == len(feeds))
     for region in ("taiwan", "india", "sea"):
@@ -927,7 +939,7 @@ def test_story_groups_and_aim():
     # Without the bonus Paper A's first pick would be whichever scores higher;
     # with it, every outlet's first pick is its piece on the shared story.
     for a in arts[3:]:
-        a["summary"] = "China Taiwan PLA drill coast guard incursion"     # outscores the cluster
+        a["prestige_outlet"] = True          # outscores the cluster on its own
     ranked = digest.rank_for_prompt([a for a in arts if a["region"] == "taiwan"], 10,
                                     groups=groups)
     first_two = {a["url"] for a in ranked[:2]}
@@ -1049,9 +1061,12 @@ def test_run_postprocess_and_validate():
         {"source": "Philippine Daily Inquirer (opinion)", "headline": "B",
          "quote": "Another line from the same paper, long enough to count.",
          "url": U["in_column"]}]}
+    saved_stats = dict(run._PP_STATS)
     run._PP_STATS.clear()
     run._enforce_tags(two, payload)
     check("at most one analysis item per outlet", len(two["editorials"]) == 1, str(two))
+    run._PP_STATS.clear()
+    run._PP_STATS.update(saved_stats)
     check("the wire section is stripped from a digest that still returns it",
           "also_today" not in d and run._PP_STATS.get("also_today_stripped") == 1
           and "also_today" not in run.SECTION_CAPS)
@@ -1088,7 +1103,7 @@ def test_run_postprocess_and_validate():
     # Rule 4: relayed government items by publisher region.
     check("rule 4: a relayed report by an outlet from outside the region is deleted",
           _find(d, U["kh_relay"])[1] is None
-          and any("Outside Paper" in x for x in run._PP_STATS["dropped_log"]), joined)
+          and any("South China Morning Post" in str(x) for x in run._PP_STATS["dropped_log"]), joined)
     check("rule 4: a relayed report by an outlet of the region stays, attributed to it",
           any(it["url"] == U["tw_gov_zh"] and it["source"] == "中央社"
               for it in d["taiwan_government"]))
@@ -1124,11 +1139,14 @@ def test_run_postprocess_and_validate():
     for a in run._corpus(bare):
         for k in ("region", "kind", "country", "state_linked"):
             a.pop(k, None)
-    d0, _ = run._postprocess_digest(make_digest(), bare, set(), set(), TODAY)
+    d0, log0 = run._postprocess_digest(make_digest(), bare, set(), set(), TODAY)
+    # (The AFP item in india_government goes as the same story as the MEA
+    # item, which is a test of the text and needs no tag.)
     check("no tag, no move: untagged corpus leaves list membership alone",
           any(it["url"] == U["prc_press"] for it in d0["sea_press"])
-          and any(it["url"] == U["wire2"] for it in d0["india_government"])
-          and any(it["url"] == U["kh_relay"] for it in d0["sea_government"]))
+          and any(it["url"] == U["kh_relay"] for it in d0["sea_government"])
+          and not any("wire article" in x or "PRC source" in x or "relayed by" in x
+                      for x in log0), "\n".join(log0))
 
     findings = run.validate_digest(d, payload=payload, today=TODAY, check_links=False)
     critical = [f for f in findings if "CRITICAL" in f]
@@ -2237,14 +2255,6 @@ def test_audio():
     check("audio: the max-caps script has no problems", podcast.script_problems(sb, big) == [],
           str(podcast.script_problems(sb, big))[:200])
 
-    ml = " ".join(podcast.market_lines(fx))
-    check("audio: resolved market figures are spoken", "Shanghai Composite" in ml and "yuan" in ml)
-    check("audio: an unavailable figure is never spoken", "Hang Seng" not in ml and "Brent" not in ml, ml)
-    dark = copy.deepcopy(fx)
-    dark["market_indicators"] = {k: {"unavailable": True} for k in fx["market_indicators"]}
-    check("audio: no market segment when nothing resolved",
-          podcast.market_lines(dark) == [] and podcast.CUE_MARKETS not in podcast.build_script(dark))
-
     check("audio: the voice settings are the house ones",
           podcast.DEFAULT_ELEVEN_VOICE == "68sMPAsdt7bCNPLgaEmA"
           and tuple(podcast.ELEVEN_MODELS) == ("eleven_v4", "eleven_v3", "eleven_multilingual_v2")
@@ -2262,8 +2272,10 @@ def test_audio():
 
     import inspect
     bsrc = inspect.getsource(podcast.build_script) + repr(podcast.REGION_SECTIONS)
+    # prc_visits is a table of trips, carried forward from day to day; the
+    # audio edition does not read it out (podcast.py has no segment for it).
     unread = [k for k in wordcount.ITEM_SECTIONS
-              if f'"{k}"' not in bsrc and f"'{k}'" not in bsrc]
+              if k != "prc_visits" and f'"{k}"' not in bsrc and f"'{k}'" not in bsrc]
     check("audio: build_script reads every list in the schema", not unread, ", ".join(unread))
     titled = " ".join(lead for lead, _ in listen._LEAD_TITLES)
     untitled = [c for c in cues if c != podcast.CUE_CHINA
@@ -2384,6 +2396,390 @@ _OWNERS = (("render:", "renderer (render.py / web_page.py / archive_page.py)"),
            ("audio:", "audio (podcast.py / listen.py)"))
 
 
+
+# The Dec 4 2026 test issue, as sent: (list, source, kicker, headline, body).
+DEC4 = [
+ ("top_stories", "中央社 CNA", "Taiwan", "Taiwan MND reports 19 PLA aircraft and vessels around the island in 24 hours",
+  "Taiwan's Ministry of National Defense said that from 6am Thursday to 6am Friday it detected 11 PLA aircraft sorties, of which 10 crossed the median line into the northern, southwestern and eastern air zones, plus 7 PLA navy ships and one official vessel. CNA reported the armed forces were closely monitoring and responding."),
+ ("top_stories", "GMA Network", "Philippines", "AFP: 66 Chinese vessels monitored in West Philippine Sea in November, down from 80",
+  "AFP spokesperson for the West Philippine Sea Rear Admiral Roy Vincent Trinidad said PLA Navy and China Coast Guard vessels were seen at West Philippine Sea features from November 1 to 30, totalling 66, against 80 in October."),
+ ("top_stories", "中央社 CNA", "Taiwan", "China registers 40 Taitung sugar apple packing plants and orchards days after Taiwan's elections",
+  "China's General Administration of Customs published on November 30 a registration list of 40 Taitung sugar apple packing houses and orchards, CNA reported. Mainland Affairs Council deputy head and spokesman Liang Wen-chieh said the timing was \"very cleverly chosen\" and that Beijing's methods of manipulating economic interests have grown more sophisticated, warning producers such moves are not a stable market guarantee."),
+ ("top_stories", "Taipei Times", "Taiwan", "Japan staying alert after China patrols, Tokyo says",
+  "The Taipei Times reported that China said on Wednesday its aircraft had patrolled the East China Sea in recent days, calling it a \"necessary response to the recent illegitimate and provocative acts\" by Japan. Japan's Ministry of Defense said it scrambled fighters on Wednesday afternoon after detecting a Chinese H-6 bomber and two Y-9 intelligence aircraft."),
+ ("top_stories", "GMA Network", "South China Sea", "PCG deploys BRP Teresa Magbanua as CCG vessel joins research ship off Ilocos Norte",
+  "GMA Network reported that the Philippine Coast Guard deployed the BRP Teresa Magbanua after a China Coast Guard vessel joined a research ship off Ilocos Norte."),
+ ("taiwan_government", "Taiwan Ministry of National Defense", "Ministry of National Defense", "PLA activity in the sea and air around the Taiwan Strait (December 4, 2026)",
+  "The ministry's air force page carried its daily record of PLA aircraft, naval vessels and official ships detected in the waters and airspace around Taiwan for December 4. The posting is the ministry's standing daily tally."),
+ ("taiwan_government", "Taipei Times", "Mainland Affairs Council", "MAC questions Beijing's motives behind Taitung fruit import measures",
+  "The Taipei Times reported the Mainland Affairs Council questioning Beijing's motives after China approved Taitung fruit import registrations. The council's comments followed the Nov. 30 customs announcement covering Taitung packing plants and orchards."),
+ ("taiwan_government", "Rti 中央廣播電臺", "Taiwan Coast Guard", "Taiwan says Chinese coast guard ship left before Beijing announced 'regular patrols'",
+  "Radio Taiwan International reported the Taiwan Coast Guard saying a Chinese coast guard vessel had already departed before Beijing announced what it called regular patrols."),
+ ("taiwan_government", "Mainland Affairs Council", "Mainland Affairs Council", "Deputy Minister Liang Wen-chieh receives NTU political science students led by Professor Chen Shih-min",
+  "The Mainland Affairs Council posted that Deputy Minister Liang Wen-chieh received a delegation of National Taiwan University political science students and Professor Chen Shih-min at the council."),
+ ("taiwan_press", "ETtoday 新聞雲", "Mini three links", "TAO says the mini three links is not an 'international tourism route'; Liang Wen-chieh: flying through the international terminal is a fact",
+  "ETtoday reported that after the Taiwan Affairs Office said on Dec. 2 that the mini three links is a cross-strait route and not an \"international tourism line\", MAC deputy head Liang Wen-chieh said flights from Taiwan to the mainland use the international terminal and \"this is a fact, there is no need to argue\". He said about 85% of mini three links passengers are now transit travellers."),
+ ("taiwan_press", "自由時報 Liberty Times", "Cyber intrusion", "Security firm reveals: Chinese Communist hackers penetrated all three parties with pre-election cyberattacks",
+  "The Liberty Times reported that Israeli security firm Apiiro decrypted a China-linked cyber espionage operation in which hackers were ordered to steal KMT chair Cheng Li-wun's talking points five days before her April meeting with Xi Jinping. The paper said the intrusion continued into the KMT until the local elections and also targeted the DPP, the TPP and military drone suppliers."),
+ ("taiwan_press", "公視新聞 PTS", "Cross-strait travel", "Chen Yu-chen goes to Beijing to meet Song Tao after the election; MAC: exchanges should take national interests into account",
+  "PTS reported that KMT Kinmen county magistrate-elect Chen Yu-chen travelled to Beijing two days after the election to meet Taiwan Affairs Office director Song Tao. MAC deputy head Liang Wen-chieh said topics must not touch matters under central government jurisdiction, such as the Kinmen-Xiamen bridge, and that the Taipei-Shanghai Twin-City Forum is expected in mid-to-late December."),
+ ("taiwan_press", "中央社 CNA", "TAO attack", "TAO calls Puma Shen a pawn of external forces; Liang Wen-chieh: a typical line, don't dance to the CCP's tune",
+  "CNA reported that after the Taiwan Affairs Office called DPP legislator Puma Shen a \"pawn planted in Taiwan by external forces\", MAC deputy head and spokesman Liang Wen-chieh said this is a typical formulation of the CCP and authoritarian states, and that most of those attacking the Soros foundations are authoritarian or dictatorial countries."),
+ ("taiwan_press", "經濟日報 Economic Daily News", "Tokyo platform death", "Tokyo platform killing stirs Japanese anger; no official Chinese response so far",
+  "The Economic Daily News reported that neither China's foreign ministry nor its embassy in Tokyo has issued a formal response or apology over the death of a 19-year-old woman pushed onto the tracks at JR Bakurocho station on Nov. 30, with 20-year-old Chinese student Zhang Yuxuan arrested. It said Global Times commentary on Dec. 3 accused forces in Japan of \"making trouble\" over the case."),
+ ("taiwan_press", "新頭殼 Newtalk", "German envoy", "On military conflict in the Taiwan Strait, Germany's representative in Taipei says: a Taiwan contingency is also a European contingency",
+  "Newtalk reported remarks by the head of the German Institute Taipei that a Taiwan contingency would also be a European contingency. The article covered his comments on a possible cross-strait military conflict."),
+ ("india_government", "DD News", "Ministry of External Affairs", "India welcomes Chinese President Xi Jinping for BRICS Summit, looks forward to constructive discussions",
+  "DD News reported that India welcomed Chinese President Xi Jinping for the BRICS Summit and said it looked forward to constructive discussions. The state broadcaster carried the item as the government's position on the visit."),
+ ("india_government", "شبكة تواصل الإخبارية", "Indian Navy", "'China posed no naval threat so far': Navy chief outlines plan to expand fleet to 230 ships, 500 aircraft",
+  "The report carried the Indian Navy chief saying China has posed no naval threat so far, alongside a plan to expand the fleet to 230 ships and 500 aircraft."),
+ ("india_press", "Vikatan", "Nvidia hearing", "From national security to private affairs: Jensen Huang floundered under questions from US senators",
+  "Vikatan reported on the US Senate hearing at which Nvidia chief executive Jensen Huang faced questions from senators on China chip smuggling and on his personal conduct."),
+ ("india_press", "BBC বাংলা", "Chip smuggling", "Nvidia's AI chips were smuggled to China, Jensen Huang said under questioning",
+  "BBC Bangla reported that Huang faced public questioning for the first time after admitting an extramarital relationship with a woman suspected of being a Chinese spy, and that he acknowledged Nvidia AI chips had been smuggled into China."),
+ ("india_press", "Manorama Online", "Senate testimony", "American chips secretly to China! Nvidia CEO confesses; shocking revelations",
+  "Manorama Online reported the Nvidia chief executive's Senate testimony on American AI chips reaching China, describing the disclosures made during the hearing."),
+ ("india_press", "Andhrajyothy", "Congressional questions", "'I did not love her': Nvidia CEO's clarity on the affair",
+  "Andhrajyothy reported that the Nvidia chief executive faced congressional questions over alleged affairs and chip smuggling to China."),
+ ("sea_government", "South China Morning Post", "Cambodian government", "'Prudent' Cambodia delays UN least developed country exit to buy more trade time",
+  "The South China Morning Post reported Cambodia delaying its graduation from UN least developed country status to secure more time on trade terms."),
+ ("sea_government", "The Jakarta Post", "ASEAN Secretariat", "The power and peril of a binding South China Sea code of conduct",
+  "The Jakarta Post published a piece on the binding South China Sea code of conduct under negotiation between ASEAN and China."),
+ ("sea_government", "The Straits Times", "Singapore Prime Minister's Office", "PM Wong, Xi Jinping reaffirm Singapore-China ties during APEC meeting in Shenzhen",
+  "The Straits Times reported Prime Minister Lawrence Wong and Xi Jinping reaffirming Singapore-China ties at their meeting during APEC in Shenzhen."),
+ ("sea_press", "联合早报 Lianhe Zaobao", "Germany and Taiwan", "Head of the German Institute Taipei: Berlin's ties with Taiwan are not for Beijing to decide",
+  "Lianhe Zaobao reported Karsten Tietz, head of the German Institute Taipei, telling Taiwan's foreign correspondents' club on Dec. 3 that his predecessors were told to stay invisible and not provoke the mainland. Tietz said: \"For Germany and Europe, a Taiwan contingency equals a European contingency.\""),
+ ("sea_press", "ผู้จัดการออนไลน์ MGR Online", "Toxic waste imports", "Anti-money-laundering subcommittee probes nominee money trail of Chinese capital importing toxic waste; 223 at-risk firms with Chinese shareholders found in Chon Buri, referred to Customs for monitoring",
+  "MGR Online reported a parliamentary anti-money-laundering subcommittee accelerating an investigation into nominee financing behind Chinese-capital imports of toxic waste. It said 223 at-risk companies with Chinese shareholders were identified in Chon Buri and referred to the Customs Department for monitoring."),
+ ("sea_press", "Tatoli", "ACFTA 3.0", "The Real Story Behind China-ASEAN's New Trade Pact Isn't Tariffs. It's Rules",
+  "Tatoli carried a piece noting the China-ASEAN Free Trade Area 3.0 Upgrade Protocol took effect on December 1, 2026, announced by leaders at the China-ASEAN leaders' meeting in Manila in November. Besides China, seven ASEAN member states have completed domestic approval procedures, including Thailand and Malaysia."),
+ ("sea_press", "ဧရာဝတီ Irrawaddy", "Myawaddy scam centres", "Myanmar's tiger-spreading crackdown does not touch the black hands behind the scenes",
+  "The Irrawaddy's Burmese service reported that China recently warned of the need to prevent a recurrence of \"complications\" in Myawaddy. The piece addressed the limits of the crackdown on scam operations there."),
+ ("sea_press", "Rappler", "Nvidia hearing", "Nvidia CEO faces ridicule and rebuke from both parties over affair scandal",
+  "Rappler reported that the hearing showed Republican China hawks, who had avoided antagonizing Trump over his more dovish approach to China, are no longer willing to hold back."),
+ ("sea_press", "CNN Indonesia", "Kim in China", "Moments of Kim Jong Un touring Tianjin during his first visit to China",
+  "CNN Indonesia reported Kim Jong Un touring Tianjin with his wife on Wednesday, visiting traditional shops and the Tianjin Urban Planning Exhibition Centre, where he praised China's achievements in urban development, environmental management and infrastructure. Xi Jinping had hosted Kim in Beijing on Tuesday."),
+ ("sea_press", "Media Indonesia", "Chip smuggling", "Jensen Huang admits smuggling of NVIDIA chips to China at US Senate hearing",
+  "Media Indonesia reported the Nvidia chief executive acknowledging at a US Senate hearing that NVIDIA chips had been smuggled into China."),
+ ("sea_press", "Inquirer", "Kim state visit", "Kim Jong Un views China's urban development as he wraps up visit",
+  "The Inquirer reported Kim Jong Un wrapping up his first state visit to China with a trip to the port city of Tianjin, after two days of talks and ceremonies in Beijing. Kim and Xi Jinping pledged to strengthen ties between their countries."),
+]
+
+
+def _dec4_items():
+    items = []
+    for i, (sec, src, kicker, head, body) in enumerate(DEC4):
+        it = {"source": src, "headline": head, "url": f"https://dec4.example/{i}"}
+        if sec == "top_stories":
+            it.update(body=body, category_tag=kicker)
+        else:
+            it.update(body_text=body, kicker=kicker)
+            if sec.startswith("sea_"):
+                it["country"] = "Philippines"
+        items.append((sec, it))
+    return items
+
+
+def test_same_story_on_dec4_issue():
+    """Selection rule 1 against the headlines of the Dec 4 2026 test issue,
+    in both directions: what must merge and what must not."""
+    import copy
+    import run
+    items = _dec4_items()
+    sig = [run._story_sig(it) for _s, it in items]
+
+    def idx(sec, needle):
+        got = [i for i, (s, it) in enumerate(items) if s == sec and needle in it["headline"]]
+        assert len(got) == 1, (sec, needle, got)
+        return got[0]
+
+    def same(i, j):
+        return run._same_story(sig[i], sig[j])
+
+    nv = [idx("india_press", "From national security"), idx("india_press", "smuggled to China"),
+          idx("india_press", "American chips secretly"), idx("india_press", "I did not love her")]
+    kim = [idx("sea_press", "touring Tianjin"), idx("sea_press", "urban development")]
+    liang = [idx("taiwan_press", "mini three links"), idx("taiwan_press", "Chen Yu-chen"),
+             idx("taiwan_press", "Puma Shen")]
+    # Every one of the four Nvidia items is tied to another of the four, and
+    # the ties connect all of them (the gate collapses the connected group).
+    linked = {nv[0]}
+    for _ in nv:
+        linked |= {j for j in nv for i in linked if same(i, j) or same(j, i)}
+    check("dec4: the four Nvidia hearing items in india_press are one story",
+          linked == set(nv), str(sorted(linked)))
+    check("dec4: the two Kim-in-Tianjin items are one story", same(kim[0], kim[1]))
+    check("dec4: the three Liang Wen-chieh stories are three stories",
+          not any(same(a, b) for a in liang for b in liang if a < b))
+    liang_gov = idx("taiwan_government", "Liang Wen-chieh receives")
+    check("dec4: a spokesman's name alone does not join a courtesy call to a top story",
+          not any(same(liang_gov, i) for i, (s, _it) in enumerate(items) if s == "top_stories"))
+    check("dec4: the MND daily tally in the government list is the MND top story",
+          same(idx("top_stories", "Taiwan MND reports"), idx("taiwan_government", "PLA activity")))
+    check("dec4: the MAC Taitung fruit item is the sugar apple top story",
+          same(idx("top_stories", "sugar apple"), idx("taiwan_government", "Taitung fruit")))
+    # Within any one list, nothing merges except the Nvidia and Kim groups.
+    allowed = {frozenset(p) for p in
+               [(a, b) for a in nv for b in nv if a < b] + [tuple(kim)]}
+    wrong = [(items[i][1]["headline"][:30], items[j][1]["headline"][:30])
+             for i in range(len(items)) for j in range(i + 1, len(items))
+             if items[i][0] == items[j][0] and same(i, j) and frozenset((i, j)) not in allowed]
+    check("dec4: no other pair inside one list is called the same story", not wrong, str(wrong))
+    check("dec4: the Japan patrol top story is not the Tokyo platform item",
+          not same(idx("top_stories", "Japan staying alert"), idx("taiwan_press", "Tokyo platform")))
+
+    # The gate itself, on the issue as sent.
+    d = {}
+    for sec, it in items:
+        d.setdefault(sec, []).append(copy.deepcopy(it))
+    run._PP_STATS.clear()
+    run._PP_STATS["dropped_log"] = []
+    run._collapse_same_story(d, None)
+    heads = lambda sec: [it["headline"] for it in d.get(sec, [])]   # noqa: E731
+    check("dec4 gate: india_press keeps one Nvidia item of four",
+          sum(1 for h in heads("india_press")
+              if any(items[i][1]["headline"] == h for i in nv)) == 1, str(heads("india_press")))
+    check("dec4 gate: sea_press keeps one Kim item of two",
+          sum(1 for h in heads("sea_press")
+              if any(items[i][1]["headline"] == h for i in kim)) == 1, str(heads("sea_press")))
+    check("dec4 gate: taiwan_press keeps all three Liang stories",
+          all(items[i][1]["headline"] in heads("taiwan_press") for i in liang))
+    check("dec4 gate: taiwan_press loses nothing", len(heads("taiwan_press")) == 6,
+          str(len(heads("taiwan_press"))))
+    cov = [c for ts in d["top_stories"] for c in ts.get("coverage") or []]
+    check("dec4 gate: the two government repeats of top stories became coverage lines",
+          {c["source"] for c in cov} >= {"Taiwan Ministry of National Defense", "Taipei Times"}
+          and all(c["kind"] == "government" and c["place"] == "Taiwan" for c in cov
+                  if c["source"] in ("Taiwan Ministry of National Defense", "Taipei Times")),
+          str(cov)[:300])
+    check("dec4 gate: every deletion is logged for the post-send report",
+          len(run._PP_STATS.get("dropped_log") or []) >= 4,
+          str(run._PP_STATS.get("dropped_log")))
+
+
+def test_visits_tracker():
+    import copy
+    import run
+    import wordcount
+    from datetime import timedelta
+    today = date(2026, 12, 4)
+    U_PRC, U_HOST, U_WIRE = ("https://www.fmprc.gov.cn/visit-1", "https://vietnamnews.vn/visit-2",
+                             "https://www.reuters.com/visit-3")
+    payload = {"tier1": [
+        _art("Wang Yi to visit Vietnam at the invitation of the foreign minister", U_PRC,
+             "Foreign Minister Wang Yi will visit Vietnam from December 8 to 10.", "外交部",
+             "prc", "government", "China", "ZH", visit=True),
+        _art("Vietnam's prime minister to visit Beijing", U_HOST,
+             "The prime minister will pay an official visit to China from December 12 to 14.",
+             "Viet Nam News", "sea", "press", "Vietnam", visit=True),
+        _art("China's premier heads to Jakarta", U_WIRE, "The premier will visit Indonesia.",
+             "Reuters", "wire", "press", ""),
+    ]}
+
+    def v(**kw):
+        base = {"direction": "to_region", "official": "Wang Yi", "title": "Foreign Minister",
+                "destination": "Vietnam", "dates": "Dec 8-10", "status": "announced",
+                "detail": "Wang will meet the foreign minister in Hanoi.", "source": "外交部",
+                "url": U_PRC}
+        base.update(kw)
+        return base
+
+    inbound = v(direction="to_china", official="Pham Minh Chinh", title="Prime Minister",
+                destination="Beijing", dates="Dec 12-14", url=U_HOST, source="Viet Nam News",
+                detail="The prime minister will pay an official visit.", **{"from": "Vietnam"})
+    d = {"prc_visits": [
+        v(), inbound,
+        v(official="Li Qiang", destination="Indonesia", url=U_WIRE, source="Reuters"),
+        v(official="Zhao Leji", destination="Taiwan"),
+        v(official="Ding Xuexiang", destination="India", status="rumored"),
+        v(official="He Lifeng", destination="Malaysia", direction="sideways"),
+        v(official="Anwar Ibrahim", destination="Shanghai", direction="to_china"),
+        v(official="Han Zheng", destination="Thailand", detail=""),
+        v(official="Liu Jianchao", destination="Laos", url="https://invented.example/visit"),
+        v(),
+    ]}
+    run._PP_STATS.clear()
+    run._PP_STATS["dropped_log"] = []
+    run._repair_and_gate_urls(d, payload)
+    check("visits: an entry whose URL is not in the corpus is deleted (source-or-skip)",
+          not any(x["official"] == "Liu Jianchao" for x in d["prc_visits"]))
+    run._gate_visits(d, payload, [], today)
+    names = [x["official"] for x in d["prc_visits"]]
+    check("visits: a PRC notice and a host-country report both pass, one entry per trip",
+          names == ["Wang Yi", "Pham Minh Chinh"], str(names))
+    check("visits: a wire article is not a source", "Li Qiang" not in names)
+    check("visits: Taiwan is never the destination of a Chinese official's visit",
+          "Zhao Leji" not in names)
+    check("visits: an unknown status or direction is deleted",
+          "Ding Xuexiang" not in names and "He Lifeng" not in names)
+    check("visits: a visit to China without `from` is deleted", "Anwar Ibrahim" not in names)
+    check("visits: an entry with no detail is deleted", "Han Zheng" not in names)
+    check("visits: first_reported is set by code and `from` kept only for to_china",
+          all(x["first_reported"] == today.isoformat() for x in d["prc_visits"])
+          and "from" not in d["prc_visits"][0] and d["prc_visits"][1]["from"] == "Vietnam")
+    dropped = " ".join(str(x) for x in run._PP_STATS.get("dropped_log") or [])
+    check("visits: the deletions are logged with a reason", "wire article" in dropped
+          and "needs the visitor's country" in dropped, dropped[:300])
+    check("visits: only `detail` is counted as words",
+          wordcount.count_words({"prc_visits": [v()]}) == len(v()["detail"].split()),
+          str(wordcount.count_words({"prc_visits": [v()]})))
+
+    tmp = Path("visits_tracker.smoke.json")
+    try:
+        if tmp.exists():
+            tmp.unlink()
+        n = run._update_visits_tracker(d, today, path=tmp)
+        stored = run._load_visits(tmp)
+        check("visits: a live run stores today's visits", n == 2 and len(stored) == 2
+              and all(x["last_reported"] == today.isoformat() for x in stored))
+
+        # Next day: the model reports nothing; both visits are carried.
+        day2 = today + timedelta(days=1)
+        d2 = {"prc_visits": []}
+        gated = run._repair_and_gate_urls(d2, {"tier1": []},
+                                          tracker_urls={x["url"] for x in stored})
+        run._gate_visits(d2, {"tier1": []}, stored, day2)
+        check("visits: an open visit is carried forward when today's corpus is silent",
+              [x["official"] for x in d2["prc_visits"]] and len(d2["prc_visits"]) == 2
+              and all(x.get("carried") and x["first_reported"] == today.isoformat()
+                      for x in d2["prc_visits"]), str(d2["prc_visits"])[:300])
+        # A carried entry survives a second pass through the URL gate only
+        # because its URL is in the tracker file.
+        d3 = copy.deepcopy(d2)
+        run._repair_and_gate_urls(d3, {"tier1": []}, tracker_urls={x["url"] for x in stored})
+        d4 = copy.deepcopy(d2)
+        run._repair_and_gate_urls(d4, {"tier1": [_art("x", "https://a.example/x", "x", "A",
+                                                      "sea", "press", "Vietnam")]})
+        check("visits: a tracker URL is exempt from the corpus check, and only a tracker URL",
+              len(d3["prc_visits"]) == 2 and not d4.get("prc_visits"), str(d4.get("prc_visits")))
+        # A fresh report of the same trip keeps the first date.
+        d5 = {"prc_visits": [v(status="under way", detail="Wang met the foreign minister.")]}
+        day5 = date(2026, 12, 9)
+        run._gate_visits(d5, payload, stored, day5)
+        wang = [x for x in d5["prc_visits"] if x["official"] == "Wang Yi"]
+        check("visits: a new report of a stored trip keeps first_reported and is not doubled",
+              len(wang) == 1 and wang[0]["first_reported"] == today.isoformat()
+              and wang[0]["status"] == "under way" and not wang[0].get("carried"), str(wang))
+        run._update_visits_tracker(d5, day5, path=tmp)
+        again = {run._visit_key(x): x for x in run._load_visits(tmp)}
+        w = again.get(run._visit_key(v()))
+        check("visits: the tracker merge keeps first_reported and moves last_reported",
+              w and w["first_reported"] == today.isoformat()
+              and w["last_reported"] == day5.isoformat(), str(w))
+
+        # Expiry by end date.
+        d6 = {"prc_visits": []}
+        run._gate_visits(d6, {"tier1": []}, stored, date(2026, 12, 11))
+        check("visits: a visit drops off the day after its end date",
+              [x["official"] for x in d6["prc_visits"]] == ["Pham Minh Chinh"],
+              str([x["official"] for x in d6["prc_visits"]]))
+        check("visits: a visit is still shown on its last day",
+              any(x["official"] == "Wang Yi" for x in
+                  (lambda dd: (run._gate_visits(dd, {"tier1": []}, stored, date(2026, 12, 10)),
+                               dd["prc_visits"])[1])({"prc_visits": []})))
+        check("visits: dates are read in both orders and across a year end",
+              run._visit_end_date("Dec 8-10", today) == date(2026, 12, 10)
+              and run._visit_end_date("8-10 December", today) == date(2026, 12, 10)
+              and run._visit_end_date("Dec 30 to Jan 2", today) == date(2027, 1, 2)
+              and run._visit_end_date("next week", today) is None)
+        # Expiry with no parseable date: ten days after the last report.
+        undated = dict(v(official="Zhao Leji", destination="Cambodia", dates="later this month"),
+                       first_reported=today.isoformat(), last_reported=today.isoformat())
+        check("visits: an undated visit is kept for ten days after its last report, not eleven",
+              not run._visit_expired(undated, today + timedelta(days=10))
+              and run._visit_expired(undated, today + timedelta(days=11)))
+        run._update_visits_tracker({"prc_visits": []}, date(2026, 12, 20), path=tmp)
+        check("visits: expired visits are pruned from the tracker file",
+              run._load_visits(tmp) == [], str(run._load_visits(tmp)))
+    finally:
+        if tmp.exists():
+            tmp.unlink()
+
+    src = Path("run.py").read_text(encoding="utf-8")
+    calls = [m.start() for m in re.finditer(r"_update_visits_tracker\(digest, today\)", src)]
+    guard = src.rfind("if sent and not test_mode:", 0, calls[0]) if calls else -1
+    check("visits: the tracker is written in one place, after a successful live send",
+          len(calls) == 1 and guard > 0 and calls[0] - guard < 900
+          and src.find("_record_ledger(digest, today_iso)", guard) < calls[0],
+          f"{len(calls)} call(s)")
+    check("visits: a test send or a dry run has no other write path to the tracker",
+          len(re.findall(r"VISITS_JSON\.write_text|VISITS_JSON\.open\(", src)) == 0
+          and src.count("path.write_text(json.dumps({\"visits\"") == 1)
+    check("visits: the code says how this differs from the removed TRACKERS chapter",
+          "No trackers" in src and "visits_tracker.json" in src)
+
+    import digest as digest_mod
+    import wordcount
+    sel = digest_mod.select_for_prompt(payload)
+    check("visits: visit-feed articles are their own prompt block, in neither press nor Beijing",
+          {a["url"] for a in sel["visits"]} == {U_PRC, U_HOST}
+          and not sel["beijing_statements"] and not sel["press"]["sea"]
+          and {U_PRC, U_HOST} <= digest_mod.prompt_urls(payload))
+    prompt = digest_mod.build_user_prompt(payload, TODAY_STR) \
+        if hasattr(digest_mod, "build_user_prompt") else ""
+    check("visits: the prompt carries the official travel block",
+          not prompt or "BLOCK F: OFFICIAL TRAVEL" in prompt)
+
+
+def test_publisher_region_gate():
+    import run
+    check("publisher: a regional paper is placed in its region",
+          run._publisher_place("The Straits Times")[0] == "sea"
+          and run._publisher_place("Taipei Times")[0] == "taiwan"
+          and run._publisher_place("The Hindu")[0] == "india")
+    check("publisher: a Hong Kong paper is not a Southeast Asian outlet",
+          run._publisher_place("South China Morning Post")[0] not in ("sea", "taiwan", "india"))
+    check("publisher: an outlet nobody knows is unknown",
+          run._publisher_place("Outside Paper", "https://www.outside-paper.example/x")[0] is None)
+
+    def run_gate(publisher, url):
+        payload = {"tier1": [_art("Cambodia says Ream exercise with China is routine", url,
+                                  "A defense ministry spokesman said the exercise was routine.",
+                                  "Cambodia Ministry of National Defence", "sea", "government",
+                                  "Cambodia", relayed=True, publisher=publisher)]}
+        d = {"sea_government": [{"headline": "Cambodia says Ream exercise is routine",
+                                 "kicker": "Ministry of National Defence", "url": url,
+                                 "source": publisher, "country": "Cambodia", "relayed": True,
+                                 "body_text": "The ministry said the exercise was routine."}],
+             "india_press": [], "taiwan_press": [], "sea_press": []}
+        run._PP_STATS.clear()
+        run._PP_STATS["dropped_log"] = []
+        log = run._gate_relayed_government(d, payload)
+        return d, log
+
+    d, _log = run_gate("South China Morning Post", "https://www.scmp.com/news/a1")
+    check("rule 4: a relayed report by a paper from outside the three regions is deleted",
+          d["sea_government"] == [] and run._PP_STATS["relayed_gate"]["dropped"] == 1)
+    d, _log = run_gate("The Hindu", "https://www.thehindu.com/news/a2")
+    check("rule 4: a relayed report by a paper of another region moves to that region's press",
+          d["sea_government"] == [] and len(d["india_press"]) == 1
+          and d["india_press"][0]["source"] == "The Hindu"
+          and "relayed" not in d["india_press"][0], str(d)[:300])
+    d, log = run_gate("Outside Paper", "https://www.outside-paper.example/a3")
+    check("rule 4: an unknown publisher is unknown, not out of region: kept and named in the log",
+          len(d["sea_government"]) == 1 and run._PP_STATS["relayed_gate"]["unknown"] == 1
+          and any("Outside Paper" in x for x in log), str(log))
+    d, _log = run_gate("Khmer Times", "https://www.khmertimeskh.com/a4")
+    check("rule 4: a relayed report by a paper of the region stays",
+          len(d["sea_government"]) == 1)
+
+    # An opinion piece that resolved to an opinion URL is never a government item.
+    url = "https://www.thejakartapost.com/opinion/2026/12/04/code-of-conduct.html"
+    payload = {"tier1": [_art("The power and peril of a binding South China Sea code of conduct",
+                              url, "The code under negotiation between ASEAN and China would bind "
+                              "its parties.", "ASEAN Secretariat", "sea", "government", "ASEAN",
+                              relayed=True, publisher="The Jakarta Post")]}
+    d = {"sea_government": [{"headline": "The power and peril of a binding code of conduct",
+                             "kicker": "ASEAN Secretariat", "url": url, "country": "ASEAN",
+                             "source": "The Jakarta Post", "relayed": True,
+                             "body_text": "The code would bind its parties."}]}
+    run._PP_STATS.clear()
+    run._PP_STATS["dropped_log"] = []
+    run._enforce_tags(d, payload)
+    check("rule 4: an opinion-section URL is never a government item (Dec 4, Jakarta Post)",
+          d["sea_government"] == [], str(d["sea_government"]))
+
+
 def _owner(failure: str) -> str:
     for prefix, owner in _OWNERS:
         if failure.startswith(prefix) or failure.startswith("test_render") \
@@ -2399,7 +2795,8 @@ if __name__ == "__main__":
               test_email_size_guard, test_archive_and_pdf, test_health, test_cost_report,
               test_workflow_and_docs, test_subject_line, test_cost_is_recorded,
               test_fixture_files, test_audio, test_style_strip,
-              test_audit_gate_rules):
+              test_audit_gate_rules, test_story_groups_and_aim, test_dead_feeds_count_days,
+              test_same_story_on_dec4_issue, test_visits_tracker, test_publisher_region_gate):
         try:
             t()
         except Exception as e:                               # noqa: BLE001

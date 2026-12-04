@@ -396,6 +396,11 @@ def _strip_style(digest: dict) -> list[str]:
                         item[f] = _fix(item[f])
                         if f not in _EMPHASIS_FIELDS:
                             item[f] = _unstar(item[f])
+    for v in (digest.get(VISITS_SECTION) or []):
+        if isinstance(v, dict):
+            for f in ("official", "title", "destination", "from", "dates", "source"):
+                if isinstance(v.get(f), str):
+                    v[f] = _unstar(_fix(v[f]))
     for _ts, cov in _coverage_entries(digest):
         for entry in cov:
             if isinstance(entry, dict):
@@ -666,7 +671,8 @@ def _enforce_tags(digest: dict, payload: dict) -> list[str]:
                     continue
                 # An article from the analysis pool is opinion: never a
                 # government item, and not news reporting either.
-                if is_gov and art.get("editorial"):
+                if is_gov and (art.get("editorial") or _looks_like_opinion(
+                        str(art.get("title") or ""), _item_url(item))):
                     _drop(section, item, "an opinion piece is never a government item")
                     continue
                 # A press article in a government list is allowed only when it
@@ -825,6 +831,17 @@ def _name_aliases(name: str) -> set:
     return norm
 
 
+def _looks_like_opinion(title: str, url: str) -> bool:
+    """collect.looks_like_opinion on the article's headline and its RESOLVED
+    URL (at collection time the URL was still a Google News redirect)."""
+    try:
+        import collect
+        fn = getattr(collect, "looks_like_opinion", None)
+        return bool(fn(title, url)) if callable(fn) else False
+    except Exception:                                        # noqa: BLE001
+        return False
+
+
 def _build_publisher_lookup() -> dict:
     """{"names": {alias: (region, country)}, "hosts": {host: (region, country)}}
     from collect.FEEDS: every feed's name and every domain its candidates name
@@ -906,14 +923,14 @@ def _gate_relayed_government(digest: dict, payload: dict) -> list[str]:
     because the relay search finds reporting about a ministry wherever it is
     published. A relayed article whose publisher is an outlet of another of
     the three regions moves to that region's press list; one whose publisher
-    is a wire, a PRC outlet or unknown is deleted (it used to go to the wire
-    section, which no longer exists).
+    is a wire or a PRC outlet is deleted (it used to go to the wire section,
+    which no longer exists).
     """
     log: list[str] = []
     if not _has_tags(payload):
         return log
     arts = _article_index(payload)
-    moved = dropped = 0
+    moved = dropped = unknown = 0
     for section in GOVERNMENT_SECTIONS:
         items = digest.get(section)
         if not isinstance(items, list):
@@ -930,8 +947,16 @@ def _gate_relayed_government(digest: dict, payload: dict) -> list[str]:
                 continue
             pub = str(art.get("publisher") or "").strip()
             region, country = _publisher_place(pub, _item_url(item))
-            if region == want:
+            # An outlet nobody recognizes is unknown, not out of region: the
+            # collector has already filtered what its relay searches return,
+            # so the item stays and the log names it for the post-send report.
+            if region == want or region is None:
                 kept.append(item)
+                if region is None:
+                    unknown += 1
+                    log.append(f"    - {section}: kept '{_primary_title(item)[:45]}' "
+                               f"(publisher {pub or _host(_item_url(item)) or '?'} is not "
+                               f"a known outlet; check it is a {want} one)")
                 continue
             name = _primary_title(item)[:45]
             who = pub or _host(_item_url(item)) or "its publisher"
@@ -954,7 +979,7 @@ def _gate_relayed_government(digest: dict, payload: dict) -> list[str]:
                 log.append(f"    - {section}: dropped '{name}' ({reason})")
                 _note_drop(section, item, reason)
         digest[section] = kept
-    _PP_STATS["relayed_gate"] = {"moved": moved, "dropped": dropped}
+    _PP_STATS["relayed_gate"] = {"moved": moved, "dropped": dropped, "unknown": unknown}
     return log
 
 
