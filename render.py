@@ -1726,7 +1726,6 @@ def _with_preheader(html: str, preheader: str) -> str:
 # the two names were 1.8KB of an email held under Gmail's clip.
 _V2_SANS = "-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif"
 _V2_SERIF = "Georgia, serif"      # headlines, figures and the CSIS letters
-_V2_KO = _V2_SANS                 # kept for callers; the Korean faces are gone
 
 # The CSIS newsletter palette, as in the China Room Engagement Brief.
 _V2_NAVY = "#7A0A12"      # masthead, section bars, figures, buttons, footer
@@ -1851,17 +1850,6 @@ def _v2_num_mark(label: str, color: str = _V2_NUM, rule: str = "#7A3339") -> str
             f'padding-right:9px;margin-right:9px;border-right:1px solid {rule};">%%V2N:{label}%%</span><!--/c-->')
 
 
-def _v2_srctype(src: str) -> str:
-    """A label for the kind of source, when the source line makes it plain."""
-    s = (src or "").lower()
-    if _re.search(r"\bkcna\b|rodong|uriminzokkiri|노동신문|조선중앙", s):
-        return "DPRK state media"
-    if _re.search(r"korea\.kr|\bmofa\b|\bmnd\b|ministry of|presidential office|대통령실|국방부|외교부|"
-                  r"통일부|bank of korea|kostat|joint chiefs|합참", s):
-        return ""
-    return ""
-
-
 def _v2_cats(cat: str) -> list:
     """The parts of a category line worth printing beside the source.
 
@@ -1914,12 +1902,12 @@ _V2_GLUED_DATE = _re.compile(r"\s+(?:(?:%s)[a-z]*\.?\s+\d{1,2}(?:,?\s+\d{4})?|\d
 
 
 def _v2_outlet(name: str) -> str:
-    """One feed name as its publisher: "Yonhap North Korea KO" as "Yonhap", "NKPro" as "NK Pro".
+    """One feed name as its publisher: "Taipei Times English" as "Taipei Times", "AP News" as "AP".
 
-    Takes off a date glued to the name, then feed-variant words (English, KO,
-    Opinion, North Korea, Politics), then a ".com", and maps what is left
-    through _V2_OUTLET_NAMES. A parenthesis ("(KCNA)") is kept. A name that
-    would be left empty, or as the bare word Korea, is returned as it came.
+    Takes off a date glued to the name, then feed-variant words (English,
+    Opinion, Politics), then a ".com", and maps what is left through
+    _V2_OUTLET_NAMES. A parenthesis ("(Xinhua)") is kept. A name that would
+    be left empty is returned as it came.
     """
     raw = str(name or "").strip()
     via = _re.match(r"via\s+", raw, _re.I)
@@ -1932,7 +1920,7 @@ def _v2_outlet(name: str) -> str:
     t = _V2_FEED_SUFFIX.sub("", t)
     t = _re.sub(r"\.com$", "", t, flags=_re.I).strip()
     t = _V2_OUTLET_NAMES.get(t.lower(), t)
-    if not t or t.lower() == "korea":
+    if not t:
         return raw
     return t + paren
 
@@ -2205,20 +2193,6 @@ def _v2_analysis(social: list, opeds: list, academic: list, x_posts: list) -> st
     return f'<!--v2--><div><a name="analysis" id="analysis"></a>{_v2_bar("Analysis")}{out}</div>'
 
 
-def _v2_buttons(section: str) -> str:
-    """The links to standing pages as outlined buttons, as the reference's "Open the full tracker"."""
-    section = _re.sub(
-        r'<div style="margin-top:16px;padding-top:14px;border-top:1px solid #E4E7EB;"><a href="([^"]+)"[^>]*>'
-        r'<span[^>]*>Full trade reference</span>.*?</a></div>',
-        lambda m: _v2_button(m.group(1).replace("&amp;", "&"), "Open the full trade reference"), section, flags=_re.S)
-    m = _re.search(r' <a href="([^"]+locations\.html)" style="[^"]*">Full location watch</a>', section)
-    if m:
-        section = section.replace(m.group(0), "", 1)
-        i = section.rfind("</div>")
-        section = section[:i] + _v2_button(m.group(1).replace("&amp;", "&"), "View the full location watch") + section[i:]
-    return section
-
-
 def _v2_lists(section: str) -> str:
     """ROK Government, the location watch and the stat as items on the card, not boxes inside it.
 
@@ -2337,51 +2311,6 @@ def _v2_card(section: str, more: dict | None = None) -> str:
             '<table width="100%" cellpadding="0" cellspacing="0" border="0" class="v2-card" style="background:#FFFFFF;">'
             f'<tr><td style="padding:0;">{bar}</td></tr>'
             f'<tr><td {inner}>{rest}</td></tr></table></div>')
-
-
-# ── Pyongyang Watch shade ───────────────────────────────────────────────────
-# The owner asked for Pyongyang Watch to stand apart from every other card:
-# its body on a light charcoal ground with light type, under the same navy
-# bar. Every colour in the card is swapped for its counterpart on the
-# charcoal (contrast on #2B2F36: ink 13.0:1, body 10.0:1, meta 6.5:1, teal
-# 7.4:1, navy-light 8.5:1, red 6.4:1). In dark mode the ground lifts to
-# #353A42, lighter than the #262A30 cards, with a hairline border, so it
-# still reads as distinct. On paper a dark block is a lot of ink: the PDF
-# uses a light grey (#E9EBEE) with the usual dark type instead, the red
-# deepened and the hairlines darkened to hold on the grey.
-_V2_PW_BG = "#2B2F36"
-_V2_PW_MAP = {
-    _V2_INK: "#F1F2F4", _V2_BODY: "#D5D9DF", _V2_META: "#AEB5BF", _V2_TEAL: "#EE7F89",
-    _V2_NAVY: "#EAB4B9", ALERT_RED: "#FF9CA3", _V2_HAIR: "#474D57", _V2_ACCENT: "#E07F88",
-}
-_V2_PW_PRINT_BG = "#E9EBEE"
-_V2_PW_PRINT_MAP = {ALERT_RED: DOWN_RED, _V2_HAIR: "#CDD2D9", _V2_TINT_RULE: "#C3CAD4"}
-_V2_DARK_BG[_V2_PW_BG] = "#353A42"
-_V2_DARK_EXEMPT |= {_V2_PW_PRINT_BG} | set(_V2_PW_MAP.values()) | set(_V2_PW_PRINT_MAP.values())
-
-
-def _v2_pw_shade(rest: str) -> tuple:
-    """Pyongyang Watch's body recoloured for its ground; returns (body, inner td attributes)."""
-    cmap = _V2_PW_PRINT_MAP if PRINT else _V2_PW_MAP
-    bg = _V2_PW_PRINT_BG if PRINT else _V2_PW_BG
-    rx = _re.compile("(color:|solid )(" + "|".join(_re.escape(k) for k in cmap) + ")(?![0-9A-Fa-f])")
-    rest = rx.sub(lambda m: m.group(1) + cmap[m.group(2)], rest)
-    return rest, (f'class="v2-in v2-pw" style="padding:4px 20px 12px;background:{bg};font-family:{_V2_SANS};"')
-
-
-# ── ROK government cards ────────────────────────────────────────────────────
-
-# Classic's ROK card fill (its gov-grid cells), with a hairline a shade
-# darker so the card holds its shape on the white section card. Dark mode:
-# classic's own map takes #FAF5F5 to #22262C; the edge gets the dark border.
-_V2_ROK_FILL = "#FAF5F5"
-_V2_DARK_BG.setdefault(_V2_ROK_FILL, "#22262C")
-
-
-# ── Public sentiment ────────────────────────────────────────────────────────
-
-_V2_UP_ON_TINT = "#276B43"
-_V2_DARK_TEXT[_V2_UP_ON_TINT] = "#5FBF87"
 
 
 # ── Stat of the day ─────────────────────────────────────────────────────────
@@ -2811,18 +2740,11 @@ def _v2_first_sentence(text: str, min_words: int = 4, min_rest: int = 8) -> str:
 # (already one line), the calendars, the numbers strip, Pyongyang Watch's
 # bottom line, and every quotation, which is never cut short.
 _V2_SHORTEN = (
-    ("rok-gov", "rok_government", ("detail",)),
-    ("rok-gov", "rok_personnel", ("detail",)),
-    ("rok-gov", "rok_assembly", ("detail",)),
     ("business", "business_economy", ("body_text",)),
-    ("nea", "northeast_asia", ("body_text",)),
-    ("world", "korea_world", ("body_text",)),
-    ("hill", "capitol_hill", ("body_text",)),
     ("analysis", "opeds_today", ("summary",)),
     ("analysis", "academic_today", ("summary", "policy_implication")),
     ("analysis", "social_statements", ("analyst_note",)),
     ("analysis", "official_x_posts", ("analyst_note",)),
-    ("satellite", "bp_locations", ("note",)),
 )
 
 
@@ -2858,18 +2780,7 @@ def _v2_shorten(digest: dict) -> tuple:
         for item in d.get(key) or []:
             for f in fields:
                 shorten(item, f, anchor)
-    kc = d.get("kcna_delta")
-    if isinstance(kc, dict):
-        shorten(kc, "kim_activity", "kcna")
-        for art in kc.get("top_articles") or []:
-            shorten(art, "summary", "kcna")
-        for off in kc.get("senior_officials") or []:
-            shorten(off, "activity", "kcna")
-    for f in ("body", "summary"):
-        shorten(d.get("imagery_report"), f, "satellite")
-    shorten(d.get("us_korea_deals"), "state_of_play", "trade")
     shorten(d.get("key_stat"), "context", "key-stat")
-    shorten(d.get("election_tracker"), "summary", "election")
     return d, {a: f"{page}#{a}" for a in cut}
 
 
