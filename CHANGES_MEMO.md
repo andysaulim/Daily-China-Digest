@@ -21,6 +21,20 @@
   headline from the feed, not from the model.
 - **Tests.** The smoke suite was rewritten: 1,172 offline checks. CI is green on the branch.
 
+## Second pass, same day
+
+- **State-linked.** China Times, Commercial Times, CTi, the China Times editorial feed and
+  Khmer Times are tagged, with the basis recorded in `collect.py`. For the Want Want
+  titles the state is the PRC; for Khmer Times it is Cambodia.
+- **Leadership baseline.** `_POLITICAL_LEADERS` now covers India, the Southeast Asian
+  states and ASEAN, and the PRC and Taiwan entries were rechecked. The check was a web
+  search read from result summaries; no person has reviewed it.
+- **Korea code pruned.** `render.py` went from 5,541 to 3,341 lines with the rendered
+  email, print and web output unchanged. The classic design branches stay because v2
+  restyles their markup.
+- **Audit rules in the suite.** Six checks cover wires in press lists, PRC items on the
+  wire, verbatim-only Beijing statements and the state-linked tags.
+
 ## What did not change
 
 - Source-or-skip, the fail-closed send, state written only on success, the once-a-day
@@ -49,7 +63,4 @@ and Navbharat Times's RSS address is gone (404); both fall back to Google News.
 ## Open decisions
 
 - Footer contact and the department line.
-- Whether to tag China Times, CTi, Commercial Times and Khmer Times as state-linked.
-- Two more cells for the numbers strip (the Korea brief has six, this has four).
-- Pruning the dormant Korea-only code in `render.py` and `podcast.py`.
-- India and Southeast Asia officeholders in `_POLITICAL_LEADERS`, unverified so left out.
+- A human read of the leadership baseline.
