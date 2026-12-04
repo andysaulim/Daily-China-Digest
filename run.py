@@ -2141,6 +2141,69 @@ def _coverage_who(entry: dict) -> str:
 _GENERIC_OUTLET_WORDS = {"news", "online", "the", "net", "network", "tv", "daily", "com"}
 
 
+_HEAD_TITLE_RE = re.compile(
+    r"(?<!deputy )(?<!vice )(?<!vice-)\b(?:prime minister|president|premier|chancellor|state counsellor)\b",
+    re.IGNORECASE)
+
+
+def _merge_one_meeting(visits: list) -> tuple:
+    """Test 9 printed one Xiamen meeting three times: the Thai prime minister,
+    his foreign minister who travelled with him, and Fujian's party secretary
+    as a 'Chinese official in Thailand' though he hosted it at home. Two rules:
+    an official travelling with a head of government on the same day to the
+    same city is part of that visit; a host named in a visit to China is not
+    also a Chinese official visiting the region."""
+    log = []
+    heads = [v for v in visits if v.get("direction") == "to_china"
+             and _HEAD_TITLE_RE.search(str(v.get("title") or ""))
+             and _normalize_visit_dates(str(v.get("dates") or ""))]
+    out = []
+    for v in visits:
+        drop = None
+        for h in heads:
+            if h is v:
+                continue
+            same_trip = (v.get("direction") == "to_china"
+                         and _norm_title(str(v.get("from") or "")) == _norm_title(str(h.get("from") or ""))
+                         and _norm_title(str(v.get("destination") or "")) == _norm_title(str(h.get("destination") or ""))
+                         and _normalize_visit_dates(str(v.get("dates") or "")) ==
+                         _normalize_visit_dates(str(h.get("dates") or "")))
+            host = (v.get("direction") == "to_region"
+                    and _norm_title(str(v.get("destination") or "")) == _norm_title(str(h.get("from") or ""))
+                    and any(f" {w} " in " " + _norm_title(f"{h.get('detail') or ''}") + " "
+                            for w in _norm_title(str(v.get("official") or "")).split() if len(w) > 2))
+            if same_trip and not _HEAD_TITLE_RE.search(str(v.get("title") or "")):
+                drop = f"travelled with {h.get('official')}"
+            elif host:
+                drop = f"the host of {h.get('official')}'s visit to China, not a visit to the region"
+            if drop:
+                break
+        if drop:
+            log.append(f"    - prc_visits: dropped '{_primary_title(v)[:40]}' ({drop})")
+            _note_drop(VISITS_SECTION, v, drop)
+            continue
+        out.append(v)
+    return out, log
+
+
+def _same_meeting(v: dict, earlier: list) -> bool:
+    """Whether a visit on the same day to the same place by people of the same
+    country is one of the earlier ones: one names the other. Test 7 merged the
+    KMT vice chairman's Beijing meeting with Kinmen's magistrate-elect's,
+    two trips that happened to share a date."""
+    def _names(x):
+        return {w for w in _norm_title(str(x.get("official") or "")).split() if len(w) > 2}
+    def _text(x):
+        return " " + _norm_title(f"{x.get('detail') or ''} {x.get('title') or ''}") + " "
+    mine = _names(v)
+    for e in earlier:
+        theirs = _names(e)
+        if (mine and any(f" {n} " in _text(e) for n in mine)) or \
+           (theirs and any(f" {n} " in _text(v) for n in theirs)):
+            return True
+    return False
+
+
 def _visit_end_date(dates: str, ref):
     """The last day named in a visit's `dates` text ("Dec 8-10", "Dec 30 to
     Jan 2", "8-10 December"), or None when no date can be read. The year is
@@ -2207,7 +2270,7 @@ def _gate_visits(digest: dict, payload: dict, stored: list | None, today) -> lis
     stored = [v for v in (stored or []) if isinstance(v, dict)]
     by_key = {_visit_key(v): v for v in stored}
     today_iso = today.isoformat()
-    kept, seen = [], set()
+    kept, seen, events = [], set(), {}
     for v in (digest.get(VISITS_SECTION) or []):
         if not isinstance(v, dict):
             continue
@@ -2222,7 +2285,7 @@ def _gate_visits(digest: dict, payload: dict, stored: list | None, today) -> lis
         elif status not in VISIT_STATUSES:
             reason = f"unknown status '{v.get('status')}'"
         elif direction == "to_region" and _norm_title(str(v["destination"])) in (
-                "taiwan", "china", "prc", "hong kong", "macau"):
+                "china", "prc", "hong kong", "macau", "mainland china", "beijing"):
             reason = "not a destination for a Chinese official's visit to the region"
         elif direction == "to_china" and not str(v.get("from") or "").strip():
             reason = "a visit to China needs the visitor's country in `from`"
@@ -2234,7 +2297,9 @@ def _gate_visits(digest: dict, payload: dict, stored: list | None, today) -> lis
                       "not Taiwan, India or Southeast Asia: the destination")
         key = _visit_key({**v, "direction": direction})
         event = _visit_event({**v, "direction": direction})
-        if not reason and (key in seen or (event and event in seen)):
+        if not reason and key in seen:
+            reason = "the same visit twice"
+        elif not reason and event and event in events and _same_meeting(v, events[event]):
             reason = "the same visit twice"
         if reason:
             log.append(f"    - prc_visits: dropped '{_primary_title(v)[:40]}' ({reason})")
@@ -2242,7 +2307,7 @@ def _gate_visits(digest: dict, payload: dict, stored: list | None, today) -> lis
             continue
         seen.add(key)
         if event:
-            seen.add(event)
+            events.setdefault(event, []).append(v)
         v["direction"], v["status"] = direction, status
         had_dates = str(v.get("dates") or "").strip()
         v["dates"] = _normalize_visit_dates(had_dates)
@@ -2256,6 +2321,8 @@ def _gate_visits(digest: dict, payload: dict, stored: list | None, today) -> lis
         v.pop("carried", None)
         kept.append(v)
 
+    kept, merged_log = _merge_one_meeting(kept)
+    log += merged_log
     carried = 0
     for v in sorted(stored, key=lambda x: str(x.get("last_reported") or ""), reverse=True):
         key = _visit_key(v)

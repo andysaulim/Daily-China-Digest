@@ -1065,9 +1065,21 @@ def multi_capital_stories(articles: list, groups: dict | None = None) -> list:
         if best is None or _relevance_score(a) > _relevance_score(best):
             by_id[info["id"]]["articles"][place] = a
     out = sorted(by_id.values(), key=lambda g: (-len(g["places"]), g["id"]))
+    kept = []
     for g in out:
         g["articles"] = [g["articles"][p] for p in g["places"] if p in g["articles"]]
-    return out[:MULTI_CAPITAL_MAX]
+        # Test 8: the four stories found in most places were Nvidia's chips
+        # and Kim Jong Un in Beijing, wire stories every paper reprinted. A
+        # story qualifies only when its headlines are not about a third
+        # country or US companies, or they name a place in the region.
+        heads = " . ".join(str(a.get("title") or "") for a in g["articles"])
+        low = norm_text(heads)
+        # Test 9 added a Hong Kong murder trial and a Trump-Putin-Xi column:
+        # the headlines must name a place in the region.
+        if not has_terms(low, any_region_terms()):
+            continue
+        kept.append(g)
+    return kept[:MULTI_CAPITAL_MAX]
 
 
 def _story_bonus(info: dict | None) -> int:
@@ -1262,15 +1274,19 @@ SPLIT_CAPS = {
     "frame": {
         "government": {"taiwan": 6, "india": 6, "sea": 10},
         "press": {"taiwan": 10, "india": 10, "sea": 14},
-        "beijing_statements": 10, "beijing_media": 4, "wire": 6, "visits": 24,
+        "beijing_statements": 10, "beijing_media": 4, "wire": 6, "visits": 10,
     },
-    "taiwan": {"government": 18, "press": 44, "editorial": 12},
+    # Taiwan's press block was the largest request (96,000 input tokens in test
+    # 9) and filled its lists with room to spare; 44 -> 32.
+    "taiwan": {"government": 18, "press": 32, "editorial": 12},
     "india": {"government": 18, "press": 56, "editorial": 12},
-    "sea": {"government": 26, "press": 56, "editorial": 14},
+    "sea": {"government": 28, "press": 66, "editorial": 16},
 }
 # Summary lengths in the split prompts: (head of the group, lower-ranked half).
 _FRAME_CHARS = (800, 450)        # the frame writes 2-3 sentences and one-line coverage
-_REGION_CHARS = (1200, 700)
+# Dec 4 2026: cut to (1200, 700) to save about five cents an issue, and the
+# issues thinned from 2,994 words (test 4) to 2,267 (test 7); restored.
+_REGION_CHARS = (1500, 900)
 _ANALYSIS_CHARS = 1800           # a Local Analysis quote must be found in this text
 _VISIT_CHARS = 700
 
@@ -1533,7 +1549,7 @@ def _spec_editorials() -> str:
 
 
 def _spec_official_line() -> str:
-    return f"""- official_line: {_rng("official_line")} items. WHAT BEIJING SAID today, in its own words, ONLY about Taiwan, India, Southeast Asia or the South China Sea. From BLOCK C first, then any article quoting a PRC official. Each: speaker (name, e.g. the spokesperson, as the source gives it), role (title, as the source gives it), topic (under 60 chars), statement (VERBATIM quotation, English, 12 to 70 words; a faithful translation if the source is Chinese. If the source only paraphrases, there is no item. A fragment of three or four words is not a statement: quote a longer sentence around it or drop the item), original_zh (the verbatim Chinese when the source is Chinese, else null), addressed_to (one of "Taiwan", "India", "Philippines", "Vietnam", "ASEAN", "South China Sea claimants", "other"), context (1 sentence: what prompted the statement, only from today's articles), source, url (copy verbatim from input). One statement per topic; a single press conference can supply at most 3."""
+    return f"""- official_line: {_rng("official_line")} items. WHAT BEIJING SAID today, in its own words, ONLY about Taiwan, India, Southeast Asia or the South China Sea. From BLOCK C first, then any article quoting a PRC official. Each: speaker (name, e.g. the spokesperson, as the source gives it), role (title, as the source gives it), topic (under 60 chars), statement (VERBATIM quotation, English, 12 to 70 words; a faithful translation if the source is Chinese. If the source only paraphrases, there is no item. A fragment of three or four words is not a statement: quote a longer sentence around it or drop the item), original_zh (the verbatim Chinese when the source is Chinese, else null), addressed_to (one of "Taiwan", "India", "Philippines", "Vietnam", "ASEAN", "South China Sea claimants", "other"), context (1 sentence: what prompted the statement, only from today's articles), source, url (copy verbatim from input). Take EVERY distinct statement in BLOCK C on Taiwan, India, a Southeast Asian state or the South China Sea, up to 5, and return at least 3 whenever BLOCK C carries three: the foreign ministry's daily briefing, the Taiwan Affairs Office, the defense ministry and the China Coast Guard each count. A statement on a different place or a different issue is a different topic (Guo on Indonesia and Guo on the Philippines are two items; the TAO on a legislator and the TAO on a KMT visit are two items). Only the same answer quoted twice is one topic. A single press conference can supply at most 3."""
 
 
 def _spec_visits() -> str:
@@ -1885,6 +1901,94 @@ def _feedback_block(feedback, previous: dict | None, keys) -> str:
             + json.dumps(prev, ensure_ascii=False)[:6000] + "\n")
 
 
+VISITS_MAX_TOKENS = 8000
+VISITS_CANDIDATES = 40
+
+
+def visit_candidates(payload: dict) -> list:
+    """Every collected article that may report official travel: the visit
+    searches and any title that reports a visit and names China, regional and
+    PRC, best scored first. Wires are context, never a source here."""
+    seen, out = set(), []
+    for a in corpus_articles(payload):
+        u = a.get("url")
+        if not u or u in seen or region_of(a) == "wire":
+            continue
+        if a.get("visit") or looks_like_visit(a):
+            seen.add(u)
+            out.append(a)
+    out.sort(key=lambda a: -_relevance_score(a))
+    return out[:VISITS_CANDIDATES]
+
+
+def build_visits_prompt(payload: dict, date_str: str, listed: list) -> str:
+    """A small request that does one thing: list every official visit the
+    articles report. Tests 4 to 8 shipped one or two visits because the frame
+    had twenty other things to do and the regional requests skipped visits
+    they had used in a list."""
+    cands = visit_candidates(payload)
+    have = "\n".join(f"- {v.get('official')} ({v.get('direction')}, {v.get('destination')})"
+                      for v in listed if isinstance(v, dict)) or "(none)"
+    return f"""THIS REQUEST: THE VISITS PANEL of today's brief ({date_str}). Return ONE JSON object with exactly one key: prc_visits. Your only job is to find EVERY official visit these articles report, in both directions, and list it.
+
+{_RULE}
+VISIT ARTICLES ({len(cands)}: the visit searches and every headline that reports travel and names China)
+{_RULE}
+{_article_json(cands, _VISIT_CHARS)}
+
+{_RULE}
+ALREADY LISTED by another request (return them again only if you can add the dates; otherwise skip them)
+{_RULE}
+{have}
+
+{_RULE}
+WHAT TO RETURN
+{_RULE}
+{_spec_visits().replace(_rng("prc_visits") + " items.", "0-8 items.")}
+
+Go through the articles one by one. A Chinese minister or vice-minister co-chairing a meeting in the region, a regional prime minister meeting a provincial party secretary in China, an opposition party delegation from Taiwan in Beijing: each is a visit. Return ONLY valid JSON. Begin your response with {{ and end it with }}."""
+
+
+BEIJING_MAX_TOKENS = 8000
+BEIJING_CANDIDATES = 24
+
+
+def _norm_stmt(text) -> str:
+    """The first eight words of a statement, letters only: one quotation
+    returned by two requests is one item."""
+    return " ".join(re.findall(r"[a-z0-9]+", str(text or "").lower())[:8])
+
+
+def build_beijing_prompt(sel: dict, date_str: str, listed: list) -> str:
+    """A small request that does one thing: every PRC statement on the region,
+    verbatim. Tests 3 to 9 returned 3, 3, 2, 3, 1, 2 and 1 statements from the
+    frame, which has twenty other jobs."""
+    f = sel["frame"]
+    cands = list(f["beijing_statements"]) + [a for a in f["beijing_media"]
+                                            if a not in f["beijing_statements"]]
+    cands = cands[:BEIJING_CANDIDATES]
+    have = "\n".join(f"- {o.get('speaker')}: {o.get('topic')}" for o in listed
+                      if isinstance(o, dict)) or "(none)"
+    return f"""THIS REQUEST: WHAT BEIJING SAID, for today's brief ({date_str}). Return ONE JSON object with exactly one key: official_line. Your only job is to find EVERY statement by a PRC official in these articles about Taiwan, India, a Southeast Asian state, ASEAN or the South China Sea, and quote it.
+
+{_RULE}
+PRC STATEMENTS AND STATE MEDIA ({len(cands)} articles)
+{_RULE}
+{_article_json(cands, _SUMMARY_CHARS)}
+
+{_RULE}
+ALREADY LISTED by another request (do not repeat them)
+{_RULE}
+{have}
+
+{_RULE}
+WHAT TO RETURN
+{_RULE}
+{_spec_official_line()}
+
+Go through the articles one by one: the foreign ministry briefing, the Taiwan Affairs Office, the defense ministry, the coast guard, the commerce ministry, any ministry. Return ONLY valid JSON. Begin your response with {{ and end it with }}."""
+
+
 def _multi_capital_block(sel: dict) -> str:
     """BLOCK M: the stories carried in two or more places, found by code."""
     stories = sel.get("multi_capital") or []
@@ -2062,7 +2166,9 @@ def frame_taken(frame: dict) -> dict:
     return {"urls": urls, "headlines": heads, "visits": visits}
 
 
-_REGION_WORDS = {"taiwan": "450 to 650", "india": "450 to 650", "sea": "800 to 1,150"}
+# Raised Dec 4 2026: the model writes to the bottom of a range, and tests 5 to 7
+# came in under the 2,200-word floor of the band.
+_REGION_WORDS = {"taiwan": "600 to 800", "india": "550 to 750", "sea": "1,000 to 1,300"}
 
 
 def build_region_prompt(payload: dict, date_str: str, sel: dict, region: str,
@@ -2142,7 +2248,7 @@ the lists, return shorter lists: a short list is acceptable, a padded one is not
 
 {_spec_shape()}
 
-- {gov_key}: {_rng(gov_key)} items from BLOCK A. What this place's ministries, agencies and named officials said or released about China today. Every government statement on China in BLOCK A makes it, unless it duplicates one you placed, repeats a top story or is not about China.
+- {gov_key}: {_rng(gov_key)} items from BLOCK A. What this place's ministries, agencies and named officials said or released about China today. Every government statement on China in BLOCK A makes it, unless it duplicates one you placed, repeats a top story or is not about China. In a parliament, only a minister's reply, a government statement or a committee report is a government item; an opposition member's speech is not, and a speech that only compares something domestic to China ("our parliament will look like China's") is not about China.
 - {press_key}: {_rng(press_key)} items from BLOCK B. Different outlets; include vernacular outlets when the block has them. No outlet more than twice.
 - prc_visits: 0-{REGION_VISITS_MAX} items. OFFICIAL TRAVEL that the articles above report and the frame has not listed: a Chinese official (vice-minister or above, provincial leader, envoy, PLA delegation or port call) in this place, or an official of this place (minister or above, military chief, party leader; for Taiwan also opposition leaders, mayors, magistrates and legislators) in China. A Chinese minister co-chairing a meeting held here counts. Not ambassadors' routine calls, not business delegations. Same fields and rules as the frame's prc_visits: direction ("to_region" or "to_china"), official, title, destination (one country for "to_region"; the Chinese city for "to_china"), from (ONLY for "to_china"), dates ("Dec 8" or "Dec 8-10", or "" when the article gives no date), status ("announced", "under way" or "concluded"), detail (one sentence, at most 30 words), source, url. An article used here may also be used in a list. An empty array when there are none.
   Visits the frame already listed (do not repeat them):
@@ -2298,6 +2404,9 @@ def _robust_json_parse(raw: str) -> dict:
 # tried on a test send without editing code. Both must be in
 # pipeline_health.KNOWN_MODEL_IDS; the smoke test checks the defaults.
 FAST_MODEL = os.environ.get("DIGEST_FAST_MODEL") or "claude-sonnet-5"
+# Extraction requests (the visits panel, what Beijing said): find and list,
+# no editorial judgment. Twenty times cheaper than the fast model per token.
+EXTRACT_MODEL = os.environ.get("DIGEST_EXTRACT_MODEL") or "claude-haiku-5-5"
 PRIMARY_MODEL = os.environ.get("DIGEST_PRIMARY_MODEL") or "claude-opus-5"
 
 # Adaptive thinking; budget_tokens is rejected on this generation. Effort
@@ -2358,6 +2467,8 @@ MODEL_PRICING = {
     "claude-sonnet-5":   {"input": 2.00, "output": 10.00, "cache_write": 2.50, "cache_read": 0.20},
     "claude-opus-4-8":   {"input": 5.00, "output": 25.00, "cache_write": 6.25, "cache_read": 0.50},
     "claude-sonnet-4-6": {"input": 3.00, "output": 15.00, "cache_write": 3.75, "cache_read": 0.30},
+    # Prompts up to 100K tokens; the visits and Beijing requests stay far below.
+    "claude-haiku-5-5":  {"input": 0.10, "output": 0.50, "cache_write": 0.125, "cache_read": 0.01},
 }
 
 
@@ -2555,7 +2666,7 @@ def _part_usable(part, keys) -> bool:
 
 
 def _run_part(client, label: str, shared: str, specific: str, max_tokens: int,
-              effort: str, keys, essential: bool = False) -> dict:
+              effort: str, keys, essential: bool = False, first_model: str | None = None) -> dict:
     """One request of the split path, with its own ladder: the fast model at
     `effort`; ONE cheap retry on the fast model at low effort after an empty,
     truncated or unparseable reply; then the strong model for this part only,
@@ -2563,7 +2674,7 @@ def _run_part(client, label: str, shared: str, specific: str, max_tokens: int,
     essential returns {} when every step fails (its lists stay empty and the
     validator decides); the frame is essential and raises."""
     messages = _part_blocks(shared, specific)
-    ladder = ((FAST_MODEL, effort, max_tokens),
+    ladder = ((first_model or FAST_MODEL, effort, max_tokens),
               (FAST_MODEL, RETRY_EFFORT, max_tokens),
               (PRIMARY_MODEL, STRONG_PART_EFFORT, max(STRONG_PART_MAX_TOKENS, max_tokens)))
     last: Exception | None = None
@@ -2723,9 +2834,53 @@ def _generate_split(client, payload: dict, date_str: str, db_context: str = "",
             print(f"   ⚠ {region}: {type(e).__name__}: {str(e)[:200]}")
             return {}
 
-    with cf.ThreadPoolExecutor(max_workers=len(REGIONAL_REGIONS)) as ex:
+    def _visits() -> dict:
+        try:
+            return _run_part(client, "visits", shared,
+                             build_visits_prompt(payload, date_str, taken.get("visits") or []),
+                             VISITS_MAX_TOKENS, REGION_EFFORT, ("prc_visits",),
+                             first_model=EXTRACT_MODEL)
+        except anthropic.BadRequestError:
+            raise
+        except Exception as e:                               # noqa: BLE001
+            print(f"   ⚠ visits: {type(e).__name__}: {str(e)[:200]}")
+            return {}
+
+    def _beijing() -> dict:
+        try:
+            return _run_part(client, "beijing", shared,
+                             build_beijing_prompt(sel, date_str, (frame or {}).get("official_line") or []),
+                             BEIJING_MAX_TOKENS, REGION_EFFORT, ("official_line",),
+                             first_model=EXTRACT_MODEL)
+        except anthropic.BadRequestError:
+            raise
+        except Exception as e:                               # noqa: BLE001
+            print(f"   ⚠ beijing: {type(e).__name__}: {str(e)[:200]}")
+            return {}
+
+    with cf.ThreadPoolExecutor(max_workers=len(REGIONAL_REGIONS) + 2) as ex:
         futures = {r: ex.submit(_region, r) for r in REGIONAL_REGIONS}
+        vfut = ex.submit(_visits)
+        bfut = ex.submit(_beijing)
         regions = {r: f.result() for r, f in futures.items()}
+        visits_part = vfut.result()
+        beijing_part = bfut.result()
+    extra = [o for o in (beijing_part.get("official_line") or []) if isinstance(o, dict)]
+    if extra:
+        frame = dict(frame)
+        have = list(frame.get("official_line") or [])
+        seen = {(str(o.get("url") or ""), _norm_stmt(o.get("statement"))) for o in have if isinstance(o, dict)}
+        seen_stmt = {_norm_stmt(o.get("statement")) for o in have if isinstance(o, dict)}
+        for o in extra:
+            k = _norm_stmt(o.get("statement"))
+            if k and k not in seen_stmt and (str(o.get("url") or ""), k) not in seen:
+                have.append(o)
+                seen_stmt.add(k)
+        frame["official_line"] = have
+    if visits_part.get("prc_visits"):
+        frame = dict(frame)
+        frame["prc_visits"] = list(frame.get("prc_visits") or []) + [
+            v for v in visits_part["prc_visits"] if isinstance(v, dict)]
     if not any(regions.values()):
         raise RuntimeError("no regional request returned a usable reply")
     digest = merge_parts(frame, regions, payload, date_str)

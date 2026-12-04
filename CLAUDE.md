@@ -28,7 +28,9 @@ government statements and words. The brief quotes local analysis; it writes none
   panel. Two directions: `to_region` (Chinese officials in India or Southeast Asia) and
   `to_china` (regional officials in China; for Taiwan, opposition leaders, mayors and
   legislators crossing the strait). `visits_tracker.json` carries an announced or
-  under-way visit forward until it ends. This is not the tracker chapter removed on
+  under-way visit forward until it ends. A Chinese city delegation to Taiwan counts.
+  `run._merge_one_meeting` keeps one entry per meeting (the head of government's) and
+  drops a host listed as visiting the region. This is not the tracker chapter removed on
   Sep 5: every entry comes from a gated, sourced article, and the file is written only
   after a successful live send.
 - **Local analysis** (`editorials`, 0-6, trim floor 2). A quoted sentence from an
@@ -57,17 +59,24 @@ government statements and words. The brief quotes local analysis; it writes none
   do not fit an email**: a maximum issue measures 106,631 bytes against the 96 KB block,
   a normal full one 83,571. The same trim therefore also runs when the rendered email
   passes 90,000 bytes.
-- **Cost.** Generation is SPLIT (Dec 4 2026, round 3): a frame request (top stories with
-  coverage, visits, Beijing, calendar) and three regional requests (Taiwan, India,
-  Southeast Asia, each with its own Local analysis candidates) run on the fast model at
-  low effort with 12,000 to 20,000-token ceilings; the regional three run
-  concurrently and share a cached system prompt and reference block. An unparseable part
-  gets one cheap retry, then the strong model for that part only, unless the run has
-  passed `RUN_BUDGET_USD` ($1.50). Every call is in `TOKEN_LEDGER`, failed ones included:
-  test 2 reported $0.86 while its two failed calls cost about as much again. The single
-  call path remains as the fallback. A small fourth-model request (`repair_english`)
-  translates any reader-facing field that came back in another language; `_gate_english`
-  drops what is still not English. Test 4 (Dec 4): $0.80, no failed calls, 6.4 minutes.
+- **Cost and requests.** Generation is SPLIT into six requests (Dec 4 2026): the frame
+  (top stories with coverage, stat, Beijing, calendar) first, then concurrently Taiwan,
+  India, Southeast Asia (each with its own Local analysis candidates), the visits panel
+  and What Beijing said. The two extraction requests start on `EXTRACT_MODEL` (Haiku),
+  the rest on `FAST_MODEL`, all at low effort with 8,000 to 20,000-token ceilings and a
+  cached shared prefix. An unparseable part gets one cheap retry, then the strong model
+  for that part only, unless the run has passed `RUN_BUDGET_USD` ($1.50). Every call is
+  in `TOKEN_LEDGER`, failed ones included. `repair_english` translates any reader-facing
+  field that came back in another language; `_gate_english` drops what is still not
+  English. Test 9: $0.94 before the extraction requests moved to Haiku.
+- **How the region frames China.** Every item quotes at least one phrase in the source's
+  own words; `run._verify_inline_quotes` removes the quotation marks from a phrase not
+  found in an English article. Taiwan outlets carry pan-green or pan-blue from
+  `collect.TAIWAN_LEAN_HOSTS` (`run._label_lean`), a list that awaits the Freeman
+  Chair's review. `digest.multi_capital_stories` finds stories carried in two or more
+  places whose headlines name the region (BLOCK M); the frame leads with them.
+- **Calendar.** `china_calendar.RECURRING` holds the region's fixed China dates, not PRC
+  holidays; `run._drop_stale_calendar` keeps only entries that name the region.
 - **Design is a port of the Korea brief, in red** (ground `#7A0A12`). `render.py` and
   `web_page.py` were generated once from the Korea repo and are edited here directly;
   Korea-only code was pruned. `DESIGN = "v2"`. The archive page is `web_page.build(...)`

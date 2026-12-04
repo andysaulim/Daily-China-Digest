@@ -26,7 +26,7 @@ ROOT = Path(__file__).parent
 KNOWN_MODEL_IDS = {
     "claude-opus-5", "claude-sonnet-5", "claude-fable-5", "claude-fable-5-1",
     "claude-opus-4-8", "claude-opus-4-7", "claude-opus-4-6",
-    "claude-sonnet-4-6", "claude-haiku-4-5",
+    "claude-sonnet-4-6", "claude-haiku-4-5", "claude-haiku-5-5",
 }
 
 # tier1 is the regional press and governments plus the wires, tier4 the PRC

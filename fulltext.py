@@ -38,7 +38,7 @@ ENABLED = os.environ.get("FULLTEXT", "1") not in ("0", "false", "False", "")
 # passed in as `priority`): every article that can reach a prompt, the head
 # of every block first. 600 covers the split prompts' candidates with room to
 # spare; the wall-clock budget is what actually bounds the stage.
-MAX_ITEMS = int(os.environ.get("FULLTEXT_MAX_ITEMS", "600"))
+MAX_ITEMS = int(os.environ.get("FULLTEXT_MAX_ITEMS", "800"))  # 600 left India 22 usable articles (test 7)
 WORKERS = 16
 BUDGET_SECONDS = int(os.environ.get("FULLTEXT_BUDGET_SECONDS", "240"))
 # A feed summary this long is already article text; such an item is fetched

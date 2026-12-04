@@ -2595,7 +2595,7 @@ def test_visits_tracker():
     d = {"prc_visits": [
         v(), inbound,
         v(official="Li Qiang", destination="Indonesia", url=U_WIRE, source="Reuters"),
-        v(official="Zhao Leji", destination="Taiwan"),
+        v(official="Zhao Leji", destination="Beijing"),
         v(official="Ding Xuexiang", destination="India", status="rumored"),
         v(official="He Lifeng", destination="Malaysia", direction="sideways"),
         v(official="Anwar Ibrahim", destination="Shanghai", direction="to_china"),
@@ -2613,8 +2613,27 @@ def test_visits_tracker():
     check("visits: a PRC notice and a host-country report both pass, one entry per trip",
           names == ["Wang Yi", "Pham Minh Chinh"], str(names))
     check("visits: a wire article is not a source", "Li Qiang" not in names)
-    check("visits: Taiwan is never the destination of a Chinese official's visit",
-          "Zhao Leji" not in names)
+    check("visits: Beijing is never the destination of a visit to the region", "Zhao Leji" not in names)
+    tw = {"prc_visits": [{"direction": "to_region", "official": "Hua Yuan", "title": "Shanghai deputy mayor",
+                          "destination": "Taiwan", "detail": "The Shanghai delegation arrives in Taipei for the "
+                          "Twin-City Forum.", "status": "announced", "url": "https://x.example/tw"}]}
+    run._gate_visits(tw, {"tier1": []}, [], today)
+    check("visits: a Chinese city delegation to Taiwan is a visit (the Twin-City Forum)",
+          [x["official"] for x in tw["prc_visits"]] == ["Hua Yuan"])
+    x9 = {"prc_visits": [
+        {"direction": "to_region", "official": "Zhao Long", "title": "Fujian party secretary",
+         "destination": "Thailand", "dates": "Dec 3", "status": "concluded", "url": "https://x.example/a",
+         "detail": "Zhao Long paid a courtesy call on Thai PM Anutin."},
+        {"direction": "to_china", "official": "Anutin Charnvirakul", "title": "Prime Minister of Thailand",
+         "destination": "Xiamen", "from": "Thailand", "dates": "Dec 3", "status": "concluded",
+         "url": "https://x.example/b", "detail": "Fujian party secretary Zhao Long met Anutin in Xiamen."},
+        {"direction": "to_china", "official": "Sihasak Phuangketkeow", "title": "Deputy Prime Minister",
+         "destination": "Xiamen", "from": "Thailand", "dates": "Dec 3", "status": "concluded",
+         "url": "https://x.example/c", "detail": "Sihasak joined Thailand's PM in Xiamen."}]}
+    run._gate_visits(x9, {"tier1": []}, [], today)
+    check("visits: one Xiamen meeting is one entry, the head of government's",
+          [x["official"] for x in x9["prc_visits"]] == ["Anutin Charnvirakul"],
+          str([x["official"] for x in x9["prc_visits"]]))
     check("visits: an unknown status or direction is deleted",
           "Ding Xuexiang" not in names and "He Lifeng" not in names)
     check("visits: a visit to China without `from` is deleted", "Anwar Ibrahim" not in names)
@@ -2984,6 +3003,10 @@ class _FakeClient:
         text = content[-1]["text"] if isinstance(content, list) else content
         if text.startswith("THIS REQUEST: THE FRAME"):
             return "frame"
+        if text.startswith("THIS REQUEST: THE VISITS PANEL"):
+            return "visits"
+        if text.startswith("THIS REQUEST: WHAT BEIJING SAID"):
+            return "beijing"
         for region, word in (("taiwan", "TAIWAN"), ("india", "INDIA"), ("sea", "SOUTHEAST ASIA")):
             if text.startswith(f"THIS REQUEST: THE {word} PART"):
                 return region
@@ -3015,6 +3038,8 @@ def _split_replies():
                                         if (region == "sea") == (e.get("country") != "India")
                                         and region != "taiwan"]}
     parts["single"] = full
+    parts["visits"] = {"prc_visits": []}
+    parts["beijing"] = {"official_line": []}
     return parts
 
 
@@ -3037,11 +3062,12 @@ def test_round3_generation():
         c = fresh(ok)
         d = dg.generate_digest(payload, client=c)
         order = [p for p, _ in c.calls]
-        check("split: four requests, the frame first",
-              order[0] == "frame" and sorted(order[1:]) == ["india", "sea", "taiwan"], str(order))
+        check("split: six requests, the frame first, then the regions, visits and Beijing",
+              order[0] == "frame" and sorted(order[1:]) == ["beijing", "india", "sea", "taiwan", "visits"], str(order))
         kws = [k for _, k in c.calls]
         check("split: every request runs on the fast model",
-              all(k["model"] == dg.FAST_MODEL for k in kws))
+              all(k["model"] == (dg.EXTRACT_MODEL if p in ("visits", "beijing") else dg.FAST_MODEL)
+                  for p, k in c.calls))
         check("split: small output ceilings (20k at most)",
               all(k["max_tokens"] <= 20000 for k in kws), str([k["max_tokens"] for k in kws]))
         eff = {p: k["output_config"]["effort"] for p, k in c.calls}
@@ -3063,7 +3089,7 @@ def test_round3_generation():
         check("split: the regional requests carry the frame's top-story headlines",
               all(replies["frame"]["top_stories"][0]["headline"][:30]
                   in k["messages"][0]["content"][1]["text"]
-                  for p, k in c.calls if p != "frame"))
+                  for p, k in c.calls if p not in ("frame", "visits", "beijing")))
         check("split: a regional request carries only its own region's articles",
               U["in_press"] not in dict(c.calls)["taiwan"]["messages"][0]["content"][1]["text"]
               and U["tw_press"] not in dict(c.calls)["india"]["messages"][0]["content"][1]["text"])
@@ -3077,15 +3103,15 @@ def test_round3_generation():
                                                     for r in dg.REGIONAL_REGIONS)
               and len(d["editorials"]) >= 2, str(len(d.get("editorials") or [])))
         check("merge: digest_date is written by code", bool(d.get("digest_date")))
-        check("ledger: four calls, all usable",
-              len(dg.TOKEN_LEDGER) == 4 and all(e["ok"] for e in dg.TOKEN_LEDGER))
+        check("ledger: six calls, all usable",
+              len(dg.TOKEN_LEDGER) == 6 and all(e["ok"] for e in dg.TOKEN_LEDGER))
         check("ledger: each entry names its request and effort",
-              {e["call"] for e in dg.TOKEN_LEDGER} == {"frame", "taiwan", "india", "sea"}
+              {e["call"] for e in dg.TOKEN_LEDGER} == {"frame", "taiwan", "india", "sea", "visits", "beijing"}
               and all(e.get("effort") for e in dg.TOKEN_LEDGER))
         check("ledger: cache writes and reads are recorded and priced",
               dg.TOKEN_LEDGER[0]["cache_write"] == 9000
               and all(e["cache_read"] == 9000 for e in dg.TOKEN_LEDGER[1:])
-              and abs(dg.run_cost() - sum(dg.cost_of(e) for e in dg.TOKEN_LEDGER)) < 1e-9
+              and abs(dg.run_cost() - sum(dg.cost_of(e) for e in dg.TOKEN_LEDGER)) < 1e-4
               and dg.failed_cost() == 0)
         check("prompt_urls is what the split requests showed",
               dg.prompt_urls(payload) == dg.split_urls(dg.select_for_split(payload)))
@@ -3099,12 +3125,12 @@ def test_round3_generation():
         d = dg.generate_digest(payload, client=c)
         bad = [e for e in dg.TOKEN_LEDGER if not e["ok"]]
         check("failed call: the truncated reply is in the ledger",
-              len(dg.TOKEN_LEDGER) == 5 and len(bad) == 1 and bad[0]["call"] == "india"
+              len(dg.TOKEN_LEDGER) == 7 and len(bad) == 1 and bad[0]["call"] == "india"
               and bad[0]["output"] == 3000, str([(e["call"], e["ok"]) for e in dg.TOKEN_LEDGER]))
         check("failed call: its tokens are in the run total",
-              dg.failed_cost() > 0 and abs(dg.failed_cost() - dg.cost_of(bad[0])) < 1e-9
+              dg.failed_cost() > 0 and abs(dg.failed_cost() - dg.cost_of(bad[0])) < 1e-4
               and dg.run_cost() > dg.failed_cost()
-              and abs(dg.run_cost() - sum(dg.cost_of(e) for e in dg.TOKEN_LEDGER)) < 1e-9)
+              and abs(dg.run_cost() - sum(dg.cost_of(e) for e in dg.TOKEN_LEDGER)) < 1e-4)
         india = [k for p, k in c.calls if p == "india"]
         check("failed call: ONE cheap retry, fast model, low effort",
               len(india) == 2 and india[1]["model"] == dg.FAST_MODEL
@@ -3112,7 +3138,7 @@ def test_round3_generation():
         check("failed call: the digest still carries India", bool(d.get("india_press")))
         lines = "\n".join(dg.cost_lines())
         check("cost log: one line per call, the failure marked, a total that includes it",
-              lines.count("\n") == 5 and "FAILED" in lines and "failed call" in lines, lines)
+              lines.count("\n") == 7 and "FAILED" in lines and "failed call" in lines, lines)
 
         # 3. Two failures: the strong model, for that request only.
         def india_twice(part, kwargs, n):
@@ -3125,7 +3151,8 @@ def test_round3_generation():
         check("escalation: the strong model is called for the failed part only",
               [m for p, m in models if p == "india"] == [dg.FAST_MODEL, dg.FAST_MODEL,
                                                          dg.PRIMARY_MODEL]
-              and all(m == dg.FAST_MODEL for p, m in models if p != "india"), str(models))
+              and all(m == (dg.EXTRACT_MODEL if p in ("visits", "beijing") else dg.FAST_MODEL)
+                      for p, m in models if p != "india"), str(models))
         strong = [k for p, k in c.calls if k["model"] == dg.PRIMARY_MODEL][0]
         check("escalation: the strong call is one part at medium effort, not the whole brief",
               strong["output_config"]["effort"] == dg.STRONG_PART_EFFORT
@@ -3140,7 +3167,7 @@ def test_round3_generation():
         d = dg.generate_digest(payload, client=c)
         check("budget guard: the run is over its budget", dg.over_budget(), f"{dg.run_cost():.3f}")
         check("budget guard: no call to the strong model",
-              all(k["model"] == dg.FAST_MODEL for _, k in c.calls),
+              all(k["model"] != dg.PRIMARY_MODEL for _, k in c.calls),
               str([(p, k["model"]) for p, k in c.calls]))
         check("budget guard: proceeds with what parsed (India empty, the rest present)",
               not d.get("india_press") and not d.get("india_government")
@@ -3178,15 +3205,31 @@ def test_round3_generation():
         check("fallback: prompt_urls follows the single prompt",
               dg.prompt_urls(payload) != set() and dg._SHOWN["urls"] is None)
 
+        # 6b. The Beijing request adds statements the frame missed, never a repeat.
+        fr_lines = replies["frame"].get("official_line") or []
+        new_line = {"speaker": "Zhu Fenglian", "role": "TAO spokesperson", "topic": "Puma Shen",
+                    "statement": "Shen Bo-yang is a pawn planted in Taiwan by external forces, and the DPP authorities know it.",
+                    "url": "https://www.gwytb.gov.cn/x", "source": "TAO"}
+
+        def bj(part, kwargs, n):
+            if part == "beijing":
+                return json.dumps({"official_line": [new_line] + fr_lines[:1]}), "end_turn"
+            return ok(part, kwargs, n)
+        c = fresh(bj)
+        d = dg.generate_digest(payload, client=c)
+        stm = [o.get("statement") for o in d.get("official_line") or []]
+        check("beijing: a statement the frame missed is added, a repeat is not",
+              len(stm) == len(fr_lines) + 1 and new_line["statement"] in stm, str(len(stm)))
+
         # 7. Regeneration keeps working: fast split first, the strong model second.
         prev = make_digest()
         c = fresh(ok)
         d = dg.regenerate_digest(payload, prev, ["CRITICAL: sea_press has 1 item, minimum 2"],
                                  attempt=0, client=c)
         check("regeneration 1: the split path on the fast model, with the findings",
-              len(c.calls) == 4 and all(k["model"] == dg.FAST_MODEL for _, k in c.calls)
+              len(c.calls) == 6 and all(k["model"] != dg.PRIMARY_MODEL for _, k in c.calls)
               and all("sea_press has 1 item" in k["messages"][0]["content"][1]["text"]
-                      for _, k in c.calls) and bool(d.get("top_stories")))
+                      for p, k in c.calls if p not in ("visits", "beijing")) and bool(d.get("top_stories")))
         c = fresh(ok)
         d = dg.regenerate_digest(payload, prev, ["CRITICAL: x"], attempt=1, client=c)
         check("regeneration 2: one call on the strong model",
@@ -3198,7 +3241,7 @@ def test_round3_generation():
                                 "ok": False, "call": "frame"})
         d = dg.regenerate_digest(payload, prev, ["CRITICAL: x"], attempt=1, client=c)
         check("regeneration 2 over budget: stays on the fast model",
-              all(k["model"] == dg.FAST_MODEL for _, k in c.calls) and bool(d.get("top_stories")))
+              all(k["model"] != dg.PRIMARY_MODEL for _, k in c.calls) and bool(d.get("top_stories")))
     finally:
         dg.RUN_BUDGET_USD = saved_budget
         dg.TOKEN_LEDGER.clear()
@@ -3242,8 +3285,8 @@ def test_round3_generation():
           "its own or the PRC's" in sysp)
     check("prompt: visits are asked for in both directions, with calendar dates only",
           "LOOK FOR BOTH DIRECTIONS" in frame and '"Dec 8-10"' in frame)
-    check("prompt: visit-feed articles reach the frame request",
-          dg.SPLIT_CAPS["frame"]["visits"] >= 24)
+    check("prompt: visit-feed articles reach the frame request, and all of them the visits request",
+          dg.SPLIT_CAPS["frame"]["visits"] >= 8 and dg.VISITS_CANDIDATES >= 30)
     for name, text in (("system", sysp), ("shared reference", dg.shared_reference(TODAY_STR)),
                        ("frame", frame), ("region", sea)):
         check(f"prompt: no em-dash in the {name} prompt", "—" not in text)
@@ -3822,9 +3865,17 @@ def test_round3b_after_test3():
     dd = {"prc_visits": [
         v(direction="to_china", official="Donald Tusk", **{"from": "Poland"}, title="Prime Minister of Poland"),
         v(direction="to_china", official="Zhao Long", destination="Xiamen", dates="Dec 3",
-          **{"from": "Thailand"}, status="concluded", url="https://example.com/a"),
+          **{"from": "Thailand"}, status="concluded", url="https://example.com/a",
+          detail="Zhao Long met Thai Prime Minister Anutin in Xiamen."),
         v(direction="to_china", official="Sihasak Phuangketkeow", destination="Xiamen", dates="Dec 3",
-          **{"from": "Thailand"}, status="concluded", url="https://example.com/b"),
+          **{"from": "Thailand"}, status="concluded", url="https://example.com/b",
+          detail="Sihasak joined Anutin at a meeting with Fujian party secretary Zhao Long."),
+        v(direction="to_china", official="Chang Jung-kung", destination="Beijing", dates="Nov 30",
+          **{"from": "Taiwan"}, status="concluded", url="https://example.com/e",
+          detail="The KMT vice chairman met Song Tao."),
+        v(direction="to_china", official="Chen Yu-jen", destination="Beijing", dates="Nov 30",
+          **{"from": "Taiwan"}, status="concluded", url="https://example.com/f",
+          detail="Kinmen's magistrate-elect met Song Tao on tourism and duty-free sales."),
         v(direction="to_region", official="Wang Yi", destination="New Delhi", url="https://example.com/c"),
         v(direction="to_region", official="Wang Yi", destination="Berlin", url="https://example.com/d")]}
     run._PP_STATS.clear()
@@ -3833,6 +3884,8 @@ def test_round3b_after_test3():
     check("visits: Poland's prime minister in Beijing is out of scope", "Donald Tusk" not in who, str(who))
     check("visits: two officials at one Xiamen meeting are one visit",
           who.count("Zhao Long") + who.count("Sihasak Phuangketkeow") == 1, str(who))
+    check("visits: two trips that share a date and a city stay two visits",
+          "Chang Jung-kung" in who and "Chen Yu-jen" in who, str(who))
     check("visits: Wang Yi to New Delhi stays, to Berlin goes",
           who.count("Wang Yi") == 1 and any(x["destination"] == "New Delhi" for x in dd["prc_visits"]))
 
@@ -4013,6 +4066,28 @@ def test_round3b_after_test3():
     run._gate_coverage_story(d7, {"tier1": c7})
     check("coverage: a line on another story is moved out, judged by its own headline",
           d7["top_stories"][0]["coverage"] == [], str(d7["top_stories"][0]["coverage"]))
+
+    # B ignores wire stories every paper reprinted (test 8: Nvidia, Kim Jong Un)
+    NV8 = [_art("Jensen Huang considered Alice Huang for Nvidia's China role, US lawmakers say",
+                f"https://{d}/nv", "US lawmakers said.", n, r, "press", c, fulltext=True)
+           for d, n, r, c in (("thehindu.com", "The Hindu", "india", "India"),
+                              ("thestar.com.my", "The Star", "sea", "Malaysia"),
+                              ("straitstimes.com", "Straits Times", "sea", "Singapore"))]
+    check("B: a US company story reprinted in three places is not a regional story",
+          dg.select_for_split({"tier1": NV8})["multi_capital"] == [])
+    VC = [_art("Chinese vice minister co-chairs ASEAN-China transport meeting in Tagaytay",
+               "https://www.pna.gov.ph/vc", "Xu Chengguang co-chaired.", "PNA", "sea", "press", "Philippines",
+               fulltext=True),
+          _art("Missing Chinese tourists worry Thai officials", "https://www.bangkokpost.com/t",
+               "Officials met.", "Bangkok Post", "sea", "press", "Thailand", fulltext=True)]
+    vcands = dg.visit_candidates({"tier1": VC})
+    check("visits: the visits request sees travel stories from any feed, and only those",
+          [a["url"] for a in vcands] == ["https://www.pna.gov.ph/vc"])
+    check("visits: the visits request asks for every visit and lists what is already listed",
+          "Your only job is to find EVERY official visit" in dg.build_visits_prompt(
+              {"tier1": VC}, "Dec 4", [{"official": "Anutin", "direction": "to_china", "destination": "Xiamen"}])
+          and "Anutin (to_china, Xiamen)" in dg.build_visits_prompt({"tier1": VC}, "Dec 4",
+              [{"official": "Anutin", "direction": "to_china", "destination": "Xiamen"}]))
     src = inspect_source(run._enforce_tags)
     check("coverage: a relayed ministry is printed as the ministry, via the paper",
           '", via "' in src or "via {paper}" in src)

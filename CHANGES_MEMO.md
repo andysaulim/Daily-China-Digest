@@ -95,6 +95,22 @@ ministry twice under a story under two feed names, ABS-CBN and ABS-CBN News toge
 a ministry page title as an original headline, President Marcos as the speaker of a
 coast guard item, and Poland's prime minister and the G20 under Upcoming.
 
+## Round 4 and 5: Dec 4 afternoon (tests 5 to 11)
+
+- **Their own words.** Every item quotes the source's own phrase; unverifiable quotes in
+  English articles lose their quotation marks. Translated headlines keep their tone.
+- **Party lean.** Taiwan outlets tagged pan-green or pan-blue by code (nine outlets).
+- **One story, several capitals.** Code finds stories carried in two or more places and
+  the frame leads with them; wire reprints about the US, Nvidia or North Korea excluded.
+- **Visits and Beijing** each got their own request after prompt changes failed to lift
+  them (visits 1-2, Beijing statements 1-3 per issue); both run on Haiku.
+- **Calendar** rebuilt around regional dates; PRC holidays (Nanjing) removed from the
+  fixed list the renderer merges in.
+- **Thinner issues.** Cutting regional article text to save five cents took the issue
+  from 2,994 to 2,267 words (tests 4 to 7); restored.
+- Test 9: 2,580 words, 6 visits, $0.94. Test 11 is the first with the cheaper
+  extraction model.
+
 ## What did not change
 
 Source-or-skip, the fail-closed send, state written only on success, the once-a-day
