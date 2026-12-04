@@ -1,0 +1,582 @@
+{
+  "digest_date": "Friday, December 4, 2026",
+  "re_line": "Nvidia-China chip saga grips Senate · Kim departs Beijing · MOFA warns of 'tech iron curtain' · ECS patrols",
+  "market_indicators": {
+    "sse_composite": {
+      "value": "3,618.69",
+      "change_pct": -1.52,
+      "as_of": "Dec 04"
+    },
+    "usd_cnh": {
+      "value": "6.6694",
+      "change_pct": 0.14,
+      "as_of": "Dec 04"
+    },
+    "brent": {
+      "value": "90.57",
+      "change_pct": -5.32,
+      "as_of": "Dec 04"
+    },
+    "hang_seng": {
+      "value": "22,272.52",
+      "change_pct": -1.86,
+      "as_of": "Dec 04"
+    },
+    "usd_cny": {
+      "value": "6.6579",
+      "change_pct": -0.09,
+      "as_of": "Dec 04"
+    },
+    "cgb_10y": {
+      "value": "—",
+      "change_pct": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "pboc_lpr": {
+      "lpr_1y": "—",
+      "lpr_5y": "—",
+      "as_of": "",
+      "unavailable": true
+    },
+    "china_cds": {
+      "value": "—",
+      "change_bps": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "gdp_yoy": {
+      "value": "—",
+      "period": "",
+      "source": "",
+      "unavailable": true
+    },
+    "china_macro": {
+      "cpi_yoy": "+0.7%",
+      "pmi_mfg": "49.4"
+    }
+  },
+  "morning_memo": [
+    "Nvidia's Jensen Huang spent more than three hours before the Senate Banking Committee defending chip sales to China, a non-public Mellanox-related agreement with Beijing, and an alleged intelligence-linked affair.",
+    "Kim Jong-un left Beijing after North Korea's first state visit to China since he took power, telling state media the trip advanced bilateral ties 'to a new stage.'",
+    "MOFA accused Washington of building a 'science and technology iron curtain' after the UN General Assembly passed, for a fourth time, China's resolution on peaceful technology cooperation."
+  ],
+  "key_stat": {
+    "number": "48%",
+    "label": "MiniMax share jump on new AI model built for Chinese chips",
+    "context": "The Hong Kong-listed firm's stock surged on the launch, part of a broader push by Chinese AI developers to reduce Nvidia dependence as US chip-access rules tighten.",
+    "source": "Bloomberg"
+  },
+  "prc_government": [
+    {
+      "ministry": "Ministry of Foreign Affairs",
+      "ministry_chinese": "外交部",
+      "official": "Guo Jiakun, MOFA spokesperson",
+      "action": "Criticizes US export controls as a 'technology iron curtain'",
+      "document": null,
+      "detail": "The comment followed the UN General Assembly's fourth passage of China's resolution on peaceful international cooperation on technology; Guo said the vote shows abusing export controls 'is not what the people want.'",
+      "source_label": "MOFA presser (Sina)",
+      "url": "https://mil.news.sina.com.cn/2026-12-04/doc-inkayctk9639267.shtml"
+    },
+    {
+      "ministry": "Ministry of National Defense",
+      "ministry_chinese": "国防部",
+      "official": "Ministry of National Defense",
+      "action": "Showcases air, land and sea equipment at 16th Airshow China",
+      "document": null,
+      "detail": "The PLA is displaying new equipment including a homegrown turbofan engine and a humanoid military robot at China's largest air show, per MND.",
+      "source_label": "MND ZH",
+      "url": "http://www.mod.gov.cn/gfbw/wzll/16503849.html"
+    },
+    {
+      "ministry": "Taiwan Affairs Office",
+      "ministry_chinese": "国台办",
+      "official": "TAO spokesperson",
+      "action": "Calls Taiwanese legislator Shen Boyang a 'pawn' of external forces",
+      "document": null,
+      "detail": "TAO said Shen Boyang (沈伯洋) is 'a pawn planted in Taiwan by external forces,' according to a report citing the office's position; no further detail was provided in available text.",
+      "source_label": "TAO ZH",
+      "url": "https://www.aseantop.com/post/36128"
+    }
+  ],
+  "npc_politburo": [],
+  "calendar_watch": [
+    {
+      "month": "Dec",
+      "day": 7,
+      "headline": "Polish PM Tusk begins state visit to China",
+      "detail": "Tusk's visit runs through Dec. 9 at Premier Li Qiang's invitation, per MOFA."
+    },
+    {
+      "month": "Dec",
+      "day": 7,
+      "headline": "German FM Wadephul visits Beijing for 9th strategic dialogue",
+      "detail": "Wadephul co-chairs the China-Germany Diplomatic and Security Strategic Dialogue with Wang Yi."
+    },
+    {
+      "month": "Dec",
+      "day": 13,
+      "headline": "Nanjing Massacre National Memorial Day",
+      "detail": "Annual state commemoration (国家公祭日)."
+    },
+    {
+      "month": "Dec",
+      "day": 14,
+      "headline": "G20 Leaders' Summit opens in Doral (Miami)",
+      "detail": "US-hosted summit runs through Dec. 15; Xi's attendance is unconfirmed."
+    },
+    {
+      "month": "Jan",
+      "day": 1,
+      "headline": "Pentagon expands China-origin mineral sourcing restrictions",
+      "detail": "New rules cover rare-earth magnets, tungsten and tantalum mined, refined or separated in China, even if processed in third countries, per SCMP."
+    }
+  ],
+  "overnight_items": [
+    {
+      "url": "https://www.nytimes.com/2026/12/03/world/asia/japan-tokyo-train-bakurocho-station-arrest.html",
+      "source": "NYT",
+      "category": "Indo-Pacific",
+      "headline": "Chinese National Arrested Over Fatal Tokyo Station Attack",
+      "body_text": "A Chinese national was arrested after allegedly pushing a 19-year-old student to her death at Tokyo's Bakurocho station, the New York Times reports. The attack on Haruka Yanase has shocked Japan and prompted calls for stricter immigration controls."
+    },
+    {
+      "url": "https://www.afp.com/en/us-china-chip-war-dates",
+      "source": "AFP",
+      "category": "Technology",
+      "headline": "AFP Timelines the Escalating US-China Chip War",
+      "body_text": "AFP published a timeline tracing the US-China semiconductor conflict's escalating rounds of export controls, released as Jensen Huang's Senate testimony intensified scrutiny of chip-smuggling enforcement gaps. The piece arrives amid congressional moves on new chip-equipment and AI-model restrictions."
+    },
+    {
+      "url": "https://www.cnn.com/2026/12/04/tech/china-robot-relationship-rules-intl-hnk",
+      "source": "CNN",
+      "category": "Technology",
+      "headline": "China Proposes Rulebook Governing Human-Robot Relationships",
+      "body_text": "Chinese regulators proposed a draft rulebook governing emotional and romantic relationships between people and AI-powered androids, CNN reports. The move reflects Beijing's broader push to regulate humanoid-robot and companion-AI technology as the sector expands commercially."
+    },
+    {
+      "url": "https://www.bloomberg.com/news/newsletters/2026-12-04/china-tries-to-build-a-floor-under-the-sliding-stock-market",
+      "source": "Bloomberg",
+      "category": "PRC-Economy",
+      "headline": "Beijing Moves to Support Sliding Stock Market",
+      "body_text": "Chinese authorities are moving to support slumping equities, Bloomberg reports, after the Shanghai Composite fell *1.52%* and the Hang Seng dropped 1.86% on December 4. The newsletter frames the intervention against a broader slide in mainland and Hong Kong shares this week."
+    },
+    {
+      "url": "https://www.scmp.com/news/hong-kong/politics/article/3376800/hong-kongs-5-year-plan-shows-autonomy-under-constitution-justice-chief-says",
+      "source": "SCMP",
+      "category": "Diplomacy",
+      "headline": "Beijing's HK Liaison Chief Urges Security Vigilance",
+      "body_text": "Beijing's liaison office director in Hong Kong, **Zhou Ji**, told a Constitution Day seminar the city must 'remain constantly vigilant' and 'cherish its hard-won favourable situation' as it rolls out its first five-year plan, per SCMP's Jing Li."
+    },
+    {
+      "url": "https://factcheck.afp.com/doc.afp.com.D98L3ZQ",
+      "source": "AFP Fact Check",
+      "category": "Diplomacy",
+      "headline": "Altered Videos of Kim and Wife Spread During China Visit",
+      "body_text": "AFP Fact Check identified manipulated videos of **Kim Jong-un** and his wife circulating online during his Beijing state visit this week. The fabricated clips spread alongside authentic coverage of North Korea's first state visit to China."
+    },
+    {
+      "url": "https://www.reuters.com/legal/litigation/chinese-ai-models-help-find-encryption-flaws-global-security-fears-mount-2026-12-03/",
+      "source": "Reuters",
+      "category": "Technology",
+      "headline": "Chinese AI Models Used to Find Encryption Flaws",
+      "body_text": "Chinese AI models have been used to identify flaws in encryption systems, Reuters reports, intensifying global security concerns about AI-assisted cryptographic research. The finding echoes a US National Security Agency advisory about emerging threats to cryptographic systems."
+    }
+  ],
+  "us_china": [
+    {
+      "url": "https://www.bloomberg.com/news/articles/2026-12-04/congress-moves-closer-to-adopting-tougher-china-ai-chip-curbs",
+      "source": "Bloomberg",
+      "headline": "Congress Moves Closer to Tougher China AI Chip Curbs",
+      "body_text": "Congress is moving closer to adopting tougher restrictions on AI chip exports to China, Bloomberg reports, following Jensen Huang's Senate testimony this week. Proposals under discussion include the Match Act, tightening chipmaking-equipment sales, and the Blade Act, targeting Chinese open-source AI models, per FT Chinese.",
+      "instrument": "Congress"
+    },
+    {
+      "url": "https://www.wsj.com/business/autos/u-s-lawmakers-are-poised-to-keep-chinese-cars-out-through-2042-5afa5046",
+      "source": "WSJ",
+      "headline": "Lawmakers Near Deal to Keep Chinese Cars Out of US Through 2042",
+      "body_text": "US lawmakers are nearing a deal to bar Chinese vehicles from the US market through 2042, the WSJ reports. Mercedes-Benz and the UAW back the revised legislation, Reuters reports, extending restrictions beyond Commerce's existing Connected Vehicles Rule.",
+      "instrument": "Congress"
+    },
+    {
+      "url": "https://www.scmp.com/news/china/military/article/3376715/friendly-fire-pentagons-tougher-china-mineral-rules-risk-disrupting-us-weapons-supply",
+      "source": "SCMP",
+      "headline": "Pentagon's Tougher China Mineral Rules Risk Weapons Supply Disruption",
+      "body_text": "Starting Jan. 1, the Pentagon will expand sourcing restrictions on rare-earth magnets, tungsten and tantalum to cover materials mined, refined or separated in China, even if processed in third countries, per SCMP. The tightened rules risk disrupting US weapons production even as Beijing's own export controls already strain the same supply chains.",
+      "instrument": "Military"
+    },
+    {
+      "url": "https://www.reuters.com/world/china/china-moves-us-scholar-min-zin-criminal-detention-facility-state-dept-says-2026-12-03/",
+      "source": "Reuters",
+      "headline": "China Moves Detained US Scholar to Criminal Detention Facility",
+      "body_text": "The US State Department said China transferred detained American scholar **Min Zin** to a criminal detention facility, Reuters reports. The specific charges against him were not detailed in available reporting.",
+      "instrument": "Legal"
+    },
+    {
+      "url": "https://www.nytimes.com/2026/12/04/business/alice-huang-husband-nvidia.html",
+      "source": "NYT",
+      "headline": "Nvidia Spy Saga: The Man Behind the Data Centers",
+      "body_text": "The New York Times profiled **Kang Wei**, husband of Alice Huang, detailing two decades of gray-zone financing deals and fraud accusations before he built the data centers at the center of the Nvidia espionage scandal. US intelligence officials suspect Alice Huang, who had an affair with Jensen Huang, of ties to Chinese intelligence.",
+      "instrument": "Legal"
+    },
+    {
+      "url": "https://www.reuters.com/legal/litigation/proposed-us-curbs-force-rethink-china-biotech-deals-2026-12-03/",
+      "source": "Reuters",
+      "headline": "Proposed US Curbs Force Rethink of China Biotech Deals",
+      "body_text": "Proposed US restrictions on China-related biotech deals are prompting companies to reconsider partnership and investment structures, Reuters reports in a feature on the sector's response to tightening rules.",
+      "instrument": "Investment"
+    }
+  ],
+  "china_world": [
+    {
+      "url": "https://www.bloomberg.com/news/articles/2026-12-04/gta-vi-sparks-china-backlash-over-depictation-of-taiwanese-flag",
+      "source": "Bloomberg",
+      "headline": "GTA VI Sparks China Backlash Over Taiwan Flag Depiction",
+      "body_text": "Chinese social media users and state-linked commentary criticized Rockstar Games' upcoming *Grand Theft Auto VI* after promotional material depicted Taiwan's flag, Bloomberg reports. Bloomberg's report did not specify whether Chinese regulators have moved to restrict the game's distribution.",
+      "region": "Cross-Strait"
+    },
+    {
+      "url": "https://www.taipeitimes.com/News/front/archives/2026/12/04/2003868852",
+      "source": "Taipei Times",
+      "headline": "Japan Scrambles Jets After China's East China Sea Patrols",
+      "body_text": "China said its aircraft conducted 'combat-readiness' patrols over the East China Sea in response to unspecified Japanese 'provocative acts'; Japan scrambled fighters Wednesday after detecting an H-6 bomber and two Y-9 aircraft within 150km of its territory. Chief Cabinet Secretary Minoru Kihara said Tokyo will remain alert.",
+      "region": "Japan"
+    },
+    {
+      "url": "https://asia.nikkei.com/spotlight/comment/china-s-warm-welcome-of-kim-jong-un-masks-power-plays-over-russia",
+      "source": "Nikkei Asia",
+      "headline": "China's Warm Welcome of Kim Masks Power Plays Over Russia",
+      "body_text": "Nikkei notes that in the span of two weeks, Beijing has hosted Donald Trump, Vladimir Putin and now Kim Jong-un for his first state visit since 2011. The piece frames the red-carpet treatment within a broader contest over influence with Moscow on the Korean Peninsula.",
+      "region": "Korea"
+    },
+    {
+      "url": "https://news.china.com/socialgd/10000169/20261204/50004489.html",
+      "source": "China.com / MOFA",
+      "headline": "Indonesia Proposes Joint South China Sea Development With China",
+      "body_text": "Indonesia's president proposed jointly developing the South China Sea with China to 'achieve a win-win,' and MOFA welcomed the idea while calling for deeper cooperation, per Chinese state media Friday. A related proposal reportedly floated using Chinese technology to help build a 'new Shenzhen' in Indonesia.",
+      "region": "ASEAN"
+    },
+    {
+      "url": "http://world.people.com.cn/n1/2026/1204/c1002-40845898.html",
+      "source": "People's Daily",
+      "headline": "Polish PM Tusk to Make Official China Visit",
+      "body_text": "China's Foreign Ministry announced Polish PM Donald Tusk will make an official visit to China Dec. 7-9 at Premier Li Qiang's invitation, per Xinhua. The announcement did not detail the visit's agenda.",
+      "region": "Europe"
+    },
+    {
+      "url": "https://www.fmprc.gov.cn/wjdt_674879/wsrc_674883/202612/t20261204_12073293.shtml",
+      "source": "MOFA",
+      "headline": "German FM Wadephul to Visit China for Strategic Dialogue",
+      "body_text": "Germany's foreign minister will visit China Dec. 7 to co-chair the ninth round of the China-Germany Diplomatic and Security Strategic Dialogue with Wang Yi, MOFA announced. It is Wadephul's second visit to China within a year, per Chinese state media.",
+      "region": "Europe"
+    }
+  ],
+  "top_stories": [
+    {
+      "url": "https://www.cnbc.com/video/2026/12/03/rapid-recap-senators-grill-nvidia-ceo-jensen-huang.html",
+      "source": "CNBC",
+      "category_tag": "Technology",
+      "headline": "Nvidia's Huang Grilled by Senate Over China Chip Diversion, Secret Mellanox Pact",
+      "body": "**Jensen Huang** faced *more than three hours* of Senate Banking Committee questioning over Nvidia's ability to stop chips reaching China and his relationship with an alleged Chinese-intelligence-linked figure, following an 11-hour closed-door House session two days earlier, per FT Chinese. Sen. Jim Banks said Nvidia's general counsel told lawmakers the company made a secret agreement with Beijing not to onshore critical technology as a condition of its Mellanox acquisition, while SCMP reported Huang's prepared remarks dropped an earlier warning that US export controls could strengthen Huawei. Huang confirmed Nvidia barred China's Megaspeed from further chip purchases after staff found the firm \"didn't want us to inspect those boxes,\" as Nvidia shares fell during the hearing.",
+      "src_line": "CNBC, CNN, FT Chinese, SCMP"
+    },
+    {
+      "url": "https://www.reuters.com/world/china/north-koreas-kim-says-china-visit-advanced-ties-new-stage-returns-home-2026-12-03/",
+      "source": "Reuters",
+      "category_tag": "Diplomacy",
+      "headline": "Kim Jong-un Ends First State Visit to China, Says Ties Advanced to 'New Stage'",
+      "body": "**Kim Jong-un** returned to North Korea after a state visit featuring a Great Hall of the People welcome ceremony, a Zhongnanhai tea and lunch with **Xi Jinping**, and tours of Tianjin port and city-planning facilities, per Reuters and BBC Chinese. Politburo Standing Committee member Wang Huning met Kim at the Tianjin train station, and Xi called on the two sides to \"unleash the potential\" of future cooperation, per MOFA's readout.",
+      "src_line": "Reuters, BBC Chinese, MOFA"
+    },
+    {
+      "url": "https://www.reuters.com/business/aerospace-defense/china-showcase-stealth-jets-robot-soldiers-its-biggest-air-show-2026-12-04/",
+      "source": "Reuters",
+      "category_tag": "PLA",
+      "headline": "China to Debut Stealth Jets, Humanoid Combat Robots at Zhuhai Air Show",
+      "body": "China's military will display air, land and sea equipment including a new homegrown turbofan engine and a humanoid military robot at the 16th Airshow China, per MND. Reuters reports the show, the country's largest, will also feature stealth aircraft and robot soldiers as Beijing promotes its defense-export ambitions.",
+      "src_line": "Reuters, MND"
+    },
+    {
+      "url": "https://www.afp.com/en/china-warns-against-tech-iron-curtain-export-controls",
+      "source": "AFP",
+      "category_tag": "Sanctions",
+      "headline": "China Warns Against Tech 'Iron Curtain' as UN Passes Beijing Resolution",
+      "body": "The UN General Assembly passed, for the fourth time, China's resolution on \"international cooperation on peaceful uses in the context of international security,\" MOFA spokesperson **Guo Jiakun** said Dec. 4. Guo said \"abusing export controls and imposing additional restrictions on other countries to build a 'science and technology iron curtain' is not what the people want,\" per AFP and the MOFA transcript.",
+      "src_line": "AFP, MOFA"
+    },
+    {
+      "url": "https://www.taipeitimes.com/News/taiwan/archives/2026/12/04/2003868863",
+      "source": "Taipei Times",
+      "category_tag": "Cross-Strait",
+      "headline": "Taiwan Questions Beijing's Timing on Post-Election Fruit Export Approval",
+      "body": "China's customs authority approved 39 Taitung County atemoya orchards and one packing facility for exports two days after Taiwan's Nov. 28 local elections, in which the KMT retained the county. MAC deputy head **Liang Wen-chieh** called the timing \"very cleverly timed,\" saying Beijing has grown \"increasingly adept\" at tying market access to political outcomes.",
+      "src_line": "Taipei Times"
+    },
+    {
+      "url": "https://sinocism.com/p/kim-visit-ends-pboc-on-ai-financing",
+      "source": "Sinocism",
+      "category_tag": "PRC-Economy",
+      "headline": "Politburo Economic Work Meeting Expected Within Days, Sinocism Reports",
+      "body": "Beijing's leadership is expected to hold its December Politburo meeting \"in the next few days\" to set 2027 priorities and stage the Central Economic Work Conference, Bill Bishop's Sinocism newsletter reports, adding officials may also name a replacement for Shanghai party chief **Chen Jining**. The newsletter also flagged a US National Security Agency advisory warning that frontier AI-assisted cryptographic discoveries pose a \"significant threat\" to systems protecting sensitive information.",
+      "src_line": "Sinocism (Bill Bishop)"
+    }
+  ],
+  "also_today": [
+    {
+      "url": "https://www.bloomberg.com/news/articles/2026-12-04/bridgewater-china-mulls-new-tools-as-macro-funds-post-losses",
+      "source": "Bloomberg",
+      "category": "PRC-Economy",
+      "headline": "Bridgewater China Mulls New Tools After Fund Losses",
+      "body_text": "Bridgewater's China unit is considering new investment tools after its macro funds posted losses this year, Bloomberg reports.",
+      "color_bar_class": "cb-biz"
+    },
+    {
+      "url": "https://www.bloomberg.com/news/articles/2026-12-03/bytedance-s-brazil-data-center-push-hits-snag-after-us-crackdown",
+      "source": "Bloomberg",
+      "category": "Technology",
+      "headline": "ByteDance's Brazil Data Center Push Hits Snag",
+      "body_text": "ByteDance's planned Brazil data center has hit setbacks following the US crackdown on Chinese tech infrastructure abroad, per Bloomberg.",
+      "color_bar_class": "cb-tech"
+    },
+    {
+      "url": "https://www.reuters.com/legal/litigation/chinas-deepseek-sets-limits-open-source-models-global-ai-safety-fears-mount-2026-12-03/",
+      "source": "Reuters",
+      "category": "Technology",
+      "headline": "DeepSeek Sets New Limits on Open-Source Models",
+      "body_text": "DeepSeek is imposing new limits on its open-source AI models as global safety concerns mount, Reuters reports.",
+      "color_bar_class": "cb-tech"
+    },
+    {
+      "url": "https://www.bloomberg.com/news/articles/2026-12-04/eu-revamps-merger-guidelines-to-allow-more-big-deals-to-rival-us-china",
+      "source": "Bloomberg",
+      "category": "PRC-Economy",
+      "headline": "EU Revamps Merger Rules to Rival US, China",
+      "body_text": "The EU revamped its merger guidelines to allow more large deals, aiming to help European firms compete with US and Chinese rivals.",
+      "color_bar_class": "cb-biz"
+    },
+    {
+      "url": "https://www.afp.com/en/how-nvidia-scandal-exposes-chinese-access-us-chips",
+      "source": "AFP",
+      "category": "Technology",
+      "headline": "AFP Examines How Nvidia Scandal Exposed China's Chip Access",
+      "body_text": "AFP examines how the Nvidia espionage scandal exposed the scale of Chinese companies' access to restricted US chips.",
+      "color_bar_class": "cb-tech"
+    },
+    {
+      "url": "https://www.wsj.com/world/china/beijing-thinks-it-has-trump-handled-its-about-to-learn-his-limits-cf3daeeb",
+      "source": "WSJ",
+      "category": "Diplomacy",
+      "headline": "WSJ: Beijing Believes It Has Trump 'Handled'",
+      "body_text": "WSJ reports Beijing believes it has managed **Donald Trump** successfully but may soon encounter the limits of that approach.",
+      "color_bar_class": "cb-mid"
+    },
+    {
+      "url": "https://www.economist.com/asia/2026/12/03/the-evacuation-of-a-tiny-atoll-worries-china-hawks",
+      "source": "The Economist",
+      "category": "Indo-Pacific",
+      "headline": "Atoll Evacuation Worries China Hawks",
+      "body_text": "The Economist reports the evacuation of a small Pacific atoll is worrying China hawks in Washington.",
+      "color_bar_class": "cb-mid"
+    },
+    {
+      "url": "https://www.economist.com/united-states/2026/12/03/donald-trumps-china-policy-satisfies-neither-hawks-nor-doves",
+      "source": "The Economist",
+      "category": "US-China",
+      "headline": "Trump's China Policy Satisfies Neither Hawks Nor Doves",
+      "body_text": "The Economist writes that Trump's China policy has left both hawks and doves in Washington dissatisfied.",
+      "color_bar_class": "cb-mid"
+    },
+    {
+      "url": "https://www.economist.com/china/2026/12/03/chinas-local-governments-rely-ever-more-on-arbitrary-fines",
+      "source": "The Economist",
+      "category": "PRC-Economy",
+      "headline": "Local Governments Lean on Arbitrary Fines",
+      "body_text": "The Economist reports Chinese local governments are increasingly relying on arbitrary fines to fill budget gaps.",
+      "color_bar_class": "cb-biz"
+    },
+    {
+      "url": "https://www.economist.com/interactive/briefing/2026/12/03/china-is-defying-the-laws-of-economics-to-manufacture-ever-more",
+      "source": "The Economist",
+      "category": "PRC-Economy",
+      "headline": "China Keeps Manufacturing More Despite Overcapacity",
+      "body_text": "The Economist's new briefing examines how China keeps expanding manufacturing output despite falling prices and overcapacity warnings.",
+      "color_bar_class": "cb-biz"
+    },
+    {
+      "url": "https://focustaiwan.tw/business/202612040013",
+      "source": "Focus Taiwan",
+      "category": "Cross-Strait",
+      "headline": "Taiex Plunges Over 1,000 Points on Export Control Fears",
+      "body_text": "Taiwan's Taiex index plunged more than *1,000 points* on fears of tighter US export controls, Focus Taiwan reports.",
+      "color_bar_class": "cb-navy"
+    },
+    {
+      "url": "https://www.reuters.com/world/china/under-fire-washington-nvidias-huang-finds-sympathy-china-2026-12-04/",
+      "source": "Reuters",
+      "category": "Technology",
+      "headline": "Huang Finds Sympathy in China After Rough Senate Week",
+      "body_text": "Huang faced hostile US senators this week but found a more sympathetic reception back home in China, Reuters reports.",
+      "color_bar_class": "cb-tech"
+    }
+  ],
+  "business_economy": [
+    {
+      "url": "https://www.reuters.com/business/finance/amundi-is-bullish-chinas-economy-wary-its-stocks-2026-12-03/",
+      "source": "Reuters",
+      "headline": "Amundi Bullish on China's Economy, Wary of Stocks",
+      "body_text": "Amundi said it is bullish on China's economic trajectory but remains cautious on Chinese equities, per Reuters.",
+      "companies": [
+        "Amundi"
+      ],
+      "sector": "finance"
+    },
+    {
+      "url": "https://www.bloomberg.com/news/articles/2026-12-03/minimax-unveils-new-ai-model-built-to-run-on-chinese-chips",
+      "source": "Bloomberg",
+      "headline": "MiniMax Shares Jump 48% on Chinese-Chip AI Model",
+      "body_text": "Hong Kong-listed AI firm MiniMax's shares jumped *48%* after unveiling a new AI model built to run on domestic Chinese chips, Bloomberg reports.",
+      "companies": [
+        "MiniMax"
+      ],
+      "sector": "tech"
+    },
+    {
+      "url": "https://www.bloomberg.com/news/articles/2026-12-04/china-s-national-team-bought-record-etfs-in-november-says-bi",
+      "source": "Bloomberg",
+      "headline": "China's 'National Team' Bought Record ETFs in November",
+      "body_text": "China's state-linked 'national team' investors bought a record amount of ETFs in November, Bloomberg Intelligence found, as authorities work to support equity markets.",
+      "companies": [],
+      "sector": "finance"
+    },
+    {
+      "url": "https://www.reuters.com/legal/litigation/chinese-cybersecurity-stocks-surge-amid-growing-fears-about-data-security-2026-12-04/",
+      "source": "Reuters",
+      "headline": "Chinese Cybersecurity Stocks Surge on Data Security Fears",
+      "body_text": "Chinese cybersecurity stocks surged on growing fears about data security, Reuters reports.",
+      "companies": [],
+      "sector": "tech"
+    },
+    {
+      "url": "https://www.reuters.com/world/china/chinas-central-bank-assess-ai-impact-keep-policy-supportive-governor-says-2026-12-03/",
+      "source": "Reuters",
+      "headline": "PBOC Says It Will Assess AI Impact, Keep Policy Supportive",
+      "body_text": "The PBOC said it will assess AI's economic impact while keeping monetary policy supportive, the central bank governor said, per Reuters.",
+      "companies": [],
+      "sector": "macro"
+    },
+    {
+      "url": "https://www.reuters.com/world/china/indias-jsw-launches-own-brand-car-leveraging-chinese-technology-2026-12-03/",
+      "source": "Reuters",
+      "headline": "India's JSW Launches Own-Brand Car Using Chinese Tech",
+      "body_text": "India's JSW Group launched its own-brand car using Chinese automotive technology, Reuters reports.",
+      "companies": [
+        "JSW"
+      ],
+      "sector": "auto"
+    },
+    {
+      "url": "https://www.ft.com/content/8591fdf6-be02-4d6c-838c-083c67a6c0de?syn-25a6b1a6=1",
+      "source": "FT",
+      "headline": "DeepSeek, Moonshot Push Into 'Physical AI' for Robots",
+      "body_text": "Chinese AI labs DeepSeek and Moonshot are racing alongside Google DeepMind to build the 'brain' systems that will power humanoid robots, the FT reports.",
+      "companies": [
+        "DeepSeek",
+        "Moonshot",
+        "Google DeepMind"
+      ],
+      "sector": "tech"
+    }
+  ],
+  "official_line": [
+    {
+      "body": "MOFA",
+      "body_chinese": "外交部",
+      "speaker": "Guo Jiakun",
+      "role": "MOFA spokesperson",
+      "topic": "UN resolution on peaceful tech cooperation; export controls",
+      "statement": "Abusing export controls and imposing additional restrictions on other countries to build a 'science and technology iron curtain' is not what the people want.",
+      "original_zh": "滥用出口管制、针对其他国家加码设限，构筑\"科技铁幕\"不得人心。",
+      "addressed_to": "US",
+      "tone": "firm",
+      "context": "The UN General Assembly passed, for a fourth time, China's resolution on 'promoting international cooperation on peaceful uses in the context of international security,' prompting the MOFA comment.",
+      "source": "MOFA presser (Sina)",
+      "url": "https://mil.news.sina.com.cn/2026-12-04/doc-inkayctk9639267.shtml"
+    },
+    {
+      "body": "Embassy",
+      "body_chinese": "使馆",
+      "speaker": "Qiu Wenxing",
+      "role": "Deputy Chief of Mission",
+      "topic": "Outreach to US Congress amid pending China-related bills",
+      "statement": "We will go to the Capitol Hill, and we will talk to the newly elected congressmen, congresswomen and senators to explain the logic of our two countries, why we should get along with each other.",
+      "original_zh": null,
+      "addressed_to": "US",
+      "tone": "conciliatory",
+      "context": "Qiu spoke as US lawmakers plan to pass multiple China-related bills this month, per SCMP.",
+      "source": "SCMP",
+      "url": "https://www.scmp.com/news/china/diplomacy/article/3376787/china-vows-engage-both-us-parties-congress-chip-curbs-loom"
+    },
+    {
+      "body": "MOFA",
+      "body_chinese": "外交部",
+      "speaker": "Mao Ning",
+      "role": "MOFA spokesperson",
+      "topic": "East China Sea air patrols / Japan's 'provocative acts'",
+      "statement": "Regarding Japan's recent infringing and provocative actions in the maritime and air domains, China has lodged representations, and Japan is well aware of this.",
+      "original_zh": null,
+      "addressed_to": "Japan",
+      "tone": "firm",
+      "context": "China's military said its aircraft had patrolled the East China Sea, after Japan scrambled fighter jets Wednesday on detecting a Chinese H-6 bomber and two Y-9 aircraft.",
+      "source": "Taipei Times",
+      "url": "https://www.taipeitimes.com/News/front/archives/2026/12/04/2003868852"
+    }
+  ],
+  "social_statements": [
+    {
+      "avatar_initials": "JH",
+      "who": "Jensen Huang",
+      "handle_context": "Nvidia CEO",
+      "platform_date": "FT Chinese · Dec 3, 2026",
+      "quote_text": "At one point, they didn't want us to inspect those boxes.",
+      "analyst_note": "Huang made the remark explaining why Nvidia cut off chip sales to China's Megaspeed, per FT Chinese coverage of his Senate Banking Committee testimony.",
+      "badge_class": "sb-r",
+      "url": "https://ai.ftchinese.com/interactive/39746b8b-96cf-46d9-8df5-23f3581522ce"
+    },
+    {
+      "avatar_initials": "LW",
+      "who": "Liang Wen-chieh",
+      "handle_context": "Deputy head and spokesperson, Taiwan Mainland Affairs Council",
+      "platform_date": "Taipei Times · Dec 4, 2026",
+      "quote_text": "If the Taitung County magistrate election had produced a different result, there might not have been such an announcement.",
+      "analyst_note": "Liang spoke after China's customs authority approved 39 Taitung atemoya orchards for export two days after the KMT retained the county in Taiwan's Nov. 28 local elections.",
+      "badge_class": "sb-p",
+      "url": "https://www.taipeitimes.com/News/taiwan/archives/2026/12/04/2003868863"
+    },
+    {
+      "avatar_initials": "MK",
+      "who": "Minoru Kihara",
+      "handle_context": "Japan Chief Cabinet Secretary",
+      "platform_date": "Taipei Times · Dec 4, 2026",
+      "quote_text": "China has expanded and intensified its military activities around Japan in recent years.",
+      "analyst_note": "Kihara spoke after Japan scrambled fighter jets Wednesday on detecting a Chinese H-6 bomber and two Y-9 aircraft over the East China Sea.",
+      "badge_class": "sb-r",
+      "url": "https://www.taipeitimes.com/News/front/archives/2026/12/04/2003868852"
+    }
+  ],
+  "personnel_changes": [],
+  "timeline_candidates": [
+    "https://www.taipeitimes.com/News/front/archives/2026/12/04/2003868852",
+    "https://www.reuters.com/world/china/north-koreas-kim-says-china-visit-advanced-ties-new-stage-returns-home-2026-12-03/",
+    "https://asia.nikkei.com/spotlight/comment/china-s-warm-welcome-of-kim-jong-un-masks-power-plays-over-russia",
+    "https://www.taipeitimes.com/News/taiwan/archives/2026/12/04/2003868863",
+    "https://www.bloomberg.com/news/articles/2026-12-04/gta-vi-sparks-china-backlash-over-depictation-of-taiwanese-flag",
+    "https://focustaiwan.tw/business/202612040013"
+  ],
+  "story_count": 100,
+  "oped_count": 4,
+  "academic_count": 0,
+  "source_count": 121,
+  "web_url": "https://andysaulim.github.io/Daily-China-Digest/2026-12-04.html",
+  "pdf_url": "https://andysaulim.github.io/Daily-China-Digest/2026-12-04.pdf",
+  "archive_url": "https://andysaulim.github.io/Daily-China-Digest/archive.html"
+}
