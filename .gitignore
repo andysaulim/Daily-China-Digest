@@ -21,3 +21,5 @@ test_digest.json
 *_backup*.py
 render_v*.py
 published_ledger.smoke.json
+preview.html
+preview_web.html
