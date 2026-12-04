@@ -516,9 +516,7 @@ _CHROME_WORDS = _re.compile(
 # display form; anything else is shown as written (a lower-case slug gets a
 # capital first letter).
 _WIRE_LABELS = {k.lower(): k for k in (
-    "DPRK", "ROK", "ROK Economy", "ROK Politics", "ROK Society", "ROK Defense", "ROK Diplomacy",
-    "US-Korea", "US-ROK", "NK-Russia", "NK-China", "NK-Russia-China", "Japan-Korea", "China-Korea",
-    "Russia-Korea", "Inter-Korean", "Business", "Technology", "Economy", "Politics", "Defense",
+    "Business", "Technology", "Economy", "Politics", "Defense",
     "Diplomacy", "Society", "Trade", "Markets", "Energy", "Other")}
 
 
@@ -678,22 +676,6 @@ def _happening_today(digest: dict) -> str:
             f'color:{INK};">Happening today</td></tr>{items}</table>')
 
 
-def _status_line(digest: dict) -> str:
-    """One line under the market strip: the brief's own running indicators."""
-    bits = []
-    ap = ((digest.get("public_sentiment") or {}).get("presidential_approval") or {}).get("value")
-    if ap:
-        bits.append(f'Lee approval <b style="color:#FFFFFF;">{_esc(ap)}</b>')
-    days = (digest.get("kcna_delta") or {}).get("days_since_last_appearance")
-    if isinstance(days, int) and days > 0:
-        bits.append(f'Kim Jong Un last seen <b style="color:#FFFFFF;">{days} day{"s" if days != 1 else ""} ago</b>')
-    if not bits:
-        return ""
-    return (f'<table width="100%" cellpadding="0" cellspacing="0" border="0" class="status-line" '
-            f'style="background:#260B0D;"><tr><td align="center" style="padding:7px 12px;font-family:Arial,sans-serif;'
-            f'font-size:12px;color:#CC9FA3;">' + "&emsp;".join(bits) + '</td></tr></table>')
-
-
 def render(digest: dict) -> str:
     from zoneinfo import ZoneInfo
     if DESIGN == "v2":
@@ -714,7 +696,6 @@ def render(digest: dict) -> str:
     read_min = 0
 
     web_url = digest.get("web_url", "")
-    _footer_trade = ""
     _b = _v2_base(digest)
     archive_url = (_b + "archive.html") if _b else web_url
     # Built where the other two footer links are built, so all three carry the
@@ -724,9 +705,6 @@ def render(digest: dict) -> str:
                  'font-family:Arial,sans-serif;font-size:11px;font-weight:700;'
                  'letter-spacing:0.5px;color:#14181F;background:#FFFFFF;'
                  'border-radius:3px;text-decoration:none;white-space:nowrap;')
-    if False:
-        _footer_trade = (f'<a class="pill" href="{_b}trade.html" '
-                         f'style="{_foot_btn}">Trade reference</a>')
     sections = []
 
     # ── 0. View in Browser bar (Read online&emsp;Print / PDF&emsp;Archive) ──────
@@ -848,24 +826,24 @@ def render(digest: dict) -> str:
     # ── 2. Market Indicators ───────────────────────────────────────────────
     markets = digest.get("market_indicators") or {}
     if markets:
-        kospi = markets.get("sse_composite") or {}
+        shanghai = markets.get("sse_composite") or {}
         brent = markets.get("brent") or {}
-        krw = markets.get("usd_cny") or {}
-        bok_rate = markets.get("hang_seng") or {}
-        # Top row: KOSPI, Brent, USD/KRW
+        cny_rate = markets.get("usd_cny") or {}
+        hang_seng_idx = markets.get("hang_seng") or {}
+        # One row: Shanghai, USD/CNY, Brent, Hang Seng
         sections.append(f"""
         <a name="markets" id="markets"></a>
         <table class="mkt-table" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:{NAVY_DATA};color:#fff;border-bottom:1px solid rgba(255,255,255,0.10);">
           <tr>
             <td width="25%" align="center" style="padding:11px 6px 13px;">
               <div style="font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#8FA0B5;">Shanghai</div>
-              <div style="font-family:{MONO};font-size:16px;font-weight:700;margin-top:3px;">{_esc(str(kospi.get("value", "—")))}</div>
-              <div style="font-family:{MONO};font-size:11px;margin-top:2px;">{_arrow(kospi.get("change_pct", 0))}</div>
+              <div style="font-family:{MONO};font-size:16px;font-weight:700;margin-top:3px;">{_esc(str(shanghai.get("value", "—")))}</div>
+              <div style="font-family:{MONO};font-size:11px;margin-top:2px;">{_arrow(shanghai.get("change_pct", 0))}</div>
             </td>
             <td width="25%" align="center" style="padding:11px 6px 13px;border-left:1px solid rgba(255,255,255,0.10);">
               <div style="font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#8FA0B5;">USD/CNY</div>
-              <div style="font-family:{MONO};font-size:16px;font-weight:700;margin-top:3px;">{_esc(str(cny.get("value", "—")))}</div>
-              <div style="font-family:{MONO};font-size:11px;margin-top:2px;">{_arrow(krw.get("change_pct", 0))}</div>
+              <div style="font-family:{MONO};font-size:16px;font-weight:700;margin-top:3px;">{_esc(str(cny_rate.get("value", "—")))}</div>
+              <div style="font-family:{MONO};font-size:11px;margin-top:2px;">{_arrow(cny_rate.get("change_pct", 0))}</div>
             </td>
             <td width="25%" align="center" style="padding:11px 6px 13px;border-left:1px solid rgba(255,255,255,0.10);">
               <div style="font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#8FA0B5;">Brent</div>
@@ -874,8 +852,8 @@ def render(digest: dict) -> str:
             </td>
             <td width="25%" align="center" style="padding:11px 6px 13px;border-left:1px solid rgba(255,255,255,0.10);">
               <div style="font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#8FA0B5;">Hang Seng</div>
-              <div style="font-family:{MONO};font-size:16px;font-weight:700;margin-top:3px;">{_esc(str(bok_rate.get("value", "—")))}</div>
-              <div style="font-family:Arial,sans-serif;font-size:11px;margin-top:2px;">{_arrow(bok_rate.get("change_pct", 0))}</div>
+              <div style="font-family:{MONO};font-size:16px;font-weight:700;margin-top:3px;">{_esc(str(hang_seng_idx.get("value", "—")))}</div>
+              <div style="font-family:Arial,sans-serif;font-size:11px;margin-top:2px;">{_arrow(hang_seng_idx.get("change_pct", 0))}</div>
             </td>
           </tr>
         </table>
@@ -1157,9 +1135,7 @@ def render(digest: dict) -> str:
         </div>
         """)
 
-    # ── 12d. Upcoming (promoted out of ROK Government — the forward look
-    #         is what readers act on and should not sit inside a ministry
-    #         roundup). Same data key, its own section, before The Wire. ──
+    # ── 12d. Upcoming: the forward look, its own section, before The Wire. ──
     if calendar_watch:
         up_rows = ""
         for cal in calendar_watch:
@@ -1190,7 +1166,7 @@ def render(digest: dict) -> str:
             sections.pop()
     if DESIGN == "v2":
         # The forward look in one place: the model's dated events and the
-        # fixed observances (korea_calendar.merge, above) with the week's
+        # fixed observances (china_calendar.merge, above) with the week's
         # committee hearings, in date order, each once.
         _up = _v2_upcoming(calendar_watch, hill_events(digest)[1], _issue_day(digest))
         if _up:
@@ -1380,7 +1356,7 @@ def render(digest: dict) -> str:
     <table width="100%" cellpadding="0" cellspacing="0" border="0" class="sec footer" style="background:#14181F;border-top:3px solid {ALERT_RED};">
       {otd_block}
       <tr><td style="padding:26px 32px 6px;text-align:center;">
-        <!-- CSIS Korea Chair lockup, built in HTML rather than as an image:
+        <!-- CSIS chair lockup, built in HTML rather than as an image:
              mail clients block images by default, and a blocked logo is a
              broken logo. This always renders, scales, and stays legible in
              dark mode. -->
@@ -1399,7 +1375,7 @@ def render(digest: dict) -> str:
       <tr><td style="padding:14px 32px 4px;text-align:center;">
         <a class="pill" href="{_esc(_issue_file(digest, _b, "html") or web_url)}" style="{_foot_btn}">Read online</a>
         {f'<a class="pill" href="{_esc(digest["audio_url"])}" style="{_foot_btn}">Listen</a>' if digest.get("audio_url") else ""}
-        <a class="pill" href="{_esc(archive_url)}" style="{_foot_btn}">Past issues</a>{_footer_trade}
+        <a class="pill" href="{_esc(archive_url)}" style="{_foot_btn}">Past issues</a>
       </td></tr>
       <tr><td style="padding:18px 32px 22px;text-align:center;">
         <div style="border-top:1px solid rgba(255,255,255,0.14);padding-top:14px;text-align:center;font-family:Georgia,serif;font-size:13px;line-height:1.6;color:rgba(255,255,255,0.72);max-width:520px;margin:0 auto;">
@@ -1430,10 +1406,8 @@ def render(digest: dict) -> str:
     # where it said it would. Every pair here is checked against the anchor the
     # section actually emitted, below.
     _NAV = [("Top Stories", "top-stories"), ("Overnight", "overnight"),
-            ("Pyongyang", "kcna"), ("Seoul", "rok-gov"),
-            ("Trade", "trade"), ("Markets", "business"),
-            ("Polling", "sentiment"), ("Upcoming", "upcoming"),
-            ("Analysis", "analysis"), ("Satellite", "satellite")]
+            ("Markets", "business"), ("Upcoming", "upcoming"),
+            ("Analysis", "analysis")]
     if DESIGN == "v2":
         sections = _v2_order([_v2_restyle(s, _v2_more) for s in sections])
     body = "\n".join(sections)
@@ -1778,11 +1752,8 @@ _V2_TINT_RULE = "#E9D3D5"     # a hairline that still shows on the tint
 _V2_ACCENT = "#A0000E"
 # Northeast Asia categories classic paints red because of what they are, not
 # their sector. Their kicker is red in v2 (classic's own alert red, 5.2:1).
-_V2_ALERT_CATS = {"japan-history", "territorial", "thaad-retaliation", "china-coercion",
+_V2_ALERT_CATS = {"japan-history", "territorial", "china-coercion",
                   "china-military", "russia-weapons", "russia-military", "russia-sanctions"}
-# A section's outer box before _v2_card turns it into a card. Kept for
-# the KCNA panel, which builds its own wrapper.
-_V2_SEC = (f'style="padding:22px 32px 24px;font-family:{_V2_SANS};" class="sec"')
 
 # Classic's greys and accent, as the CSIS palette spells them. Only `color:`
 # declarations are rewritten, never a background or a border.
@@ -1813,7 +1784,6 @@ _V2_DARK_EXEMPT = {_V2_NAVY, _V2_FOOT}
 # Flag red and blue stay exempt from the dark map: they are the alert
 # kicker and the ROK card rule, drawn as borders with their own dark rules.
 _V2_DARK_EXEMPT |= {ALERT_RED, ACCENT}
-_V2_DARK_BG.update({"#EAD6D8": "#3A4048"})      # the pledge bar's unfilled part
 # The section numerals on the navy bar: a muted light blue (7.3:1), quiet
 # beside the white name. They were red, which read as an alert on every bar;
 # red is kept for alerts. They keep their colour in dark mode, as the bars do.
@@ -1831,23 +1801,15 @@ _V2_DARK_EXEMPT |= {_V2_NUM, _V2_STAT_BG, _V2_BLACK, _V2_ON_BLACK}
 # the first screens. (A Leaders' words card once followed the top stories;
 # the owner removed it, and its quotes are back under Statements.)
 _V2_ORDER = ("top-stories", "key-stat", "taiwan", "india", "sea", "editorials", "beijing", "wire", "upcoming",
-             "overnight", "kcna", "rok-gov", "election",
-             "trade", "hill", "nea", "world", "business", "analysis", "chair", "sentiment",
-             "satellite")
+             "overnight", "business", "analysis")
 
 # Bar labels in sentence case; the bar sets them in capitals, the contents line as written.
 _V2_LABELS = {
     "what china did": "What China did", "southeast asia": "Southeast Asia",
     "what beijing said": "What Beijing said",
     "today at a glance": "Today at a glance", "top stories": "Top stories",
-    "pyongyang watch": "Pyongyang watch", "rok government": "ROK government",
-    "election tracker": "Election tracker",
-    "us-korea trade & investment": "US-Korea trade &amp; investment",
-    "northeast asia watch": "Northeast Asia watch", "korea and the world": "Korea and the world",
-    "business & economy": "Business &amp; economy", "public sentiment": "Public sentiment",
+    "business & economy": "Business &amp; economy",
     "the wire": "The wire", "stat of the day": "Stat of the day",
-    "from the korea chair": "From the Korea Chair",
-    "satellite & location watch": "Satellite &amp; location watch",
 }
 # Contents entries, by anchor: a word or two each, so the line of links
 # wraps to three or four lines on a phone where a grid of bar labels took
@@ -1855,12 +1817,9 @@ _V2_LABELS = {
 _V2_TOC_SHORT = {
     "taiwan": "Taiwan", "india": "India", "sea": "Southeast Asia", "editorials": "Editorials",
     "beijing": "Beijing",
-    "top-stories": "Top stories", "overnight": "Overnight", "kcna": "Pyongyang",
-    "rok-gov": "Seoul", "election": "Election", "trade": "Trade", "hill": "Congress",
-    "nea": "Northeast Asia", "world": "World", "business": "Business", "upcoming": "Upcoming",
-    "chair": "Korea Chair",
-    "analysis": "Analysis", "sentiment": "Polling", "wire": "Wire", "key-stat": "Stat of the day",
-    "satellite": "Satellite",
+    "top-stories": "Top stories", "overnight": "Overnight",
+    "business": "Business", "upcoming": "Upcoming",
+    "analysis": "Analysis", "wire": "Wire", "key-stat": "Stat of the day",
 }
 
 
@@ -1942,17 +1901,14 @@ def _v2_when(text: str) -> str:
 # Publisher names as a reader knows them, for a feed's own name. Keys are
 # lower case, after _v2_outlet has taken off a feed-variant suffix and a date.
 _V2_OUTLET_NAMES = {
-    "rok mofa": "Foreign Ministry", "mofa": "Foreign Ministry", "ministry of foreign affairs": "Foreign Ministry",
-    "rok mnd": "Defense Ministry", "mnd": "Defense Ministry", "ministry of national defense": "Defense Ministry",
-    "rok mou": "Unification Ministry", "mou": "Unification Ministry", "ministry of unification": "Unification Ministry",
-    "rok jcs": "Joint Chiefs", "jcs": "Joint Chiefs",
-    "nkpro": "NK Pro", "nk pro": "NK Pro", "nk news/newscord": "NK News", "nknews": "NK News",
+    "mofa": "Foreign Ministry", "ministry of foreign affairs": "Foreign Ministry",
+    "mnd": "Defense Ministry", "ministry of national defense": "Defense Ministry",
+    "jcs": "Joint Chiefs",
     "ap news": "AP", "associated press": "AP", "bloomberg": "Bloomberg",
 }
 # What a feed adds to a publisher's name to tell its feeds apart: the
-# language, the desk, the section. "Yonhap North Korea KO" is Yonhap.
-_V2_FEED_SUFFIX = _re.compile(r"(?:\s+(?:English(?:\s+Edition)?|ENG|EN|KO|KR|Korean|Opinion|Op-?Eds?|Editorials?|Politics|"
-                              r"North\s+Korea))+$", _re.I)
+# language, the desk, the section. "Taipei Times English" is Taipei Times.
+_V2_FEED_SUFFIX = _re.compile(r"(?:\s+(?:English(?:\s+Edition)?|ENG|EN|Opinion|Op-?Eds?|Editorials?|Politics))+$", _re.I)
 _V2_GLUED_DATE = _re.compile(r"\s+(?:(?:%s)[a-z]*\.?\s+\d{1,2}(?:,?\s+\d{4})?|\d{4}-\d{2}-\d{2})$"
                              % "|".join(x.title() for x in _MON))
 
@@ -2024,9 +1980,6 @@ def _v2_kicker(src: str, cat: str = "", date: str = "", color: str = _V2_TEAL, o
         src = _v2_outlets(src)
     parts = [src.strip()] if src and src.strip() else []
     parts += [c for c in _v2_cats(cat) if c.lower() not in _re.sub(r"<[^>]+>", "", src or "").lower()]
-    kind = _v2_srctype(_re.sub(r"<[^>]+>", "", raw_src))
-    if kind and kind not in parts:
-        parts.append(kind)
     if date:
         parts.append(date)
     if not parts:
@@ -2379,8 +2332,6 @@ def _v2_card(section: str, more: dict | None = None) -> str:
              f'border-left:3px solid {_V2_ACCENT};font-family:{_V2_SANS};"'
              if 'class="v2-glance"' in rest[:200] else
              f'class="v2-in" style="padding:4px 20px 12px;font-family:{_V2_SANS};"')
-    if 'name="kcna"' in p.group(1) + p.group(2):
-        rest, inner = _v2_pw_shade(rest)
     bar = m.group(0)
     return (f'{head}<div class="v2-gap" style="padding:0 16px 12px;">{p.group(1)}{p.group(2)}'
             '<table width="100%" cellpadding="0" cellspacing="0" border="0" class="v2-card" style="background:#FFFFFF;">'
@@ -2922,61 +2873,6 @@ def _v2_shorten(digest: dict) -> tuple:
     return d, {a: f"{page}#{a}" for a in cut}
 
 
-def _v2_status_facts(digest: dict) -> list:
-    """The Peninsula status line's facts, in plain words, from tracker data only.
-
-    Kim Jong Un's last appearance and the KCNA watch flag come from
-    kcna_delta (the same fields the numbers strip and the glance's tracker
-    row read), the flag's change from run.py's _kcna_trend, the provocation
-    count from _provocations (the CSIS provocations database), and the
-    monitored sites from bp_locations and _bp_changes. A fact whose data is
-    missing is left out, never guessed.
-    """
-    facts = []
-    kc = digest.get("kcna_delta") if isinstance(digest.get("kcna_delta"), dict) else {}
-    days = kc.get("days_since_last_appearance")
-    if kc.get("kim_appearance_today") is True:
-        facts.append("Kim seen in public today.")
-    elif isinstance(days, int) and not isinstance(days, bool) and days > 0:
-        facts.append(f"Kim last seen {days} day{'s' if days != 1 else ''} ago.")
-    trend = digest.get("_kcna_trend") if isinstance(digest.get("_kcna_trend"), dict) else {}
-    if kc and not kc.get("data_unavailable"):
-        if kc.get("silence_today") is True:
-            facts.append("KCNA silent today.")
-        elif isinstance(kc.get("watch_flag"), bool):
-            up, prev = kc["watch_flag"], trend.get("prev_watch_flag")
-            if up and prev is False:
-                fact = "KCNA watch flag up, from none yesterday."
-            elif not up and prev is True:
-                fact = "KCNA watch flag down from yesterday."
-            elif up and prev is True:
-                fact = "KCNA watch flag up for a second day."
-            else:
-                fact = "KCNA watch flag up." if up else "No KCNA watch flag."
-            wk, of = trend.get("watch_days_week"), trend.get("week_days")
-            if isinstance(wk, int) and isinstance(of, int) and wk > 1:
-                fact = fact[:-1] + f"; {wk} of the last {of} days."
-            facts.append(fact)
-    prov = digest.get("_provocations") if isinstance(digest.get("_provocations"), dict) else {}
-    if isinstance(prov.get("count"), int):
-        n, span = prov["count"], prov.get("days", 7)
-        # A zero is left unsaid: a day whose database push failed would read
-        # as calm, and false reassurance is the worse error.
-        if n:
-            facts.append(f"{n} provocation{'s' if n != 1 else ''} logged in the last {span} days.")
-    locs = [x for x in digest.get("bp_locations") or [] if isinstance(x, dict) and x.get("name")]
-    changes = digest.get("_bp_changes")
-    if locs and isinstance(changes, list):
-        n = len([c for c in changes if c])
-        facts.append(f"New reporting at {n} of {len(locs)} monitored sites." if n
-                     else f"No new reporting at the {len(locs)} monitored sites.")
-    if locs and all(str(x.get("status") or "").strip() for x in locs):
-        hot = sum(1 for x in locs if str(x["status"]).strip().lower() in ("elevated", "alert"))
-        if hot:
-            facts.append(f"Elevated or alert at {hot} site{'s' if hot != 1 else ''}.")
-    return facts
-
-
 def _v2_tomorrow(digest: dict, limit: int = 3) -> list:
     """What is scheduled for the day after the issue: the model's calendar, the
     fixed observances and the committee schedules, as short lines, at most `limit`.
@@ -2991,12 +2887,12 @@ def _v2_tomorrow(digest: dict, limit: int = 3) -> list:
     tmr = today + timedelta(days=1)
     rows = []
     try:
-        import china_calendar as korea_calendar
+        import china_calendar
         for raw in digest.get("calendar_watch") or []:
-            n = korea_calendar.normalize(raw, today)
-            if n and n.get("_date") == tmr.isoformat() and n.get("headline") and not korea_calendar.off_topic(n):
+            n = china_calendar.normalize(raw, today)
+            if n and n.get("_date") == tmr.isoformat() and n.get("headline") and not china_calendar.off_topic(n):
                 rows.append(_str(n["headline"]))
-        rows += [_str(c["headline"]) for c in korea_calendar.upcoming(tmr, days=0)]
+        rows += [_str(c["headline"]) for c in china_calendar.upcoming(tmr, days=0)]
     except Exception:                                           # noqa: BLE001
         pass
     for ev in digest.get("hill_calendar") or []:
@@ -3116,7 +3012,7 @@ def _v2_style(style: str) -> str:
     parts = [p.split(":", 1) for p in style.split(";") if ":" in p]
     decl = {k.strip().lower(): v.strip() for k, v in parts}
     fam = decl.get("font-family", "")
-    if fam in (_V2_SANS, _V2_SERIF, _V2_KO):
+    if fam in (_V2_SANS, _V2_SERIF):
         return style
     if style.startswith("color:#4A1B1F;text-decoration:underline;text-decoration-color:#AEBBD0"):
         return _V2_LINK
@@ -3164,7 +3060,6 @@ def _v2_restyle(section: str, more: dict | None = None) -> str:
         # Classic's stale-imagery flag opens with a space before its comma
         # ("2026-03 , no recent reporting"); classic keeps its bytes.
         section = section.replace(' <span style="color:#9A5B00;">, ', '<span style="color:#9A5B00;">, ')
-        section = _v2_buttons(section)
         section = _v2_lists(section)
         section = _re.sub(r'style="([^"]*)"', lambda m: f'style="{_v2_style(m.group(1))}"', section)
         section = _re.sub(r"style='([^']*)'", lambda m: f"style='{_v2_style(m.group(1))}'", section)
@@ -3648,7 +3543,7 @@ def _v2_page(html: str, preheader: str = "", base: str = "") -> str:
     html = html.replace('class="wrapper" width="680"', 'class="wrapper" width="640"', 1)
     html = html.replace("width:100%;max-width:680px;margin:0 auto;background:#FFFFFF;"
                         "font-family:Arial,Helvetica,sans-serif;box-shadow:0 2px 20px rgba(0,0,0,0.08);",
-                        f"width:100%;max-width:640px;margin:0 auto;background:{_V2_GROUND};font-family:{_V2_KO};", 1)
+                        f"width:100%;max-width:640px;margin:0 auto;background:{_V2_GROUND};font-family:{_V2_SANS};", 1)
     html = html.replace('<table width="680" cellpadding', '<table width="640" cellpadding', 1)
     html = _re.sub(r"<!--(?!\[if)(?!<!\[endif\]).*?-->", "", html, flags=_re.S)
     head, sep, rest = html.partition("</head>")
