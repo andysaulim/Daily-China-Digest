@@ -546,10 +546,23 @@ def _label_state_linked(item: dict) -> bool:
     return changed
 
 
+def _headline_from_page_title(title: str) -> str:
+    """The headline inside a page title that carries site chrome. Test 4
+    printed "全球資訊網- 新聞與公告- 新聞稿- 本部 - 國防部發布新聞稿，… - 中華民國
+    國防部- 全球資訊網" as an original headline, and "…林佳龍致謝| 政治"."""
+    t = str(title or "").strip()
+    segs = [x.strip() for x in re.split(r"\s*[|｜]\s*|\s+-\s*|-\s+", t) if x.strip()]
+    if len(segs) >= 3:
+        return max(segs, key=len)
+    if len(segs) == 2 and len(segs[1]) <= 6 and len(segs[0]) > len(segs[1]):
+        return segs[0]
+    return t
+
+
 def _set_lang_from_article(item: dict, art: dict) -> bool:
     """lang / original_headline come from the ARTICLE, never from the model."""
     art_lang = str(art.get("lang") or "EN").strip().upper()
-    title = (art.get("title") or "").strip()
+    title = _headline_from_page_title((art.get("title") or "").strip())
     if art_lang in ("", "EN"):
         if item.get("lang") or item.get("original_headline"):
             item.pop("lang", None)
@@ -788,13 +801,24 @@ def _enforce_tags(digest: dict, payload: dict) -> list[str]:
             if str(entry.get("kind") or "").strip().lower() not in wordcount.COVERAGE_KINDS:
                 entry["kind"] = "press"
             entry["line"] = line
-            who = _coverage_who(entry)
-            if who and any(_coverage_who(k) == who for k in kept):
+            # Compared by the article's feed (a ministry) or outlet when the
+            # article is known, since the model's source text varies: test 4
+            # printed "Taiwan MND" and "國防部 Taiwan MND (ZH)" under one story.
+            if art and tagged:
+                key_src = (art.get("source") if _kind_of(art) == "government"
+                           else art.get("publisher") or art.get("source"))
+                who = _coverage_who({"source": key_src})
+            else:
+                who = _coverage_who(entry)
+            entry["_who"] = who
+            if who and any(k.get("_who") == who for k in kept):
                 stats["coverage_dropped"] += 1
                 log.append(f"    - coverage: dropped '{line[:45]}' (the same outlet twice under one story)")
                 _note_drop("coverage", entry, "the same outlet twice under one story")
                 continue
             kept.append(entry)
+        for k in kept:
+            k.pop("_who", None)
         ts["coverage"] = kept
 
     # Southeast Asia items say which country, and it is the ARTICLE's country
@@ -1053,6 +1077,8 @@ def _gate_headline_only(digest: dict, payload: dict) -> list[str]:
                 _note_drop("coverage", entry, "headline only")
                 continue
             kept.append(entry)
+        for k in kept:
+            k.pop("_who", None)
         ts["coverage"] = kept
     _PP_STATS["headline_only"] = {"dropped": dropped}
     return log
@@ -1582,6 +1608,8 @@ def _dedupe_within(digest: dict) -> list[str]:
                 continue
             seen_urls[url] = "coverage"
             kept.append(entry)
+        for k in kept:
+            k.pop("_who", None)
         ts["coverage"] = kept
 
     for section in _DEDUPE_ORDER:
@@ -1799,6 +1827,8 @@ def _dedupe_cross_day(digest: dict, prev_urls: set, prev_titles: set) -> list[st
                 log.append(f"    - coverage: already published '{_primary_title(entry)[:50]}'")
                 continue
             kept.append(entry)
+        for k in kept:
+            k.pop("_who", None)
         ts["coverage"] = kept
     _PP_STATS["cross_day_removed"] = removed
     return log
@@ -1936,8 +1966,14 @@ def _coverage_who(entry: dict) -> str:
     letters when it has any: "國防部 Taiwan MND (ZH)" and "Taiwan MND" are one
     speaker (test 3 printed both under one story)."""
     src = re.sub(r"\s*\(.*?\)", "", str(entry.get("source") or ""))
-    latin = " ".join(re.findall(r"[A-Za-z][A-Za-z&./'\-]*", src)).lower()
-    return latin or _normalize_source(src)
+    src = re.split(r",\s*via\s", src)[0]
+    words = [w for w in re.findall(r"[A-Za-z][A-Za-z&./'\-]*", src.lower())
+             if w not in _GENERIC_OUTLET_WORDS]
+    return " ".join(words) or _normalize_source(src)
+
+
+# "ABS-CBN" and "ABS-CBN News" are one outlet (test 4).
+_GENERIC_OUTLET_WORDS = {"news", "online", "the", "net", "network", "tv", "daily", "com"}
 
 
 def _visit_end_date(dates: str, ref):
@@ -2346,6 +2382,31 @@ def _who_spoke(art: dict, place: str) -> tuple:
                             if t not in _AMBIGUOUS_THIRD.get(place, ())))
     if foreign_title and not title_own:
         return False, ""
+    # A ministry, agency or spokesperson named in the TITLE outranks a leader
+    # named somewhere in the text: test 4 printed "President Ferdinand
+    # Marcos" over a coast guard spokesperson's item whose body mentioned him.
+    def _leader_in(text_low: str):
+        for office, name in _d.leaders_by_place().get(place, []):
+            terms = [name.lower() + "$"] if re.match(r"[A-Za-z]", name) else [name]
+            last = name.split()[-1].lower()
+            if re.match(r"[A-Za-z]", name) and len(name.split()) > 1 and len(last) >= 6:
+                terms.append(last + "$")
+            if _d.has_terms(text_low, terms):
+                latin = next((n for o, n in _d.leaders_by_place().get(place, [])
+                              if o == office and re.match(r"[A-Za-z]", n)), name)
+                return f"{office} {latin}"
+        return None
+
+    lead_t = _leader_in(low_title)
+    if lead_t:
+        return True, lead_t
+    hit = _who_match(title)
+    if hit:
+        label = _feed_label(hit[0])
+        if not label and re.match(r"[A-Za-z]", hit[1]):
+            label = hit[1] if hit[1][:1].isupper() else f"{place}: {hit[1]}"
+        if label:
+            return True, label
     for office, name in _d.leaders_by_place().get(place, []):
         terms = [name.lower() + "$"] if re.match(r"[A-Za-z]", name) else [name]
         last = name.split()[-1].lower()

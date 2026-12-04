@@ -1481,7 +1481,7 @@ def _spec_visits() -> str:
 
 
 def _spec_calendar() -> str:
-    return f"""- calendar_watch: {_rng("calendar_watch")} upcoming events in the next 30 days that bear on China and Taiwan, India, Southeast Asia or the South China Sea. Only events from (a) today's articles with dates or (b) VERIFIED UPCOMING DATES. Each: month (3-letter), day (int), headline, detail (1 sentence). Fewer, or an empty array, when neither source has them. Never a date from memory."""
+    return f"""- calendar_watch: {_rng("calendar_watch")} upcoming events in the next 30 days that bear on China and Taiwan, India, Southeast Asia or the South China Sea. Only events from (a) today's articles with dates or (b) VERIFIED UPCOMING DATES. An event belongs only if Taiwan, India, a Southeast Asian state or ASEAN takes part, or China acts toward one of them: a European leader's visit to Beijing, a G20 or a PRC public holiday does not. Each: month (3-letter), day (int), headline, detail (1 sentence). Fewer, or an empty array, when neither source has them. Never a date from memory."""
 
 
 

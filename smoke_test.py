@@ -3489,7 +3489,14 @@ def test_round3_gates():
     check("who spoke: a ministry's own page is kept and labelled with the ministry",
           d["taiwan_government"][0]["kicker"] == "Taiwan MND")
     check("who spoke: a state agency quoting the Palace and the president qualifies",
-          PNA in sg and sg[PNA]["kicker"] == "President Ferdinand Marcos", str(sg.get(PNA)))
+          PNA in sg and sg[PNA]["kicker"] in ("President Ferdinand Marcos",
+                                               "PH Presidential Communications Office"),
+          str(sg.get(PNA)))
+    check("who spoke: an agency named in the title outranks a leader in the text",
+          run._who_spoke({"title": "PH policy on WPS sparks debate between Tarriela, Chinese scholar",
+                          "summary": "Tarriela said President Marcos backs transparency.",
+                          "source": "PH Coast Guard", "region": "sea", "kind": "government",
+                          "country": "Philippines"}, "Philippines")[1] != "President Ferdinand Marcos")
     check("who spoke: no kicker in a government list names a PRC official",
           not any(dg.has_terms(dg.norm_text(i.get("kicker") or ""), dg.prc_official_terms())
                   for s in run.GOVERNMENT_SECTIONS for i in d[s]))
@@ -3825,6 +3832,19 @@ def test_round3b_after_test3():
           who.count("Zhao Long") + who.count("Sihasak Phuangketkeow") == 1, str(who))
     check("visits: Wang Yi to New Delhi stays, to Berlin goes",
           who.count("Wang Yi") == 1 and any(x["destination"] == "New Delhi" for x in dd["prc_visits"]))
+
+    check("coverage: one outlet under one name (ABS-CBN, ABS-CBN News)",
+          run._coverage_who({"source": "ABS-CBN News"}) == run._coverage_who({"source": "ABS-CBN"}))
+    check("coverage: one ministry under two feed names",
+          run._coverage_who({"source": "國防部 Taiwan MND (ZH)"}) == run._coverage_who({"source": "Taiwan MND"}))
+    check("original headline: site chrome is cut from a page title",
+          run._headline_from_page_title("全球資訊網- 新聞與公告- 新聞稿- 本部 - 國防部發布新聞稿，針對中共執行乙情說明 - 中華民國國防部- 全球資訊網")
+          == "國防部發布新聞稿，針對中共執行乙情說明"
+          and run._headline_from_page_title("美關切中國海警侵擾台灣東部海域林佳龍致謝| 政治") == "美關切中國海警侵擾台灣東部海域林佳龍致謝"
+          and run._headline_from_page_title("Ba lợi thế chiến lược trong hợp tác Việt Nam - Trung Quốc")
+          == "Ba lợi thế chiến lược trong hợp tác Việt Nam - Trung Quốc")
+    check("calendar: the prompt keeps European visits and the G20 out",
+          "G20" in dg._spec_calendar() if hasattr(dg, "_spec_calendar") else "a G20" in inspect_source(dg))
     src = inspect_source(run._enforce_tags)
     check("coverage: a relayed ministry is printed as the ministry, via the paper",
           '", via "' in src or "via {paper}" in src)
