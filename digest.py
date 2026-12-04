@@ -98,7 +98,7 @@ Do not second-guess a tag from what you believe about an outlet, and do not assi
 GOVERNMENT LISTS VERSUS PRESS LISTS:
 - taiwan_government, india_government and sea_government take ONLY items whose article has kind "government", or a press article whose substance is a statement by a NAMED ministry, agency or official of that region (then the kicker is that ministry or agency and the body reports the statement, attributed, in its words). An unnamed "officials said" story is press, not government.
 - taiwan_press, india_press and sea_press take ONLY items whose article has kind "press" and the matching region tag.
-- ATTRIBUTION IN A GOVERNMENT LIST: a "government_primary" article is attributed to the ministry or agency itself (source = the ministry). A "relayed" article is attributed to the outlet that reported it (source = its "publisher"), with the ministry in the kicker and the body saying which outlet reported the ministry's words. Never present a relayed report as the ministry's own release.
+- ATTRIBUTION IN A GOVERNMENT LIST: a "government_primary" article is attributed to the ministry or agency itself (source = the ministry). A "relayed" article, and any kind "press" article placed in a government list, is attributed to the outlet that reported it (source = its "publisher", or the outlet name), with the ministry in the kicker and the body saying which outlet reported the ministry's words. Never present a relayed report as the ministry's own release.
 - An article goes in the lists of its own region tag and no other. A PRC-tagged or wire-tagged article never goes in a regional government list.
 - Do not move a ministry's own statement into a press list to fill it, or a press report into a government list to fill it.
 
@@ -125,7 +125,7 @@ STATE-LINKED OUTLETS:
 
 INTERNATIONAL WIRES (region "wire"):
 - Wire articles are CONTEXT. Use them to establish the facts of what China did for top_stories. They do not show how the region covered it, which is the product.
-- A wire article NEVER fills taiwan_press, india_press or sea_press, with one exception: no regional outlet in the input carried the story at all and it is a material regional development. Then it may appear in the press list of the region it concerns, with the wire named as the source.
+- A wire article NEVER fills taiwan_press, india_press or sea_press. If no regional outlet in the input carried a material regional development, it goes in also_today under that region's category, with the wire named as the source.
 - Never use a wire article in a government list or as an editorial.
 
 PRC MEDIA (region "prc", kind "press"): reaction and context only. Never in a regional list. It may be the source of an official_line item only when it carries a PRC official's verbatim statement, or of an also_today line with category "Beijing".
@@ -786,13 +786,13 @@ Return a digest object with:
 
 - digest_date: "{date_str}"
 
-- re_line: one-line RE: summary (max 120 chars, key themes separated by ·)
+- re_line: one-line RE: summary (max 120 chars, the day's top three actions, separated by ·)
 
 - market_indicators: pass through the pre-collected market data object exactly as provided.
 
 - morning_memo: EXACTLY 3 strings. Each one sentence on one of today's top items, attributed (which ministry or outlet said it). Lead with the actor. Sourced from today's actual articles. **Double asterisks** around a person's name and *single asterisks* around a figure are allowed here.
 
-- key_stat: a single statistic from TODAY's articles. Object: number (e.g. "41", "$2.3B", "53%"), label (under 60 chars), context (1 sentence that adds a fact no item body already states: the comparison, the base, the prior figure; never a sentence copied from an item you placed), source (the outlet or ministry it came from), url (that article's url, copied verbatim). If no article carries a clean figure, set key_stat to null.
+- key_stat: a single statistic from TODAY's articles. Object: number (e.g. "41", "$2.3B", "53%"), label (under 60 chars), context (1 sentence, taken from the same article, that says what the figure counts and over what period; never a sentence copied from an item you placed), source (the outlet or ministry it came from), url (that article's url, copied verbatim). If no article carries a clean figure, set key_stat to null.
 
 - top_stories: {_rng("top_stories")} items. WHAT CHINA DID: the day's main PRC actions (military, coast guard, diplomatic, economic, legal) that touch Taiwan, India, Southeast Asia or the South China Sea, AS REPORTED IN THE REGION. Hard news only, never an editorial or commentary. Different actions, not five angles on one. Prefer a BLOCK A or BLOCK B article as the url; use BLOCK E wires to confirm facts, and as the url only when no regional source carried the story. Each: url (copy verbatim from input), source (the outlet or ministry, with " (state-linked)" appended when the article is tagged state_linked), category_tag (the region or country the action concerns: "Taiwan", "India", "Southeast Asia", "South China Sea", or a country name such as "Philippines" or "Vietnam"), headline (under 100 chars), body (2-3 sentences: who did what, when, with what numbers, and which named source reported it), src_line (outlet, and the reporter when the input carries "flagged_journalist"; never a byline that is not in the input), so_what (see the rule above; null unless today's articles name the decision or date).
 
@@ -808,7 +808,7 @@ THE SIX REGIONAL LISTS all share one item shape:
 
 - editorials: {_rng("editorials")} items. One verbatim line each from a regional newspaper's OWN editorial or leader, ONLY from BLOCK B2 articles (tagged "editorial": true; never a news story, wire report, interview or outside op-ed). Each: source, country, headline (the editorial's headline; a faithful English translation if it is not in English), quote (ONE sentence, at most 40 words, verbatim from the article text; a faithful translation if the editorial is not in English), original_quote (the verbatim original sentence when translated, else null), lang (only when not English), url (copy verbatim from input). At most one per newspaper. An empty array when the input carries no identifiable editorial.
 
-- official_line: {_rng("official_line")} items. WHAT BEIJING SAID today, in its own words, ONLY about Taiwan, India, Southeast Asia or the South China Sea. From BLOCK C first, then any article quoting a PRC official. Each: speaker (name, e.g. the spokesperson, as the source gives it), role (title, as the source gives it), topic (under 60 chars), statement (VERBATIM quotation, English, 12 to 70 words; a faithful translation if the source is Chinese. If the source only paraphrases, prefix with "Per <source>:" and keep it short. A fragment of three or four words is not a statement: quote a longer sentence around it or drop the item), original_zh (the verbatim Chinese when the source is Chinese, else null), addressed_to (one of "Taiwan", "India", "Philippines", "Vietnam", "ASEAN", "South China Sea claimants", "other"), context (1 sentence: what prompted the statement, only from today's articles), source, url (copy verbatim from input). One statement per topic; a single press conference can supply at most 3.
+- official_line: {_rng("official_line")} items. WHAT BEIJING SAID today, in its own words, ONLY about Taiwan, India, Southeast Asia or the South China Sea. From BLOCK C first, then any article quoting a PRC official. Each: speaker (name, e.g. the spokesperson, as the source gives it), role (title, as the source gives it), topic (under 60 chars), statement (VERBATIM quotation, English, 12 to 70 words; a faithful translation if the source is Chinese. If the source only paraphrases, there is no item. A fragment of three or four words is not a statement: quote a longer sentence around it or drop the item), original_zh (the verbatim Chinese when the source is Chinese, else null), addressed_to (one of "Taiwan", "India", "Philippines", "Vietnam", "ASEAN", "South China Sea claimants", "other"), context (1 sentence: what prompted the statement, only from today's articles), source, url (copy verbatim from input). One statement per topic; a single press conference can supply at most 3.
 
 - also_today: {_rng("also_today")} items. THE WIRE: remaining regional items worth a line. ONE LINE EACH: body_text is a single sentence, max 25 words, attributed. Each: url (copy verbatim from input), source, category (EXACTLY one of "Taiwan", "India", "Southeast Asia", "Beijing"), headline, body_text.
 
@@ -824,7 +824,7 @@ from an article used elsewhere.
 FINAL CHECKS before you return:
 1. Confirm every url is copied character-for-character from the input data above, and no url appears twice.
 2. Confirm morning_memo has exactly 3 distinct strings.
-3. Confirm every item sits in the list its article's region and kind tags name: no wire or PRC article in a regional list (except the one wire exception), no press article in a government list unless it reports a NAMED ministry's or official's statement.
+3. Confirm every item sits in the list its article's region and kind tags name: no wire or PRC article in a regional list, no press article in a government list unless it reports a NAMED ministry's or official's statement.
 4. Confirm every item whose article is not in English carries lang and a verbatim original_headline, and that its English headline translates that headline and nothing else.
 5. Confirm every sea_government and sea_press item has a country.
 6. Confirm every editorials quote and official_line statement is verbatim from the source text (or its faithful translation with the original kept), that every editorials item comes from an article tagged "editorial": true, and that every "relayed" government item is attributed to the outlet that reported it.

@@ -219,7 +219,7 @@ _DARK_BG = {
 # (masthead, market strip, KCNA panel, footer, accent chips) or are white on
 # an accent fill.
 _DARK_EXEMPT = {
-    "#260B0D", "#B8C4D6",   # hybrid status line: already a dark strip in both modes
+    "#260B0D", "#CC9FA3",   # hybrid status line: already a dark strip in both modes
     "#fff", "#FFFFFF", "#8FA0B5", "#E88F97", "#7B90AC", "#E8697A",
     "#A0000E", "#B40010", "#4A1B1F", "#3D050A", "#380A0E", "#2E3644",
     "#EBEBEB", "#E4E7EB", "#E8E8E8", "#EEF0F3", "#D5DAE1", "#F2F3F5",
@@ -765,7 +765,7 @@ def _status_line(digest: dict) -> str:
         return ""
     return (f'<table width="100%" cellpadding="0" cellspacing="0" border="0" class="status-line" '
             f'style="background:#260B0D;"><tr><td align="center" style="padding:7px 12px;font-family:Arial,sans-serif;'
-            f'font-size:12px;color:#B8C4D6;">' + "&emsp;".join(bits) + '</td></tr></table>')
+            f'font-size:12px;color:#CC9FA3;">' + "&emsp;".join(bits) + '</td></tr></table>')
 
 
 def render(digest: dict) -> str:
@@ -3194,7 +3194,7 @@ _V2_NUM = "#CC9FA3"
 _V2_STAT_BG = TAEGUK_BLUE
 # The sign-off card: black in both schemes, with light type.
 _V2_BLACK = "#14181F"
-_V2_ON_BLACK = "#B8C4D6"      # 9.7:1 on the black card
+_V2_ON_BLACK = "#CC9FA3"      # 9.7:1 on the black card
 _V2_DARK_EXEMPT |= {_V2_NUM, _V2_STAT_BG, _V2_BLACK, _V2_ON_BLACK}
 
 # Reading order. A policymaker at 6 a.m. wants what happened, then the two
@@ -3258,7 +3258,7 @@ def _v2_bar(label: str, numbered: bool = True) -> str:
             f'color:#FFFFFF;">{mark}{_v2_label(label)}</td></tr></table>')
 
 
-def _v2_num_mark(label: str, color: str = _V2_NUM, rule: str = "#5B6F99") -> str:
+def _v2_num_mark(label: str, color: str = _V2_NUM, rule: str = "#7A3339") -> str:
     """The section number's placeholder: Georgia, muted blue on navy, a hairline after it."""
     return (f'<!--c--><span style="font-family:{_V2_SERIF};font-size:15px;letter-spacing:0;color:{color};'
             f'padding-right:9px;margin-right:9px;border-right:1px solid {rule};">%%V2N:{label}%%</span><!--/c-->')
@@ -3271,7 +3271,7 @@ def _v2_srctype(src: str) -> str:
         return "DPRK state media"
     if _re.search(r"korea\.kr|\bmofa\b|\bmnd\b|ministry of|presidential office|대통령실|국방부|외교부|"
                   r"통일부|bank of korea|kostat|joint chiefs|합참", s):
-        return "Primary"
+        return ""
     return ""
 
 
@@ -4265,7 +4265,7 @@ def _v2_wordmark(digest: dict) -> str:
         return ""
     return (f'<img src="{_esc(src)}" width="64" height="24" alt="CSIS" class="v2-wm" '
             'style="display:block;width:100%;min-width:44px;max-width:64px;height:auto;border:0;outline:none;text-decoration:none;'
-            f'font-family:{_V2_SERIF};font-size:24px;line-height:30px;color:#FFFFFF;text-align:center;">')
+            f'font-family:{_V2_SERIF};font-size:18px;line-height:30px;color:#FFFFFF;text-align:center;white-space:nowrap;">')
 
 
 def _v2_masthead(digest: dict, now, listen_bar: str) -> str:
@@ -4912,7 +4912,7 @@ def _v2_footer(digest: dict, now) -> str:
     # once its stylesheet went; here the CSIS letters and the two department
     # cells are two blocks that sit side by side where they fit and stack,
     # centred, where they do not.
-    rule = "border-left:1px solid #7F8FB0;"
+    rule = "border-left:1px solid #CC9FA3;"
     cell = (f"font-family:{_V2_SANS};font-size:11px;letter-spacing:1px;text-transform:uppercase;line-height:1.4;color:{_V2_FOOT};"
             "text-align:left;")
     lockup = ('<div class="v2-lockup" style="text-align:center;padding-bottom:16px;margin-bottom:16px;'

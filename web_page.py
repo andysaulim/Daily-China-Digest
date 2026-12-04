@@ -144,10 +144,6 @@ def _issue_link(kind: str, d: str | None) -> str:
 
 def _nav(digest: dict, date_slug: str, prev: str | None, nxt: str | None, bottom: bool) -> str:
     links = [_issue_link("prev", prev), _issue_link("next", nxt)]
-    if digest.get("listen_url"):
-        links.append(f'<a href="listen/{escape(date_slug)}.html">Listen</a>')
-    elif digest.get("audio_url"):
-        links.append(f'<a href="{escape(str(digest["audio_url"]))}">Listen</a>')
     links.append('<a href="archive.html#search">Search past issues</a>')
     if bottom:
         links.append('<a href="#top">Back to top</a>')
@@ -176,7 +172,7 @@ _CSS = """
 <style>
 html { scroll-padding-top:60px; }
 body { background:#E6E9EE; }
-.wmenu { position:sticky; top:0; z-index:20; background:#FFFFFF; border-bottom:1px solid #CBD2DC;
+.wmenu { position:sticky; top:0; z-index:20; background:#FFFFFF; border-bottom:1px solid #E0C9CB;
   font-family:%(sans)s; }
 .wmenu-in { max-width:1080px; margin:0 auto; display:flex; align-items:center; gap:14px; padding:0 16px; }
 .wmenu-brand { flex:none; font-size:13px; font-weight:700; color:%(navy)s; text-decoration:none;
@@ -200,7 +196,7 @@ details.wsec > summary:focus-visible { outline:2px solid #E65C68; outline-offset
 .wnav-in { display:flex; flex-wrap:wrap; gap:6px 18px; background:#FFFFFF; padding:10px 20px;
   font-family:%(sans)s; font-size:13px; line-height:1.4; }
 .wnav-in a { color:%(navy)s; font-weight:700; text-decoration:underline;
-  text-decoration-color:#B8C4D6; text-underline-offset:3px; }
+  text-decoration-color:#CC9FA3; text-underline-offset:3px; }
 .wnav-in a[hidden] { display:none; }
 @media (max-width:760px) {
   html { scroll-padding-top:52px; }
@@ -221,7 +217,7 @@ details.wsec > summary:focus-visible { outline:2px solid #E65C68; outline-offset
   .wmenu-row a.on { background:#E88F97; color:#111418; }
   details.wsec > summary { background:%(navy)s !important; }
   .wnav-in { background:#262A30; }
-  .wnav-in a { color:#E88F97; text-decoration-color:#4A5A72; }
+  .wnav-in a { color:#E88F97; text-decoration-color:#7A3339; }
 }
 @media print {
   .wmenu, .wnav { display:none !important; }

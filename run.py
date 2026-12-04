@@ -432,6 +432,9 @@ def _repair_and_gate_urls(digest: dict, payload: dict) -> list[str]:
     return log
 
 
+_WIRE_CATEGORY = {"taiwan": "Taiwan", "india": "India", "sea": "Southeast Asia"}
+
+
 def _enforce_tags(digest: dict, payload: dict) -> list[str]:
     """Make the item agree with the article it cites. Runs after the URL gate,
     so every article item here has a URL that is in the corpus.
@@ -447,8 +450,8 @@ def _enforce_tags(digest: dict, payload: dict) -> list[str]:
       * an item sits in the list its article's region and kind name. A
         misfiled item is moved when the right list has room, else dropped. A
         PRC article in a regional list moves to the wire as "Beijing". A wire
-        article in a regional PRESS list is allowed by the prompt's one
-        exception, so it is left in place and counted for the report.
+        article in a regional PRESS list moves to the wire under that
+        region's category and is counted for the report.
     """
     log: list[str] = []
     arts = _article_index(payload)
@@ -484,6 +487,8 @@ def _enforce_tags(digest: dict, payload: dict) -> list[str]:
                 stats["relayed_attributed"] += 1
         if art.get("state_linked") and _label_state_linked(item):
             stats["state_linked_labelled"] += 1
+        if section == "also_today" and _region_of(art) == "prc":
+            item["category"] = "Beijing"
         if section == "official_line":
             return
         art_lang = str(art.get("lang") or "EN").strip().upper()
@@ -566,8 +571,15 @@ def _enforce_tags(digest: dict, payload: dict) -> list[str]:
                         log.append(f"    - {section}: dropped '{name}' (a wire article is "
                                    f"not a government source)")
                         continue
+                    # A wire report under "Taiwan Press" would misstate who
+                    # covered it: it goes to the wire under the region's name.
                     stats["wire_in_press"] += 1
-                    kept.append(item)
+                    if _to_wire(item, _WIRE_CATEGORY[want_region]):
+                        log.append(f"    - {section}: moved '{name}' to also_today "
+                                   f"(a wire article is not regional press)")
+                    else:
+                        log.append(f"    - {section}: dropped '{name}' (a wire article, "
+                                   f"and also_today is full)")
                     continue
                 if region == "prc":
                     if _to_wire(item, "Beijing"):
