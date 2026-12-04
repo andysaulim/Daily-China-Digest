@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-04",
+    "filename": "2026-12-04.html",
+    "re_line": "Nvidia-China chip saga grips Senate \u00b7 Kim departs Beijing \u00b7 MOFA warns of 'tech iron curtain' \u00b7 ECS patrols",
+    "top_stories": 6,
+    "overnight_items": 7,
+    "word_count": 2623,
+    "sources": 121,
+    "pdf": true
+  },
+  {
     "date": "2026-12-03",
     "filename": "2026-12-03.html",
     "re_line": "Nvidia hearing & chip-diversion claims \u00b7 PRC space-weapon test \u00b7 China-Japan ECS patrols \u00b7 Kim ends Beijing visit",
