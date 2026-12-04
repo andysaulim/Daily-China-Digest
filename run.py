@@ -984,20 +984,11 @@ def _gate_relayed_government(digest: dict, payload: dict) -> list[str]:
 
 
 def _article_has_text(art: dict) -> bool:
-    """True when the article carries something beyond its own title: fulltext
-    enriched it, or the feed summary says more than the headline does."""
-    if art.get("fulltext"):
-        return True
-    title = _norm_title(art.get("title") or "")
-    summ = _norm_title(art.get("summary") or "")
-    if not summ:
-        return False
-    if title and (summ == title or title.startswith(summ)):
-        return False
-    rest = summ.replace(title, " ", 1).strip() if title else summ
-    # A Google News summary is the title plus the outlet's name; twenty
-    # characters is a clause in English and a sentence in Chinese.
-    return len(rest) >= 20
+    """True when the article carries something beyond its own title. One
+    definition (digest.article_has_text): the prompt marks an article
+    "headline only" by the same test this gate deletes by."""
+    from digest import article_has_text
+    return article_has_text(art)
 
 
 def _gate_headline_only(digest: dict, payload: dict) -> list[str]:
@@ -1989,6 +1980,11 @@ def _gate_visits(digest: dict, payload: dict, stored: list | None, today) -> lis
             continue
         seen.add(key)
         v["direction"], v["status"] = direction, status
+        had_dates = str(v.get("dates") or "").strip()
+        v["dates"] = _normalize_visit_dates(had_dates)
+        if had_dates and v["dates"] != had_dates:
+            log.append(f"    - prc_visits: dates '{had_dates[:40]}' written as "
+                       f"'{v['dates']}' for '{_primary_title(v)[:30]}'")
         if direction == "to_region":
             v.pop("from", None)
         prior = by_key.get(key)
@@ -2006,6 +2002,8 @@ def _gate_visits(digest: dict, payload: dict, stored: list | None, today) -> lis
                                    "dates", "status", "detail", "source", "url",
                                    "first_reported") if v.get(k)}
         entry["carried"] = True
+        if entry.get("dates"):
+            entry["dates"] = _normalize_visit_dates(entry["dates"])
         kept.append(entry)
         carried += 1
     if carried:
@@ -2042,6 +2040,646 @@ def _update_visits_tracker(digest: dict, today, path: Path | None = None) -> int
     return len(live)
 
 
+# ─────────────────────────────────────────────────────────────────────────────
+# ROUND 3 GATES (Dec 4 2026, second test issue)
+# ─────────────────────────────────────────────────────────────────────────────
+#
+# The second test issue passed every gate above and still printed: a Twin-City
+# Forum line as "coverage" of a Kinmen bridge story; a Manila paper's report of
+# Xi Jinping's message to Kim Jong Un as a Philippine government item with Xi
+# as the speaker; a US Senate hearing as something China did; a Hong Kong
+# murder case as Southeast Asian press on China; and a "Local Analysis" quote
+# that was the article's own headline. The prompt now states each rule and the
+# four gates below enforce them. Each compares the ITEM with the ARTICLE it
+# cites, each logs what it removes through _note_drop (DROPPED BY GATES), and
+# none of them writes a word of the brief except a kicker or a source name
+# taken from the collected article or the feed registry.
+
+def _clean_title(art: dict) -> str:
+    """The article's title without a trailing " - Outlet"."""
+    title = str(art.get("title") or "").strip()
+    for name in (art.get("publisher"), art.get("source")):
+        n = str(name or "").strip()
+        if n and re.search(r"\s[-|–]\s*" + re.escape(n) + r"\s*$", title, re.IGNORECASE):
+            return re.sub(r"\s[-|–]\s*" + re.escape(n) + r"\s*$", "", title,
+                          flags=re.IGNORECASE).strip()
+    return title
+
+
+def _is_vernacular(art: dict) -> bool:
+    return str(art.get("lang") or "EN").strip().upper() not in ("", "EN")
+
+
+def _gate_coverage_story(digest: dict, payload: dict) -> list[str]:
+    """A coverage line reports the SAME ACTION as its top story.
+
+    The entry's article has to pass the same-story anchor test (_same_story)
+    against the top story. The article's own title and opening are compared,
+    not the model's line, which is written to fit; for a vernacular article
+    the line is the only English there is, so it stands in for the title.
+    An entry that fails is a different story: it moves to the regional list
+    its article belongs in when that list has room (it still has to pass the
+    gates that follow), else it is dropped and logged.
+    """
+    log: list[str] = []
+    arts = _article_index(payload)
+    tagged = _has_tags(payload)
+    top_urls = {_item_url(ts) for ts in (digest.get("top_stories") or [])}
+    moved = dropped = 0
+    for ts, cov in _coverage_entries(digest):
+        ts_sig = _story_sig(ts, arts.get(_item_url(ts)))
+        kept = []
+        for entry in cov:
+            url = _item_url(entry) if isinstance(entry, dict) else ""
+            art = arts.get(url)
+            if not art:
+                kept.append(entry)
+                continue
+            vern = _is_vernacular(art)
+            head = str(entry.get("line") or "") if vern else _clean_title(art)
+            if _same_story(ts_sig, _story_sig({"headline": head}, art)):
+                kept.append(entry)
+                continue
+            line = str(entry.get("line") or "").strip()
+            region, kind = _region_of(art), _kind_of(art)
+            target = None
+            if tagged and not vern and region in ("taiwan", "india", "sea") \
+                    and not art.get("editorial") and url not in top_urls \
+                    and (region != "sea" or art.get("country")):
+                target = f"{region}_{'government' if kind == 'government' else 'press'}"
+            dest = digest.setdefault(target, []) if target else None
+            if target and isinstance(dest, list) and len(dest) < SECTION_CAPS[target][1] \
+                    and not any(_item_url(x) == url for x in dest):
+                item = {"url": url,
+                        "source": str(entry.get("source") or art.get("publisher")
+                                      or art.get("source") or ""),
+                        "kicker": "", "headline": _clean_title(art), "body_text": line}
+                if region == "sea":
+                    item["country"] = str(art.get("country"))
+                if art.get("relayed") and kind == "government":
+                    item["relayed"] = True
+                if entry.get("state_linked"):
+                    item["state_linked"] = True
+                dest.append(item)
+                moved += 1
+                log.append(f"    - coverage: moved '{line[:45]}' to {target} (a different "
+                           f"story from '{_primary_title(ts)[:35]}')")
+            else:
+                dropped += 1
+                reason = (f"not the same story as the top story '{_primary_title(ts)[:40]}'"
+                          + ("" if not target else f"; {target} has no room for it"))
+                log.append(f"    - coverage: dropped '{line[:45]}' ({reason})")
+                _note_drop("coverage", entry, reason)
+        ts["coverage"] = kept
+    _PP_STATS["coverage_gate"] = {"moved": moved, "dropped": dropped}
+    return log
+
+
+# Who spoke. The label a government item carries is written here, from the
+# feed registry or the leadership reference, never taken from the model.
+_GOV_LABELS = {
+    "陸委會 MAC": "Mainland Affairs Council", "Taiwan MAC": "Mainland Affairs Council",
+    "陸委會 赴陸交流": "Mainland Affairs Council", "海基會 SEF": "Straits Exchange Foundation",
+    "經濟部 MOEA": "Ministry of Economic Affairs", "調查局 MJIB": "Investigation Bureau",
+    "Taiwan Presidential": "Presidential Office",
+    "विदेश मंत्रालय MEA (Hindi)": "India MEA", "India MEA Briefings": "India MEA",
+    "रक्षा मंत्रालय MoD (Hindi)": "India MoD", "PIB हिंदी": "PIB",
+    "संसद: लोकसभा / राज्यसभा (Hindi)": "Indian Parliament",
+    "Indian Parliament (Lok Sabha / Rajya Sabha)": "Indian Parliament",
+    "Bộ Ngoại giao Việt Nam": "Vietnam MOFA",
+    "Chính phủ Việt Nam (Cổng TTĐT Chính phủ)": "Government of Vietnam",
+    "Bộ Quốc phòng Việt Nam": "Vietnam Ministry of National Defence",
+    "Kemlu RI": "Indonesia MFA", "Bakamla RI": "Bakamla",
+    "Sekretariat Kabinet RI": "Indonesia Cabinet Secretariat",
+    "Maritim Malaysia (MMEA)": "MMEA",
+}
+# Search feeds that are a topic, not one body: the label is the matched name.
+_GOV_NO_LABEL = frozenset({
+    "Taiwan Officials (MAC/MOFA/MND)", "India-China summits and talks",
+    "India-China border mechanisms", "भारत-चीन वार्ता (Hindi)",
+    "India trade measures on Chinese goods", "India border states",
+    "Pamahalaan ng Pilipinas (Tagalog)", "Lao Party and Government leaders",
+})
+# A ministry named right after one of these is that country's ministry, not
+# the region's: "China's foreign ministry", "中國國防部", "the US State Department".
+_FOREIGN_QUALIFIER_RE = re.compile(
+    r"(?:\b(?:chinese|china's|beijing's|prc's|mainland|japanese|japan's|tokyo's|korean|"
+    r"korea's|seoul's|pyongyang's|u\.s\.|us|american|washington's|russian|russia's|moscow's|"
+    r"australian|australia's|british|uk|european|eu|pakistani|pakistan's|israeli|iranian|"
+    r"ukrainian)\s+(?:[a-z]+\s+){0,2}"
+    r"|(?:中國|中国|中方|大陸|大陆|中共|陸方|日本|美國|美国|韓國|韩国|北韓|朝鲜|朝鮮|俄羅斯|俄罗斯|चीन\s*(?:के|की|का)?\s*))$",
+    re.IGNORECASE)
+_OFFICE_RE = (r"(?:president|vice president|prime minister|premier|foreign (?:minister|ministry|"
+              r"secretary|affairs (?:ministry|department|secretary))|external affairs (?:minister|"
+              r"ministry)|defen[cs]e (?:minister|ministry|secretary|chief|department)|"
+              r"(?:ministry|department|minister|secretary) of [a-z ]{4,40}?|"
+              r"coast guard|navy|army|air force|armed forces|military|government|cabinet|"
+              r"embassy|ambassador|parliament|legislature|senate|national security (?:council|"
+              r"adviser|advisor)|presidential office|spokesperson|spokesman|spokeswoman|officials?)")
+
+
+def _feed_label(name: str) -> str:
+    """The English name a government feed is shown under, or "" for a search
+    feed that is a topic and not one body."""
+    name = str(name or "").strip()
+    if name in _GOV_NO_LABEL:
+        return ""
+    if name in _GOV_LABELS:
+        return _GOV_LABELS[name]
+    base = re.sub(r"\s*\(.*?\)\s*", " ", name)
+    return " ".join(re.findall(r"[A-Za-z][A-Za-z&./'\-]*", base)).strip()
+
+
+def _gov_feeds(place: str) -> list:
+    """[(feed name, spec)] for every government feed of one place."""
+    try:
+        import collect
+        feeds = getattr(collect, "FEEDS", {}) or {}
+    except Exception:                                        # noqa: BLE001
+        return []
+    return [(n, s) for n, s in feeds.items()
+            if s.get("kind") == "government" and str(s.get("country") or "") == place]
+
+
+def _place_office_regex(place: str):
+    import digest as _d
+    names = [re.escape(t.rstrip("$")) for t in _d.PLACE_TERMS.get(place, ())
+             if re.match(r"[a-z]", t) and " " not in t.rstrip("$") and len(t.rstrip("$")) >= 4]
+    if not names:
+        return None
+    pl = r"(?:" + "|".join(names) + r")[a-z]*(?:'s|’s)?"
+    return re.compile(
+        r"\b" + pl + r"\s+(?:[a-z]+\s+){0,2}?" + _OFFICE_RE
+        + r"|\b" + _OFFICE_RE + r"\s+(?:of|for)\s+(?:the\s+)?" + pl, re.IGNORECASE)
+
+
+_RELAY_RX_CACHE: dict = {}
+
+
+def _relay_first_group(name: str, spec: dict):
+    """A pattern for the body a relay search names, for a feed that carries
+    no relay_who: the first group of its `relay` query ("陸委會", "Mainland
+    Affairs Council"). None when the feed has no relay search."""
+    if name in _RELAY_RX_CACHE:
+        return _RELAY_RX_CACHE[name]
+    rx = None
+    relay = spec.get("relay")
+    if isinstance(relay, str) and relay.strip():
+        try:
+            import collect
+            groups = collect._query_groups(relay)
+        except Exception:                                    # noqa: BLE001
+            groups = []
+        terms = [t for t in (groups[0] if groups else []) if len(t) >= 2]
+        if terms:
+            parts = [(r"(?<!\w)" + re.escape(t).replace(r"\ ", r"\s+") + r"(?!\w)")
+                     if re.match(r"[A-Za-z]", t) else re.escape(t) for t in terms]
+            rx = re.compile("|".join(parts), re.IGNORECASE)
+    _RELAY_RX_CACHE[name] = rx
+    return rx
+
+
+def _who_spoke(art: dict, place: str) -> tuple:
+    """(proved, kicker). Whether the article's title or text names a leader,
+    ministry, minister or spokesperson OF `place`, and the label to print.
+
+    Three proofs, in order: a leader of that place from the leadership
+    reference; a name from that place's ministry searches (the collector's
+    relay_who patterns) that is not introduced as another country's; the
+    place followed by an office ("Vietnam's foreign ministry").
+
+    A title that names a PRC official or a third country and nothing of the
+    place fails before any of them: a Manila paper reporting what Xi told Kim
+    is not the Philippine government speaking, even when its tenth paragraph
+    mentions the Palace.
+    """
+    import digest as _d
+    title = _clean_title(art)
+    raw = f"{title} . {art.get('summary') or ''}"
+    low = _d.norm_text(raw)
+    low_title = _d.norm_text(title)
+    feeds = _gov_feeds(place)
+    own = art.get("source")
+    feeds.sort(key=lambda ns: ns[0] != own)          # the article's own feed first
+
+    def _who_match(text: str):
+        for name, spec in feeds:
+            rx = spec.get("relay_who")
+            if not hasattr(rx, "finditer"):
+                rx = _relay_first_group(name, spec)
+            if rx is None:
+                continue
+            for m in rx.finditer(text):
+                if _FOREIGN_QUALIFIER_RE.search(
+                        text[max(0, m.start() - 40):m.start()].replace("’", "'")):
+                    continue
+                return name, m.group(0)
+        return None
+
+    title_own = (_d.has_terms(low_title, _d.place_terms(place))
+                 or _who_match(title) is not None)
+    foreign_title = (_d.has_terms(low_title, _d.prc_official_terms())
+                     or any(t in low_title for t in _d._THIRD_COUNTRY_TERMS
+                            if t not in _AMBIGUOUS_THIRD.get(place, ())))
+    if foreign_title and not title_own:
+        return False, ""
+    for office, name in _d.leaders_by_place().get(place, []):
+        terms = [name.lower() + "$"] if re.match(r"[A-Za-z]", name) else [name]
+        last = name.split()[-1].lower()
+        if re.match(r"[A-Za-z]", name) and len(name.split()) > 1 and len(last) >= 6:
+            terms.append(last + "$")
+        if _d.has_terms(low, terms):
+            latin = next((n for o, n in _d.leaders_by_place().get(place, [])
+                          if o == office and re.match(r"[A-Za-z]", n)), name)
+            return True, f"{office} {latin}"
+    hit = _who_match(raw)
+    if hit:
+        label = _feed_label(hit[0])
+        if not label and re.match(r"[A-Za-z]", hit[1]):
+            label = hit[1] if hit[1][:1].isupper() else f"{place}: {hit[1]}"
+        return True, label
+    rx = _place_office_regex(place)
+    flat = raw.replace("’", "'")
+    m = rx.search(flat) if rx else None
+    if m and not _FOREIGN_QUALIFIER_RE.search(flat[max(0, m.start() - 40):m.start()]):
+        return True, re.sub(r"\s+", " ", m.group(0)).strip()
+    return False, ""
+
+
+_AMBIGUOUS_THIRD = {"India": ("congress",), "Philippines": ("senate", "congress")}
+
+
+def _gate_government_voice(digest: dict, payload: dict) -> list[str]:
+    """A government list is that government speaking, and code says who.
+
+    The ministry's own page (a government feed, not relayed) is taken as is
+    and its kicker is the feed's name. Anything else in a government list (a
+    relayed press report, a state news agency, a paper the model filed here)
+    has to show, in its title or text, a leader, ministry, minister or
+    spokesperson of THAT place (_who_spoke). One that does not is a press
+    story: it moves to the region's press list when it qualifies and there is
+    room, else it is dropped. The kicker the model wrote is discarded either
+    way, so a foreign leader can never be printed as the speaker.
+    """
+    log: list[str] = []
+    if not _has_tags(payload):
+        return log
+    import digest as _d
+    arts = _article_index(payload)
+    stats = {"kicker_set": 0, "moved": 0, "dropped": 0, "foreign_speaker": 0}
+    for section in GOVERNMENT_SECTIONS:
+        items = digest.get(section)
+        if not isinstance(items, list):
+            continue
+        region = _SECTION_REGION[section]
+        kept = []
+        for item in items:
+            art = arts.get(_item_url(item)) if isinstance(item, dict) else None
+            if not art:
+                kept.append(item)
+                continue
+            place = _article_place(art)
+            if place in ("", "Southeast Asia"):
+                place = str(item.get("country") or "").strip() or place
+            had = str(item.get("kicker") or "").strip()
+            if had and _d.has_terms(_d.norm_text(had), _d.prc_official_terms()):
+                stats["foreign_speaker"] += 1
+                log.append(f"    - {section}: the model named a PRC official as the speaker "
+                           f"('{had[:40]}') on '{_primary_title(item)[:40]}'")
+            primary = bool(art.get("government_primary")) or (
+                _kind_of(art) == "government" and not art.get("relayed"))
+            if primary:
+                label = _feed_label(art.get("source")) or _who_spoke(art, place)[1]
+                ok = True
+            else:
+                ok, label = _who_spoke(art, place)
+            if ok:
+                if label != had:
+                    stats["kicker_set"] += 1
+                item["kicker"] = label
+                kept.append(item)
+                continue
+            name = _primary_title(item)[:45]
+            target = f"{region}_press"
+            dest = digest.setdefault(target, [])
+            pub = str(art.get("publisher") or "").strip()
+            opinion = art.get("editorial") or _looks_like_opinion(
+                str(art.get("title") or ""), _item_url(item))
+            if isinstance(dest, list) and len(dest) < SECTION_CAPS[target][1] and not opinion \
+                    and (pub or _kind_of(art) == "press") \
+                    and not any(_item_url(x) == _item_url(item) for x in dest):
+                item.pop("relayed", None)
+                item["kicker"] = ""
+                if pub:
+                    item["source"] = pub + (" (state-linked)" if art.get("state_linked") else "")
+                dest.append(item)
+                stats["moved"] += 1
+                log.append(f"    - {section}: moved '{name}' to {target} (the article names "
+                           f"no ministry, minister, spokesperson or leader of {place})")
+            else:
+                stats["dropped"] += 1
+                reason = (f"names no ministry, minister, spokesperson or leader of {place}, "
+                          f"and does not qualify for {target}")
+                log.append(f"    - {section}: dropped '{name}' ({reason})")
+                _note_drop(section, item, reason)
+        digest[section] = kept
+    _PP_STATS["government_voice"] = stats
+    return log
+
+
+_TABLOID_RE = re.compile(
+    r"\b(?:murder(?:ed|s|er)?|dismember\w*|socialite|actress|actor|singer|celebrit\w+|"
+    r"influencer|pop star|k-?pop|idol|beauty queen|reality show|box office|film star|"
+    r"girlfriend|boyfriend|divorce|love affair)\b", re.IGNORECASE)
+_GOV_ACTS_RE = re.compile(
+    r"\b(?:ministry|minister|government|embassy|consulate|summon\w*|sanction\w*|"
+    r"deport\w*|extradit\w*|spokesperson|foreign affairs|parliament|bans?|banned)\b",
+    re.IGNORECASE)
+
+
+def _china_in(text: str, lang: str = "EN") -> bool:
+    import digest as _d
+    if _d.has_terms(_d.norm_text(text), _d.CHINA_TERMS):
+        return True
+    try:
+        import collect
+        fn = getattr(collect, "has_china_term", None)
+        return bool(fn(text, lang)) if callable(fn) else False
+    except Exception:                                        # noqa: BLE001
+        return False
+
+
+def _relevance_reason(section: str, item: dict, art: dict) -> str | None:
+    """Why a regional item is off the brief's aim, or None."""
+    import digest as _d
+    is_gov = section in GOVERNMENT_SECTIONS
+    if is_gov and (art.get("government_primary")
+                   or (_kind_of(art) == "government" and not art.get("relayed"))):
+        return None                     # the ministry's own page
+    text = _d.article_text(art)
+    title = _d.norm_text(_clean_title(art))
+    place = _article_place(art)
+    lang = str(art.get("lang") or "EN").strip().upper() or "EN"
+    if _d.article_has_text(art) and not _d.about_china(art, text) \
+            and not _china_in(str(item.get("headline") or ""), "EN"):
+        return "the article does not mention China"
+    own = _d.count_terms(text, _d.place_terms(place)) if place else 1
+    if not is_gov:
+        if place and own == 0 and _d.article_has_text(art):
+            return f"the article never mentions {place}: not that place's reporting on China"
+        third = [t for t in _d._THIRD_COUNTRY_TERMS
+                 if t in title and t not in _AMBIGUOUS_THIRD.get(place, ())]
+        if third and own < 2 and not any(t in title for t in _d._REGIONAL_ANCHORS):
+            return f"a third-country story ('{third[0]}' in the title, {place} barely in the text)"
+        if _TABLOID_RE.search(title) and not _GOV_ACTS_RE.search(text[:900]):
+            return "a crime or celebrity story in which no government acts"
+    return None
+
+
+def _gate_relevance(digest: dict, payload: dict) -> list[str]:
+    """Selection rule 2, in code. Cheap term tests on the ARTICLE.
+
+    Top stories: the story names China and a place in the region, and its
+    title is not about a third country alone. Regional items: the article
+    names China; a press article names its own country, people, capital or
+    leaders; it is not a third-country story a regional paper reprinted, nor
+    a crime or celebrity story with no government in it. A ministry's own
+    page is exempt. Nothing is dropped below a section's floor: on a thin day
+    a weak item beats an empty section, and validation sees the list.
+    """
+    log: list[str] = []
+    if not _has_tags(payload):
+        return log
+    import digest as _d
+    arts = _article_index(payload)
+    dropped = spared = 0
+
+    def _apply(section: str, reason_of):
+        nonlocal dropped, spared
+        items = digest.get(section)
+        if not isinstance(items, list):
+            return
+        floor = SECTION_CAPS[section][0]
+        verdicts = [reason_of(it) if isinstance(it, dict) else None for it in items]
+        room = len(items) - floor
+        kept = []
+        # The tail goes first when only some can go: the model lists by weight.
+        drop_idx = set()
+        for i in range(len(items) - 1, -1, -1):
+            if verdicts[i] and room > 0:
+                drop_idx.add(i)
+                room -= 1
+        for i, it in enumerate(items):
+            if i in drop_idx:
+                dropped += 1
+                log.append(f"    - {section}: dropped '{_primary_title(it)[:45]}' ({verdicts[i]})")
+                _note_drop(section, it, verdicts[i])
+                continue
+            if verdicts[i]:
+                spared += 1
+                log.append(f"    - {section}: kept '{_primary_title(it)[:45]}' at the section "
+                           f"floor although {verdicts[i]}")
+            kept.append(it)
+        digest[section] = kept
+
+    def _top_reason(ts: dict):
+        art = arts.get(_item_url(ts)) or {}
+        names = [art.get("source"), art.get("publisher"), ts.get("source")]
+        vis = _d._strip_names(_d.norm_text(
+            f"{ts.get('headline') or ''} . {ts.get('body') or ''} . {art.get('title') or ''} . "
+            f"{(art.get('summary') or '')[:1500]}"), names)
+        lang = str(art.get("lang") or "EN").strip().upper() or "EN"
+        if not (_d.has_terms(vis, _d.CHINA_TERMS) or _china_in(vis, lang)):
+            return "the story does not mention China"
+        if not _d.has_terms(vis, _d.any_region_terms()):
+            return "the story names no place in Taiwan, India or Southeast Asia"
+        title = _d.norm_text(f"{ts.get('headline') or ''} . {_clean_title(art)}")
+        third = [t for t in _d._THIRD_COUNTRY_TERMS if t in title]
+        if third and not any(t in title for t in _d._REGIONAL_ANCHORS):
+            return f"a third-country story ('{third[0]}'), not an action by the PRC in the region"
+        return None
+
+    _apply("top_stories", _top_reason)
+    for section in REGION_SECTIONS:
+        _apply(section, lambda it, s=section: (
+            _relevance_reason(s, it, arts[_item_url(it)]) if _item_url(it) in arts else None))
+    _PP_STATS["relevance_gate"] = {"dropped": dropped, "kept_at_floor": spared}
+    return log
+
+
+MIN_ANALYSIS_QUOTE_WORDS = 12
+_ANALYSIS_SUFFIX_RE = re.compile(
+    r"\s+(?:opinion|editorials?|columns?|columnists?|voices|commentary|comment|op-?eds?|"
+    r"analysis|社論|社评|社評|評論|评论)\s*$", re.IGNORECASE)
+
+
+def _quote_in_text(quote: str, text: str, by_char: bool = False) -> bool:
+    """Whether `quote` stands in `text`, letters and digits only. Exact, or
+    one unbroken run covering 80 percent of the quote: an extractor drops a
+    word at a tag boundary, and the model may trim the end of a sentence."""
+    import difflib
+    q, t = _norm_title(quote), _norm_title(text)
+    if not q or not t:
+        return False
+    if q in t:
+        return True
+    if by_char:
+        a, b = q.replace(" ", ""), t.replace(" ", "")
+    else:
+        a, b = q.split(), t.split()
+    if not a:
+        return False
+    m = difflib.SequenceMatcher(None, a, b, autojunk=False).find_longest_match(
+        0, len(a), 0, len(b))
+    if m.size / len(a) >= 0.8:
+        return True
+    if m.size == 0:
+        return False
+    # One word lost or changed in the middle splits the run in two: align the
+    # quote against the stretch of text around its longest run and count
+    # every matching word there.
+    lo = max(0, m.b - m.a - 3)
+    win = b[lo:lo + len(a) + 6]
+    hit = sum(blk.size for blk in difflib.SequenceMatcher(
+        None, a, win, autojunk=False).get_matching_blocks())
+    return hit / len(a) >= 0.85
+
+
+def _analysis_source(art: dict) -> str:
+    """The outlet or institute, from the article: its publisher, else its
+    feed's name without the section ("The Hindu Opinion" is The Hindu)."""
+    name = str(art.get("publisher") or "").strip()
+    if not name:
+        name = re.sub(r"\s*\(.*?\)\s*", " ", str(art.get("source") or "")).strip()
+        name = _ANALYSIS_SUFFIX_RE.sub("", name).strip() or name
+    if name and art.get("state_linked"):
+        name += " (state-linked)"
+    return name
+
+
+def _gate_local_analysis(digest: dict, payload: dict) -> list[str]:
+    """Local Analysis is a sentence the piece actually says.
+
+    The article has body text; the quote is not the headline or a rewording
+    of it; it is at least 12 words; it is found in the article text (for a
+    piece not in English, original_quote is what is looked for); the piece is
+    about China and the region and is not a statement or press release. The
+    source name is set from the article. The text checks are skipped on a
+    fulltext outage, like the headline-only gate.
+    """
+    log: list[str] = []
+    eds = digest.get("editorials")
+    if not isinstance(eds, list):
+        return log
+    import digest as _d
+    arts = _article_index(payload)
+    enriched = _d.corpus_has_fulltext(payload)
+    tagged = _has_tags(payload)
+    kept, seen, dropped = [], set(), 0
+    for item in eds:
+        if not isinstance(item, dict):
+            continue
+        art = arts.get(_item_url(item))
+        if not art:
+            kept.append(item)
+            continue
+        quote = str(item.get("quote") or "").strip().strip('"“”「」')
+        title = _clean_title(art)
+        nq = _norm_title(quote)
+        heads = [h for h in (_norm_title(title), _norm_title(str(item.get("headline") or "")))
+                 if len(h) >= 12]
+        qt = _headline_tokens(quote)
+        body = str(art.get("summary") or "")
+        # A rewording of the headline: it carries most of the headline's words
+        # (or is mostly headline words) and is not a sentence of the body.
+        reworded = any(
+            len(qt) >= 3 and (
+                len(qt & _headline_tokens(h)) / len(qt) >= 0.8
+                or (len(_headline_tokens(h)) >= 3
+                    and len(qt & _headline_tokens(h)) / len(_headline_tokens(h)) >= 0.8
+                    and not _quote_in_text(quote, body)))
+            for h in heads)
+        vern = _is_vernacular(art)
+        reason = None
+        if enriched and not _d.article_has_text(art):
+            reason = "the article has no body text to quote"
+        elif any(nq == h or nq in h or h in nq for h in heads) or reworded:
+            reason = "the quote is the article's headline"
+        elif len(quote.split()) < MIN_ANALYSIS_QUOTE_WORDS:
+            reason = f"the quote is under {MIN_ANALYSIS_QUOTE_WORDS} words"
+        elif _d.looks_like_statement(title):
+            reason = "a statement or press release is not analysis"
+        elif tagged and not _d.about_china(art):
+            reason = "the piece is not about China"
+        elif tagged and not _d.has_terms(_d.article_text(art), _d.any_region_terms()):
+            reason = "the piece is not about Taiwan, India or Southeast Asia"
+        elif enriched and vern:
+            orig = str(item.get("original_quote") or "").strip().strip('"“”「」')
+            if not orig:
+                reason = "a translated quote without the original sentence"
+            elif not _quote_in_text(orig, body, by_char=True):
+                reason = "the original sentence is not in the article text"
+        elif enriched and not _quote_in_text(quote, body):
+            reason = "the quote is not in the article text"
+        if not reason:
+            src = _analysis_source(art)
+            if src:
+                item["source"] = src
+            outlet = _normalize_source(str(item.get("source") or ""))
+            if outlet and outlet in seen:
+                reason = "one analysis item per outlet"
+            elif outlet:
+                seen.add(outlet)
+        if reason:
+            dropped += 1
+            log.append(f"    - editorials: dropped '{_primary_title(item)[:45]}' ({reason})")
+            _note_drop("editorials", item, reason)
+            continue
+        kept.append(item)
+    digest["editorials"] = kept
+    _PP_STATS["analysis_gate"] = {"dropped": dropped}
+    return log
+
+
+_MON_ABBR = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+_VISIT_ISO_RE = re.compile(r"\b\d{4}-(\d{2})-(\d{2})\b")
+
+
+def _normalize_visit_dates(dates) -> str:
+    """ "Dec 3", "Dec 3-5" or "Dec 30-Jan 2"; an empty string for anything
+    that is not a calendar date ("two days after the election", "not
+    stated", "next week"). The block prints this field as written."""
+    text = str(dates or "").strip()
+    if not text:
+        return ""
+    m1 = d1 = m2 = d2 = None
+    m = _VISIT_DATE_RE.search(text)
+    if m and not text[m.end(2):m.end(2) + 1].isdigit():
+        m1, d1 = _MONTH_NUM[m.group(1).lower()[:3]], int(m.group(2))
+        if m.group(4) and not text[m.end(4):m.end(4) + 1].isdigit():
+            m2 = _MONTH_NUM[m.group(3).lower()[:3]] if m.group(3) else m1
+            d2 = int(m.group(4))
+    else:
+        m = _VISIT_DATE_DMY_RE.search(text)
+        if m:
+            m1 = _MONTH_NUM[m.group(3).lower()[:3]]
+            d1 = int(m.group(1))
+            if m.group(2):
+                m2, d2 = m1, int(m.group(2))
+        else:
+            iso = _VISIT_ISO_RE.findall(text)
+            if iso:
+                m1, d1 = int(iso[0][0]), int(iso[0][1])
+                if len(iso) > 1:
+                    m2, d2 = int(iso[1][0]), int(iso[1][1])
+    if not m1 or not (1 <= m1 <= 12 and 1 <= d1 <= 31):
+        return ""
+    first = f"{_MON_ABBR[m1 - 1]} {d1}"
+    if not d2 or not (1 <= (m2 or 0) <= 12 and 1 <= d2 <= 31) or (m2 == m1 and d2 == d1):
+        return first
+    return f"{first}-{d2}" if m2 == m1 else f"{first}-{_MON_ABBR[m2 - 1]} {d2}"
+
+
 def _postprocess_digest(digest: dict, payload: dict, prev_urls: set, prev_titles: set,
                         today, visits: list | None = None) -> tuple[dict, list[str]]:
     """`visits` is the stored tracker (run._load_visits()); None means none."""
@@ -2066,6 +2704,13 @@ def _postprocess_digest(digest: dict, payload: dict, prev_urls: set, prev_titles
     log += _enforce_tags(digest, payload)
     log += _gate_relayed_government(digest, payload)
     log += _gate_headline_only(digest, payload)
+    # Round 3: coverage first (it can hand an entry to a regional list), then
+    # who spoke in the government lists (it can hand an item to a press
+    # list), then relevance over everything that is now in place.
+    log += _gate_coverage_story(digest, payload)
+    log += _gate_government_voice(digest, payload)
+    log += _gate_relevance(digest, payload)
+    log += _gate_local_analysis(digest, payload)
     log += _dedupe_cross_day(digest, prev_urls, prev_titles)
     log += _dedupe_within(digest)
     log += _collapse_same_story(digest, payload)
@@ -2527,15 +3172,9 @@ def run_pipeline(args: argparse.Namespace) -> int:
         print(f"   ⚠ URL resolution failed (non-fatal): {e}")
     metrics["resolve"] = payload.get("resolve_stats")
 
-    print("\n📄 Fetching article text...")
-    try:
-        from fulltext import enrich_payload
-        payload = enrich_payload(payload)
-    except Exception as e:                                   # noqa: BLE001
-        print(f"   ⚠ Full-text enrichment failed (non-fatal): {e}")
-    metrics["fulltext"] = payload.get("fulltext_stats")
-
     # ─── Cross-day memory ────────────────────────────────────────────────
+    # Before the text fetch: an article already published is not offered to
+    # the model, so it is not worth a fetch either.
     prev_urls, prev_titles, prev_headlines = _ledger_recent(_load_ledger(), today)
     payload["recent_coverage"] = prev_headlines
     for a in corpus:
@@ -2544,6 +3183,22 @@ def run_pipeline(args: argparse.Namespace) -> int:
     if prev_headlines:
         print(f"\n🧠 Cross-day memory: {len(prev_headlines)} headlines from the last "
               f"{_LEDGER_WINDOW_DAYS} days")
+
+    print("\n📄 Fetching article text...")
+    try:
+        from fulltext import enrich_payload
+        # The fetch list is the prompt's own candidate list, best first, so
+        # the articles the model is shown are the ones that get their text.
+        try:
+            from digest import fulltext_priority
+            priority = fulltext_priority(payload)
+        except Exception as e:                               # noqa: BLE001
+            print(f"   ⚠ No prompt priority for the text fetch ({e}); fetching by prestige")
+            priority = None
+        payload = enrich_payload(payload, priority=priority)
+    except Exception as e:                                   # noqa: BLE001
+        print(f"   ⚠ Full-text enrichment failed (non-fatal): {e}")
+    metrics["fulltext"] = payload.get("fulltext_stats")
 
     COLLECTED_JSON.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
@@ -2562,8 +3217,20 @@ def run_pipeline(args: argparse.Namespace) -> int:
 
     # ─── Generate → post-process → validate (retry with feedback) ────────
     print("\n🤖 Generating digest...")
-    from digest import generate_digest, regenerate_digest, TOKEN_LEDGER, run_cost
-    digest = generate_digest(payload, db_context=db_context)
+    from digest import generate_digest, regenerate_digest, TOKEN_LEDGER, run_cost, failed_cost
+    try:
+        digest = generate_digest(payload, db_context=db_context)
+    except Exception:
+        # A run that produced no digest still spent money. Record it before
+        # the failure propagates to the alert: a missing cost line reads
+        # exactly like a cheap day.
+        _write_metrics({**metrics, "generation_failed": True,
+                        "tokens": list(TOKEN_LEDGER), "cost_usd": run_cost(),
+                        "cost_failed_usd": failed_cost(), "calls": len(TOKEN_LEDGER),
+                        "calls_failed": sum(1 for e in TOKEN_LEDGER if not e.get("ok", True))})
+        print(f"   ✖ Generation failed after {len(TOKEN_LEDGER)} call(s), "
+              f"est. cost ${run_cost():.2f} (recorded in metrics.jsonl)")
+        raise
     # Read on every run, written only by a live run after the send (below).
     stored_visits = _load_visits()
     digest, pp_log = _postprocess_digest(digest, payload, prev_urls, prev_titles, today,
@@ -2612,6 +3279,15 @@ def run_pipeline(args: argparse.Namespace) -> int:
             print("\n   ✖ CRITICAL findings after all retries. The brief will NOT be sent.")
             print("     HTML is still rendered for review (digest.html).")
 
+    if len(TOKEN_LEDGER) and attempts > 1:
+        # generate_digest printed its own calls; this adds the regenerations.
+        try:
+            from digest import cost_lines
+            for line in cost_lines():
+                print(line)
+        except Exception:                                    # noqa: BLE001
+            pass
+
     post_send_report = [f for f in findings
                         if f.startswith(("DROPPED BY GATES", "UNPLACED"))]
     metrics.update({
@@ -2625,7 +3301,12 @@ def run_pipeline(args: argparse.Namespace) -> int:
         "word_count": _count_words(digest),
         "sections": {k: len(digest.get(k) or []) for k in SECTION_CAPS},
         "tokens": list(TOKEN_LEDGER),
+        # run_cost() is every call in the ledger, including one that was
+        # truncated, refused or unparseable; cost_failed_usd is that part.
         "cost_usd": run_cost(),
+        "cost_failed_usd": failed_cost(),
+        "calls": len(TOKEN_LEDGER),
+        "calls_failed": sum(1 for e in TOKEN_LEDGER if not e.get("ok", True)),
     })
 
     # ─── Health checks (never block) ─────────────────────────────────────
@@ -2775,7 +3456,14 @@ def run_pipeline(args: argparse.Namespace) -> int:
     _write_metrics(metrics)
     print(f"\n{'=' * 64}")
     status = "✅ Pipeline complete" if exit_code == 0 else f"⚠ Pipeline finished with exit code {exit_code}"
-    print(f"  {status} in {elapsed:.0f}s — est. cost ${run_cost():.2f}")
+    try:
+        from digest import run_cost as _rc, failed_cost as _fc, TOKEN_LEDGER as _tl
+        _bad = sum(1 for e in _tl if not e.get("ok", True))
+        cost_note = f"est. cost ${_rc():.2f} over {len(_tl)} call(s)" + (
+            f", ${_fc():.2f} of it on {_bad} call(s) that returned nothing usable" if _bad else "")
+    except Exception:                                        # noqa: BLE001
+        cost_note = "est. cost unavailable"
+    print(f"  {status} in {elapsed:.0f}s — {cost_note}")
     print(f"{'=' * 64}\n")
     return exit_code
 

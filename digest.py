@@ -88,7 +88,7 @@ THE TAGS ON EVERY INPUT ARTICLE (use these, not your knowledge of who an outlet 
 - "kind": "government" (the ministry or agency's own site or its own words) or "press".
 - "country": for region "sea", which country the source is in (or "ASEAN"); otherwise "Taiwan", "India" or "China".
 - "lang": "EN", or the language tag of the source article ("ZH-TW", "ZH", "HI", "VI", "ID", "MS", "TH", "TL", "KM", "MY", "LO", "PT", "TET", "TA", "BN" and others).
-- "state_linked": true when the outlet has PRC ownership or a content-sharing arrangement with PRC state media.
+- "state_linked": true when the outlet is tied to a government, its own or the PRC's: a state news agency or broadcaster, a ministry's or ruling party's newspaper, or an outlet with PRC ownership or a content-sharing arrangement with PRC state media. It is an outlet, kind "press", never the government itself.
 - "government_primary": true on a kind "government" article that is the ministry's or agency's OWN page. "relayed": true on a kind "government" article that is a press outlet's report of what the ministry said.
 - "publisher": when present, the outlet that actually published the article (the "source" is then the name of the feed that found it). Attribute the article to the publisher.
 - "editorial": true when the article came from a regional paper's opinion section or a think tank based in the region. These articles are the LOCAL ANALYSIS pool. "analysis_kind" says which: "editorial" (the paper's own unsigned leader), "column" (a signed column or op-ed) or "think tank". When "analysis_kind" is absent, treat the article as "editorial".
@@ -130,7 +130,7 @@ WHAT BEIJING SAID (official_line):
 
 STATE-LINKED OUTLETS:
 - An article tagged "state_linked": true may be used, in the list its region and kind tags name. When you use one, the item's source must end with " (state-linked)", and for a top story so must the src_line. Never present a state-linked outlet's item without that label.
-- Do not use a state-linked outlet as the only source for a claim about what a regional government did or said when an untagged outlet or the ministry itself carries it.
+- When the ministry itself or an untagged outlet carries the same statement or the same story, use that one and not the state-linked outlet.
 
 INTERNATIONAL WIRES (region "wire"):
 - Wire articles are CONTEXT. Use them to establish the facts of what China did for top_stories. They do not show how the region covered it, which is the product.
@@ -706,6 +706,12 @@ def leader_terms(place: str) -> tuple:
         last = n.split()[-1].lower()
         if len(n.split()) > 1 and len(last) >= 6:
             out.append(last + "$")
+        # "President Lai", "Prime Minister Modi": a short family name is safe
+        # to match once the office stands in front of it.
+        if _t and len(n.split()) > 1:
+            for part in (n.split()[0], n.split()[-1]):
+                if len(part.strip(".")) >= 3:
+                    out.append(f"{_t.lower()} {part.lower()}$")
     return tuple(dict.fromkeys(out))
 
 
@@ -792,6 +798,23 @@ def article_has_text(a: dict) -> bool:
     # A Google News summary is the title plus the outlet's name; twenty
     # characters is a clause in English and a sentence in Chinese.
     return len(rest) >= 20
+
+
+def about_china(a: dict, text: str | None = None) -> bool:
+    """Whether an article's title and text name China, by this module's terms
+    or by the collector's per-language patterns (collect.has_china_term)."""
+    text = article_text(a) if text is None else text
+    if has_terms(text, CHINA_TERMS):
+        return True
+    try:
+        import collect
+        fn = getattr(collect, "has_china_term", None)
+        if callable(fn):
+            return bool(fn(f"{a.get('title') or ''} {a.get('summary') or ''}",
+                           str(a.get("lang") or "EN").strip().upper()))
+    except Exception:                                        # noqa: BLE001
+        pass
+    return False
 
 
 def corpus_has_fulltext(payload: dict) -> bool:
@@ -1220,19 +1243,21 @@ def looks_like_statement(title: str) -> bool:
 def usable_for_region(a: dict, enriched: bool) -> bool:
     """Whether a regional article can become an item at all, so that it is
     worth a place in a prompt. With article text in hand (`enriched`): it has
-    text beyond the title, it is about China, and a press or analysis article
-    mentions its own place. Without (a fulltext outage, or before the fetch)
+    text beyond the title, it is about China, a press article mentions its
+    own place, and an analysis piece mentions the region. Without (a fulltext outage, or before the fetch)
     nothing can be judged and everything passes."""
     if not enriched:
         return True
     if not article_has_text(a):
         return False
     text = article_text(a)
-    if not has_terms(text, CHINA_TERMS):
+    if not about_china(a, text):
         return False
     if a.get("editorial"):
+        # Analysis may be about China and any of the three regions: a Taipei
+        # institute on the India border is local analysis too.
         return (not looks_like_statement(a.get("title"))
-                and has_terms(text, place_terms(article_place(a))))
+                and has_terms(text, any_region_terms()))
     if kind_of(a) == "press":
         return has_terms(text, place_terms(article_place(a)))
     return True
@@ -1725,6 +1750,342 @@ Return ONLY valid JSON. Begin your response with {{ and end it with }}. No code 
 
 
 # ─────────────────────────────────────────────────────────────────────────────
+# SPLIT PROMPTS: one shared reference block, then the frame or one region
+# ─────────────────────────────────────────────────────────────────────────────
+#
+# Every request carries the same system prompt and the same first user block
+# (the date and the leadership reference), both marked for prompt caching.
+# The frame request writes them to the cache; the three regional requests,
+# which run after it and at the same time as each other, read them. Anything
+# that differs between requests comes after that block, so the cached prefix
+# is byte-identical.
+
+FRAME_KEYS = ("digest_date", "re_line", "morning_memo", "key_stat", "top_stories",
+              "official_line", "prc_visits", "calendar_watch")
+# How many Local Analysis items each regional request may return. The merge
+# interleaves the three regions and the section cap (6) is applied after the
+# gates, so a surplus here is what survives a failed quote check.
+REGION_ANALYSIS_MAX = 3
+
+
+def shared_reference(date_str: str, today=None) -> str:
+    """The first user block of every split request. Changes once a day."""
+    staleness = _baseline_staleness_note(today)
+    return f"""Today's date: {date_str}
+
+CRITICAL, SOURCE GROUNDING: Every name, title, number, and fact you write MUST come from the source articles in this request. Do NOT fill in names from memory. Use the POLITICAL LEADERS reference only when the source article clearly refers to that role.
+
+CRITICAL, SOURCE URLs: Every item MUST carry the original source URL from the input data. Use the exact URL provided. Never use "#" or placeholder URLs.
+
+BASELINE AGE: the reference block below was {staleness}
+
+{_RULE}
+POLITICAL LEADERS REFERENCE {staleness.split(',')[0]})
+{_RULE}
+{_POLITICAL_LEADERS}"""
+
+
+def _covered_block(payload: dict) -> str:
+    covered = payload.get("recent_coverage") or []
+    if not covered:
+        return ""
+    lines = "\n".join(f"  • {c}" for c in covered[:80])
+    return f"""
+{_RULE}
+ALREADY COVERED IN RECENT EDITIONS (do not repeat without a new development)
+{_RULE}
+{lines}
+"""
+
+
+def _feedback_block(feedback, previous: dict | None, keys) -> str:
+    """Validator findings for a regeneration, with the part of the previous
+    digest this request owns."""
+    if not feedback:
+        return ""
+    prev = {k: (previous or {}).get(k) for k in keys if (previous or {}).get(k) is not None}
+    return ("\n" + _RULE + "\nYOUR PREVIOUS ATTEMPT FAILED PRE-SEND VALIDATION\n" + _RULE + "\n"
+            + "\n".join(f"  - {w}" for w in feedback)
+            + "\n\nFix every finding that concerns the keys this request returns. Section caps are "
+              "hard limits in both directions. Every url is copied character for character from "
+              "the input; an item whose url is not in the input is deleted. Do not fill a thin "
+              "list with anything that fails the relevance test or is not in the input.\n"
+            + "The part of the previous digest this request owns, after post-processing:\n"
+            + json.dumps(prev, ensure_ascii=False)[:6000] + "\n")
+
+
+def build_frame_prompt(payload: dict, date_str: str, sel: dict, db_context: str = "",
+                       feedback=None, previous: dict | None = None, today=None) -> str:
+    """The frame request: top stories with coverage, the three-line memo, the
+    stat, what Beijing said, visits, the calendar."""
+    f = sel["frame"]
+    mark = sel.get("enriched", False)
+    groups = sel.get("story_groups")
+    head, tail = _FRAME_CHARS
+    today_date = today or datetime.now(ZoneInfo("America/New_York")).date()
+    upcoming_block = _filter_upcoming(_VERIFIED_UPCOMING, today_date)
+    market_block = ""
+    if payload.get("market_indicators"):
+        market_block = f"""
+{_RULE}
+MARKET DATA (background only; nothing prints it)
+{_RULE}
+{json.dumps(payload["market_indicators"], indent=1)}
+
+Do NOT return a market_indicators key. Any indicator marked "unavailable": true was not collected today: do not supply a number for it anywhere.
+"""
+    db_block = f"\n{_RULE}\nCSIS DATABASE CONTEXT (for calendar_watch)\n{_RULE}\n{db_context}\n" \
+        if db_context else ""
+
+    def _blocks(kind: str) -> str:
+        parts = []
+        for region in REGIONAL_REGIONS:
+            items = f[kind][region]
+            parts.append(f"--- {_REGION_TITLES[region]} / {kind.upper()} ({len(items)} articles, "
+                         f"{sum(1 for a in items if is_vernacular(a))} not in English) ---\n"
+                         + _article_json(items, head, groups=groups, tail_chars=tail,
+                                         mark_bare=mark))
+        return "\n\n".join(parts)
+
+    return f"""THIS REQUEST: THE FRAME of today's brief. Return ONE JSON object with exactly these keys: {", ".join(FRAME_KEYS)}. The regional lists and Local Analysis are written by other requests from the regions' full blocks; do not return them.
+
+{_RULE}
+VERIFIED HISTORICAL DATES
+{_RULE}
+{_KEY_DATES}
+
+{_RULE}
+VERIFIED UPCOMING DATES (past dates already removed; today is {date_str})
+{_RULE}
+{upcoming_block}
+{market_block}{db_block}{_covered_block(payload)}
+{_RULE}
+BLOCK A: REGIONAL GOVERNMENTS (kind "government"; the head of each region's block)
+{_RULE}
+The source of "government" coverage entries, and of a top story when a
+ministry's own statement is the best record of what China did.
+
+{_blocks("government")}
+
+{_RULE}
+BLOCK B: REGIONAL PRESS (kind "press"; the head of each region's block)
+{_RULE}
+The preferred source for top_stories and for "press" coverage entries.
+Articles that share a "story" id are different outlets on one story.
+
+{_blocks("press")}
+
+{_RULE}
+BLOCK C: PRC GOVERNMENT STATEMENTS (region "prc", kind "government")
+{_RULE}
+These feed official_line, and ONLY for statements about Taiwan, India,
+Southeast Asia or the South China Sea. Everything else here is out of scope.
+
+{_article_json(f["beijing_statements"], mark_bare=mark)}
+
+{_RULE}
+BLOCK D: PRC MEDIA (region "prc", kind "press"), CONTEXT ONLY
+{_RULE}
+{_article_json(f["beijing_media"], _CONTEXT_SUMMARY_CHARS, mark_bare=mark)}
+
+{_RULE}
+BLOCK E: INTERNATIONAL WIRES (region "wire"), CONTEXT FOR top_stories ONLY
+{_RULE}
+{_article_json(f["wire"], _CONTEXT_SUMMARY_CHARS, mark_bare=mark)}
+
+{_RULE}
+BLOCK F: OFFICIAL TRAVEL ("visit": true; visit notices and reports, both directions)
+{_RULE}
+The first place to look for prc_visits: "at the invitation of" notices from
+Beijing and the host government's or host press's own announcement. An article
+here may be the source of a prc_visits entry whatever its region tag.
+
+{_article_json(f["visits"], _VISIT_CHARS, mark_bare=mark)}
+{_feedback_block(feedback, previous, FRAME_KEYS)}
+{_RULE}
+WHAT TO RETURN
+{_RULE}
+
+WHAT THIS BRIEF IS: a TOPLINE OF THE DAY. The frame says what China did and how
+the region carried each of those actions, then gives Beijing's own words and
+the official travel in both directions. Report, attribute, move on. NO
+INTERPRETATION: do not write that something "signals", "suggests", "reflects",
+"underscores", "highlights", "marks a shift", "comes amid" or "sets the stage".
+The single forward-looking line allowed is so_what, one sentence naming a
+decision, meeting, vote or deadline that appears in today's articles.
+Otherwise so_what is null.
+
+LENGTH: top_stories bodies 2-3 sentences, a coverage line ONE sentence of at
+most 30 words, a visit's detail one sentence. Do not pad.
+
+- digest_date: "{date_str}"
+
+- re_line: one-line RE: summary (max 120 chars, the day's top three actions, separated by ·)
+
+{_spec_memo()}
+
+{_spec_key_stat()}
+
+{_spec_top_stories()}
+
+{_spec_official_line()}
+
+{_spec_visits()}
+
+{_spec_calendar()}
+
+FINAL CHECKS before you return:
+1. Every url is copied character-for-character from the input above, and no url appears twice across top_stories and their coverage.
+2. Every top story is an action by the PRC, and its headline or body names the place in the region it touches. Nothing set in the United States, Japan, Korea or Europe.
+3. Every coverage entry is ANOTHER regional article on the SAME story as its top story: the same event, not the same spokesperson or the same place. If you would have to stretch, leave it out.
+4. No item, coverage entry or statement was written from an article marked "headline only".
+5. morning_memo has exactly 3 distinct strings. Every official_line statement is verbatim.
+6. Every prc_visits entry has a url from the input, a direction, a status, and dates that are a calendar date, a date range or "".
+7. Zero emojis and zero em-dashes.
+
+Return ONLY valid JSON. Begin your response with {{ and end it with }}. No code fences, no preamble, no commentary before or after the JSON."""
+
+
+def frame_taken(frame: dict) -> dict:
+    """What the frame placed: the urls of its top stories and their coverage,
+    and the top-story headlines. The regional requests are not shown those
+    articles and are told the stories."""
+    urls, heads = set(), []
+    for ts in (frame or {}).get("top_stories") or []:
+        if not isinstance(ts, dict):
+            continue
+        if ts.get("url"):
+            urls.add(str(ts["url"]).strip())
+        if ts.get("headline"):
+            heads.append(f'{str(ts.get("headline")).strip()} [{ts.get("category_tag") or ""}]')
+        for c in ts.get("coverage") or []:
+            if isinstance(c, dict) and c.get("url"):
+                urls.add(str(c["url"]).strip())
+    return {"urls": urls, "headlines": heads}
+
+
+_REGION_WORDS = {"taiwan": "450 to 650", "india": "450 to 650", "sea": "800 to 1,150"}
+
+
+def build_region_prompt(payload: dict, date_str: str, sel: dict, region: str,
+                        taken: dict | None = None, feedback=None,
+                        previous: dict | None = None) -> str:
+    """One region's request: its government list, its press list and its
+    Local Analysis candidates, from that region's articles only."""
+    taken = taken or {"urls": set(), "headlines": []}
+    r = sel["regions"][region]
+    mark = sel.get("enriched", False)
+    groups = sel.get("story_groups")
+    head, tail = _REGION_CHARS
+    title = _REGION_TITLES[region]
+    gov_key, press_key = f"{region}_government", f"{region}_press"
+
+    def _block(kind: str, chars: int, tail_chars) -> str:
+        items = [a for a in r[kind] if a.get("url") not in taken["urls"]]
+        return (f"({len(items)} articles, {sum(1 for a in items if is_vernacular(a))} not in English)\n"
+                + _article_json(items, chars, groups=groups, tail_chars=tail_chars, mark_bare=mark))
+
+    stories = "\n".join(f"  • {h}" for h in taken["headlines"]) or "  (none)"
+    if region == "sea":
+        body_rule = ("body_text 1-2 sentences, 25-40 words. Breadth first: at least five "
+                     "countries across the two lists when the blocks have them, no more than "
+                     "three sea_press items from one country when other countries have "
+                     "qualifying items. Every item names its country, copied from the "
+                     "article's country tag.")
+    else:
+        body_rule = "body_text 2 sentences, 35-50 words."
+    return f"""THIS REQUEST: THE {title} PART of today's brief. Return ONE JSON object with exactly these keys: {gov_key}, {press_key}, editorials. Use ONLY the articles in this request; every one of them is tagged region "{region}".
+{_covered_block(payload)}
+{_RULE}
+TOP STORIES ALREADY CHOSEN (written by the frame request; they lead the brief)
+{_RULE}
+{stories}
+
+A regional list NEVER repeats one of these stories. The articles the frame used
+are not in the blocks below. Another outlet's or ministry's article on one of
+these same stories is not an item for your lists either: leave it out.
+
+{_RULE}
+BLOCK A: {title} / GOVERNMENT (kind "government")
+{_RULE}
+{_block("government", head, tail)}
+
+{_RULE}
+BLOCK B: {title} / PRESS (kind "press"; includes vernacular outlets, see "lang")
+{_RULE}
+One article per outlet before any outlet gets a second. Articles that share a
+"story" id are different outlets on one story: that is ONE item.
+
+{_block("press", head, tail)}
+
+{_RULE}
+BLOCK B2: {title} / LOCAL ANALYSIS ("editorial": true; the only input for editorials)
+{_RULE}
+{_block("editorial", _ANALYSIS_CHARS, None)}
+{_feedback_block(feedback, previous, (gov_key, press_key, "editorials"))}
+{_RULE}
+WHAT TO RETURN
+{_RULE}
+
+How {title.title() if region != "sea" else "Southeast Asia"} reported and looked at China today: government words, local
+reporting, local analysis, each attributed, in its own words, with its link.
+Every item must pass SELECTION RULE 2: it is this place's government or press
+on China AS IT BEARS ON THIS PLACE. A wire story about China and a third
+country, China's domestic affairs, crime, celebrity and human interest are
+not items. Priority order as in SELECTION RULE 3. NO INTERPRETATION, and no
+sentence about what a country's media "thinks".
+
+LENGTH: about {_REGION_WORDS[region]} words across the two lists. Spend them on MORE
+ITEMS, never on longer ones: {body_rule} If the blocks cannot honestly fill
+the lists, return shorter lists: a short list is acceptable, a padded one is not.
+
+{_spec_shape()}
+
+- {gov_key}: {_rng(gov_key)} items from BLOCK A. What this place's ministries, agencies and named officials said or released about China today. Every government statement on China in BLOCK A makes it, unless it duplicates one you placed, repeats a top story or is not about China.
+- {press_key}: {_rng(press_key)} items from BLOCK B. Different outlets; include vernacular outlets when the block has them. No outlet more than twice.
+
+{_spec_editorials().replace("- editorials: " + _rng("editorials") + " items.", f"- editorials: 0-{REGION_ANALYSIS_MAX} items, the strongest first, from this region only.").replace(" Spread across Taiwan, India and Southeast Asia: one from each region that has a qualifying piece before a second from any.", "")}
+
+FINAL CHECKS before you return:
+1. Every url is copied character-for-character from the blocks above, and no url appears twice.
+2. No item repeats a TOP STORY ALREADY CHOSEN, and no story appears twice in one list.
+3. Every item is about this place and China. Nothing reprinted about a third country, nothing where China is the backdrop, no crime or celebrity story.
+4. No item was written from an article marked "headline only".
+5. Every government item's article names a ministry, agency or official of this place, and no leader of another country is its speaker.
+6. Every vernacular item carries lang and a verbatim original_headline; its English headline says what the original means. If you are not sure what a headline means, the item is not there.
+7. Every editorials quote is a 12 to 40 word sentence from the body of a BLOCK B2 article, not its headline; a translated quote carries the verbatim original_quote.
+8. Zero emojis and zero em-dashes; no "signals", "suggests", "underscores" or "comes amid".
+
+Return ONLY valid JSON. Begin your response with {{ and end it with }}. No code fences, no preamble, no commentary before or after the JSON."""
+
+
+def merge_parts(frame: dict, regions: dict, payload: dict, date_str: str) -> dict:
+    """One digest dict from the frame and the regional parts, in the shape the
+    single-call path returns, so every gate in run.py runs unchanged."""
+    digest = {k: frame[k] for k in FRAME_KEYS if k in (frame or {})}
+    # Set by code: the validator blocks on a date the model wrote differently.
+    digest["digest_date"] = date_str
+    per_region = []
+    for region in REGIONAL_REGIONS:
+        part = regions.get(region) or {}
+        for key in (f"{region}_government", f"{region}_press"):
+            items = part.get(key)
+            digest[key] = [it for it in items if isinstance(it, dict)] if isinstance(items, list) else []
+        eds = part.get("editorials")
+        per_region.append([it for it in eds if isinstance(it, dict)][:REGION_ANALYSIS_MAX]
+                          if isinstance(eds, list) else [])
+    # One from each region before a second from any.
+    merged, depth = [], 0
+    while any(len(g) > depth for g in per_region):
+        merged.extend(g[depth] for g in per_region if len(g) > depth)
+        depth += 1
+    digest["editorials"] = merged
+    if payload.get("market_indicators"):
+        digest["market_indicators"] = payload["market_indicators"]
+    return digest
+
+
+# ─────────────────────────────────────────────────────────────────────────────
 # JSON PARSE + STREAM HELPERS
 # ─────────────────────────────────────────────────────────────────────────────
 
@@ -1808,12 +2169,13 @@ def _robust_json_parse(raw: str) -> dict:
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# CLAUDE API CALL — Sonnet first, Opus on retry
+# CLAUDE API CALLS: fast model in small requests, strong model as the backstop
 # ─────────────────────────────────────────────────────────────────────────────
 
-# Sonnet handles the days that pass validation first time; Opus is reserved
-# for regeneration after a validation failure. These IDs are complete as
-# written: do NOT append a date suffix. Any change here must also be made in
+# The fast model writes the brief; the strong model is a backstop for a
+# request the fast model cannot finish, and for a second validation
+# regeneration. These IDs are complete as written: do NOT append a date
+# suffix. Any change here must also be made in
 # pipeline_health.KNOWN_MODEL_IDS, which is what catches the next retirement
 # before the send fails.
 # DIGEST_FAST_MODEL / DIGEST_PRIMARY_MODEL override these for one run (the
@@ -1824,20 +2186,40 @@ FAST_MODEL = os.environ.get("DIGEST_FAST_MODEL") or "claude-sonnet-5"
 PRIMARY_MODEL = os.environ.get("DIGEST_PRIMARY_MODEL") or "claude-opus-5"
 
 # Adaptive thinking; budget_tokens is rejected on this generation. Effort
-# controls depth and spend.
+# controls depth and spend, and thinking tokens count against max_tokens.
+# Dec 4 2026, test 2: at effort "high" the fast model spent its whole
+# 40,000-token ceiling thinking, twice, and returned no text. So the fast
+# model never runs at "high": the frame and the single-call path use
+# "medium", a regional request and every retry use "low". The strong model
+# keeps "high" in the single-call path and "medium" for one part of a split.
 _THINKING = {"type": "adaptive"}
-_EFFORT = "high"
+_EFFORT = "high"                # the strong model, single-call path
+FAST_EFFORT = "medium"          # the frame request and the single-call first try
+REGION_EFFORT = "low"           # a regional request
+RETRY_EFFORT = "low"            # the one cheap retry after an unparseable reply
+STRONG_PART_EFFORT = "medium"   # the strong model on one part of a split
 
 # Streaming, so a large ceiling does not hit the HTTP timeout. 64000 rather
 # than 16000: enriched summaries make the output materially larger, and the
 # June 15 run died on an unparseable (truncated) reply after a 310 s Sonnet
 # call. An unused ceiling costs nothing; hitting it costs a full retry.
 MAX_OUTPUT_TOKENS = 96000     # thinking tokens count against this; 128k is the model cap
-# The first call gets a tighter ceiling. Dec 4 2026: it ran 892 s, returned
-# 81,689 output tokens that would not parse and cost $1.01 of a $1.85 run. A
-# good issue is about 15,000 output tokens, so 40,000 is ample and bounds a
-# runaway at about $0.58.
+# The single-call path's first call gets a tighter ceiling. Dec 4 2026: it ran
+# 892 s, returned 81,689 output tokens that would not parse and cost $1.01 of
+# a $1.85 run. A good issue is about 15,000 output tokens, so 40,000 is ample
+# and bounds a runaway at about $0.58.
 FAST_MAX_OUTPUT_TOKENS = 40000
+# The split path's ceilings, each sized to its request. They bound what one
+# failed request can cost: 16,000 output tokens on the fast model is $0.16.
+FRAME_MAX_TOKENS = 16000
+REGION_MAX_TOKENS = {"taiwan": 12000, "india": 12000, "sea": 14000}
+STRONG_PART_MAX_TOKENS = 24000
+
+# The run's spending limit for ESCALATION. Once the calls made so far, failed
+# ones included, have cost this much, nothing more is sent to the strong
+# model: the run goes on with what it has parsed. The one exception is a run
+# that has parsed nothing it can send (no frame, no digest at all).
+RUN_BUDGET_USD = 1.50
 
 # NO ASSISTANT PREFILL. The previous code opened the reply with an assistant
 # turn containing '{"' to force JSON. Claude 4.6+ and the 5-series reject that
@@ -1845,7 +2227,10 @@ FAST_MAX_OUTPUT_TOKENS = 40000
 # what killed every run from June 17 to August 17. The prompt asks for bare
 # JSON and _robust_json_parse strips fences or a stray preamble.
 
-# Per-call token ledger for metrics.jsonl / cost reporting.
+# Per-call token ledger for metrics.jsonl / cost reporting. EVERY call that
+# reached the API is in it, including one that was truncated, came back empty
+# or would not parse: test 2 reported $0.86 for a run whose two failed calls
+# had cost about as much again and were never counted.
 TOKEN_LEDGER: list[dict] = []
 
 # USD per million tokens. Update alongside FAST_MODEL / PRIMARY_MODEL.
@@ -1866,7 +2251,36 @@ def cost_of(entry: dict) -> float:
 
 
 def run_cost() -> float:
+    """Everything spent this run: every call in the ledger, failed or not."""
     return round(sum(cost_of(e) for e in TOKEN_LEDGER), 4)
+
+
+def failed_cost() -> float:
+    """The part of run_cost() that bought nothing: calls whose reply was
+    empty, truncated beyond parsing, declined or otherwise unusable."""
+    return round(sum(cost_of(e) for e in TOKEN_LEDGER if not e.get("ok")), 4)
+
+
+def over_budget() -> bool:
+    return run_cost() >= RUN_BUDGET_USD
+
+
+def cost_lines() -> list[str]:
+    """One line per call and a total, for the run log."""
+    out = []
+    for e in TOKEN_LEDGER:
+        cache = (f", {e.get('cache_read', 0)} cache-read" if e.get("cache_read") else "") + \
+                (f", {e.get('cache_write', 0)} cache-write" if e.get("cache_write") else "")
+        out.append(f"     {'ok    ' if e.get('ok') else 'FAILED'} {e.get('call', 'digest'):<8} "
+                   f"{e.get('model', '?'):<18} effort {e.get('effort', '?'):<6} "
+                   f"{e.get('input', 0):>7} in{cache}, {e.get('output', 0):>6} out, "
+                   f"{e.get('seconds', 0):>4}s  ${cost_of(e):.3f}"
+                   + ("" if e.get("ok") else f"  ({e.get('stop') or 'unusable reply'})"))
+    failed = [e for e in TOKEN_LEDGER if not e.get("ok")]
+    out.append(f"     total ${run_cost():.3f} over {len(TOKEN_LEDGER)} call(s)"
+               + (f", of which ${failed_cost():.3f} on {len(failed)} failed call(s)" if failed else "")
+               + f"; escalation budget ${RUN_BUDGET_USD:.2f}")
+    return out
 
 
 # The SDK's HTTP backend changed under us: anthropic 1.x is built on httpx2,
@@ -1882,26 +2296,36 @@ _STREAM_ERRORS = (
 )
 
 
+def _usage(response, name: str) -> int:
+    return int(getattr(getattr(response, "usage", None), name, 0) or 0)
+
+
 def _stream_claude(client, messages: list, max_tokens: int = MAX_OUTPUT_TOKENS,
-                   retries: int = 3, model: str | None = None) -> dict:
-    """Stream a Claude call and return the parsed digest dict."""
+                   retries: int = 3, model: str | None = None,
+                   effort: str | None = None, label: str = "digest") -> dict:
+    """Stream a Claude call and return the parsed JSON object.
+
+    The call is written to TOKEN_LEDGER as soon as the reply is in, BEFORE it
+    is checked, so a truncated, empty or unparseable reply is still counted.
+    """
     use_model = model or PRIMARY_MODEL
+    use_effort = effort or _EFFORT
     model_label = use_model.split("-")[1] if "-" in use_model else use_model
 
     for attempt in range(retries):
+        t0 = time.time()
         try:
-            t0 = time.time()
             collected = []
             with client.messages.stream(
                 model=use_model,
                 max_tokens=max_tokens,
                 thinking=_THINKING,
-                output_config={"effort": _EFFORT},
+                output_config={"effort": use_effort},
                 system=[{
                     "type": "text",
                     "text": SYSTEM_PROMPT,
-                    # Frozen system prompt caches cleanly; everything volatile
-                    # (date, articles, trackers) lives in the user prompt.
+                    # The frozen system prompt is the first cache breakpoint:
+                    # identical in every request of a run, single or split.
                     "cache_control": {"type": "ephemeral"},
                 }],
                 messages=messages,
@@ -1909,71 +2333,204 @@ def _stream_claude(client, messages: list, max_tokens: int = MAX_OUTPUT_TOKENS,
                 for text in stream.text_stream:
                     collected.append(text)
                 response = stream.get_final_message()
-
-            if response.stop_reason == "max_tokens":
-                print(f"   ⚠ Response truncated ({response.usage.output_tokens} tokens)")
-            if response.stop_reason == "refusal":
-                detail = getattr(response, "stop_details", None)
-                raise RuntimeError(
-                    f"Claude declined the request (category: "
-                    f"{getattr(detail, 'category', 'unknown')})")
-
-            elapsed = time.time() - t0
-            raw_text = "".join(collected)
-            if not raw_text.strip():
-                raise ValueError("Empty response from Claude API")
-
-            cache_read = getattr(response.usage, 'cache_read_input_tokens', 0) or 0
-            cache_create = getattr(response.usage, 'cache_creation_input_tokens', 0) or 0
-            cache_info = ""
-            if cache_read:
-                cache_info = f" / {cache_read} cache-hit"
-            elif cache_create:
-                cache_info = f" / {cache_create} cache-write"
-            entry = {
-                "model": use_model,
-                "input": response.usage.input_tokens,
-                "output": response.usage.output_tokens,
-                "cache_write": cache_create,
-                "cache_read": cache_read,
-                "seconds": round(elapsed),
-            }
-            TOKEN_LEDGER.append(entry)
-            print(f"   ⏱ {model_label} call: {elapsed:.0f}s "
-                  f"({response.usage.input_tokens} in / {response.usage.output_tokens} out"
-                  f"{cache_info} / ${cost_of(entry):.3f})")
-
-            return _robust_json_parse(raw_text)
-
         except _STREAM_ERRORS as e:
+            # Tokens are unknown when the stream breaks; the call is still
+            # recorded so the count of calls in the log is honest.
+            TOKEN_LEDGER.append({"model": use_model, "input": 0, "output": 0, "cache_write": 0,
+                                 "cache_read": 0, "seconds": round(time.time() - t0),
+                                 "call": label, "effort": use_effort, "ok": False,
+                                 "stop": f"stream error: {type(e).__name__}"})
             if attempt < retries - 1:
                 wait = 5 * (attempt + 1)
                 print(f"   ⚠ Stream interrupted ({type(e).__name__}), retrying in {wait}s...")
                 time.sleep(wait)
-            else:
-                raise
+                continue
+            raise
+
+        elapsed = time.time() - t0
+        stop = getattr(response, "stop_reason", None)
+        entry = {
+            "model": use_model,
+            "input": _usage(response, "input_tokens"),
+            "output": _usage(response, "output_tokens"),
+            "cache_write": _usage(response, "cache_creation_input_tokens"),
+            "cache_read": _usage(response, "cache_read_input_tokens"),
+            "seconds": round(elapsed),
+            "call": label,
+            "effort": use_effort,
+            "ok": False,
+            "stop": stop,
+        }
+        TOKEN_LEDGER.append(entry)
+        cache_info = ""
+        if entry["cache_read"]:
+            cache_info = f" / {entry['cache_read']} cache-hit"
+        elif entry["cache_write"]:
+            cache_info = f" / {entry['cache_write']} cache-write"
+        line = (f"{model_label} {label} call: {elapsed:.0f}s ({entry['input']} in / "
+                f"{entry['output']} out{cache_info} / effort {use_effort} / ${cost_of(entry):.3f})")
+
+        def _fail(why: str) -> None:
+            entry["stop"] = why
+            print(f"   ✖ {line}: {why}; counted in the run total")
+
+        if stop == "max_tokens":
+            print(f"   ⚠ Response truncated ({entry['output']} tokens)")
+        if stop == "refusal":
+            detail = getattr(response, "stop_details", None)
+            _fail("declined")
+            raise RuntimeError(f"Claude declined the request (category: "
+                               f"{getattr(detail, 'category', 'unknown')})")
+        raw_text = "".join(collected)
+        if not raw_text.strip():
+            _fail("empty reply" + (", every output token was thinking (max_tokens)"
+                                   if stop == "max_tokens" else ""))
+            raise ValueError("Empty response from Claude API")
+        try:
+            parsed = _robust_json_parse(raw_text)
+        except json.JSONDecodeError:
+            _fail("unparseable reply" + (" (truncated at max_tokens)" if stop == "max_tokens" else ""))
+            raise
+        if not isinstance(parsed, dict):
+            _fail("reply is not a JSON object")
+            raise ValueError("Reply is not a JSON object")
+        entry["ok"] = True
+        print(f"   ⏱ {line}")
+        return parsed
     raise RuntimeError("stream retries exhausted")
 
 
 def _call_claude(client, user_prompt: str, max_tokens: int = MAX_OUTPUT_TOKENS,
-                 model: str | None = None) -> dict:
+                 model: str | None = None, effort: str | None = None,
+                 label: str = "digest") -> dict:
     return _stream_claude(client, [{"role": "user", "content": user_prompt}],
-                          max_tokens, model=model)
+                          max_tokens, model=model, effort=effort, label=label)
 
 
-# ─────────────────────────────────────────────────────────────────────────────
-# MAIN ENTRY
-# ─────────────────────────────────────────────────────────────────────────────
-
-def generate_digest(payload: dict, db_context: str = "") -> dict:
-    """Call Claude and return structured digest JSON. Retries on failure and enforces content minimums."""
+def _client():
     api_key = os.environ.get("ANTHROPIC_API_KEY")
     if not api_key:
         raise RuntimeError("Missing ANTHROPIC_API_KEY environment variable.")
+    return anthropic.Anthropic(api_key=api_key)
 
-    client = anthropic.Anthropic(api_key=api_key)
-    date_str = datetime.now(ZoneInfo("America/New_York")).strftime("%A, %B %-d, %Y")
+
+def _today_str() -> str:
+    return datetime.now(ZoneInfo("America/New_York")).strftime("%A, %B %-d, %Y")
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# THE SPLIT PATH
+# ─────────────────────────────────────────────────────────────────────────────
+
+def _part_blocks(shared: str, specific: str) -> list:
+    """The user turn of a split request: the shared reference first, with the
+    second cache breakpoint on it, then what only this request carries."""
+    return [{"role": "user", "content": [
+        {"type": "text", "text": shared, "cache_control": {"type": "ephemeral"}},
+        {"type": "text", "text": specific},
+    ]}]
+
+
+def _part_usable(part, keys) -> bool:
+    return isinstance(part, dict) and any(isinstance(part.get(k), list) for k in keys)
+
+
+def _run_part(client, label: str, shared: str, specific: str, max_tokens: int,
+              effort: str, keys, essential: bool = False) -> dict:
+    """One request of the split path, with its own ladder: the fast model at
+    `effort`; ONE cheap retry on the fast model at low effort after an empty,
+    truncated or unparseable reply; then the strong model for this part only,
+    unless the run is over its escalation budget. A part that is not
+    essential returns {} when every step fails (its lists stay empty and the
+    validator decides); the frame is essential and raises."""
+    messages = _part_blocks(shared, specific)
+    ladder = ((FAST_MODEL, effort, max_tokens),
+              (FAST_MODEL, RETRY_EFFORT, max_tokens),
+              (PRIMARY_MODEL, STRONG_PART_EFFORT, max(STRONG_PART_MAX_TOKENS, max_tokens)))
+    last: Exception | None = None
+    for step, (model, eff, ceiling) in enumerate(ladder):
+        if model == PRIMARY_MODEL and step > 0 and over_budget() and not essential:
+            print(f"   ⚠ {label}: run is at ${run_cost():.2f}, over the ${RUN_BUDGET_USD:.2f} "
+                  f"escalation budget; not sending this part to the strong model")
+            break
+        if step:
+            print(f"   ↻ {label}: retrying on {model} at effort {eff}")
+        try:
+            part = _stream_claude(client, messages, ceiling, model=model, effort=eff, label=label)
+            if _part_usable(part, keys):
+                return part
+            last = ValueError("the reply carried none of the keys asked for")
+            if TOKEN_LEDGER and TOKEN_LEDGER[-1].get("call") == label:
+                pass                      # a parsed reply; it stays counted as ok
+            print(f"   ⚠ {label}: {last}")
+        except anthropic.BadRequestError:
+            raise                         # a programming error; no retry fixes a 400
+        except (json.JSONDecodeError, ValueError, RuntimeError) as e:
+            last = e
+        except _STREAM_ERRORS + (anthropic.APIStatusError,) as e:
+            last = e
+            print(f"   ⚠ {label}: API error ({type(e).__name__}): {str(e)[:160]}")
+            time.sleep(3)
+    if essential:
+        raise RuntimeError(f"the {label} request produced nothing usable: {last}")
+    print(f"   ⚠ {label}: no usable reply; its lists are left empty")
+    return {}
+
+
+def _generate_split(client, payload: dict, date_str: str, db_context: str = "",
+                    feedback=None, previous: dict | None = None) -> dict:
+    """Frame first, then the three regions at the same time, then the merge."""
+    import concurrent.futures as cf
+    sel = select_for_split(payload)
+    _SHOWN.update(urls=split_urls(sel), payload=id(payload))
+    n_frame = sum(len(g) for g in _split_groups(sel)[:10])
+    n_regions = {r: sum(len(v) for v in sel["regions"][r].values()) for r in REGIONAL_REGIONS}
+    print(f"   {len(corpus_articles(payload))} articles collected; split prompts: frame "
+          f"{n_frame}, " + ", ".join(f"{r} {n}" for r, n in n_regions.items())
+          + f" ({len(_SHOWN['urls'])} different articles"
+          + ("" if sel["enriched"] else "; NO article has fetched text, nothing is filtered")
+          + ")")
+    shared = shared_reference(date_str)
+    frame = _run_part(
+        client, "frame", shared,
+        build_frame_prompt(payload, date_str, sel, db_context, feedback, previous),
+        FRAME_MAX_TOKENS, FAST_EFFORT, ("top_stories",), essential=True)
+    taken = frame_taken(frame)
+
+    def _region(region: str) -> dict:
+        try:
+            return _run_part(
+                client, region, shared,
+                build_region_prompt(payload, date_str, sel, region, taken, feedback, previous),
+                REGION_MAX_TOKENS[region], REGION_EFFORT,
+                (f"{region}_government", f"{region}_press", "editorials"))
+        except anthropic.BadRequestError:
+            raise
+        except Exception as e:                               # noqa: BLE001
+            print(f"   ⚠ {region}: {type(e).__name__}: {str(e)[:200]}")
+            return {}
+
+    with cf.ThreadPoolExecutor(max_workers=len(REGIONAL_REGIONS)) as ex:
+        futures = {r: ex.submit(_region, r) for r in REGIONAL_REGIONS}
+        regions = {r: f.result() for r, f in futures.items()}
+    if not any(regions.values()):
+        raise RuntimeError("no regional request returned a usable reply")
+    digest = merge_parts(frame, regions, payload, date_str)
+    digest["story_count"] = len(_SHOWN["urls"])
+    print(f"   ✓ ~{_count_digest_words(digest)} words before the gates ({_shape(digest)}, "
+          f"{len(digest.get('editorials') or [])} editorials, "
+          f"{len(digest.get('prc_visits') or [])} prc_visits)")
+    return digest
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# THE SINGLE-CALL PATH: the fallback when the split path raises
+# ─────────────────────────────────────────────────────────────────────────────
+
+def _generate_single(client, payload: dict, date_str: str, db_context: str = "") -> dict:
+    """One prompt, one reply. Retries on failure and enforces content minimums."""
     user_prompt = build_user_prompt(payload, date_str, db_context=db_context)
+    _SHOWN.update(urls=None, payload=None)
 
     total_articles = len(corpus_articles(payload))
     shown = len(prompt_urls(payload))
@@ -1992,10 +2549,15 @@ def generate_digest(payload: dict, db_context: str = "") -> dict:
             # stronger model costs about four times as much per issue.
             cheap = attempt == 0 or (attempt == 1 and digest is None)
             retry_model = FAST_MODEL if cheap else PRIMARY_MODEL
+            effort = (FAST_EFFORT if attempt == 0 else RETRY_EFFORT) if cheap else _EFFORT
+            if not cheap and over_budget() and best_digest:
+                print(f"   ⚠ Run is at ${run_cost():.2f}, over the ${RUN_BUDGET_USD:.2f} "
+                      f"escalation budget; keeping the best attempt (~{best_word_count} words)")
+                return best_digest
 
             if attempt == 0 or digest is None:
                 digest = _call_claude(
-                    client, user_prompt, model=retry_model,
+                    client, user_prompt, model=retry_model, effort=effort,
                     max_tokens=FAST_MAX_OUTPUT_TOKENS if cheap else MAX_OUTPUT_TOKENS)
             else:
                 word_deficit = max(0, wordcount.WORD_TARGET_LOW - _count_digest_words(digest))
@@ -2022,7 +2584,7 @@ def generate_digest(payload: dict, db_context: str = "") -> dict:
                     {"role": "user", "content": user_prompt},
                     {"role": "user", "content": expansion_prompt},
                 ]
-                digest = _stream_claude(client, messages, model=retry_model)
+                digest = _stream_claude(client, messages, model=retry_model, effort=effort)
 
             # Preserve market data
             if payload.get("market_indicators") and not digest.get("market_indicators"):
@@ -2062,13 +2624,13 @@ def generate_digest(payload: dict, db_context: str = "") -> dict:
         except (json.JSONDecodeError, ValueError) as e:
             # June 15-16: the reply came back unparseable and the run crashed
             # with no retry. A malformed reply is exactly what a second attempt
-            # (on Opus) is for.
+            # is for.
             digest = None
             if attempt < MAX_ATTEMPTS - 1:
                 print(f"   ⚠ Unparseable reply ({str(e)[:700]}), retrying")
                 time.sleep(2)
             elif best_digest:
-                print("   ⚠ Final attempt unparseable — using best earlier attempt")
+                print("   ⚠ Final attempt unparseable; using best earlier attempt")
                 return best_digest
             else:
                 raise
@@ -2083,22 +2645,32 @@ def generate_digest(payload: dict, db_context: str = "") -> dict:
     return digest or best_digest or {}
 
 
-def regenerate_digest(payload: dict, previous_digest: dict, warnings: list[str],
-                      attempt: int = 0, db_context: str = "") -> dict:
-    """Re-generate with validator feedback.
+# ─────────────────────────────────────────────────────────────────────────────
+# MAIN ENTRY
+# ─────────────────────────────────────────────────────────────────────────────
 
-    The first retry stays on FAST_MODEL; the second escalates to PRIMARY_MODEL.
-    Most validation failures are a list under its minimum or items whose URL
-    is not in the input, which the fast model fixes when told exactly what
-    broke.
-    """
-    api_key = os.environ.get("ANTHROPIC_API_KEY")
-    if not api_key:
-        raise RuntimeError("Missing ANTHROPIC_API_KEY environment variable.")
-    client = anthropic.Anthropic(api_key=api_key)
-    date_str = datetime.now(ZoneInfo("America/New_York")).strftime("%A, %B %-d, %Y")
+def generate_digest(payload: dict, db_context: str = "", client=None) -> dict:
+    """Return the structured digest JSON: the split path (a frame request,
+    then one request per region, all on the fast model), and the single-call
+    path when the split path raises. `client` is for tests."""
+    client = client or _client()
+    date_str = _today_str()
+    try:
+        digest = _generate_split(client, payload, date_str, db_context)
+    except Exception as e:                                   # noqa: BLE001
+        print(f"   ⚠ Split generation failed ({type(e).__name__}: {str(e)[:240]}); "
+              f"falling back to the single-call path")
+        digest = _generate_single(client, payload, date_str, db_context)
+    print("   API calls so far (failed calls are counted):")
+    for line in cost_lines():
+        print(line)
+    return digest
+
+
+def _regenerate_single(client, payload: dict, date_str: str, previous_digest: dict,
+                       warnings: list[str], model: str, db_context: str = "") -> dict:
     user_prompt = build_user_prompt(payload, date_str, db_context=db_context)
-
+    _SHOWN.update(urls=None, payload=None)
     feedback = (
         "Your previous digest failed pre-send validation:\n"
         + "\n".join(f"  - {w}" for w in warnings)
@@ -2122,6 +2694,47 @@ def regenerate_digest(payload: dict, previous_digest: dict, warnings: list[str],
         {"role": "user", "content": user_prompt},
         {"role": "user", "content": feedback},
     ]
-    model = FAST_MODEL if attempt == 0 else PRIMARY_MODEL
-    print(f"   ↻ Regenerating on {model} with {len(warnings)} validator finding(s)")
-    return _stream_claude(client, messages, model=model)
+    strong = model == PRIMARY_MODEL
+    return _stream_claude(client, messages,
+                          MAX_OUTPUT_TOKENS if strong else FAST_MAX_OUTPUT_TOKENS,
+                          model=model, effort=_EFFORT if strong else FAST_EFFORT,
+                          label="regen")
+
+
+def regenerate_digest(payload: dict, previous_digest: dict, warnings: list[str],
+                      attempt: int = 0, db_context: str = "", client=None) -> dict:
+    """Re-generate with validator feedback.
+
+    The first regeneration reruns the split path on the fast model, each
+    request carrying the findings and the part of the previous digest it
+    owns: most validation failures are a list under its minimum or items
+    whose URL is not in the input, which the fast model fixes when told
+    exactly what broke. The second goes to the strong model in one call,
+    unless the run is over its escalation budget, in which case it stays on
+    the fast model.
+    """
+    client = client or _client()
+    date_str = _today_str()
+    strong = attempt >= 1
+    if strong and over_budget():
+        print(f"   ⚠ Run is at ${run_cost():.2f}, over the ${RUN_BUDGET_USD:.2f} escalation "
+              f"budget; regenerating on the fast model")
+        strong = False
+    print(f"   ↻ Regenerating on {PRIMARY_MODEL if strong else FAST_MODEL} "
+          f"with {len(warnings)} validator finding(s)")
+    try:
+        if strong:
+            return _regenerate_single(client, payload, date_str, previous_digest, warnings,
+                                      PRIMARY_MODEL, db_context)
+        try:
+            return _generate_split(client, payload, date_str, db_context,
+                                   feedback=warnings, previous=previous_digest)
+        except Exception as e:                               # noqa: BLE001
+            print(f"   ⚠ Split regeneration failed ({type(e).__name__}: {str(e)[:200]}); "
+                  f"using the single-call path")
+            return _regenerate_single(client, payload, date_str, previous_digest, warnings,
+                                      FAST_MODEL, db_context)
+    finally:
+        print("   API calls so far (failed calls are counted):")
+        for line in cost_lines():
+            print(line)

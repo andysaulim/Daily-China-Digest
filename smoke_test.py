@@ -140,7 +140,8 @@ def make_payload():
                  "भारत और चीन के विशेष प्रतिनिधियों ने नई दिल्ली में सीमा वार्ता की।",
                  "दैनिक जागरण", "india", "press", "India", "HI"),
             _art("Border trade through Lipulekh to resume in October", U["in_press2"],
-                 "Traders in Dharchula said the pass would reopen for trade in October.",
+                 "Traders in Dharchula said the pass would reopen for trade with China in October, "
+                 "India's commerce ministry confirmed.",
                  "The Indian Express", "india", "press", "India"),
             _art("外交部发言人主持例行记者会", U["prc_gov"],
                  f"发言人表示：{ZH_STATEMENT}。台湾问题纯属中国内政，不容任何外部势力干涉。",
@@ -182,13 +183,14 @@ def make_payload():
                  "The foreign ministry held its weekly briefing.", "The Star", "sea", "press",
                  "Malaysia"),
             _art("Editorial: Water cannons are not diplomacy", U["ph_editorial"],
-                 f"In its editorial, the paper said: \"{EDITORIAL_LINE}\" It called on the "
-                 f"government to publish the footage.", "Inquirer Editorial", "sea", "press",
+                 f"In its editorial on China's conduct at Scarborough Shoal, the paper said: "
+                 f"\"{EDITORIAL_LINE}\" It called on the Philippine government to publish "
+                 f"the footage.", "Inquirer Editorial", "sea", "press",
                  "Philippines", editorial=True, publisher="Philippine Daily Inquirer"),
             # The Local Analysis pool: a signed column and a regional think tank,
             # tagged the way the collector tags them.
             _art("Talks without a map", U["in_column"],
-                 f"The writer, a former ambassador, argues: \"{COLUMN_LINE}\" He calls for "
+                 f"The writer, a former Indian ambassador to Beijing, argues: \"{COLUMN_LINE}\" He calls for "
                  f"clarification of the Line of Actual Control.", "The Hindu Opinion", "india",
                  "press", "India", editorial=True, analysis_kind="column"),
             _art("Scarborough Shoal and the limits of restraint", U["sg_thinktank"],
@@ -2940,6 +2942,820 @@ def test_round3_feeds():
           and ph.empty_days(ledger["A week"]) == collect.empty_days(ledger["A week"]))
 
 
+# ─────────────────────────────────────────────────────────────────────────────
+# ROUND 3: split generation, cost accounting, and the gates of the second test
+# ─────────────────────────────────────────────────────────────────────────────
+
+class _FakeStream:
+    def __init__(self, text, stop, usage):
+        self._text, self._stop, self._usage = text, stop, usage
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+    @property
+    def text_stream(self):
+        return iter([self._text])
+
+    def get_final_message(self):
+        from types import SimpleNamespace
+        return SimpleNamespace(stop_reason=self._stop, usage=SimpleNamespace(**self._usage))
+
+
+class _FakeClient:
+    """Stands in for anthropic.Anthropic. `responder(part, kwargs, n)` returns
+    (text, stop_reason); part is "frame", a region name or "single"."""
+
+    def __init__(self, responder, out_tokens=3000):
+        import threading
+        self.calls, self.responder, self.out_tokens = [], responder, out_tokens
+        self.messages = self
+        self._lock = threading.Lock()
+
+    @staticmethod
+    def part_of(kwargs):
+        content = kwargs["messages"][0]["content"]
+        text = content[-1]["text"] if isinstance(content, list) else content
+        if text.startswith("THIS REQUEST: THE FRAME"):
+            return "frame"
+        for region, word in (("taiwan", "TAIWAN"), ("india", "INDIA"), ("sea", "SOUTHEAST ASIA")):
+            if text.startswith(f"THIS REQUEST: THE {word} PART"):
+                return region
+        return "single"
+
+    def stream(self, **kwargs):
+        part = self.part_of(kwargs)
+        with self._lock:
+            self.calls.append((part, kwargs))
+            n = sum(1 for p, _ in self.calls if p == part)
+        text, stop = self.responder(part, kwargs, n)
+        usage = {"input_tokens": 20000, "output_tokens": self.out_tokens,
+                 "cache_creation_input_tokens": 9000 if part == "frame" and n == 1 else 0,
+                 "cache_read_input_tokens": 0 if part == "frame" and n == 1 else 9000}
+        return _FakeStream(text, stop, usage)
+
+
+def _split_replies():
+    """What a well-behaved model returns for each request, cut from the fixture."""
+    import digest as dg
+    full = make_digest()
+    full.pop("also_today", None)
+    parts = {"frame": {k: full[k] for k in dg.FRAME_KEYS if k in full}}
+    eds = full.get("editorials") or []
+    for region in dg.REGIONAL_REGIONS:
+        parts[region] = {f"{region}_government": full.get(f"{region}_government") or [],
+                         f"{region}_press": full.get(f"{region}_press") or [],
+                         "editorials": [e for e in eds
+                                        if (region == "sea") == (e.get("country") != "India")
+                                        and region != "taiwan"]}
+    parts["single"] = full
+    return parts
+
+
+def test_round3_generation():
+    section("round 3: split generation, cost of failed calls, budget guard")
+    import digest as dg
+    payload = make_payload()
+    replies = _split_replies()
+    saved_budget = dg.RUN_BUDGET_USD
+
+    def ok(part, kwargs, n):
+        return json.dumps(replies[part], ensure_ascii=False), "end_turn"
+
+    def fresh(responder, **kw):
+        dg.TOKEN_LEDGER.clear()
+        return _FakeClient(responder, **kw)
+
+    try:
+        # 1. The happy path: one frame request, then three regional ones.
+        c = fresh(ok)
+        d = dg.generate_digest(payload, client=c)
+        order = [p for p, _ in c.calls]
+        check("split: four requests, the frame first",
+              order[0] == "frame" and sorted(order[1:]) == ["india", "sea", "taiwan"], str(order))
+        kws = [k for _, k in c.calls]
+        check("split: every request runs on the fast model",
+              all(k["model"] == dg.FAST_MODEL for k in kws))
+        check("split: small output ceilings (16k at most)",
+              all(k["max_tokens"] <= 16000 for k in kws), str([k["max_tokens"] for k in kws]))
+        eff = {p: k["output_config"]["effort"] for p, k in c.calls}
+        check("split: the frame at medium effort, the regions at low",
+              eff["frame"] == dg.FAST_EFFORT == "medium"
+              and all(eff[r] == dg.REGION_EFFORT == "low" for r in dg.REGIONAL_REGIONS), str(eff))
+        check("split: adaptive thinking, no assistant prefill",
+              all(k["thinking"] == {"type": "adaptive"}
+                  and all(m["role"] == "user" for m in k["messages"]) for k in kws))
+        systems = {json.dumps(k["system"], sort_keys=True) for k in kws}
+        check("split: one identical system prompt, marked for caching",
+              len(systems) == 1 and kws[0]["system"][0]["cache_control"] == {"type": "ephemeral"}
+              and kws[0]["system"][0]["text"] == dg.SYSTEM_PROMPT)
+        shared = {k["messages"][0]["content"][0]["text"] for k in kws}
+        check("split: one identical shared reference block, marked for caching",
+              len(shared) == 1 and all(
+                  k["messages"][0]["content"][0].get("cache_control") == {"type": "ephemeral"}
+                  and "cache_control" not in k["messages"][0]["content"][1] for k in kws))
+        check("split: the regional requests carry the frame's top-story headlines",
+              all(replies["frame"]["top_stories"][0]["headline"][:30]
+                  in k["messages"][0]["content"][1]["text"]
+                  for p, k in c.calls if p != "frame"))
+        check("split: a regional request carries only its own region's articles",
+              U["in_press"] not in dict(c.calls)["taiwan"]["messages"][0]["content"][1]["text"]
+              and U["tw_press"] not in dict(c.calls)["india"]["messages"][0]["content"][1]["text"])
+        check("merge: frame keys and all six regional lists in one digest",
+              d.get("top_stories") == replies["frame"]["top_stories"]
+              and all(d.get(s) == replies[wordcount_region(s)][s]
+                      for s in ("taiwan_press", "india_press", "sea_press", "taiwan_government",
+                                "india_government", "sea_government")))
+        check("merge: Local Analysis collected from the regional requests",
+              len(d.get("editorials") or []) == sum(min(len(replies[r]["editorials"]), dg.REGION_ANALYSIS_MAX)
+                                                    for r in dg.REGIONAL_REGIONS)
+              and len(d["editorials"]) >= 2, str(len(d.get("editorials") or [])))
+        check("merge: digest_date is written by code", bool(d.get("digest_date")))
+        check("ledger: four calls, all usable",
+              len(dg.TOKEN_LEDGER) == 4 and all(e["ok"] for e in dg.TOKEN_LEDGER))
+        check("ledger: each entry names its request and effort",
+              {e["call"] for e in dg.TOKEN_LEDGER} == {"frame", "taiwan", "india", "sea"}
+              and all(e.get("effort") for e in dg.TOKEN_LEDGER))
+        check("ledger: cache writes and reads are recorded and priced",
+              dg.TOKEN_LEDGER[0]["cache_write"] == 9000
+              and all(e["cache_read"] == 9000 for e in dg.TOKEN_LEDGER[1:])
+              and abs(dg.run_cost() - sum(dg.cost_of(e) for e in dg.TOKEN_LEDGER)) < 1e-9
+              and dg.failed_cost() == 0)
+        check("prompt_urls is what the split requests showed",
+              dg.prompt_urls(payload) == dg.split_urls(dg.select_for_split(payload)))
+
+        # 2. A truncated regional reply: counted, retried once on the fast model.
+        def india_once(part, kwargs, n):
+            if part == "india" and n == 1:
+                return '{"india_government": [{"url": "https://x', "max_tokens"
+            return ok(part, kwargs, n)
+        c = fresh(india_once)
+        d = dg.generate_digest(payload, client=c)
+        bad = [e for e in dg.TOKEN_LEDGER if not e["ok"]]
+        check("failed call: the truncated reply is in the ledger",
+              len(dg.TOKEN_LEDGER) == 5 and len(bad) == 1 and bad[0]["call"] == "india"
+              and bad[0]["output"] == 3000, str([(e["call"], e["ok"]) for e in dg.TOKEN_LEDGER]))
+        check("failed call: its tokens are in the run total",
+              dg.failed_cost() > 0 and abs(dg.failed_cost() - dg.cost_of(bad[0])) < 1e-9
+              and dg.run_cost() > dg.failed_cost()
+              and abs(dg.run_cost() - sum(dg.cost_of(e) for e in dg.TOKEN_LEDGER)) < 1e-9)
+        india = [k for p, k in c.calls if p == "india"]
+        check("failed call: ONE cheap retry, fast model, low effort",
+              len(india) == 2 and india[1]["model"] == dg.FAST_MODEL
+              and india[1]["output_config"]["effort"] == dg.RETRY_EFFORT == "low")
+        check("failed call: the digest still carries India", bool(d.get("india_press")))
+        lines = "\n".join(dg.cost_lines())
+        check("cost log: one line per call, the failure marked, a total that includes it",
+              lines.count("\n") == 5 and "FAILED" in lines and "failed call" in lines, lines)
+
+        # 3. Two failures: the strong model, for that request only.
+        def india_twice(part, kwargs, n):
+            if part == "india" and n <= 2:
+                return "I could not produce JSON.", "end_turn"
+            return ok(part, kwargs, n)
+        c = fresh(india_twice)
+        d = dg.generate_digest(payload, client=c)
+        models = [(p, k["model"]) for p, k in c.calls]
+        check("escalation: the strong model is called for the failed part only",
+              [m for p, m in models if p == "india"] == [dg.FAST_MODEL, dg.FAST_MODEL,
+                                                         dg.PRIMARY_MODEL]
+              and all(m == dg.FAST_MODEL for p, m in models if p != "india"), str(models))
+        strong = [k for p, k in c.calls if k["model"] == dg.PRIMARY_MODEL][0]
+        check("escalation: the strong call is one part at medium effort, not the whole brief",
+              strong["output_config"]["effort"] == dg.STRONG_PART_EFFORT
+              and strong["max_tokens"] <= dg.STRONG_PART_MAX_TOKENS
+              and _FakeClient.part_of(strong) == "india")
+        check("escalation: both failed calls counted",
+              sum(1 for e in dg.TOKEN_LEDGER if not e["ok"]) == 2 and bool(d.get("india_press")))
+
+        # 4. Budget guard: over budget, no strong model; the brief goes on.
+        dg.RUN_BUDGET_USD = 0.05
+        c = fresh(india_twice)
+        d = dg.generate_digest(payload, client=c)
+        check("budget guard: the run is over its budget", dg.over_budget(), f"{dg.run_cost():.3f}")
+        check("budget guard: no call to the strong model",
+              all(k["model"] == dg.FAST_MODEL for _, k in c.calls),
+              str([(p, k["model"]) for p, k in c.calls]))
+        check("budget guard: proceeds with what parsed (India empty, the rest present)",
+              not d.get("india_press") and not d.get("india_government")
+              and bool(d.get("top_stories")) and bool(d.get("taiwan_press"))
+              and bool(d.get("sea_press")))
+        check("budget guard: no fallback to a whole-brief call either",
+              all(p != "single" for p, _ in c.calls))
+
+        # 5. Nothing parsed at all: the frame may still go to the strong model.
+        def frame_twice(part, kwargs, n):
+            if part == "frame" and n <= 2:
+                return "", "max_tokens"
+            return ok(part, kwargs, n)
+        c = fresh(frame_twice)
+        d = dg.generate_digest(payload, client=c)
+        check("budget guard: with nothing parsed, the frame still escalates",
+              [k["model"] for p, k in c.calls if p == "frame"]
+              == [dg.FAST_MODEL, dg.FAST_MODEL, dg.PRIMARY_MODEL] and bool(d.get("top_stories")))
+        check("an empty reply at max_tokens is counted as failed",
+              sum(1 for e in dg.TOKEN_LEDGER if not e["ok"] and e["call"] == "frame") == 2)
+        dg.RUN_BUDGET_USD = saved_budget
+
+        # 6. The split path fails outright: the single-call path is the fallback.
+        def regions_dead(part, kwargs, n):
+            if part in dg.REGIONAL_REGIONS:
+                return "not json", "end_turn"
+            return ok(part, kwargs, n)
+        c = fresh(regions_dead, out_tokens=500)
+        d = dg.generate_digest(payload, client=c)
+        check("fallback: the single-call path runs when no region returns",
+              [p for p, _ in c.calls][-1] == "single" and bool(d.get("taiwan_press"))
+              and bool(d.get("top_stories")))
+        check("fallback: every failed regional call is in the ledger",
+              sum(1 for e in dg.TOKEN_LEDGER if not e["ok"]) == 9, str(len(dg.TOKEN_LEDGER)))
+        check("fallback: prompt_urls follows the single prompt",
+              dg.prompt_urls(payload) != set() and dg._SHOWN["urls"] is None)
+
+        # 7. Regeneration keeps working: fast split first, the strong model second.
+        prev = make_digest()
+        c = fresh(ok)
+        d = dg.regenerate_digest(payload, prev, ["CRITICAL: sea_press has 1 item, minimum 2"],
+                                 attempt=0, client=c)
+        check("regeneration 1: the split path on the fast model, with the findings",
+              len(c.calls) == 4 and all(k["model"] == dg.FAST_MODEL for _, k in c.calls)
+              and all("sea_press has 1 item" in k["messages"][0]["content"][1]["text"]
+                      for _, k in c.calls) and bool(d.get("top_stories")))
+        c = fresh(ok)
+        d = dg.regenerate_digest(payload, prev, ["CRITICAL: x"], attempt=1, client=c)
+        check("regeneration 2: one call on the strong model",
+              len(c.calls) == 1 and c.calls[0][1]["model"] == dg.PRIMARY_MODEL
+              and bool(d.get("top_stories")))
+        dg.RUN_BUDGET_USD = 0.0
+        c = fresh(ok)
+        dg.TOKEN_LEDGER.append({"model": dg.FAST_MODEL, "input": 1000, "output": 1000,
+                                "ok": False, "call": "frame"})
+        d = dg.regenerate_digest(payload, prev, ["CRITICAL: x"], attempt=1, client=c)
+        check("regeneration 2 over budget: stays on the fast model",
+              all(k["model"] == dg.FAST_MODEL for _, k in c.calls) and bool(d.get("top_stories")))
+    finally:
+        dg.RUN_BUDGET_USD = saved_budget
+        dg.TOKEN_LEDGER.clear()
+        dg._SHOWN.update(urls=None, payload=None)
+
+    check("the escalation budget is about a dollar fifty", 1.0 <= dg.RUN_BUDGET_USD <= 2.0)
+    src = inspect_source(dg)
+    check("single-call path kept as the fallback", "def _generate_single" in src
+          and "_generate_single(client, payload, date_str, db_context)" in src)
+
+    # The prompts: headline-only articles, translation, both visit directions.
+    p2 = make_payload()
+    arts = dg.corpus_articles(p2)
+    for a in arts:
+        if a["url"] != U["ph_bare"]:
+            a["fulltext"] = True
+    sel = dg.select_for_split(p2)
+    frame = dg.build_frame_prompt(p2, TODAY_STR, sel)
+    sea = dg.build_region_prompt(p2, TODAY_STR, sel, "sea", {})
+    single = dg.build_user_prompt(p2, TODAY_STR)
+    check("prompt: a headline-only article is left out of its regional request",
+          U["ph_bare"] not in sea and U["ph_press"] in sea)
+    check("prompt: where it is shown, it is marked 'headline only: do not use'",
+          dg.HEADLINE_ONLY_MARK in single and dg.HEADLINE_ONLY_MARK in dg.SYSTEM_PROMPT
+          and (U["ph_bare"] not in frame or dg.HEADLINE_ONLY_MARK in frame))
+    p_out = make_payload()
+    for a in dg.corpus_articles(p_out):
+        a.pop("fulltext", None)
+    check("prompt: nothing is marked or filtered on a fulltext outage",
+          not dg.corpus_has_fulltext(p_out)
+          and dg.HEADLINE_ONLY_MARK not in dg.build_user_prompt(p_out, TODAY_STR).split("ARTICLE DATA")[-1]
+          and dg.usable_for_region(_art("T", "https://x.example/1", "", "S", "sea", "press",
+                                        "Vietnam"), False))
+    sysp = dg.SYSTEM_PROMPT
+    check("prompt: translate meaning, and skip what cannot be translated with confidence",
+          "TRANSLATE MEANING" in sysp and all(l in sysp for l in (
+              "Burmese", "Khmer", "Lao", "Thai", "Vietnamese", "Tetum", "Hindi")))
+    check("prompt: a foreign leader is never the speaker of a government item",
+          "WHO SPOKE" in sysp)
+    check("prompt: state-linked means tied to a government, its own or the PRC's",
+          "its own or the PRC's" in sysp)
+    check("prompt: visits are asked for in both directions, with calendar dates only",
+          "LOOK FOR BOTH DIRECTIONS" in frame and '"Dec 8-10"' in frame)
+    check("prompt: visit-feed articles reach the frame request",
+          dg.SPLIT_CAPS["frame"]["visits"] >= 24)
+    for name, text in (("system", sysp), ("shared reference", dg.shared_reference(TODAY_STR)),
+                       ("frame", frame), ("region", sea)):
+        check(f"prompt: no em-dash in the {name} prompt", "—" not in text)
+    prio = dg.fulltext_priority(make_payload())
+    urls = {a["url"] for a in arts}
+    check("fulltext priority: an ordered list of corpus URLs covering every split request",
+          isinstance(prio, list) and len(prio) == len(set(prio)) and set(prio) <= urls
+          and dg.split_urls(dg.select_for_split(make_payload())) <= set(prio))
+
+    run_src = open("run.py", encoding="utf-8").read()
+    check("run.py fetches text for the prompt's own candidates",
+          "enrich_payload(payload, priority=priority)" in run_src
+          and "fulltext_priority(payload)" in run_src)
+    check("run.py marks already-published articles before the text fetch",
+          run_src.index('a["seen_before"] = True') < run_src.index("enrich_payload(payload, priority"))
+    check("run.py records the cost of failed calls, and of a run that produced no digest",
+          '"cost_failed_usd": failed_cost()' in run_src and '"generation_failed": True' in run_src)
+
+
+def wordcount_region(section_name):
+    return section_name.split("_")[0]
+
+
+def inspect_source(mod):
+    import inspect
+    return inspect.getsource(mod)
+
+
+def test_round3_fulltext():
+    section("round 3: fulltext covers the prompt's articles")
+    import fulltext, time as _time
+    items = [{"url": f"https://x.example/{i}", "title": f"Story number {i}", "summary": ""}
+             for i in range(40)]
+    order = []
+
+    def fake(url, want_body):
+        order.append(url)
+        if url.endswith("/7"):
+            return "Story number 7"                      # a page that repeats its headline
+        if url.endswith("/9"):
+            _time.sleep(2.5)
+        return "Story text. The ministry said on Friday that the patrol would continue."
+    saved = fulltext.WORKERS
+    fulltext.WORKERS = 1
+    try:
+        st = fulltext.enrich(items, limit=10, priority=["https://x.example/33",
+                                                        "https://x.example/21"], fetch=fake)
+    finally:
+        fulltext.WORKERS = saved
+    check("priority URLs are fetched first, in order",
+          order[:2] == ["https://x.example/33", "https://x.example/21"], str(order[:3]))
+    check("the limit still bounds the stage", st["considered"] == 10 and len(order) == 10)
+    check("stats say how many prompt candidates have text",
+          st["priority"] == 2 and st["priority_with_text"] == 2)
+    check("a page that only repeats the headline is not 'fulltext'",
+          not items[7].get("fulltext") and items[33].get("fulltext") is True)
+    items = [{"url": f"https://y.example/{i}", "title": f"Story number {i}", "summary": ""}
+             for i in range(12)]
+    t0 = _time.time()
+    st = fulltext.enrich(items, budget=0.8, fetch=fake)
+    check("the time budget ends the stage without waiting for a slow host",
+          _time.time() - t0 < 2.2 and st["timed_out"] >= 1 and st["enriched"] >= 9,
+          f"{_time.time() - t0:.1f}s {st}")
+    check("limits raised: 600 candidates, 16 workers, a wall-clock budget",
+          fulltext.MAX_ITEMS >= 500 and fulltext.WORKERS >= 16
+          and 60 <= fulltext.BUDGET_SECONDS <= 420)
+    page = ("<html><body><article><h1>Head</h1></article><div>"
+            "<p>The coast guard said two vessels shadowed the resupply boat for six hours.</p>"
+            "<p>Officials in Manila filed a protest the same afternoon, the paper reported.</p>"
+            "</div></body></html>")
+    check("extract falls back to the page's paragraphs when <article> is empty",
+          "shadowed the resupply boat" in fulltext.extract(page, True))
+    ld = ('<html><head><script type="application/ld+json">{"@type":"NewsArticle","articleBody":"'
+          + "The foreign ministry said the vessel left the area after a warning. " * 4
+          + '"}</script></head><body><div>app</div></body></html>')
+    check("extract reads articleBody from structured data",
+          "vessel left the area" in fulltext.extract(ld, True))
+    zh = "<html><body><p>陸委會表示，中共片面啟用航路，破壞台海現狀。</p><p>國防部稱將持續監控。</p></body></html>"
+    check("short paragraphs in dense scripts are kept", "陸委會" in fulltext.extract(zh, True))
+    check("a Big5 page is decoded by its declared charset",
+          "陸委會" in fulltext._decode("<meta charset='big5'>陸委會".encode("big5")))
+
+
+def _r3_payload(arts):
+    return {"tier1": arts}
+
+
+def test_round3_gates():
+    section("round 3 gates: coverage, who spoke, relevance, analysis, visit dates")
+    import run, digest as dg
+
+    # ── Coverage must be the same story ──────────────────────────────────
+    BR, TW, PL = "https://focustaiwan.tw/r3/bridge", "https://taipeitimes.com/r3/mac-bridge", \
+        "https://focustaiwan.tw/r3/pla-tally"
+    FORUM, CG, CGZH = "https://taiwannews.com.tw/r3/twin-city", \
+        "https://taipeitimes.com/r3/coast-guard", "https://www.cna.com.tw/r3/haixun"
+    arts = [
+        _art("China opens Xiamen-Kinmen bridge section without Taipei's consent", BR,
+             "Beijing opened the Xiamen section of the Xiamen-Kinmen bridge on Thursday. The "
+             "Mainland Affairs Council said the project was never approved by Taiwan.",
+             "Focus Taiwan", "taiwan", "press", "Taiwan", fulltext=True),
+        _art("MAC condemns Beijing's unilateral opening of Xiamen-Kinmen bridge", TW,
+             "The Mainland Affairs Council said the Xiamen-Kinmen bridge was opened without "
+             "consultation and Taiwan would not connect to it.",
+             "Taipei Times", "taiwan", "press", "Taiwan", fulltext=True),
+        _art("Taipei mayor to attend Twin-City Forum in Shanghai this month", FORUM,
+             "Taipei Mayor Chiang Wan-an will lead a delegation to the Taipei-Shanghai Twin-City "
+             "Forum, the city government said; Taiwan's MAC is reviewing the trip.",
+             "Taiwan News", "taiwan", "press", "Taiwan", fulltext=True),
+        _art("PLA sends 41 aircraft across Taiwan Strait median line", PL,
+             "Taiwan's defense ministry detected 41 PLA aircraft and nine vessels; 28 aircraft "
+             "crossed the median line.", "Focus Taiwan", "taiwan", "press", "Taiwan",
+             fulltext=True),
+        _art("Coast guard expels four Chinese vessels from waters off Kinmen", CG,
+             "The Coast Guard Administration said four China Coast Guard ships entered "
+             "restricted waters off Kinmen and were driven out; Taiwan lodged no protest.",
+             "Taipei Times", "taiwan", "press", "Taiwan", fulltext=True),
+        _art("海巡署：中國海警船闖入金門水域 已驅離", CGZH,
+             "海巡署表示，四艘中國海警船進入金門限制水域，已全數驅離。台灣方面持續監控。",
+             "中央社", "taiwan", "press", "Taiwan", "ZH-TW", fulltext=True),
+    ]
+    payload = _r3_payload(arts)
+    d = {"top_stories": [
+            {"url": BR, "source": "Focus Taiwan", "category_tag": "Taiwan",
+             "headline": "China opens its section of the Xiamen-Kinmen bridge",
+             "body": "Beijing opened the Xiamen section of the bridge to Kinmen on Thursday "
+                     "without Taipei's consent, Focus Taiwan reported.",
+             "coverage": [
+                 {"url": TW, "place": "Taiwan", "kind": "press", "source": "Taipei Times",
+                  "line": "Taipei Times reported the MAC said Taiwan would not connect to it."},
+                 {"url": FORUM, "place": "Taiwan", "kind": "press", "source": "Taiwan News",
+                  "line": "Taiwan News reported the Taipei mayor will attend the Twin-City "
+                          "Forum in Shanghai."}]},
+            {"url": PL, "source": "Focus Taiwan", "category_tag": "Taiwan",
+             "headline": "PLA sends 41 aircraft across the Taiwan Strait median line",
+             "body": "Taiwan's defense ministry counted 41 PLA aircraft and nine vessels.",
+             "coverage": [
+                 {"url": CG, "place": "Taiwan", "kind": "press", "source": "Taipei Times",
+                  "line": "Taipei Times reported the coast guard expelled four Chinese ships "
+                          "off Kinmen."},
+                 {"url": CGZH, "place": "Taiwan", "kind": "press", "source": "中央社",
+                  "lang": "ZH-TW", "original_headline": "海巡署：中國海警船闖入金門水域 已驅離",
+                  "line": "CNA reported four Chinese coast guard ships entered waters off "
+                          "Kinmen."}]}],
+         "taiwan_press": []}
+    run._PP_STATS.clear()
+    log = run._gate_coverage_story(d, payload)
+    cov0 = [e["url"] for e in d["top_stories"][0]["coverage"]]
+    cov1 = [e["url"] for e in d["top_stories"][1]["coverage"]]
+    check("coverage: the MAC's reaction to the bridge stays under the bridge story", cov0 == [TW],
+          str(cov0))
+    check("coverage: the Twin-City Forum line is not coverage of the bridge", FORUM not in cov0)
+    check("coverage: the coast guard patrol is not coverage of the aircraft tally", cov1 == [],
+          str(cov1))
+    moved = {i["url"]: i for i in d["taiwan_press"]}
+    check("coverage: a different story moves to its regional list",
+          set(moved) == {FORUM, CG}, str(list(moved)))
+    check("coverage: the moved item's headline is the article's own, its body the line",
+          moved[FORUM]["headline"] == "Taipei mayor to attend Twin-City Forum in Shanghai this month"
+          and "Twin-City" in moved[FORUM]["body_text"] and moved[FORUM]["source"] == "Taiwan News")
+    check("coverage: a vernacular entry that fails is dropped and logged",
+          any("CNA reported" in x for x in run._PP_STATS.get("dropped_log", []))
+          and run._PP_STATS["coverage_gate"] == {"moved": 2, "dropped": 1},
+          str(run._PP_STATS.get("coverage_gate")))
+    full = {"top_stories": [json.loads(json.dumps(d["top_stories"][0]))],
+            "taiwan_press": [{"url": f"https://x.example/{i}"} for i in
+                             range(run.SECTION_CAPS["taiwan_press"][1])]}
+    full["top_stories"][0]["coverage"].append(
+        {"url": FORUM, "place": "Taiwan", "kind": "press", "source": "Taiwan News",
+         "line": "Taiwan News reported on the forum."})
+    run._gate_coverage_story(full, payload)
+    check("coverage: with no room in the list, the entry is dropped, not squeezed in",
+          len(full["taiwan_press"]) == run.SECTION_CAPS["taiwan_press"][1]
+          and [e["url"] for e in full["top_stories"][0]["coverage"]] == [TW])
+
+    # ── Who spoke in a government list ───────────────────────────────────
+    XIKIM, DFA, JAI, VN, MND, PNA = ("https://www.manilatimes.net/r3/xi-kim",
+        "https://www.inquirer.net/r3/dfa-protest", "https://www.thehindu.com/r3/jaishankar",
+        "https://e.vnexpress.net/r3/paracels", "https://www.mnd.gov.tw/r3/tally",
+        "https://www.pna.gov.ph/r3/palace")
+    arts = [
+        _art("Xi tells Kim China ready to deepen ties with North Korea - The Manila Times", XIKIM,
+             "Chinese President Xi Jinping told North Korean leader Kim Jong Un in Beijing that "
+             "China would deepen strategic communication with Pyongyang.",
+             "PH Presidential Communications Office", "sea", "government", "Philippines",
+             relayed=True, publisher="The Manila Times", fulltext=True),
+        _art("DFA protests Chinese water cannon use at Scarborough Shoal", DFA,
+             "The Department of Foreign Affairs said it had filed a diplomatic protest with "
+             "Beijing over the use of water cannon against a Philippine fisheries vessel.",
+             "PH DFA", "sea", "government", "Philippines", relayed=True,
+             publisher="Philippine Daily Inquirer", fulltext=True),
+        _art("Jaishankar raises border patrols with Wang Yi in New Delhi", JAI,
+             "External Affairs Minister S. Jaishankar told his Chinese counterpart that peace "
+             "on the border was the basis of the relationship.",
+             "India-China summits and talks", "india", "government", "India", relayed=True,
+             publisher="The Hindu", fulltext=True),
+        _art("China's foreign ministry rejects Hanoi's protest over Paracels survey", VN,
+             "China’s foreign ministry spokesperson said the survey was within Chinese waters "
+             "and urged Vietnam to stop hyping the issue.",
+             "Vietnam MOFA", "sea", "government", "Vietnam", relayed=True,
+             publisher="VnExpress International", fulltext=True),
+        _art("PLA activities in the waters and airspace around Taiwan", MND,
+             "41 PLA aircraft and 9 PLAN vessels were detected.", "Taiwan MND", "taiwan",
+             "government", "Taiwan", fulltext=True),
+        _art("Palace: Manila will not yield an inch at Scarborough Shoal", PNA,
+             "Malacañang said President Marcos had ordered patrols to continue after the "
+             "Chinese coast guard blocked a resupply boat.",
+             "Philippine News Agency", "sea", "press", "Philippines", state_linked=True,
+             fulltext=True),
+    ]
+    payload = _r3_payload(arts)
+
+    def gov(url, kicker, country=None, **kw):
+        a = next(x for x in arts if x["url"] == url)
+        it = {"url": url, "source": a.get("publisher") or a["source"], "kicker": kicker,
+              "headline": a["title"], "body_text": a["summary"], **kw}
+        if country:
+            it["country"] = country
+        return it
+    d = {"sea_government": [gov(XIKIM, "President Xi Jinping", "Philippines", relayed=True),
+                            gov(DFA, "Beijing", "Philippines", relayed=True),
+                            gov(VN, "Foreign ministry spokesperson", "Vietnam", relayed=True),
+                            gov(PNA, "Palace", "Philippines")],
+         "india_government": [gov(JAI, "Wang Yi", relayed=True)],
+         "taiwan_government": [gov(MND, "Xi Jinping")],
+         "sea_press": []}
+    run._PP_STATS.clear()
+    log = run._gate_government_voice(d, payload)
+    sg = {i["url"]: i for i in d["sea_government"]}
+    sp = {i["url"]: i for i in d["sea_press"]}
+    check("who spoke: Xi's message to Kim is not a Philippine government item",
+          XIKIM not in sg and XIKIM in sp, str(list(sg)))
+    check("who spoke: moved to press, it carries the outlet and no speaker",
+          sp[XIKIM]["kicker"] == "" and sp[XIKIM]["source"] == "The Manila Times"
+          and "relayed" not in sp[XIKIM])
+    check("who spoke: a PRC official named as the speaker is logged",
+          run._PP_STATS["government_voice"]["foreign_speaker"] == 3
+          and any("PRC official" in l for l in log), str(run._PP_STATS["government_voice"]))
+    check("who spoke: a relayed DFA statement stays, labelled by code from the feed",
+          sg[DFA]["kicker"] == "PH DFA", str(sg.get(DFA, {}).get("kicker")))
+    check("who spoke: a named minister is the label, from the leadership reference",
+          d["india_government"][0]["kicker"] == "External Affairs Minister S. Jaishankar",
+          d["india_government"][0]["kicker"])
+    check("who spoke: China's foreign ministry is not Vietnam's",
+          VN not in sg and VN in sp)
+    check("who spoke: a ministry's own page is kept and labelled with the ministry",
+          d["taiwan_government"][0]["kicker"] == "Taiwan MND")
+    check("who spoke: a state agency quoting the Palace and the president qualifies",
+          PNA in sg and sg[PNA]["kicker"] == "President Ferdinand Marcos", str(sg.get(PNA)))
+    check("who spoke: no kicker in a government list names a PRC official",
+          not any(dg.has_terms(dg.norm_text(i.get("kicker") or ""), dg.prc_official_terms())
+                  for s in run.GOVERNMENT_SECTIONS for i in d[s]))
+    check("feed labels: a single body has one, a topic search has none",
+          run._feed_label("陸委會 MAC") == "Mainland Affairs Council"
+          and run._feed_label("外交部 Taiwan MOFA (ZH)") == "Taiwan MOFA"
+          and run._feed_label("India-China summits and talks") == "")
+    zh = _art("陸委會：中共片面啟用航路 破壞台海現狀", "https://www.cna.com.tw/r3/mac",
+              "陸委會表示，中共片面啟用航路，政府表達嚴正抗議。", "陸委會 MAC", "taiwan", "government",
+              "Taiwan", "ZH-TW", relayed=True, publisher="中央社")
+    zh_prc = _art("中國國防部：演習是正當行動", "https://www.cna.com.tw/r3/prc-mnd",
+                  "中國國防部發言人表示，有關演習是正當必要行動。", "國防部 Taiwan MND (ZH)", "taiwan",
+                  "government", "Taiwan", "ZH-TW", relayed=True, publisher="中央社")
+    check("who spoke: a Chinese-language relay of the MAC is proved by the ministry's name",
+          run._who_spoke(zh, "Taiwan") == (True, "Mainland Affairs Council"),
+          str(run._who_spoke(zh, "Taiwan")))
+    check("who spoke: 中國國防部 is not Taiwan's defense ministry",
+          run._who_spoke(zh_prc, "Taiwan")[0] is False, str(run._who_spoke(zh_prc, "Taiwan")))
+
+    # ── Relevance ────────────────────────────────────────────────────────
+    NV, KIM, SCS, LAC, MEK = ("https://indianexpress.com/r3/nvidia",
+        "https://www.straitstimes.com/r3/kim-tianjin", "https://www.inquirer.net/r3/shoal",
+        "https://www.thehindu.com/r3/lac", "https://www.bangkokpost.com/r3/mekong")
+    ABBY, JP, GOOD, ACTOR, CONG, MFA = ("https://www.straitstimes.com/r3/abby-choi",
+        "https://www.bangkokpost.com/r3/japan-rare-earths", "https://www.inquirer.net/r3/resupply",
+        "https://www.bangkokpost.com/r3/actor", "https://www.thehindu.com/r3/congress",
+        "https://www.kln.gov.my/r3/briefing")
+    arts = [
+        _art("US Senate hearing presses Nvidia on chip sales to China", NV,
+             "Senators in Washington questioned Nvidia executives about exports of advanced "
+             "chips to Chinese firms.", "The Indian Express", "india", "press", "India",
+             fulltext=True),
+        _art("Kim Jong Un arrives in Tianjin for talks with Xi", KIM,
+             "The North Korean leader's train reached Tianjin, where he is due to meet Xi "
+             "Jinping.", "The Straits Times", "sea", "press", "Singapore", fulltext=True),
+        _art("Chinese coast guard blocks Philippine boats at Scarborough Shoal", SCS,
+             "China's coast guard used water cannon against Philippine fisheries vessels.",
+             "Philippine Daily Inquirer", "sea", "press", "Philippines", fulltext=True),
+        _art("PLA builds new helipads near Pangong Tso, satellite images show", LAC,
+             "Images show Chinese construction near the Line of Actual Control in Ladakh, "
+             "India's defence ministry said.", "The Hindu", "india", "press", "India",
+             fulltext=True),
+        _art("China holds back Mekong water at Jinghong dam, Thai agency says", MEK,
+             "Thailand's water agency said flows on the Mekong fell after China cut the "
+             "discharge.", "Bangkok Post", "sea", "press", "Thailand", fulltext=True),
+        _art("Abby Choi murder: Hong Kong court hears how socialite was dismembered", ABBY,
+             "A Hong Kong court heard evidence in the killing of the model, whose former "
+             "in-laws are on trial.", "The Straits Times", "sea", "press", "Singapore",
+             fulltext=True),
+        _art("Japan protests China's rare earth export curbs", JP,
+             "Tokyo lodged a protest with Beijing after China tightened export licences for "
+             "rare earths bound for Japanese firms.", "Bangkok Post", "sea", "press", "Thailand",
+             fulltext=True),
+        _art("Chinese coast guard blocks Philippine resupply at Second Thomas Shoal", GOOD,
+             "Two Chinese coast guard ships blocked a Philippine resupply boat, the "
+             "Philippine Coast Guard said.", "Philippine Daily Inquirer", "sea", "press",
+             "Philippines", fulltext=True),
+        _art("Thailand deports Chinese actor's kidnappers to China", ACTOR,
+             "Thai police said the government had deported three suspects to China after "
+             "the actor was rescued in Mae Sot.", "Bangkok Post", "sea", "press", "Thailand",
+             fulltext=True),
+        _art("Congress slams Centre over Chinese village near Arunachal", CONG,
+             "The Congress party said the government had hidden Chinese construction near "
+             "Arunachal Pradesh from Parliament in New Delhi.", "The Hindu", "india", "press",
+             "India", fulltext=True),
+        _art("Weekly press briefing by the ministry", MFA,
+             "The ministry held its weekly briefing on regional matters.", "Malaysia MFA", "sea",
+             "government", "Malaysia", fulltext=True),
+    ]
+    payload = _r3_payload(arts)
+    by = {a["url"]: a for a in arts}
+
+    def ts(url):
+        return {"url": url, "source": by[url]["source"], "headline": by[url]["title"],
+                "body": by[url]["summary"], "coverage": []}
+
+    def pr(url):
+        a = by[url]
+        return {"url": url, "source": a["source"], "kicker": "Topic", "headline": a["title"],
+                "body_text": a["summary"], "country": a["country"]}
+    d = {"top_stories": [ts(SCS), ts(NV), ts(LAC), ts(KIM), ts(MEK)],
+         "sea_press": [pr(GOOD), pr(ABBY), pr(JP), pr(ACTOR), pr(SCS)],
+         "india_press": [pr(CONG), pr(NV), pr(LAC)],
+         "sea_government": [pr(MFA)]}
+    run._PP_STATS.clear()
+    run._gate_relevance(d, payload)
+    tops = [t["url"] for t in d["top_stories"]]
+    check("relevance: a US Senate hearing is not something China did in the region",
+          NV not in tops, str(tops))
+    check("relevance: Kim in Tianjin is not a top story of this brief", KIM not in tops)
+    check("relevance: PRC actions in the region stay", tops == [SCS, LAC, MEK], str(tops))
+    seap = [i["url"] for i in d["sea_press"]]
+    check("relevance: a Hong Kong murder case is not Southeast Asian press on China",
+          ABBY not in seap, str(seap))
+    check("relevance: a Japan-China story a Thai paper reprinted is dropped", JP not in seap)
+    check("relevance: a crime story in which a government acts is kept", ACTOR in seap)
+    check("relevance: the region's own reporting on China is kept",
+          GOOD in seap and SCS in seap)
+    inp = [i["url"] for i in d["india_press"]]
+    check("relevance: India's Congress party is not the US Congress", CONG in inp and LAC in inp)
+    check("relevance: the Senate hearing is dropped from India's press list too", NV not in inp)
+    check("relevance: a ministry's own page is exempt",
+          MFA in [i["url"] for i in d["sea_government"]])
+    drops = "\n".join(run._PP_STATS.get("dropped_log", []))
+    check("relevance: every drop is logged for DROPPED BY GATES",
+          all(by[u]["title"][:30] in drops for u in (NV, KIM, ABBY, JP))
+          and run._PP_STATS["relevance_gate"]["dropped"] == 5, drops)
+    d = {"top_stories": [ts(SCS), ts(NV), ts(KIM), ts(LAC)],
+         "sea_press": [pr(ABBY), pr(JP)]}
+    run._PP_STATS.clear()
+    log = run._gate_relevance(d, payload)
+    check("relevance: nothing is dropped below a section's floor",
+          len(d["top_stories"]) == run.SECTION_CAPS["top_stories"][0]
+          and len(d["sea_press"]) == run.SECTION_CAPS["sea_press"][0]
+          and run._PP_STATS["relevance_gate"] == {"dropped": 1, "kept_at_floor": 3}
+          and any("at the section floor" in l for l in log),
+          str(run._PP_STATS.get("relevance_gate")))
+    check("relevance: when only one can go, the later one goes",
+          [t["url"] for t in d["top_stories"]] == [SCS, NV, LAC])
+    hi = _art("चीन सीमा पर भारत की नई चौकी", "https://www.jagran.com/r3/1",
+              "भारत ने लद्दाख में चीन सीमा के पास नई चौकी बनाई है, रक्षा मंत्रालय ने कहा।",
+              "दैनिक जागरण", "india", "press", "India", "HI", fulltext=True)
+    hi_off = _art("क्रिकेट: भारत ने सीरीज़ जीती", "https://www.jagran.com/r3/2",
+                  "भारत ने तीसरे टेस्ट में जीत दर्ज कर सीरीज़ अपने नाम की। कप्तान ने टीम की तारीफ़ की।",
+                  "दैनिक जागरण", "india", "press", "India", "HI", fulltext=True)
+    check("relevance: a Hindi article on China and India passes",
+          run._relevance_reason("india_press", {"headline": "x"}, hi) is None,
+          str(run._relevance_reason("india_press", {"headline": "x"}, hi)))
+    check("relevance: an unread vernacular search result with no China in it does not",
+          "China" in (run._relevance_reason("india_press", {"headline": "x"}, hi_off) or ""))
+
+    # ── Local Analysis ───────────────────────────────────────────────────
+    S1 = ("Indonesia cannot keep buying Chinese patrol boats while Chinese coast guard ships "
+          "idle inside the North Natuna Sea.")
+    JKT, HRF, SPACE, ZHED, BARE = ("https://www.thejakartapost.com/r3/opinion",
+        "https://example-rights.org/r3/statement", "https://example-institute.tw/r3/space",
+        "https://www.ltn.com.tw/r3/editorial", "https://www.thehindu.com/r3/bare")
+    ZH_S = "北京以商逼政的手法，只會讓台灣社會更加警覺，而不是更加順從"
+    arts = [
+        _art("Indonesia must not sleepwalk into Beijing's orbit", JKT,
+             f"Jakarta's balancing act is wearing thin. {S1} The government owes the public an "
+             f"account of what it has agreed with Beijing.", "Jakarta Post Opinion", "sea",
+             "press", "Indonesia", editorial=True, analysis_kind="editorial", fulltext=True),
+        _art("HRF condemns China's transnational repression of dissidents in Thailand", HRF,
+             "The Human Rights Foundation condemns in the strongest terms the detention of "
+             "Chinese dissidents in Bangkok and calls on the Thai government to release them.",
+             "Example Rights Foundation", "sea", "press", "Thailand", editorial=True,
+             analysis_kind="think tank", fulltext=True),
+        _art("Weaponizing space: the PLA's orbital ambitions", SPACE,
+             "China's military is building counter-space weapons faster than the United States "
+             "expected, and American planners have been slow to answer Chinese satellites that "
+             "can grapple other satellites in orbit.", "Example Defense Institute", "taiwan",
+             "press", "Taiwan", editorial=True, analysis_kind="think tank", fulltext=True),
+        _art("社論：以商逼政 只會適得其反", ZHED,
+             f"中國再度對台灣農產品祭出禁令。{ZH_S}。政府應協助農民分散市場。", "自由時報 社論", "taiwan",
+             "press", "Taiwan", "ZH-TW", editorial=True, analysis_kind="editorial",
+             publisher="自由時報", fulltext=True),
+        _art("A border without a map", BARE, "A border without a map", "The Hindu Opinion",
+             "india", "press", "India", editorial=True, analysis_kind="column"),
+    ]
+    payload = _r3_payload(arts)
+
+    def ed(url, quote, **kw):
+        a = next(x for x in arts if x["url"] == url)
+        return {"url": url, "source": "as the model wrote it", "country": a["country"],
+                "kind": a["analysis_kind"], "author": None, "headline": a["title"],
+                "quote": quote, "original_quote": None, **kw}
+
+    def gate(items):
+        dd = {"editorials": items}
+        run._PP_STATS.clear()
+        run._gate_local_analysis(dd, payload)
+        return dd["editorials"], "\n".join(run._PP_STATS.get("dropped_log", []))
+    kept, why = gate([ed(JKT, S1)])
+    check("analysis: a sentence found in the article text is kept", len(kept) == 1, why)
+    check("analysis: the source is set by code from the feed, without the section name",
+          kept and kept[0]["source"] == "Jakarta Post", str(kept and kept[0]["source"]))
+    kept, why = gate([ed(JKT, "Indonesia must not sleepwalk into Beijing's orbit")])
+    check("analysis: a quote that is the headline is dropped", not kept and "headline" in why, why)
+    kept, why = gate([ed(JKT, "Indonesia must not sleepwalk into the orbit of Beijing, the "
+                              "paper says in its editorial today")])
+    check("analysis: a rewording of the headline is dropped", not kept and "headline" in why, why)
+    kept, why = gate([ed(JKT, "Jakarta's balancing act is wearing thin.")])
+    check("analysis: a quote under 12 words is dropped", not kept and "12 words" in why, why)
+    kept, why = gate([ed(JKT, "Indonesia should reconsider every defence purchase from China "
+                              "until the Natuna incursions come to a complete stop.")])
+    check("analysis: a sentence the article does not contain is dropped",
+          not kept and "not in the article text" in why, why)
+    kept, why = gate([ed(JKT, S1.replace("Chinese coast guard ships", "coast guard ships"))])
+    check("analysis: a near-verbatim sentence (one word lost) still matches", len(kept) == 1, why)
+    kept, why = gate([ed(HRF, "The Human Rights Foundation condemns in the strongest terms the "
+                              "detention of Chinese dissidents in Bangkok")])
+    check("analysis: an organization's statement is not analysis",
+          not kept and "statement" in why, why)
+    kept, why = gate([ed(SPACE, "China's military is building counter-space weapons faster "
+                                "than the United States expected")])
+    check("analysis: a piece on China that never touches the region is dropped",
+          not kept and "Taiwan, India or Southeast Asia" in why, why)
+    kept, why = gate([ed(BARE, "Twenty-three rounds of talks have produced a vocabulary for "
+                               "the border and no line on a map.")])
+    check("analysis: an article with no body text is dropped", not kept and "no body text" in why,
+          why)
+    tr = ("Beijing's use of trade to force political concessions will only make Taiwanese "
+          "society more alert, not more compliant.")
+    kept, why = gate([ed(ZHED, tr, original_quote=ZH_S, lang="ZH-TW")])
+    check("analysis: a translated quote is checked by its original sentence",
+          len(kept) == 1 and kept[0]["source"] == "自由時報", why)
+    kept, why = gate([ed(ZHED, tr, lang="ZH-TW")])
+    check("analysis: a translated quote without its original is dropped",
+          not kept and "original" in why, why)
+    kept, why = gate([ed(ZHED, tr, original_quote="北京的經濟脅迫終將失敗，台灣人民不會屈服於壓力之下",
+                         lang="ZH-TW")])
+    check("analysis: an original sentence that is not in the article is dropped",
+          not kept and "not in the article text" in why, why)
+    for a in arts:
+        a.pop("fulltext", None)
+    kept, why = gate([ed(JKT, "Indonesia should reconsider every defence purchase from China "
+                              "until the Natuna incursions come to a complete stop.")])
+    check("analysis: on a fulltext outage the text checks are skipped", len(kept) == 1, why)
+    check("prompt tells the model what the analysis gate checks",
+          "found verbatim" in dg.SYSTEM_PROMPT or "12 to 40 words" in dg._spec_editorials())
+
+    # ── Visit dates ──────────────────────────────────────────────────────
+    cases = {"Dec 3": "Dec 3", "December 3 to 5": "Dec 3-5", "3-5 December": "Dec 3-5",
+             "Dec. 8-10, 2026": "Dec 8-10", "Dec 30 - Jan 2": "Dec 30-Jan 2",
+             "2026-12-08": "Dec 8", "two days after the election": "", "not stated": "",
+             "next week": "", "March 2026": "", "": "", None: ""}
+    got = {k: run._normalize_visit_dates(k) for k in cases}
+    check("visits: dates are 'Dec 3', 'Dec 3-5', or empty", got == cases, str(got))
+    VURL = "https://www.mea.gov.in/r3/visit"
+    vp = _r3_payload([_art("Wang Yi to visit New Delhi", VURL, "The MEA announced the visit.",
+                           "India MEA", "india", "government", "India", visit=True)])
+    vd = {"prc_visits": [
+        {"direction": "to_region", "official": "Wang Yi", "title": "Foreign Minister",
+         "destination": "India", "dates": "two days after the election", "status": "announced",
+         "detail": "He will meet S. Jaishankar.", "source": "India MEA", "url": VURL},
+        {"direction": "to_china", "official": "Anwar Ibrahim", "title": "Prime Minister",
+         "destination": "Beijing", "from": "Malaysia", "dates": "December 8 to 10",
+         "status": "announced", "detail": "He will meet Xi Jinping.", "source": "India MEA",
+         "url": VURL}]}
+    stored = [{"direction": "to_region", "official": "Dong Jun", "title": "Defense Minister",
+               "destination": "Vietnam", "dates": "5-7 September", "status": "announced",
+               "detail": "Border defense exchange.", "source": "VNA",
+               "url": "https://x.example/v", "first_reported": "2026-09-01",
+               "last_reported": "2026-09-03"}]
+    run._gate_visits(vd, vp, stored, TODAY)
+    dates = {v["official"]: v.get("dates") for v in vd["prc_visits"]}
+    check("visits: a phrase is not a date; a range is written the one way",
+          dates == {"Wang Yi": "", "Anwar Ibrahim": "Dec 8-10", "Dong Jun": "Sep 5-7"}, str(dates))
+    check("visits: an entry with no calendar date is kept, not invented or dropped",
+          len(vd["prc_visits"]) == 3)
+
+    # ── Wiring ───────────────────────────────────────────────────────────
+    import inspect
+    pp = inspect.getsource(run._postprocess_digest)
+    order = ["_gate_headline_only", "_gate_coverage_story", "_gate_government_voice",
+             "_gate_relevance", "_gate_local_analysis", "_dedupe_cross_day"]
+    check("post-process runs the new gates, in order, before dedup and the trim",
+          all(pp.index(a) < pp.index(b) for a, b in zip(order, order[1:])))
+    check("one definition of 'has text beyond the title'",
+          "article_has_text" in inspect.getsource(run._article_has_text))
+    check("the gates use the collector's China patterns",
+          "has_china_term" in inspect.getsource(run._china_in)
+          and "has_china_term" in inspect.getsource(dg.about_china))
+
+
 if __name__ == "__main__":
     for t in (test_resolve, test_fulltext, test_collect_registry, test_digest_module, test_ranker,
               test_run_postprocess_and_validate, test_ledger_roundtrip, test_render,
@@ -2949,6 +3765,7 @@ if __name__ == "__main__":
               test_fixture_files, test_audio, test_style_strip,
               test_audit_gate_rules, test_story_groups_and_aim, test_dead_feeds_count_days,
               test_same_story_on_dec4_issue, test_visits_tracker, test_publisher_region_gate,
+              test_round3_generation, test_round3_fulltext, test_round3_gates,
               test_round3_feeds):
         try:
             t()
