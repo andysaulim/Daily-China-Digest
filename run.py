@@ -1536,6 +1536,28 @@ def run_pipeline(args: argparse.Namespace) -> int:
     digest["web_url"] = f"{base}/{today_iso}.html"
     digest["pdf_url"] = f"{base}/{today_iso}.pdf"
     digest["archive_url"] = f"{base}/archive.html"
+
+    # AUDIO: the audio edition is produced HERE, before the render, so the
+    # email and the archived page both carry the Listen bar that render.py
+    # draws from audio_url / listen_url / audio_minutes (podcast.attach sets
+    # them only once an MP3 exists). Live, validated runs that will send and
+    # archive only: a test send (--send-to), --no-send and --no-archive never
+    # reach it, because it spends on synthesis and writes public/. It is a
+    # convenience: nothing in here may block the send or change exit_code.
+    if validation_passed and not test_mode and not args.no_send and not args.no_archive:
+        try:
+            import podcast
+            _audio = podcast.attach(digest, PUBLIC_DIR, base, today_iso)
+            if _audio:
+                for _k in ("audio_seconds", "audio_bytes", "tts_provider", "tts_model",
+                           "tts_voice", "tts_chars", "script_words"):
+                    metrics[_k] = _audio.get(_k)
+            else:
+                print("   🎧 Audio: no episode "
+                      f"({getattr(podcast, 'LAST_ERROR', '') or 'no voice configured'})")
+        except Exception as _e:                              # noqa: BLE001
+            print(f"   ⚠ Audio skipped (non-fatal): {_e}")
+
     html = render_html(digest)
     DIGEST_HTML.write_text(html, encoding="utf-8")
     html_bytes = len(html.encode("utf-8"))
@@ -1588,15 +1610,7 @@ def run_pipeline(args: argparse.Namespace) -> int:
         if sent and not test_mode:
             _record_ledger(digest, today_iso)
             LAST_SENT_TXT.write_text(today_iso + "\n", encoding="utf-8")
-            if archived:
-                # AUDIO HOOK ──────────────────────────────────────────────────
-                # The email is out, the issue is archived, and the ledger and
-                # the send marker are written. An audio edition of this issue
-                # would be produced HERE, from `digest` (final, post-validation)
-                # and `today_iso`, writing into PUBLIC_DIR. Not implemented.
-                # Whatever goes here must be wrapped so a failure cannot change
-                # exit_code or undo the state above: the brief has been sent.
-                pass
+            # (The audio edition is produced before the render; see AUDIO above.)
         elif not sent:
             print("   ❌ Send failed; the run is marked failed so the alert and the next "
                   "catch-up cron can act.")
