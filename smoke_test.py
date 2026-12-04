@@ -2788,6 +2788,158 @@ def _owner(failure: str) -> str:
     return "pipeline (digest.py / run.py / wordcount.py and the rest)"
 
 
+def test_round3_feeds():
+    section("collect.py round 3: government feeds, relay queries, China terms, dead feeds in days")
+    import io
+    import json as _json
+    import tempfile
+    import time
+    from contextlib import redirect_stdout
+    from urllib.parse import unquote_plus
+    import collect
+    import pipeline_health as ph
+    feeds = collect.FEEDS
+    gov = {n: sp for n, sp in feeds.items()
+           if sp["kind"] == "government" and sp["region"] in ("taiwan", "india", "sea")}
+
+    # 1. A state news agency or a ministry's newspaper is press, never government.
+    not_government = (
+        "taiwantoday.tw", "cna.com.tw", "focustaiwan.tw", "rti.org.tw", "ddnews.gov.in",
+        "pna.gov.ph", "baoquocte.vn", "baochinhphu.vn", "vietnamplus.vn", "vietnamnews.vn",
+        "nhandan.vn", "qdnd.vn", "vov.vn", "antaranews.com", "bernama.com", "akp.gov.kh",
+        "gnlm.com.mm", "moi.gov.mm", "kpl.gov.la", "vientianetimes.org.la", "pasaxon.org.la",
+        "pelitabrunei.gov.bn", "tatoli.tl")
+    check("round 3: the named state outlets are all in collect.STATE_MEDIA_HOSTS",
+          set(not_government) <= set(collect.STATE_MEDIA_HOSTS),
+          str(sorted(set(not_government) - set(collect.STATE_MEDIA_HOSTS))))
+    offenders = []
+    for name, sp in gov.items():
+        own = " ".join(unquote_plus(u) for u in sp.get("primary", ()))
+        for host in not_government:
+            if f"site:{host}" in own or f"//{host}/" in own or f".{host}/" in own:
+                offenders.append(f"{name}: {host}")
+    check("round 3: no state news agency or ministry newspaper is kind government",
+          not offenders, str(offenders))
+    for name in ("Báo Thế giới & Việt Nam", "Báo Chính phủ (VGP)", "VGP News",
+                 "Agence Kampuchea Presse (AKP)", "KPL (Lao News Agency)", "Pelita Brunei",
+                 "Taiwan Today", "Philippine News Agency", "Antara", "Bernama",
+                 "Global New Light of Myanmar", "VietnamPlus"):
+        sp = feeds.get(name) or {}
+        check(f"round 3: {name} is press and state-linked",
+              sp.get("kind") == "press" and sp.get("state_linked") is True,
+              f"{sp.get('kind')} / {sp.get('state_linked')}")
+
+    # 2. Every government relay names the ministry first and China after it.
+    relays = {n: sp for n, sp in gov.items() if sp.get("relay") and sp["gate"] == "china"}
+    check("round 3: government relays exist in every region",
+          {sp["region"] for sp in relays.values()} == {"taiwan", "india", "sea"}, str(len(relays)))
+    bad = []
+    for name, sp in relays.items():
+        who, china = collect.relay_query_parts(sp["relay"], sp["lang"])
+        if not who or not china or not sp.get("relay_who"):
+            bad.append(name)
+    check("round 3: every government relay query carries a China term and a ministry term",
+          not bad, str(bad))
+    check("round 3: every government feed with a relay still has a China term in the query text",
+          all(collect.has_china_term(sp["relay"], sp["lang"]) for sp in gov.values() if sp.get("relay")))
+
+    # 3. CHINA_TERMS covers every language a government feed uses.
+    terms = collect.CHINA_TERMS
+    gov_langs = {sp["lang"] for sp in feeds.values() if sp["kind"] == "government"}
+    check("round 3: CHINA_TERMS is one dict of compiled patterns keyed by lang",
+          isinstance(terms, dict) and all(hasattr(p, "search") for p in terms.values()))
+    check("round 3: CHINA_TERMS covers every lang of a government feed",
+          gov_langs <= set(terms), str(sorted(gov_langs - set(terms))))
+    check("round 3: CHINA_TERMS covers every lang in the registry",
+          {sp["lang"] for sp in feeds.values()} <= set(terms),
+          str(sorted({sp["lang"] for sp in feeds.values()} - set(terms))))
+    check("round 3: has_china_term reads a headline in its own language",
+          collect.has_china_term("विदेश मंत्रालय ने चीन के दावे को किया खारिज", "HI")
+          and collect.has_china_term("กต.แจงกรณีนักท่องเที่ยวจีน", "TH")
+          and collect.has_china_term("Bộ Ngoại giao lên tiếng về Biển Đông", "VI")
+          and not collect.has_china_term("प्राचीन मंदिर का जीर्णोद्धार", "HI")
+          and not collect.has_china_term("China Airlines adds a Manila flight", "EN"))
+
+    # The junk of the Dec 4 2026 test issue, through the gate that now stops it.
+    def gn(title, publisher, href):
+        return _Entry(title=f"{title} - {publisher}", source={"title": publisher, "href": href},
+                      published_parsed=time.gmtime())
+
+    def relay_keeps(feed, title, publisher, href):
+        sp = feeds[feed]
+        return collect._keep(gn(title, publisher, href), sp, sp["merge_sets"][0][0])
+
+    cases = [
+        ("विदेश मंत्रालय MEA (Hindi)", "क्रैश लैंडिंग से टेक-ऑफ तक: अजय सिंह ने पहले भी बदली थी स्पाइसजेट की किस्मत",
+         "Dainik Jagran", "https://www.jagran.com", False),
+        ("กระทรวงการต่างประเทศ Thai MFA", "OKMD ผนึกกองทุน DE เติมทักษะดิจิทัลเยาวชนนอกระบบ 1,259 คน",
+         "มติชน", "https://www.matichon.co.th", False),
+        ("Sekretariat Kabinet RI", "Muktamar ICMI VIII: Merawat Warisan Para Pendiri",
+         "Kompas.com", "https://www.kompas.com", False),
+        ("行政院 Executive Yuan", "龍科三期土地擴建拍板 是否進駐台積回應了", "中央社", "https://www.cna.com.tw", False),
+        # Names China, but it is not the National Security Bureau speaking.
+        ("國安局 National Security Bureau", "黃仁勳認中共對美國安構成風險拒評論新疆種族滅絕",
+         "中央社", "https://www.cna.com.tw", False),
+        ("國安局 National Security Bureau", "國安局：中共對台認知作戰升溫", "中央社", "https://www.cna.com.tw", True),
+        ("विदेश मंत्रालय MEA (Hindi)", "विदेश मंत्रालय ने चीन के दावे को किया खारिज",
+         "Dainik Jagran", "https://www.jagran.com", True),
+        ("India MEA", "India rejects China's renaming of places in Arunachal Pradesh",
+         "The Hindu", "https://www.thehindu.com", True),
+        ("PH DFA", "DFA protests Chinese water cannon use at Scarborough Shoal",
+         "Rappler", "https://www.rappler.com", True),
+    ]
+    wrong = [f"{feed}: {title[:40]}" for feed, title, pub, href, want in cases
+             if relay_keeps(feed, title, pub, href) is not want]
+    check("round 3: a relayed headline needs a China term and the ministry's name", not wrong, str(wrong))
+    pib = feeds["PIB"]
+    native = pib["candidates"][0]
+    check("round 3: a ministry's own RSS item is kept only when it names China",
+          "news.google.com" not in native
+          and collect._keep(_Entry(title="Raksha Mantri holds talks with his Chinese counterpart",
+                                   summary="", published_parsed=time.gmtime()), pib, native)
+          and not collect._keep(_Entry(title="Press conference on kharif sowing progress",
+                                       summary="", published_parsed=time.gmtime()), pib, native))
+    mea = feeds["India MEA"]
+    check("round 3: a briefing transcript from the ministry's own site is still kept",
+          collect._keep(gn("Transcript of Weekly Media Briefing by the Official Spokesperson",
+                           "Ministry of External Affairs", "https://www.mea.gov.in"), mea, mea["site_urls"][0])
+          and not collect._keep(gn("Visit of Prime Minister to Ghana", "Ministry of External Affairs",
+                                   "https://www.mea.gov.in"), mea, mea["site_urls"][0]))
+
+    # 4. Dead feeds are reported in days by the collector too.
+    check("round 3: collect.py counts dead feeds in days, with pipeline_health's number",
+          getattr(collect, "DEAD_FEED_DAYS", None) == ph.DEAD_FEED_DAYS
+          and not hasattr(collect, "DEAD_FEED_RUNS"))
+    src = open("collect.py", encoding="utf-8").read()
+    check("round 3: no run-count wording is left in the collector's report",
+          "consecutive empty runs" not in src and "} runs)" not in src)
+    with tempfile.TemporaryDirectory() as tmp:
+        path = os.path.join(tmp, "feed_health.json")
+        with open(path, "w", encoding="utf-8") as f:
+            _json.dump({"A week": {"empty_runs": 3, "last_ok": "2020-01-01", "last_seen": "2020-01-08"}}, f)
+        health = {"Afternoon": {"success": False, "articles": 0},
+                  "A week": {"success": False, "articles": 0},
+                  "Fine": {"success": True, "articles": 4}}
+        out = io.StringIO()
+        with redirect_stdout(out):
+            for _ in range(6):                      # six runs in one day
+                report = collect._update_feed_health(health, path)
+        with open(path, encoding="utf-8") as f:
+            ledger = _json.load(f)
+    check("round 3: six empty runs in one day are one day, not a dead feed",
+          not any("Afternoon" in d for d in report["dead"])
+          and collect.empty_days(ledger["Afternoon"]) == 1
+          and ledger["Afternoon"]["empty_runs"] == 6, str(report["dead"]))
+    check("round 3: a feed empty for a week is dead, named with its days",
+          len(report["dead"]) == 1 and report["dead"][0].startswith("A week (")
+          and report["dead"][0].endswith(" days)"), str(report["dead"]))
+    check("round 3: the run log says days", "or more days" in out.getvalue()
+          and " runs)" not in out.getvalue(), out.getvalue()[-200:])
+    check("round 3: pipeline_health reads the collector's day list and agrees on the count",
+          ph.dead_feeds(report["dead"], ledger)[0] == report["dead"]
+          and ph.empty_days(ledger["A week"]) == collect.empty_days(ledger["A week"]))
+
+
 if __name__ == "__main__":
     for t in (test_resolve, test_fulltext, test_collect_registry, test_digest_module, test_ranker,
               test_run_postprocess_and_validate, test_ledger_roundtrip, test_render,
@@ -2796,7 +2948,8 @@ if __name__ == "__main__":
               test_workflow_and_docs, test_subject_line, test_cost_is_recorded,
               test_fixture_files, test_audio, test_style_strip,
               test_audit_gate_rules, test_story_groups_and_aim, test_dead_feeds_count_days,
-              test_same_story_on_dec4_issue, test_visits_tracker, test_publisher_region_gate):
+              test_same_story_on_dec4_issue, test_visits_tracker, test_publisher_region_gate,
+              test_round3_feeds):
         try:
             t()
         except Exception as e:                               # noqa: BLE001

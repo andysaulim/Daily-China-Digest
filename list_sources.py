@@ -28,6 +28,8 @@ def _group_label(kind: str, group: dict) -> str:
         return "official travel"
     if specs and all(sp["editorial"] for sp in specs):
         return "local analysis"
+    if specs and all(sp.get("topic") for sp in specs):
+        return "subject searches"
     return KIND_TITLES[kind]
 
 
@@ -61,6 +63,8 @@ def _row(name: str, spec: dict) -> str:
         flags.append("visit")
     if spec.get("relay"):
         flags.append(f"relay x{len(spec['merge_sets'][0])}")
+    if spec.get("topic"):
+        flags.append(f"subject x{len(spec['merge_sets'][0])}")
     if spec.get("fulltext"):
         flags.append("fulltext")
     if spec["gate"] == "none":
@@ -139,6 +143,16 @@ def build() -> str:
         f"  search and up to {collect.RELAY_MAX_QUERIES} searches (`relay xN` in the Flags column). An item from one is tagged",
         "  `relayed`; it is dropped when Google News names a publisher that `publisher_region` does not",
         "  place in the feed's region, or when its headline marks an opinion piece.",
+        "- Kind `government` is a ministry, cabinet office, presidency, parliament or military speaking:",
+        "  its own site, or a relay held to its own statements. A state news agency or a newspaper a",
+        "  ministry publishes is press, tagged state-linked (`collect.STATE_MEDIA_HOSTS`; the registry",
+        "  refuses one as a government feed).",
+        "- Every government item must name China (`collect.CHINA_TERMS`, per language). A relayed headline",
+        "  must also carry the ministry or minister the relay query names first; a ministry's own RSS item",
+        "  needs the term in its title or summary; a `site:` search of its own pages also keeps a briefing,",
+        "  spokesperson or summit headline.",
+        "- A subject search (`subject xN`) asks one country's papers for a topic rather than for an outlet",
+        "  and keeps only headlines that name China.",
         "- An official-travel feed runs the same site-limited searches in the host country's press and",
         "  keeps only headlines about a visit, a meeting or a port call.",
         "- A feed in a language other than English ends with the same search in the country's English",
@@ -150,8 +164,9 @@ def build() -> str:
         "  relevance ordering in `digest.py` decides what reaches the prompt.",
         "- Google News redirect links are canonicalized by `resolve.py` before the model sees them;",
         "  unresolved links are kept, never blanked.",
-        "- A feed that dies gets rerouted, never deleted. `feed_health.json` counts consecutive empty runs;",
-        "  five in a row is reported as dead in the run log and the health check.",
+        "- A feed that dies gets rerouted, never deleted. `feed_health.json` records the day each empty",
+        f"  streak began; a feed empty on {collect.DEAD_FEED_DAYS} or more days is reported as dead in the run log and the",
+        "  health check. Days, not runs: several runs in one day count once.",
         "",
         "## Feed counts by region, kind and language",
         "",

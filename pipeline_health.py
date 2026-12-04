@@ -12,6 +12,7 @@ should act on this week; the run log prints both and metrics.jsonl keeps them.
 Never raises and never blocks a send: that is the validator's job.
 """
 import json
+import re
 from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -39,9 +40,12 @@ BASELINE_WARN_DAYS = 60
 BASELINE_ALERT_DAYS = 120
 SEND_GAP_ALERT_DAYS = 2
 # A feed is dead when it has returned nothing on this many distinct DAYS.
-# collect.py counts consecutive empty RUNS (feed_health.json `empty_runs`),
-# and five test dispatches on Dec 4 2026 raised "dead for 5+ runs" for feeds
-# that had been empty for one afternoon. The alert is decided here, on dates.
+# Five test dispatches on Dec 4 2026 raised "dead for 5+ runs" for feeds that
+# had been empty for one afternoon. collect.py counts the same way since
+# round 3 (collect.DEAD_FEED_DAYS, collect.empty_days; the smoke test holds
+# the two numbers equal) and lists a dead feed as "Name (N days)". The
+# functions here stay self-contained because this module must run without
+# the collector's dependencies, and still read an older "Name (N runs)" list.
 DEAD_FEED_DAYS = 5
 FEED_HEALTH_FILE = ROOT / "feed_health.json"
 
@@ -76,10 +80,15 @@ def empty_days(rec: dict):
     return None
 
 
+_DEAD_SUFFIX = re.compile(r" \(\d+ (?:runs|days)\)$")
+
+
 def dead_feeds(names: list, ledger: dict | None = None) -> tuple[list, list]:
-    """Split the collector's dead list ("Feed name (7 runs)") into feeds empty
-    for DEAD_FEED_DAYS or more distinct days and feeds that have never
-    returned an entry. A feed empty for many runs on few days is in neither."""
+    """Split a list of feed names (the collector's "Feed name (7 days)", an
+    older "Feed name (7 runs)", or bare names) into feeds empty for
+    DEAD_FEED_DAYS or more distinct days and feeds that have never returned an
+    entry. The day count is always recomputed from the ledger's dates, so a
+    feed empty for many runs on few days is in neither."""
     if ledger is None:
         try:
             ledger = json.loads(FEED_HEALTH_FILE.read_text(encoding="utf-8"))
@@ -87,7 +96,7 @@ def dead_feeds(names: list, ledger: dict | None = None) -> tuple[list, list]:
             ledger = {}
     dead, never = [], []
     for entry in names or []:
-        name = str(entry).rsplit(" (", 1)[0] if str(entry).endswith(" runs)") else str(entry)
+        name = _DEAD_SUFFIX.sub("", str(entry))
         rec = (ledger or {}).get(name)
         days = empty_days(rec) if rec else None
         if days is None:
@@ -179,9 +188,11 @@ def check(payload: dict | None = None, digest: dict | None = None) -> dict:
         fr = payload.get("feed_report") or {}
         if fr.get("major_empty"):
             warnings.append(f"FEEDS: major feeds empty: {', '.join(fr['major_empty'])}")
-        if fr.get("dead"):
-            # Days, not runs: see DEAD_FEED_DAYS.
-            dead, never = dead_feeds(fr["dead"], payload.get("feed_health_ledger"))
+        if fr.get("dead") or fr.get("never_ok"):
+            # Days, not runs: see DEAD_FEED_DAYS. `never_ok` is the collector's
+            # list of feeds with no day count on record.
+            dead, never = dead_feeds([*(fr.get("dead") or []), *(fr.get("never_ok") or [])],
+                                     payload.get("feed_health_ledger"))
             if dead:
                 alerts.append(f"FEEDS: empty on {DEAD_FEED_DAYS}+ days: {', '.join(dead[:12])}"
                               + (" ..." if len(dead) > 12 else ""))

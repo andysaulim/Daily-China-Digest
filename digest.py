@@ -55,7 +55,7 @@ Getting a name, title, date, or fact wrong destroys credibility. One wrong name 
 
 SOURCE-OR-SKIP PRINCIPLE: For EVERY factual claim you write, you must be able to point to either (a) a source article in this batch, or (b) a reference baseline provided in this prompt. If a fact comes from neither, DO NOT INCLUDE IT. An omission is always better than an invention.
 
-- ONLY use names, titles, figures, and claims that appear explicitly in the source articles provided. If an article says "the foreign minister" without naming them, write "the foreign minister". Do NOT fill in a name from your training data. This matters most for India and Southeast Asia: this prompt carries no leadership reference for those countries, so every Indian, Philippine, Vietnamese, Indonesian, Malaysian, Singaporean, Thai or other regional officeholder's name and title must come from today's articles.
+- ONLY use names, titles, figures, and claims that appear explicitly in the source articles provided. If an article says "the foreign minister" without naming them, write "the foreign minister". Do NOT fill in a name from your training data. This matters most for India and Southeast Asia: the leadership reference lists only a few posts per country, so any other Indian, Philippine, Vietnamese, Indonesian, Malaysian, Singaporean, Thai or other regional officeholder's name and title must come from today's articles.
 
 - PROPER NOUNS: COPY, DO NOT RECALL. Ship names, PLA unit designations, company names, place names, ministry names, vessel hull numbers, shoal and reef names, border sectors and passes: use exactly the form in the source article. Where a feature has different names in different countries, use the name the source you are citing uses.
 
@@ -94,6 +94,7 @@ THE TAGS ON EVERY INPUT ARTICLE (use these, not your knowledge of who an outlet 
 - "editorial": true when the article came from a regional paper's opinion section or a think tank based in the region. These articles are the LOCAL ANALYSIS pool. "analysis_kind" says which: "editorial" (the paper's own unsigned leader), "column" (a signed column or op-ed) or "think tank". When "analysis_kind" is absent, treat the article as "editorial".
 - "story": a short id ("s1", "s2") shared by articles that different outlets or ministries published on the same story. Articles that share a "story" id are the candidates for one top story's coverage. The id is a hint from headline matching; trust the article text over it.
 - "prestige_outlet" / "flagged_journalist": set on some wire articles only.
+- "text": "headline only: do not use" marks an article for which no text beyond the title could be fetched. It is listed so you know the story exists. It is never an item, a coverage entry or a Local Analysis quote; the only thing it may support is a prc_visits entry, and only when the title itself states who is visiting, where and when.
 Do not second-guess a tag from what you believe about an outlet, and do not assign an article to a region its tag does not name.
 
 GOVERNMENT LISTS VERSUS PRESS LISTS:
@@ -103,6 +104,7 @@ GOVERNMENT LISTS VERSUS PRESS LISTS:
 - ATTRIBUTION IN A GOVERNMENT LIST: a "government_primary" article is attributed to the ministry or agency itself (source = the ministry). A "relayed" article, and any kind "press" article placed in a government list, is attributed to the outlet that reported it (source = its "publisher", or the outlet name), with the ministry in the kicker and the body saying which outlet reported the ministry's words. Never present a relayed report as the ministry's own release.
 - An article goes in the lists of its own region tag and no other. A PRC-tagged or wire-tagged article never goes in a regional government list.
 - Do not move a ministry's own statement into a press list to fill it, or a press report into a government list to fill it.
+- WHO SPOKE: a government item reports the words of a ministry, agency, minister, spokesperson or leader OF THAT PLACE, and the article's title or text must name that body or person. A leader or spokesperson of another country, China included, is NEVER the speaker of a regional government item: a regional paper's report of what a PRC leader said is not that country's government speaking. A state newspaper or a state news agency is an outlet, not the government; its report belongs in a government list only when it carries a named ministry's or official's statement. Post-processing writes the kicker of every government item itself, from the ministry the article came from, and moves or deletes an item whose article names no ministry or official of that place.
 
 VERNACULAR SOURCES (items whose "lang" is not "EN"):
 - Read them in the original. They are often the only record of how a story was told to that country's own readers, so do not pass over them in favor of an English-language item on the same story.
@@ -110,6 +112,7 @@ VERNACULAR SOURCES (items whose "lang" is not "EN"):
 - Output "original_headline": the article's title, VERBATIM, in its own language and script, character for character. Do not transliterate, shorten, correct or re-punctuate it.
 - Output "headline": a FAITHFUL English translation of that headline. Translate what it says; do not improve it, soften it, sharpen it or swap in a wire-style headline. If the original headline is a question, the translation is a question. If it uses a term for a place or a party that an English-language outlet would phrase differently, keep the source's term in translation.
 - For English-language items omit lang and original_headline entirely, and use the outlet's own headline as the headline (trim only a trailing outlet name).
+- TRANSLATE MEANING, NOT WORD BY WORD. This matters most for Burmese, Khmer, Lao, Thai, Vietnamese, Tetum and Hindi, where a compound, an idiom or a loanword read one syllable at a time gives nonsense (a Burmese headline about online scam operations must not come out as a phrase about tigers). Read the article text to settle what the headline means, and write the English a careful translator would. If, after reading the text you were given, you are not confident what a headline means, SKIP THE ITEM: a missing item costs nothing, a mistranslated headline is an error in print.
 
 LOCAL ANALYSIS (the editorials list):
 - This list is the region's OWN analysis of China: a regional paper's unsigned editorial, a signed column or op-ed by a commentator based in the region, or a paper or commentary from a think tank based in the region. Each item quotes ONE line, verbatim, that states the piece's argument about China.
@@ -118,6 +121,7 @@ LOCAL ANALYSIS (the editorials list):
 - quote: one sentence, at most 40 words, word for word from the article text you were given. If the piece is not in English, translate that one sentence faithfully into quote and put the verbatim original sentence in original_quote, with lang set.
 - At most one item per outlet or institute. Spread the list across Taiwan, India and Southeast Asia: at least one from each region whose block has a qualifying piece, before a second from any region.
 - Do not summarize the argument and do not add your own. The quote is the item.
+- Post-processing checks every Local Analysis item against its article and deletes the ones that fail: the article must carry body text (a headline-only piece cannot be quoted); the quote must be a sentence FROM THE BODY, at least 12 words long, and never the headline or a rewording of it; the quote, or for a translated piece the original_quote, must be found word for word in the article text; and the piece must be about China AND about Taiwan, India or Southeast Asia. A column about another country's China policy is out, and so is a press release, a statement or an appeal by an organization (a rights group's statement republished by an institute is not that institute's analysis). The source name is set from the article.
 
 WHAT BEIJING SAID (official_line):
 - official_line records PRC government statements made today, in their own words, ONLY when the statement is about Taiwan, India, Southeast Asia (any ASEAN member or ASEAN itself) or the South China Sea. A PRC statement about any other subject does not belong in this brief, however prominent.
@@ -137,7 +141,11 @@ SELECTION RULES (post-processing enforces rules 1, 4 and 5 in code; an item that
 
 1. ONE STORY, ONCE PER LIST. A story appears at most once in any one list. Several outlets on one story is ONE item: keep the outlet with the most detail and drop the rest. When the story is a top story, the other regional outlets and ministries that carried it go in that top story's coverage, NOT in a regional list: a regional list never repeats a top story. Two different stories that share a spokesperson, a ministry or a country are still two stories: three separate statements by one spokesperson on three subjects are three items.
 
-2. RELEVANCE, THE TEST FOR EVERY ITEM: it reports something the PRC did, said or decided that touches Taiwan, India or Southeast Asia, or something a government, company or court in those places did about China. A story set in the United States, Japan, Korea or Europe does not qualify because a regional paper ran it; neither does a story where China is only the backdrop. If the day is thin, the list is short.
+2. RELEVANCE, THE TEST FOR EVERY ITEM. The brief shows how Taiwan, India and Southeast Asia report and look at China.
+   - A TOP STORY ("What China did") is an ACTION BY THE PRC: its government, military, coast guard, party or state firms did, said, decided or deployed something. Actions that touch Taiwan, India, Southeast Asia or the South China Sea come first and should fill the list. Something another government did about China (a hearing in the US Congress, a Japanese budget, an EU strategy) is not a PRC action and is never a top story.
+   - A REGIONAL ITEM is that place's government or press reporting on China as it bears on that place: a PRC action that touches it, its own dealings with China (talks, trade, disputes, protests, court cases, investment), the Chinese presence in that country (companies, vessels, projects, nationals, influence), or that country's own view of China. The article must be about that place and China, not only printed there.
+   - NOT ITEMS: a story set in the United States, Japan, Korea or Europe does not qualify because a regional paper ran it; neither does a regional outlet reprinting a wire story about China and a third country (the United States, Japan, Korea, North Korea, the European Union, Russia, Australia) with no local angle; a story about China's domestic affairs with nothing in it about the region; a story where China is only the backdrop; crime, celebrity, entertainment and human-interest stories, unless a government of the region acts in them.
+   Post-processing deletes a regional press item whose article never mentions its own country, and a top story that names no place in the region. If the day is thin, the list is short.
 
 3. PRIORITY when choosing what fills a list, highest first: (1) military and coast guard activity; (2) sovereignty, border and maritime claims; (3) economic coercion, trade measures and investment screening; (4) diplomacy and summits (visits, talks, protests); (5) influence operations, espionage and cyber; (6) technology and infrastructure. Business features and human interest come last and only when nothing above is left.
 
@@ -191,6 +199,8 @@ DEDUPLICATION:
 - There is no wire or miscellany section. An article that fits no list is left out.
 
 OUT OF SCOPE, HARD BLOCK: celebrity, lifestyle, fashion, entertainment, sport and travel content, and any regional story that is not about China, PRC actions, or the region's dealings with China. A ministry's statement on an unrelated subject is not an item, even though it is tagged kind "government".
+
+ONE BRIEF, SEVERAL REQUESTS: the brief may be assembled from several requests that share these rules: one for the frame (top stories, Beijing's statements, visits, the calendar) and one for each region. The request says which keys to return. Return exactly those keys and no others, and apply every rule above to them.
 
 Return ONLY valid JSON. No markdown, no preamble, no commentary outside the JSON structure."""
 
@@ -480,6 +490,321 @@ def kind_of(a: dict) -> str:
 
 def is_vernacular(a: dict) -> bool:
     return str(a.get("lang") or "EN").strip().upper() not in ("", "EN")
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# PLACES, CHINA AND LEADERS: what the relevance checks look for
+# ─────────────────────────────────────────────────────────────────────────────
+#
+# The Dec 4 2026 test issues carried a US Senate hearing as a top story, a
+# North Korean state visit under Indonesia and a Hong Kong murder trial under
+# Malaysia. Each was a real article in a regional paper; none was that country
+# reporting on China and itself. The cheapest test that tells them apart is
+# whether the article ever mentions its own country: its name, its people, its
+# capital, its leaders, its disputed features. These tables are that test.
+# run.py uses them as a gate (DROPPED BY GATES); the ranker uses them to keep
+# such an article out of the head of a regional prompt.
+#
+# Latin terms match at a word start, so "india" also finds "Indian" and
+# "thai" finds "Thailand". A term ending in "$" must be a whole word ("kmt$",
+# "lac$"). Terms in other scripts match anywhere. Leaders' names are added
+# from _POLITICAL_LEADERS when the tables are first used.
+PLACE_TERMS = {
+    "Taiwan": (
+        "taiwan", "taipei", "kinmen", "matsu", "penghu", "kaohsiung", "taichung", "tainan",
+        "cross-strait", "cross strait", "formosa", "kmt$", "dpp$", "tpp$", "tsmc$",
+        "mainland affairs council", "legislative yuan", "executive yuan", "median line",
+        "台灣", "臺灣", "台湾", "台海", "臺海", "兩岸", "两岸", "台北", "臺北", "金門", "馬祖", "澎湖",
+        "高雄", "台中", "臺中", "台南", "臺南", "國軍", "我國", "國人", "陸委會", "國台辦", "国台办",
+        "民進黨", "國民黨", "民眾黨", "立法院", "行政院", "總統府", "台商", "台積電", "赴陸", "來台",
+        "訪台", "對台", "對臺", "台胞", "海基會", "國安局", "海巡署",
+    ),
+    "India": (
+        "india", "delhi", "bharat", "ladakh", "arunachal", "sikkim", "galwan", "doklam",
+        "kashmir", "lac$", "modi$", "doval$", "line of actual control", "mumbai", "bengaluru", "chennai",
+        "kolkata", "rupee", "brahmaputra", "andaman", "dharamshala", "dharamsala", "mea$",
+        "lok sabha", "rajya sabha", "aksai chin", "uttarakhand", "himachal", "assam",
+        "印度", "中印", "भारत", "दिल्ली", "लद्दाख", "अरुणाचल", "मोदी", "ভারত", "দিল্লি", "இந்தியா",
+        "இந்திய", "భారత", "ભારત", "ಭಾರತ", "ഇന്ത്യ", "ਭਾਰਤ", "ଭାରତ", "بھارت", "ہندوستان", "ভাৰত",
+    ),
+    "Philippines": (
+        "philippine", "filipino", "filipina", "pilipinas", "pilipino", "pinoy", "manila",
+        "west philippine sea", "scarborough", "second thomas", "ayungin", "bajo de masinloc",
+        "panatag", "palawan", "pcg$", "dfa$", "luzon", "mindanao", "cebu", "subic", "batanes",
+        "ilocos", "pag-asa", "pagasa", "thitu", "sabina shoal", "escoda", "malacañang",
+        "malacanang", "菲律宾", "菲律賓", "菲方", "仁爱礁", "仁愛礁", "黄岩岛", "黃岩島",
+    ),
+    "Vietnam": (
+        "vietnam", "viet nam", "việt nam", "người việt", "hanoi", "hà nội", "ha noi",
+        "ho chi minh", "hồ chí minh", "biển đông", "hoàng sa", "trường sa", "paracel",
+        "spratly", "da nang", "đà nẵng", "hai phong", "hải phòng", "lào cai", "lao cai",
+        "lạng sơn", "lang son", "quảng ninh", "越南", "河内", "河內", "中越",
+    ),
+    "Indonesia": (
+        "indonesia", "jakarta", "natuna", "prabowo", "nusantara", "rupiah", "sulawesi", "kalimantan",
+        "morowali", "sumatra", "sumatera", "papua", "bali$", "jawa$", "java$", "whoosh",
+        "tanah air", "kemlu", "bakamla", "印尼", "印度尼西亚", "印度尼西亞", "雅加达", "雅加達",
+    ),
+    "Malaysia": (
+        "malaysia", "kuala lumpur", "putrajaya", "sabah", "sarawak", "johor", "penang",
+        "pulau pinang", "ringgit", "wisma putra", "luconia", "beting patinggi", "kuantan",
+        "melaka", "malacca", "selangor", "马来西亚", "馬來西亞", "大马", "大馬", "吉隆坡", "我国",
+    ),
+    "Singapore": (
+        "singapore", "singapura", "temasek", "changi", "新加坡", "狮城", "獅城", "本地", "我国",
+    ),
+    "Thailand": (
+        "thai", "bangkok", "anutin", "baht$", "chiang mai", "chiang rai", "phuket", "pattaya", "rayong",
+        "nong khai", "ไทย", "กรุงเทพ", "泰国", "泰國", "曼谷",
+    ),
+    "Cambodia": (
+        "cambodia", "phnom penh", "khmer", "hun manet", "hun sen", "ream$", "sihanoukville", "funan", "techo",
+        "siem reap", "កម្ពុជា", "ខ្មែរ", "ភ្នំពេញ", "柬埔寨", "金边", "金邊",
+    ),
+    "Myanmar": (
+        "myanmar", "burma", "burmese", "naypyitaw", "naypyidaw", "nay pyi taw", "yangon",
+        "mandalay", "rakhine", "kachin", "kokang", "myawaddy", "kyaukphyu", "shan state",
+        "lashio", "mndaa$", "arakan", "မြန်မာ", "ရန်ကုန်", "နေပြည်တော်", "缅甸", "緬甸",
+    ),
+    "Laos": (
+        "lao$", "laos", "laotian", "vientiane", "boten", "luang prabang", "luang namtha",
+        "ລາວ", "ວຽງຈັນ", "老挝", "寮國", "万象", "萬象",
+    ),
+    "Brunei": ("brunei", "bandar seri begawan", "muara", "文莱", "汶萊"),
+    "Timor-Leste": ("timor", "dili$", "díli", "东帝汶", "東帝汶"),
+    "ASEAN": (
+        "asean", "southeast asia", "south-east asia", "south east asia", "asia tenggara",
+        "đông nam á", "东盟", "東協", "东南亚", "東南亞", "亚细安", "亞細安", "東盟",
+    ),
+}
+# Counted for every Southeast Asian place: the region as a whole and the waters
+# its claimant states share.
+SEA_SHARED_TERMS = PLACE_TERMS["ASEAN"] + (
+    "south china sea", "mekong", "lancang", "laut china selatan", "laut cina selatan",
+    "west philippine sea", "biển đông", "南海", "南中国海", "南中國海", "澜沧江", "瀾滄江", "湄公河",
+    "code of conduct",
+)
+
+# What makes an article about China at all, in every language the feeds carry.
+CHINA_TERMS = (
+    "china", "chinese", "beijing", "prc$", "pla$", "xi jinping", "sino-", "sino$",
+    "ccp$", "cpc$", "mainland", "hong kong", "tibet", "xinjiang", "huawei", "shanghai",
+    "shenzhen", "guangzhou", "yunnan", "fujian", "hainan", "belt and road", "tiongkok",
+    "cina$", "tsina", "xina$", "trung quốc", "trung quoc", "bắc kinh", "bac kinh", "tq$",
+    "中国", "中國", "中共", "中方", "大陸", "大陆", "北京", "解放軍", "解放军", "共軍", "共军",
+    "共機", "共艦", "陸方", "陸資", "陸客", "陸生", "陸配", "赴陸", "對岸", "习近平", "習近平",
+    "兩岸", "两岸", "國台辦", "国台办", "中資", "中资", "华为", "華為", "中印", "中越", "中菲",
+    "चीन", "बीजिंग", "চীন", "বেইজিং", "சீன", "చైనా", "ચીન", "ಚೀನಾ", "ചൈന", "ਚੀਨ", "ଚୀନ",
+    "چین", "จีน", "ปักกิ่ง", "ចិន", "ប៉េកាំង", "တရုတ်", "ຈີນ", "ປັກກິ່ງ",
+)
+
+_TERM_RE_CACHE: dict = {}
+
+
+def norm_text(text: str) -> str:
+    """Lower case, typographic quotes and dashes flattened, whitespace single.
+    Punctuation is kept: the office test below needs to see a comma."""
+    t = str(text or "").lower()
+    for a, b in (("’", "'"), ("‘", "'"), ("“", '"'), ("”", '"'), ("–", "-"), ("—", "-"),
+                 (" ", " "), ("&nbsp;", " ")):
+        t = t.replace(a, b)
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def _terms_regex(terms) -> "re.Pattern":
+    key = tuple(terms)
+    rx = _TERM_RE_CACHE.get(key)
+    if rx is None:
+        latin, other = [], []
+        for t in dict.fromkeys(str(x).strip().lower() for x in terms if str(x).strip()):
+            exact = t.endswith("$")
+            t = t[:-1] if exact else t
+            if re.match(r"[a-z0-9À-ɏḀ-ỿ]", t):
+                latin.append(re.escape(t) + (r"(?![a-z0-9À-ɏḀ-ỿ])" if exact else ""))
+            else:
+                other.append(re.escape(t))
+        parts = []
+        if latin:
+            parts.append(r"(?<![a-z0-9À-ɏḀ-ỿ])(?:" + "|".join(latin) + ")")
+        if other:
+            parts.append("(?:" + "|".join(other) + ")")
+        rx = _TERM_RE_CACHE[key] = re.compile("|".join(parts) or r"(?!x)x")
+    return rx
+
+
+def count_terms(text: str, terms) -> int:
+    """How many times any of `terms` occurs in `text` (already norm_text'd)."""
+    return len(_terms_regex(terms).findall(text or ""))
+
+
+def has_terms(text: str, terms) -> bool:
+    return bool(_terms_regex(terms).search(text or ""))
+
+
+_LEADERS_CACHE: dict | None = None
+_LEADER_HEADINGS = {
+    "TAIWAN LEADERSHIP": "Taiwan", "INDIA": "India", "PHILIPPINES": "Philippines",
+    "VIETNAM": "Vietnam", "INDONESIA": "Indonesia", "MALAYSIA": "Malaysia",
+    "SINGAPORE": "Singapore", "THAILAND": "Thailand", "CAMBODIA": "Cambodia", "LAOS": "Laos",
+    "MYANMAR": "Myanmar", "BRUNEI": "Brunei", "TIMOR-LESTE": "Timor-Leste", "ASEAN": "ASEAN",
+    "PRC TOP LEADERSHIP": "China",
+}
+_RANK_PREFIX_RE = re.compile(
+    r"^(?:(?:lt\.?|rear|vice|maj\.?|brig\.?|senior)\s+)?(?:gen\.?|adm\.?|admiral|general|"
+    r"prince|dr\.?|col\.?)\s+", re.IGNORECASE)
+
+
+def leaders_by_place() -> dict:
+    """place -> [(title, name)], read from _POLITICAL_LEADERS. One definition:
+    the reference the model is shown is also the list the gates check against,
+    so re-verifying the baseline updates both."""
+    global _LEADERS_CACHE
+    if _LEADERS_CACHE is not None:
+        return _LEADERS_CACHE
+    out: dict = {}
+    place = None
+    for raw in _POLITICAL_LEADERS.splitlines():
+        line = raw.strip()
+        head = line.rstrip(":").strip()
+        if head in _LEADER_HEADINGS:
+            place = _LEADER_HEADINGS[head]
+            continue
+        if not line:
+            place = None
+            continue
+        if not place or not line.startswith("- ") or ":" not in line:
+            continue
+        title, rest = line[2:].split(":", 1)
+        title = re.sub(r"\s*\(.*?\)", "", title.split(",")[0].split(" and ")[-1]).strip()
+        # The name is what comes before the first note: "(", ", since", ". ".
+        name = re.split(r"\s*\(|,\s|;", rest.strip(), maxsplit=1)[0].strip()
+        name = _RANK_PREFIX_RE.sub("", name).strip()
+        name = re.sub(r"\s+(?:jr|sr)\.?$", "", name, flags=re.IGNORECASE).strip(" .")
+        if not name or name.lower().startswith(("the ", "chair")) or len(name.split()) > 5:
+            continue
+        names = [name]
+        cjk = re.search(r"\(([一-鿿]{2,4})", rest)
+        if cjk:
+            names.append(cjk.group(1))
+        for n in names:
+            out.setdefault(place, []).append((title, n))
+    _LEADERS_CACHE = out
+    return out
+
+
+def leader_terms(place: str) -> tuple:
+    """The names of a place's listed leaders, as match terms: the full name,
+    and the last word of it when that is six letters or more (a surname such
+    as "Jaishankar" or "Tarriela"; short ones such as "Trung" or "Wong" are
+    left out because they are also ordinary words and other people's names)."""
+    out = []
+    for _t, n in leaders_by_place().get(place, []):
+        if not re.match(r"[A-Za-z]", n):
+            out.append(n)
+            continue
+        out.append(n.lower() + "$")
+        last = n.split()[-1].lower()
+        if len(n.split()) > 1 and len(last) >= 6:
+            out.append(last + "$")
+    return tuple(dict.fromkeys(out))
+
+
+# PRC officials a regional government item must never be attributed to.
+def prc_official_terms() -> tuple:
+    return leader_terms("China") + (
+        "xi$", "mao ning$", "guo jiakun$", "lin jian$", "chen binhua$", "zhu fenglian$",
+        "毛宁", "毛寧", "郭嘉昆", "林剑", "林劍", "陈斌华", "陳斌華", "朱凤莲", "朱鳳蓮")
+
+
+def place_terms(place: str) -> tuple:
+    """Every term that counts as an article mentioning `place`: "Taiwan",
+    "India", a Southeast Asian country, "ASEAN" or "Southeast Asia"."""
+    p = str(place or "").strip()
+    if p in ("Taiwan", "India"):
+        return PLACE_TERMS[p] + leader_terms(p)
+    if p in PLACE_TERMS:
+        return PLACE_TERMS[p] + leader_terms(p) + SEA_SHARED_TERMS
+    out = SEA_SHARED_TERMS
+    for c, terms in PLACE_TERMS.items():
+        if c not in ("Taiwan", "India"):
+            out += terms + leader_terms(c)
+    return out
+
+
+def any_region_terms() -> tuple:
+    """A term from any of the three regions: the test for a top story."""
+    return (PLACE_TERMS["Taiwan"] + leader_terms("Taiwan") + PLACE_TERMS["India"]
+            + leader_terms("India") + place_terms("Southeast Asia"))
+
+
+def article_place(a: dict) -> str:
+    """ "Taiwan", "India", the Southeast Asian country, or "" for an article."""
+    region = region_of(a)
+    if region == "taiwan":
+        return "Taiwan"
+    if region == "india":
+        return "India"
+    if region == "sea":
+        return str(a.get("country") or "").strip() or "Southeast Asia"
+    return ""
+
+
+def _strip_names(text: str, names) -> str:
+    """Remove outlet names from a normalized text. A Google News summary is
+    the title followed by the publisher, and "The Manila Times" is not the
+    article mentioning the Philippines."""
+    for name in names:
+        n = norm_text(re.sub(r"\s*\(.*?\)\s*", " ", str(name or "")))
+        if len(n) < 3:
+            continue
+        variants = {n, re.sub(r"^the\s+", "", n)}
+        latin = " ".join(re.findall(r"[a-z0-9][a-z0-9&.'\-]*", n))
+        other = re.sub(r"[a-z0-9&.'\-]+", " ", n).strip()
+        variants.update(v for v in (latin, re.sub(r"^the\s+", "", latin), other) if len(v) >= 3)
+        for v in sorted(variants, key=len, reverse=True):
+            text = text.replace(v, " ")
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def article_text(a: dict, extra_names=()) -> str:
+    """The article's title and summary, normalized, with its own outlet's
+    name taken out. What every relevance check reads."""
+    raw = norm_text(f"{a.get('title') or ''} . {a.get('summary') or ''}")
+    return _strip_names(raw, [a.get("source"), a.get("publisher"), *extra_names])
+
+
+def article_has_text(a: dict) -> bool:
+    """True when the article carries something beyond its own title: fulltext
+    enriched it, or the feed summary says more than the headline does."""
+    if a.get("fulltext"):
+        return True
+    def _n(t):
+        return re.sub(r"\s+", " ", re.sub(r"[^\w ]+", " ", str(t or "").lower()).replace("_", " ")).strip()
+    title, summ = _n(a.get("title")), _n(a.get("summary"))
+    if not summ:
+        return False
+    if title and (summ == title or title.startswith(summ)):
+        return False
+    rest = summ.replace(title, " ", 1).strip() if title else summ
+    pub = _n(a.get("publisher") or "")
+    if pub:
+        rest = rest.replace(pub, " ").strip()
+    # A Google News summary is the title plus the outlet's name; twenty
+    # characters is a clause in English and a sentence in Chinese.
+    return len(rest) >= 20
+
+
+def corpus_has_fulltext(payload: dict) -> bool:
+    """False on a fulltext outage. Nothing is marked or gated as headline-only
+    then: one failed fetch must not become no brief at all."""
+    return any(a.get("fulltext") for a in corpus_articles(payload))
+
+
+def mentions_own_place(a: dict) -> int:
+    """How many times an article's text names its own place. 0 for a regional
+    press article is what the relevance gate drops."""
+    place = article_place(a)
+    return count_terms(article_text(a), place_terms(place)) if place else 0
 
 
 # What makes an item about China, for ordering only. The collector has already
@@ -780,6 +1105,7 @@ def prompt_cap(group: str, region: str | None = None) -> int:
     return PROMPT_CAPS[group]
 
 
+HEADLINE_ONLY_MARK = "headline only: do not use"
 _SUMMARY_CHARS = 1800       # fulltext.py appends real article text; 800 cut it back off
 _TAIL_SUMMARY_CHARS = 1000  # the lower-ranked half of a press or government group
 _CONTEXT_SUMMARY_CHARS = 900  # wires and PRC media are context, not the product
@@ -835,13 +1161,197 @@ def select_for_prompt(payload: dict) -> dict:
 
 
 def prompt_urls(payload: dict) -> set:
-    """URLs of the articles the model was actually shown."""
+    """URLs of the articles the model was actually shown: what the last
+    generation showed when there was one for this payload (the split path
+    shows a different, larger set than the single-call prompt), otherwise
+    what the single-call prompt would show."""
+    if _SHOWN["urls"] is not None and _SHOWN["payload"] == id(payload):
+        return set(_SHOWN["urls"])
     sel = select_for_prompt(payload)
     groups = (list(sel["government"].values()) + list(sel["press"].values())
               + list(sel["editorial"].values())
               + [sel["beijing_statements"], sel["beijing_media"], sel["wire"],
                  sel.get("visits") or []])
     return {a.get("url") for g in groups for a in g if a.get("url")}
+
+
+_SHOWN: dict = {"urls": None, "payload": None}
+
+
+# ── The split path: one frame request and one request per region ─────────────
+#
+# Dec 4 2026, test 2: one prompt of 206 articles hit the fast model's
+# 40,000-token output ceiling twice with no text at all, then ran on the
+# strong model. The split gives each request a job small enough to finish:
+# the frame (top stories with coverage, Beijing's statements, visits, the
+# calendar) reads the head of every block, and each region reads ONLY its own
+# articles, more of them than the shared prompt could afford. India collected
+# 713 press articles that day and the single prompt could show 26.
+#
+# What a request is shown, per group. "frame" is per region for government
+# and press. An unused allowance is not handed to another group.
+SPLIT_CAPS = {
+    "frame": {
+        "government": {"taiwan": 10, "india": 10, "sea": 16},
+        "press": {"taiwan": 16, "india": 16, "sea": 24},
+        "beijing_statements": 12, "beijing_media": 6, "wire": 10, "visits": 30,
+    },
+    "taiwan": {"government": 18, "press": 44, "editorial": 12},
+    "india": {"government": 18, "press": 56, "editorial": 12},
+    "sea": {"government": 28, "press": 66, "editorial": 16},
+}
+# Summary lengths in the split prompts: (head of the group, lower-ranked half).
+_FRAME_CHARS = (1100, 700)       # the frame writes 2-3 sentences and one-line coverage
+_REGION_CHARS = (1500, 900)
+_ANALYSIS_CHARS = 1800           # a Local Analysis quote must be found in this text
+_VISIT_CHARS = 700
+
+# A statement, a press release or an appeal is not analysis, whoever posts it.
+_STATEMENT_TITLE_RE = re.compile(
+    r"\b(?:condemns?|press release|press statement|joint statement|statement (?:on|by|of)|"
+    r"open letter|calls? (?:on|for)|urges?|demands?|welcomes?|appeals? to)\b|聲明|声明|新聞稿|新闻稿",
+    re.IGNORECASE)
+
+
+def looks_like_statement(title: str) -> bool:
+    return bool(_STATEMENT_TITLE_RE.search(str(title or "")))
+
+
+def usable_for_region(a: dict, enriched: bool) -> bool:
+    """Whether a regional article can become an item at all, so that it is
+    worth a place in a prompt. With article text in hand (`enriched`): it has
+    text beyond the title, it is about China, and a press or analysis article
+    mentions its own place. Without (a fulltext outage, or before the fetch)
+    nothing can be judged and everything passes."""
+    if not enriched:
+        return True
+    if not article_has_text(a):
+        return False
+    text = article_text(a)
+    if not has_terms(text, CHINA_TERMS):
+        return False
+    if a.get("editorial"):
+        return (not looks_like_statement(a.get("title"))
+                and has_terms(text, place_terms(article_place(a))))
+    if kind_of(a) == "press":
+        return has_terms(text, place_terms(article_place(a)))
+    return True
+
+
+def _two_sided(articles: list, limit: int, side) -> list:
+    """Rank a block so both sides of it are represented: half the allowance to
+    each side that can fill it, the rest to whichever has more."""
+    a = rank_for_prompt([x for x in articles if side(x)], limit)
+    b = rank_for_prompt([x for x in articles if not side(x)], limit)
+    half = limit // 2
+    na = min(len(a), max(half, limit - len(b)))
+    nb = min(len(b), limit - na)
+    return a[:na] + b[:nb]
+
+
+def select_for_split(payload: dict, scale: float = 1.0, filtered: bool | None = None) -> dict:
+    """What each request of the split path is shown.
+
+    Returns {"frame": {"government": {region: [...]}, "press": {region: [...]},
+                       "beijing_statements": [...], "beijing_media": [...],
+                       "wire": [...], "visits": [...]},
+             "regions": {region: {"government": [...], "press": [...], "editorial": [...]}},
+             "story_groups": {...}, "enriched": bool}.
+
+    With article text in hand, an article that cannot become an item
+    (usable_for_region) is left out of the regional groups; the frame's
+    context blocks keep theirs, marked headline only. `scale` widens every
+    allowance: fulltext_priority() asks for more than a prompt holds, so the
+    articles that move up once their text is in were fetched too.
+    """
+    seen, arts = set(), []
+    for a in corpus_articles(payload):
+        u = (a.get("url") or "").strip()
+        if not a.get("title") or (u and u in seen):
+            continue
+        if u:
+            seen.add(u)
+        arts.append(a)
+    enriched = corpus_has_fulltext(payload) if filtered is None else filtered
+    groups = story_groups(arts)
+
+    def cap(n: int) -> int:
+        return max(1, int(round(n * scale)))
+
+    fc = SPLIT_CAPS["frame"]
+    # Official travel, both directions: the PRC's own announcements and the
+    # host side's. Thirty rather than fourteen, and split so that neither side
+    # can fill the block: test 2 shipped two visits.
+    visits = _two_sided([a for a in arts if a.get("visit")], cap(fc["visits"]),
+                        lambda a: region_of(a) == "prc")
+    rest = [a for a in arts if not a.get("visit")]
+    out = {"frame": {"government": {}, "press": {}, "visits": visits}, "regions": {},
+           "story_groups": groups, "enriched": enriched}
+    for region in REGIONAL_REGIONS:
+        mine = [a for a in rest if region_of(a) == region and usable_for_region(a, enriched)]
+        by_country = region == "sea"
+        gov = [a for a in mine if kind_of(a) == "government" and not a.get("editorial")]
+        press = [a for a in mine if kind_of(a) == "press" and not a.get("editorial")]
+        analysis = [a for a in mine if a.get("editorial")]
+        rc = SPLIT_CAPS[region]
+        out["regions"][region] = {
+            "government": rank_for_prompt(gov, cap(rc["government"]), by_country, groups),
+            "press": rank_for_prompt(press, cap(rc["press"]), by_country, groups),
+            "editorial": rank_for_prompt(analysis, cap(rc["editorial"]), by_country),
+        }
+        out["frame"]["government"][region] = rank_for_prompt(
+            gov, cap(fc["government"][region]), by_country, groups)
+        out["frame"]["press"][region] = rank_for_prompt(
+            press, cap(fc["press"][region]), by_country, groups)
+    prc = [a for a in rest if region_of(a) == "prc"]
+    out["frame"]["beijing_statements"] = rank_for_prompt(
+        [a for a in prc if kind_of(a) == "government"], cap(fc["beijing_statements"]))
+    out["frame"]["beijing_media"] = rank_for_prompt(
+        [a for a in prc if kind_of(a) == "press"], cap(fc["beijing_media"]))
+    out["frame"]["wire"] = rank_for_prompt(
+        [a for a in rest if region_of(a) == "wire"], cap(fc["wire"]))
+    return out
+
+
+def _split_groups(sel: dict) -> list:
+    """Every group of a split selection, frame first."""
+    f = sel["frame"]
+    groups = [f["visits"], f["beijing_statements"]]
+    groups += [f["government"][r] for r in REGIONAL_REGIONS]
+    groups += [f["press"][r] for r in REGIONAL_REGIONS]
+    groups += [f["wire"], f["beijing_media"]]
+    for r in REGIONAL_REGIONS:
+        groups += [sel["regions"][r][k] for k in ("government", "press", "editorial")]
+    return groups
+
+
+def split_urls(sel: dict) -> set:
+    return {a.get("url") for g in _split_groups(sel) for a in g if a.get("url")}
+
+
+def fulltext_priority(payload: dict, scale: float = 1.6) -> list:
+    """URLs in the order fulltext.py should fetch them: every article that can
+    reach a prompt, the head of every group before the tail of any.
+
+    Test 2 fetched 160 articles chosen by outlet prestige while the prompt
+    carried 206 chosen by this module's ranker, and the headline-only gate
+    then deleted nine picks. The fetch list now IS the ranker's list, widened
+    by `scale` because an article's rank changes once its text is in."""
+    sel = select_for_split(payload, scale=scale, filtered=False)
+    single = select_for_prompt(payload)
+    groups = _split_groups(sel) + list(single["government"].values()) \
+        + list(single["press"].values()) + list(single["editorial"].values())
+    out, seen, depth = [], set(), 0
+    while True:
+        row = [g[depth] for g in groups if len(g) > depth]
+        if not row:
+            return out
+        for a in row:
+            u = a.get("url")
+            if u and u not in seen:
+                seen.add(u)
+                out.append(u)
+        depth += 1
 
 
 def analysis_kind_of(a: dict) -> str:
@@ -854,7 +1364,12 @@ def analysis_kind_of(a: dict) -> str:
 
 
 def _article_json(articles: list, summary_chars: int = _SUMMARY_CHARS,
-                  groups: dict | None = None, tail_chars: int | None = None) -> str:
+                  groups: dict | None = None, tail_chars: int | None = None,
+                  mark_bare: bool = False) -> str:
+    """The articles of one block as the model sees them. With `mark_bare`, an
+    article with no text beyond its title is sent as title and url only and
+    marked "headline only: do not use": the headline-only gate deleted nine
+    items the model had picked on Dec 4 2026, each a wasted pick."""
     result = []
     half = (len(articles) + 1) // 2
     for i, a in enumerate(articles):
@@ -878,6 +1393,9 @@ def _article_json(articles: list, summary_chars: int = _SUMMARY_CHARS,
         info = (groups or {}).get(a.get("url"))
         if info:
             item["story"] = info["id"]
+        if mark_bare and not article_has_text(a):
+            item["summary"] = ""
+            item["text"] = HEADLINE_ONLY_MARK
         result.append(item)
     return json.dumps(result, ensure_ascii=False, indent=1)
 
@@ -894,11 +1412,56 @@ def _rng(section: str) -> str:
     return f"{lo}-{hi}" if lo != hi else str(lo)
 
 
+# The output spec of each section, written once. The single-call prompt and
+# the split prompts (frame, regions) both print these, so a rule cannot be
+# changed in one and not in the other.
+
+def _spec_memo() -> str:
+    return f"""- morning_memo: EXACTLY 3 strings. Each one sentence on one of today's top items, attributed (which ministry or outlet said it). Lead with the actor. Sourced from today's actual articles. **Double asterisks** around a person's name and *single asterisks* around a figure are allowed here."""
+
+
+def _spec_key_stat() -> str:
+    return f"""- key_stat: a single statistic from TODAY's articles. Object: number (e.g. "41", "$2.3B", "53%"), label (under 60 chars), context (1 sentence, taken from the same article, that says what the figure counts and over what period; never a sentence copied from an item you placed), source (the outlet or ministry it came from), url (that article's url, copied verbatim). If no article carries a clean figure, set key_stat to null."""
+
+
+def _spec_top_stories() -> str:
+    return f"""- top_stories: {_rng("top_stories")} items. WHAT CHINA DID: the day's main ACTIONS BY THE PRC, meaning its government, military, coast guard, party or state firms (military, coast guard, diplomatic, economic, legal), AS REPORTED IN THE REGION. Actions that touch Taiwan, India, Southeast Asia or the South China Sea come first and should fill the list; the headline or body of every top story names the place in the region it touches. NOT a top story: something another government did about China (a hearing in the US Congress, a Japanese, Korean or European decision), a private company's story, or China's domestic affairs with no bearing on the region. Hard news only, never an editorial or commentary. Different actions, not five angles on one. Prefer a BLOCK A or BLOCK B article as the url; use BLOCK E wires to confirm facts, and as the url only when no regional source carried the story. Each: url (copy verbatim from input), source (the outlet or ministry, with " (state-linked)" appended when the article is tagged state_linked), category_tag (the region or country the action concerns: "Taiwan", "India", "Southeast Asia", "South China Sea", or a country name such as "Philippines" or "Vietnam"), headline (under 100 chars), body (2-3 sentences: who did what, when, with what numbers, and which named source reported it), src_line (outlet, and the reporter when the input carries "flagged_journalist"; never a byline that is not in the input), so_what (see the rule above; null unless today's articles name the decision or date), coverage ({wordcount.COVERAGE_CAP[0]} to {wordcount.COVERAGE_CAP[1]} entries: HOW THE REGION CARRIED THIS STORY, each entry one OTHER input article on the same story from BLOCK A, BLOCK B or BLOCK B2; an empty list when the input has none. Each entry: place ("Taiwan", "India", a Southeast Asian country name copied from the article's country tag, or "ASEAN"), kind ("government", "press" or "editorial"), source (the ministry or outlet, with " (state-linked)" appended when the article is tagged so), line (ONE sentence, at most 30 words: what that government said or how that outlet reported it, attributed, in its own words where the text allows; no analysis), url (copied verbatim from the input; never this story's own url and never a url used anywhere else in the brief), lang (ONLY when the article is not in English), original_headline (ONLY when lang is set: the article's title verbatim). Prefer entries from at least two different places. Never a wire-tagged or PRC-tagged article, never a headline-only article)."""
+
+
+def _spec_shape() -> str:
+    return f"""THE SIX REGIONAL LISTS all share one item shape:
+  url (copy verbatim from input), source (the outlet or ministry: the article's "publisher" when it has one, else its "source"; for a "relayed" government article the outlet that reported it, for a "government_primary" one the ministry; append " (state-linked)" when the article is tagged state_linked), kicker (GOVERNMENT lists: the ministry, agency or named official OF THAT PLACE that spoke, in English, as the article names it, never a leader or spokesperson of another country; post-processing rewrites it from the article. PRESS lists: a 1-3 word topic), headline (under 110 chars; the source's own headline, or for a vernacular item a faithful English translation of it), body_text (Taiwan and India lists: 2 sentences, 35-50 words; Southeast Asia lists: 1-2 sentences, 25-40 words. What the ministry said or what the outlet reported, attributed, with its specifics; quote the source's own words where the text gives them), country (REQUIRED in sea_government and sea_press, copied from the article's country tag: one of "Philippines", "Vietnam", "Indonesia", "Malaysia", "Singapore", "Thailand", "Cambodia", "Myanmar", "Laos", "Brunei", "Timor-Leste", "ASEAN"; optional elsewhere), lang (ONLY when the article's lang is not "EN": copy the tag), original_headline (ONLY when lang is set: the article's title verbatim in its own language and script)."""
+
+
+def _spec_editorials() -> str:
+    return f"""- editorials: {_rng("editorials")} items. LOCAL ANALYSIS: the region's own analysis of China, one verbatim line each, ONLY from BLOCK B2 articles (tagged "editorial": true): a regional paper's unsigned editorial, a signed column or op-ed by a commentator based in the region, or a paper or commentary from a think tank based in the region; and only when the piece is about China and Taiwan, India or Southeast Asia. Never a news story, a wire analysis, a Western think tank, a PRC outlet, an interview, a press release or an organization's statement, and never an article marked headline only. Each: source (the outlet or institute), country, kind (the article's "analysis_kind": "editorial", "column" or "think tank"), author (the writer's name as the article gives it; null for an unsigned editorial or when the text names no writer), headline (the piece's headline; a faithful English translation if it is not in English), quote (ONE sentence of 12 to 40 words, verbatim from the BODY of the article text, that states the piece's argument about China; never the headline or a rewording of it; a faithful translation if the piece is not in English), original_quote (REQUIRED when the piece is not in English: the verbatim original sentence, character for character as it stands in the article text, because post-processing looks for it there; else null), lang (only when not English), url (copy verbatim from input). At most one per outlet or institute. Spread across Taiwan, India and Southeast Asia: one from each region that has a qualifying piece before a second from any. An empty array when the input carries none."""
+
+
+def _spec_official_line() -> str:
+    return f"""- official_line: {_rng("official_line")} items. WHAT BEIJING SAID today, in its own words, ONLY about Taiwan, India, Southeast Asia or the South China Sea. From BLOCK C first, then any article quoting a PRC official. Each: speaker (name, e.g. the spokesperson, as the source gives it), role (title, as the source gives it), topic (under 60 chars), statement (VERBATIM quotation, English, 12 to 70 words; a faithful translation if the source is Chinese. If the source only paraphrases, there is no item. A fragment of three or four words is not a statement: quote a longer sentence around it or drop the item), original_zh (the verbatim Chinese when the source is Chinese, else null), addressed_to (one of "Taiwan", "India", "Philippines", "Vietnam", "ASEAN", "South China Sea claimants", "other"), context (1 sentence: what prompted the statement, only from today's articles), source, url (copy verbatim from input). One statement per topic; a single press conference can supply at most 3."""
+
+
+def _spec_visits() -> str:
+    return f"""- prc_visits: {_rng("prc_visits")} items. OFFICIAL TRAVEL, a tracker in two directions; every entry carries direction.
+  direction "to_region": a Chinese official in India or a Southeast Asian state. In scope: PRC party, state, military and provincial officials at vice-minister level or above; special envoys; PLA Navy port calls and exercises hosted in India or a Southeast Asian state; and a meeting between such an official and a regional head of state or government, foreign minister or defense minister when it takes place IN the region. "Taiwan" is never a destination here. destination is ONE country; a multi-country trip is one entry per country.
+  direction "to_china": a head of state or government, minister, vice-minister, military chief, party leader or senior envoy from India or a Southeast Asian state visiting the PRC; for Taiwan, opposition party leaders, mayors, magistrates and legislators travelling to the mainland, and city-to-city forums held there. A meeting held in China between a regional leader and a Chinese leader on the margins of a summit there counts. destination is the Chinese city, and from is the visitor's country, or "Taiwan".
+  LOOK FOR BOTH DIRECTIONS EVERY DAY, in BLOCK F first and then in every other block. Outbound: the PRC foreign minister and vice foreign ministers, the party's International Department, other ministers and vice-ministers, provincial party secretaries and governors, PLA delegations and PLA Navy port calls, in India or a Southeast Asian state. Inbound: regional leaders, ministers, military chiefs and party delegations in China, and Taiwan's opposition leaders, mayors, magistrates and legislators on the mainland. One entry per visit the articles report, up to the cap: a short list on a day when the blocks report more is a miss.
+  Out of scope in both directions: an ambassador's routine calls and business delegations. A regional leader's trip to China belongs HERE, not in a regional list, unless the trip produced a separate story.
+  Look for announcements in the PRC foreign ministry's "at the invitation of" notices in BLOCK C and in the host or sending government's own announcements in BLOCK A; when both a regional source and a PRC source carry the visit, use the regional one. A PRC-tagged article is allowed as the source here; a wire article is not.
+  Each: direction, official (the name as the source gives it; for a port call, the ship or flotilla as named), title (as the source gives it), destination, from (ONLY for "to_china"), dates (the calendar dates of the visit, written exactly like "Dec 8" or "Dec 8-10", month abbreviated, taken from the source; an empty string "" when the source gives no calendar date. Never a phrase such as "next week", "after the election" or "not stated"), status (EXACTLY one of "announced", "under way", "concluded"), detail (ONE sentence, at most 30 words: who they meet or met and what was signed or said, as reported; no analysis), source, url (copy verbatim from input). Only visits today's articles report: visits reported on earlier days are carried forward by post-processing, so do not restate them from memory or from ALREADY COVERED. An empty array when today's articles report none. An article used here may also be used in a list."""
+
+
+def _spec_calendar() -> str:
+    return f"""- calendar_watch: {_rng("calendar_watch")} upcoming events in the next 30 days that bear on China and Taiwan, India, Southeast Asia or the South China Sea. Only events from (a) today's articles with dates or (b) VERIFIED UPCOMING DATES. Each: month (3-letter), day (int), headline, detail (1 sentence). Fewer, or an empty array, when neither source has them. Never a date from memory."""
+
+
+
 def build_user_prompt(payload: dict, date_str: str, db_context: str = "") -> str:
     today_date = datetime.now(ZoneInfo("America/New_York")).date()
     staleness = _baseline_staleness_note(today_date)
     upcoming_block = _filter_upcoming(_VERIFIED_UPCOMING, today_date)
     sel = select_for_prompt(payload)
+    mark_bare = corpus_has_fulltext(payload)
 
     # Cross-day memory: headlines this brief already ran (published_ledger.json).
     covered_block = ""
@@ -946,7 +1509,8 @@ Use this for calendar_watch."""
                 f"--- {_REGION_TITLES[region]} / {kind.upper()} "
                 f"({len(items)} articles, {n_vern} not in English) ---\n"
                 + _article_json(items, groups=sel.get("story_groups"),
-                                tail_chars=None if kind == "editorial" else _TAIL_SUMMARY_CHARS))
+                                tail_chars=None if kind == "editorial" else _TAIL_SUMMARY_CHARS,
+                                mark_bare=mark_bare))
         return "\n\n".join(parts)
 
     caps = wordcount.SECTION_CAPS
@@ -1012,17 +1576,17 @@ BLOCK C: PRC GOVERNMENT STATEMENTS (region "prc", kind "government")
 These feed official_line, and ONLY for statements about Taiwan, India,
 Southeast Asia or the South China Sea. Everything else here is out of scope.
 
-{_article_json(sel["beijing_statements"])}
+{_article_json(sel["beijing_statements"], mark_bare=mark_bare)}
 
 {_RULE}
 BLOCK D: PRC MEDIA (region "prc", kind "press"), CONTEXT ONLY
 {_RULE}
-{_article_json(sel["beijing_media"], _CONTEXT_SUMMARY_CHARS)}
+{_article_json(sel["beijing_media"], _CONTEXT_SUMMARY_CHARS, mark_bare=mark_bare)}
 
 {_RULE}
 BLOCK E: INTERNATIONAL WIRES (region "wire"), CONTEXT FOR top_stories ONLY
 {_RULE}
-{_article_json(sel["wire"], _CONTEXT_SUMMARY_CHARS)}
+{_article_json(sel["wire"], _CONTEXT_SUMMARY_CHARS, mark_bare=mark_bare)}
 
 {_RULE}
 BLOCK F: OFFICIAL TRAVEL ("visit": true; visit notices and reports, both directions)
@@ -1032,7 +1596,7 @@ Beijing and the host government's or host press's own announcement. An article
 here may be the source of a prc_visits entry whatever its region tag. It is not
 an item for the six regional lists unless the trip produced a separate story.
 
-{_article_json(sel["visits"], _CONTEXT_SUMMARY_CHARS)}
+{_article_json(sel["visits"], _CONTEXT_SUMMARY_CHARS, mark_bare=mark_bare)}
 
 Do NOT return a per-article list or echo the corpus back. Output only the digest
 object described under DIGEST SYNTHESIS.
@@ -1110,14 +1674,13 @@ Return a digest object with:
 
 - market_indicators: pass through the pre-collected market data object exactly as provided.
 
-- morning_memo: EXACTLY 3 strings. Each one sentence on one of today's top items, attributed (which ministry or outlet said it). Lead with the actor. Sourced from today's actual articles. **Double asterisks** around a person's name and *single asterisks* around a figure are allowed here.
+{_spec_memo()}
 
-- key_stat: a single statistic from TODAY's articles. Object: number (e.g. "41", "$2.3B", "53%"), label (under 60 chars), context (1 sentence, taken from the same article, that says what the figure counts and over what period; never a sentence copied from an item you placed), source (the outlet or ministry it came from), url (that article's url, copied verbatim). If no article carries a clean figure, set key_stat to null.
+{_spec_key_stat()}
 
-- top_stories: {_rng("top_stories")} items. WHAT CHINA DID: the day's main PRC actions (military, coast guard, diplomatic, economic, legal) that touch Taiwan, India, Southeast Asia or the South China Sea, AS REPORTED IN THE REGION. Hard news only, never an editorial or commentary. Different actions, not five angles on one. Prefer a BLOCK A or BLOCK B article as the url; use BLOCK E wires to confirm facts, and as the url only when no regional source carried the story. Each: url (copy verbatim from input), source (the outlet or ministry, with " (state-linked)" appended when the article is tagged state_linked), category_tag (the region or country the action concerns: "Taiwan", "India", "Southeast Asia", "South China Sea", or a country name such as "Philippines" or "Vietnam"), headline (under 100 chars), body (2-3 sentences: who did what, when, with what numbers, and which named source reported it), src_line (outlet, and the reporter when the input carries "flagged_journalist"; never a byline that is not in the input), so_what (see the rule above; null unless today's articles name the decision or date), coverage ({wordcount.COVERAGE_CAP[0]} to {wordcount.COVERAGE_CAP[1]} entries: HOW THE REGION CARRIED THIS STORY, each entry one OTHER input article on the same story from BLOCK A, BLOCK B or BLOCK B2; an empty list when the input has none. Each entry: place ("Taiwan", "India", a Southeast Asian country name copied from the article's country tag, or "ASEAN"), kind ("government", "press" or "editorial"), source (the ministry or outlet, with " (state-linked)" appended when the article is tagged so), line (ONE sentence, at most 30 words: what that government said or how that outlet reported it, attributed, in its own words where the text allows; no analysis), url (copied verbatim from the input; never this story's own url and never a url used anywhere else in the brief), lang (ONLY when the article is not in English), original_headline (ONLY when lang is set: the article's title verbatim). Prefer entries from at least two different places. Never a wire-tagged or PRC-tagged article, never a headline-only article).
+{_spec_top_stories()}
 
-THE SIX REGIONAL LISTS all share one item shape:
-  url (copy verbatim from input), source (the outlet or ministry: the article's "publisher" when it has one, else its "source"; for a "relayed" government article the outlet that reported it, for a "government_primary" one the ministry; append " (state-linked)" when the article is tagged state_linked), kicker (GOVERNMENT lists: the ministry or agency that spoke, in English, as the article names it; PRESS lists: a 1-3 word topic), headline (under 110 chars; the source's own headline, or for a vernacular item a faithful English translation of it), body_text (Taiwan and India lists: 2 sentences, 35-50 words; Southeast Asia lists: 1-2 sentences, 25-40 words. What the ministry said or what the outlet reported, attributed, with its specifics; quote the source's own words where the text gives them), country (REQUIRED in sea_government and sea_press, copied from the article's country tag: one of "Philippines", "Vietnam", "Indonesia", "Malaysia", "Singapore", "Thailand", "Cambodia", "Myanmar", "Laos", "Brunei", "Timor-Leste", "ASEAN"; optional elsewhere), lang (ONLY when the article's lang is not "EN": copy the tag), original_headline (ONLY when lang is set: the article's title verbatim in its own language and script).
+{_spec_shape()}
 
 - taiwan_government: {_rng("taiwan_government")} items from BLOCK A / TAIWAN. What Taiwan's ministries, agencies and named officials said or released about China today.
 - taiwan_press: {_rng("taiwan_press")} items from BLOCK B / TAIWAN. Different outlets; include vernacular (lang "ZH-TW") outlets when the block has them. No outlet more than twice.
@@ -1126,18 +1689,13 @@ THE SIX REGIONAL LISTS all share one item shape:
 - sea_government: {_rng("sea_government")} items from BLOCK A / SOUTHEAST ASIA. As many countries as the block has statements on China from.
 - sea_press: {_rng("sea_press")} items from BLOCK B / SOUTHEAST ASIA. Breadth first: at least five countries across the two sea lists when the blocks have them, no more than three items from one country when other countries have qualifying items; include vernacular outlets when the block has them. No outlet more than twice.
 
-- editorials: {_rng("editorials")} items. LOCAL ANALYSIS: the region's own analysis of China, one verbatim line each, ONLY from BLOCK B2 articles (tagged "editorial": true): a regional paper's unsigned editorial, a signed column or op-ed by a commentator based in the region, or a paper or commentary from a think tank based in the region; and only when the piece is about China and Taiwan, India or Southeast Asia. Never a news story, a wire analysis, a Western think tank, a PRC outlet or an interview. Each: source (the outlet or institute), country, kind (the article's "analysis_kind": "editorial", "column" or "think tank"), author (the writer's name as the article gives it; null for an unsigned editorial or when the text names no writer), headline (the piece's headline; a faithful English translation if it is not in English), quote (ONE sentence, at most 40 words, verbatim from the article text, that states the piece's argument about China; a faithful translation if the piece is not in English), original_quote (the verbatim original sentence when translated, else null), lang (only when not English), url (copy verbatim from input). At most one per outlet or institute. Spread across Taiwan, India and Southeast Asia: one from each region that has a qualifying piece before a second from any. An empty array when the input carries none.
+{_spec_editorials()}
 
-- official_line: {_rng("official_line")} items. WHAT BEIJING SAID today, in its own words, ONLY about Taiwan, India, Southeast Asia or the South China Sea. From BLOCK C first, then any article quoting a PRC official. Each: speaker (name, e.g. the spokesperson, as the source gives it), role (title, as the source gives it), topic (under 60 chars), statement (VERBATIM quotation, English, 12 to 70 words; a faithful translation if the source is Chinese. If the source only paraphrases, there is no item. A fragment of three or four words is not a statement: quote a longer sentence around it or drop the item), original_zh (the verbatim Chinese when the source is Chinese, else null), addressed_to (one of "Taiwan", "India", "Philippines", "Vietnam", "ASEAN", "South China Sea claimants", "other"), context (1 sentence: what prompted the statement, only from today's articles), source, url (copy verbatim from input). One statement per topic; a single press conference can supply at most 3.
+{_spec_official_line()}
 
-- prc_visits: {_rng("prc_visits")} items. OFFICIAL TRAVEL, a tracker in two directions; every entry carries direction.
-  direction "to_region": a Chinese official in India or a Southeast Asian state. In scope: PRC party, state, military and provincial officials at vice-minister level or above; special envoys; PLA Navy port calls and exercises hosted in India or a Southeast Asian state; and a meeting between such an official and a regional head of state or government, foreign minister or defense minister when it takes place IN the region. "Taiwan" is never a destination here. destination is ONE country; a multi-country trip is one entry per country.
-  direction "to_china": a head of state or government, minister, vice-minister, military chief, party leader or senior envoy from India or a Southeast Asian state visiting the PRC; for Taiwan, opposition party leaders, mayors, magistrates and legislators travelling to the mainland, and city-to-city forums held there. A meeting held in China between a regional leader and a Chinese leader on the margins of a summit there counts. destination is the Chinese city, and from is the visitor's country, or "Taiwan".
-  Out of scope in both directions: an ambassador's routine calls and business delegations. A regional leader's trip to China belongs HERE, not in a regional list, unless the trip produced a separate story.
-  Look for announcements in the PRC foreign ministry's "at the invitation of" notices in BLOCK C and in the host or sending government's own announcements in BLOCK A; when both a regional source and a PRC source carry the visit, use the regional one. A PRC-tagged article is allowed as the source here; a wire article is not.
-  Each: direction, official (the name as the source gives it; for a port call, the ship or flotilla as named), title (as the source gives it), destination, from (ONLY for "to_china"), dates (short text copied from the source's dates, such as "Dec 8-10" or "Dec 4"), status (EXACTLY one of "announced", "under way", "concluded"), detail (ONE sentence, at most 30 words: who they meet or met and what was signed or said, as reported; no analysis), source, url (copy verbatim from input). Only visits today's articles report: visits reported on earlier days are carried forward by post-processing, so do not restate them from memory or from ALREADY COVERED. An empty array when today's articles report none. An article used here may also be used in a list.
+{_spec_visits()}
 
-- calendar_watch: {_rng("calendar_watch")} upcoming events in the next 30 days that bear on China and Taiwan, India, Southeast Asia or the South China Sea. Only events from (a) today's articles with dates or (b) VERIFIED UPCOMING DATES. Each: month (3-letter), day (int), headline, detail (1 sentence). Fewer, or an empty array, when neither source has them. Never a date from memory.
+{_spec_calendar()}
 
 - story_count: the number of input articles you read.
 
