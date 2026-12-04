@@ -184,12 +184,16 @@ Return ONLY valid JSON. No markdown, no preamble, no commentary outside the JSON
 # The December 2026 restructure RETIRED the baselines that only served removed
 # sections: the US tariff and sanctions stack, the US leadership and
 # congressional lists, the allies block, the expert watch-list and the
-# think-tank tiers. What remains was cut down by deletion only. Nothing was
-# added and nothing was re-verified, so this date did NOT move. In particular
-# there is NO leadership reference for India or the Southeast Asian states:
-# the system prompt tells the model to take every such name from the day's
-# articles. Add one only after a person has verified it, and bump the date.
-BASELINES_VERIFIED_AS_OF = "2026-09-05"
+# think-tank tiers.
+#
+# Dec 4 2026: _POLITICAL_LEADERS was re-verified and extended to India, the
+# Southeast Asian states and ASEAN. The check was a web search read from
+# result summaries, entry by entry, with sources dated Sep to Dec 2026; no
+# person has reviewed it and no article was opened in full. _KEY_DATES and
+# _VERIFIED_UPCOMING were NOT rechecked (past dates are filtered in code).
+# Posts that could not be confirmed were left out, so the model still takes
+# any name not listed here from the day's articles.
+BASELINES_VERIFIED_AS_OF = "2026-12-04"
 
 
 def baseline_age_days(today=None) -> int:
@@ -255,7 +259,7 @@ def _filter_upcoming(block: str, today=None) -> str:
 
 
 _POLITICAL_LEADERS = """\
-CURRENT POLITICAL LEADERS, REFERENCE, verified Sep 5 2026 (update from today's articles if changed):
+CURRENT POLITICAL LEADERS, REFERENCE, verified Dec 4 2026 (update from today's articles if changed):
 
 PRC TOP LEADERSHIP:
 - CCP General Secretary, President, CMC Chairman: Xi Jinping (习近平), since 2012
@@ -266,21 +270,99 @@ PRC TOP LEADERSHIP:
 - First-Ranked Vice Premier: Ding Xuexiang (丁薛祥)
 - Foreign Minister, Politburo, CFAC Office Director: Wang Yi (王毅)
 - Defense Minister: Dong Jun (董军)
-- CMC Vice Chairmen: Zhang Youxia (张又侠), Zhang Shengmin (张升民, since Oct 2025). He Weidong (何卫东) and Miao Hua (苗华) were EXPELLED from the party and PLA in Oct 2025 at the Fourth Plenum; never describe them as serving.
-- CCP International Department head: Liu Haixing (刘海星), since Sep 30 2025. Liu Jianchao (刘建超) has not been seen since Jul 2025 and is under investigation.
+- CMC Vice Chairman (the only one): Zhang Shengmin (张升民, since Oct 2025; added to the Politburo at the Fifth Plenum, Oct 29 2026). Zhang Youxia (张又侠) was placed under investigation on Jan 24 2026 and his EXPULSION from the party was confirmed at the Fifth Plenum in Oct 2026; He Weidong (何卫东) and Miao Hua (苗华) were EXPELLED from the party and PLA in Oct 2025 at the Fourth Plenum. Never describe any of the three as serving.
+- CCP International Department head: Liu Haixing (刘海星), since Sep 30 2025. Liu Jianchao (刘建超) was removed in 2025; his expulsion from the party was confirmed at the Fifth Plenum in Oct 2026.
 
-MOFA SPOKESPERSONS (three, rotating): Mao Ning (毛宁), Lin Jian (林剑), Guo Jiakun (郭嘉昆, since Jan 2025). Wang Wenbin left the podium in 2024 (ambassador to Cambodia); do not attribute 2026 briefings to him.
+MOFA SPOKESPERSONS: Mao Ning (毛宁) and Guo Jiakun (郭嘉昆, since Jan 2025) took the Nov and Dec 2026 briefings. Lin Jian (林剑) last briefed in Aug 2026 as far as could be confirmed; attribute a briefing to him only when the article names him. Wang Wenbin left the podium in 2024 (ambassador to Cambodia); do not attribute 2026 briefings to him.
+
+TAIWAN AFFAIRS OFFICE SPOKESPERSONS (three, rotating): Chen Binhua (陈斌华), Zhu Fenglian (朱凤莲), Zhang Han (张晗).
 
 TAIWAN LEADERSHIP:
 - President: Lai Ching-te (賴清德), DPP, inaugurated May 20 2024
 - Vice President: Hsiao Bi-khim (蕭美琴)
-- Premier: Cho Jung-tai (卓榮泰)
+- Premier: Cho Jung-tai (卓榮泰). A Cabinet reshuffle was being discussed after the Nov 28 2026 local elections; check today's articles before naming the premier.
 - Foreign Minister: Lin Chia-lung (林佳龍)
 - Defense Minister: Wellington Koo (顧立雄)
 - NSC Secretary-General: Joseph Wu (吳釗燮)
 - MAC Chairman: Chiu Chui-cheng (邱垂正)
 
-INDIA AND SOUTHEAST ASIA: this reference carries NO officeholders for India or any Southeast Asian state. Take every such name and title from today's articles, exactly as the article gives them, or do not name the person.
+INDIA:
+- Prime Minister: Narendra Modi
+- External Affairs Minister: S. Jaishankar
+- Defence Minister: Rajnath Singh
+- National Security Adviser: Ajit Doval
+- Foreign Secretary: Vikram Misri, since Jul 15 2024
+- MEA spokesperson: Randhir Jaiswal
+- Chief of Defence Staff: Gen. N. S. Raja Subramani, since May 31 2026. Gen. Anil Chauhan's tenure ended May 30 2026; do not describe him as serving.
+
+PHILIPPINES:
+- President: Ferdinand Marcos Jr.
+- Foreign Affairs Secretary: Ma. Theresa Lazaro (also ASEAN Special Envoy on Myanmar for 2026)
+- Defense Secretary: Gilberto Teodoro Jr.
+- National Security Adviser: Eduardo Oban Jr., since Apr 2026. Eduardo Año resigned in Apr 2026; do not describe him as serving.
+- Coast Guard spokesperson for the West Philippine Sea: Rear Adm. Jay Tarriela (the Armed Forces have a separate West Philippine Sea spokesperson, Rear Adm. Roy Vincent Trinidad)
+
+VIETNAM:
+- Party General Secretary and State President: To Lam (president since Apr 2026; Luong Cuong no longer holds the presidency)
+- Prime Minister: Le Minh Hung, since Apr 7 2026. Pham Minh Chinh is the former prime minister.
+- Foreign Minister: Le Hoai Trung
+- Defence Minister: Gen. Phan Van Giang (also Deputy Prime Minister)
+- MOFA spokesperson: Pham Thu Hang
+
+INDONESIA:
+- President: Prabowo Subianto
+- Foreign Minister: Arrmanatha Nasir, since the Oct 1 2026 reshuffle. Sugiono moved to Coordinating Minister for Human Development and Culture; do not call him foreign minister.
+- Defence Minister: Sjafrie Sjamsoeddin
+
+MALAYSIA:
+- Prime Minister: Anwar Ibrahim
+- Foreign Minister: Mohamad Hasan
+- Defence Minister: Mohamed Khaled Nordin
+
+SINGAPORE:
+- President: Tharman Shanmugaratnam
+- Prime Minister: Lawrence Wong
+- Foreign Minister: Vivian Balakrishnan
+- Defence Minister: Chan Chun Sing
+
+THAILAND:
+- Prime Minister: Anutin Charnvirakul
+- Deputy Prime Minister and Foreign Minister: Sihasak Phuangketkeow
+- Defence Minister: Lt. Gen. Adul Boonthumjaroen, since Mar 2026. Nattaphon Narkphanit is the former minister.
+
+CAMBODIA:
+- King: Norodom Sihamoni
+- Prime Minister: Hun Manet (Hun Sen is Senate President)
+- Deputy Prime Minister and Foreign Minister: Prak Sokhonn
+- Deputy Prime Minister and Defence Minister: Gen. Tea Seiha
+
+LAOS:
+- Party General Secretary and President: Thongloun Sisoulith
+- Prime Minister: Saleumxay Kommasith, since Oct 5 2026. Sonexay Siphandone is now National Assembly President; do not call him prime minister.
+- Deputy Prime Minister and Foreign Minister: Thongsavanh Phomvihane
+- Deputy Prime Minister and Defence Minister: Gen. Khamlieng Outhakaysone
+
+MYANMAR:
+- President: Min Aung Hlaing, since Apr 2026 (army-backed government formed after the Dec 2025 to Jan 2026 election)
+- Foreign Minister: Tin Maung Swe, since Apr 2026
+- Defence Minister: Lt. Gen. Yar Pyae, since Oct 14 2026. Gen. Tun Aung was reassigned.
+
+BRUNEI:
+- Sultan, Prime Minister, Defence Minister: Hassanal Bolkiah
+- Foreign Minister: Prince Abdul Mateen, since the Jun 2026 reshuffle (the Sultan held the post before)
+- Second Minister of Foreign Affairs: Erywan Yusof
+- Second Minister of Defence: Halbi Mohd Yussof
+
+TIMOR-LESTE:
+- President: José Ramos-Horta
+- Prime Minister: Xanana Gusmão
+- Foreign Minister: Bendito Freitas
+
+ASEAN:
+- Secretary-General: Kao Kim Hourn
+- Chair: the Philippines for 2026; Singapore from Jan 1 2027 (handover at the 49th Summit in Manila, Nov 17 2026)
+
+Posts NOT listed above (the monarchs of Malaysia and Thailand, the Timor-Leste defence minister, any deputy or other minister) could not be verified: take the name and title from today's articles, exactly as the article gives them, or do not name the person.
 
 If today's articles name a different officeholder for any position, USE THE NAME FROM THE ARTICLE."""
 
