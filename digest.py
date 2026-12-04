@@ -983,9 +983,21 @@ def _robust_json_parse(raw: str) -> dict:
             return json.loads(candidate)
         except json.JSONDecodeError:
             pass
-    preview = text[:200]
+    # Say WHERE it broke. Dec 4 2026: the first call of the regional prompt
+    # returned 81,689 output tokens that would not parse, and the message
+    # showed only the first 200 characters, which were fine. The artifact is
+    # not always retrievable, so the position and its surroundings go in the log.
+    where = ""
+    try:
+        json.loads(text[first_brace:] if first_brace != -1 else text)
+    except json.JSONDecodeError as err:
+        base = first_brace if first_brace != -1 else 0
+        at = base + err.pos
+        where = (f" Breaks at char {at:,} of {len(text):,} ({err.msg}): "
+                 f"{text[max(0, at - 160):at + 80]!r}.")
+    preview = text[:80]
     raise json.JSONDecodeError(
-        f"All JSON extraction strategies failed. Response starts with: {preview!r}",
+        f"All JSON extraction strategies failed.{where} Response starts with: {preview!r}",
         text, 0,
     )
 
@@ -1237,7 +1249,7 @@ def generate_digest(payload: dict, db_context: str = "") -> dict:
             # (on Opus) is for.
             digest = None
             if attempt < MAX_ATTEMPTS - 1:
-                print(f"   ⚠ Unparseable reply ({str(e)[:120]}) — retrying")
+                print(f"   ⚠ Unparseable reply ({str(e)[:700]}), retrying")
                 time.sleep(2)
             elif best_digest:
                 print("   ⚠ Final attempt unparseable — using best earlier attempt")

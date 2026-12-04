@@ -38,8 +38,9 @@ Australia-Pacific briefs. It replaced the general China brief on Dec 4 2026.
   `#7A0A12`) and injected the regional sections. They are now edited here directly; do not
   expect them to track Korea. `DESIGN = "v2"`. The archive page is
   `web_page.build(digest, email_html, date_slug)` with the email HTML as fallback.
-  `linkutil.py` stands in for Korea's `links.py`. A lot of dormant Korea-only code remains
-  in `render.py` and can be pruned. Fonts and the wordmark are in `assets/` and are copied
+  `linkutil.py` stands in for Korea's `links.py`. The Korea-only code was pruned Dec 4
+  (5,541 to 3,341 lines, output unchanged); the classic design branches stay because v2
+  restyles their markup. Fonts and the wordmark are in `assets/` and are copied
   to `public/assets/` by the workflow. Red is both the brand color and the alarm color.
 - **Emphasis.** `run._strip_style` removes `**` everywhere except `body`, `body_text` and
   `morning_memo`; the renderer converts it to the underline in those and in Beijing
@@ -50,11 +51,18 @@ Australia-Pacific briefs. It replaced the general China brief on Dec 4 2026.
   `render_html`. Live runs only, after validation, never in a test send, and it never
   raises: no `ELEVENLABS_API_KEY` means a brief without audio. `listen.py` builds the
   listen page; `audio.yml` rebuilds audio on demand.
-- **Baselines.** `_POLITICAL_LEADERS` holds PRC, MOFA spokespersons and Taiwan only. No
-  India or Southeast Asia officeholders were added because none were verified. Add them at
-  the next quarterly check and bump `BASELINES_VERIFIED_AS_OF` (still 2026-09-05).
-- **Never run from here:** the model prompt, the feeds, SMTP and speech synthesis were not
-  exercised in the build. The first `test` dispatch is the real test.
+- **Baselines.** `_POLITICAL_LEADERS` covers the PRC, Taiwan, India, the Southeast Asian
+  states and ASEAN, re-verified Dec 4 2026 by web search read from result summaries. No
+  person has reviewed it. `_KEY_DATES` and `_VERIFIED_UPCOMING` were not rechecked.
+- **State-linked tags** include the Want Want titles (China Times, Commercial Times, CTi;
+  the state is the PRC) and Khmer Times (the state is Cambodia). Basis is in `collect.py`.
+- **First test send, Dec 4 2026:** 2,791 words, every regional list filled, sent in 1,188 s
+  for $1.85. The first model call returned 81,689 output tokens that would not parse
+  ($1.01 lost) and the retry on the stronger model succeeded. One run is not a pattern;
+  the parse error now logs where the reply broke. The email was 84,711 bytes, 83 percent
+  of Gmail's clipping limit: vernacular originals cost three bytes a character, so watch
+  `check_email_size` on heavy days.
+- **The model prompt, the feeds and SMTP have now run.** Speech synthesis has not.
 
 ## Pipeline
 
