@@ -90,29 +90,6 @@ def _clean_src(raw: str) -> str:
     return cleaned if cleaned else raw
 
 
-_HANGUL = _re.compile(r"[\u3131-\u318E\uAC00-\uD7A3]")
-
-
-def _en_label(raw) -> str:
-    """A label (committee, ministry, office) with its Korean name taken out.
-
-    Korean belongs on the page only in a quote beside its translation. The
-    model often adds the Korean name in brackets after the English one,
-    "Education Committee (교육위원회)", and english.apply cleans only the
-    source fields. Prose is not touched here.
-    """
-    s = str(raw or "")
-    if not _HANGUL.search(s):
-        return s
-
-    def inner(m):
-        keep = [p.strip() for p in m.group(1).split("/") if p.strip() and not _HANGUL.search(p)]
-        return f" ({' / '.join(keep)})" if keep else ""
-    s = _re.sub(r"\s*\(([^)]*)\)", lambda m: inner(m) if _HANGUL.search(m.group(1)) else m.group(0), s)
-    s = _re.sub(r"[\u3131-\u318E\uAC00-\uD7A3][\u3131-\u318E\uAC00-\uD7A3\s]*", " ", s)
-    return _re.sub(r"\s{2,}", " ", s).strip(" ,;/")
-
-
 def _str(val) -> str:
     """Coerce a value to str — handles lists returned by Claude API."""
     if isinstance(val, list):
@@ -139,13 +116,12 @@ def _esc(text) -> str:
 # Blue is the default accent; red is reserved for alert contexts. Monospace
 # ('Courier New') is reserved for machine-measured values — prices, counts,
 # percentages, dates in data displays. Human prose stays Georgia/Arial.
-TAEGUK_RED = "#CD2E3A"
-TAEGUK_BLUE = "#A0000E"
+ALERT_RED = "#CD2E3A"
+ACCENT = "#A0000E"
 NAVY = "#4A1B1F"          # masthead / footer ground (shared across the four briefs)
 BAND = "#B40010"          # nameplate band — Korea's identity colour (taeguk blue)
 NAVY_DATA = "#3D050A"     # market strip ground
 INK = "#1A222E"
-RED_ON_NAVY = "#E8697A"
 BLUE_ON_NAVY = "#E88F97"
 UP_GREEN = "#2E7D4F"      # semantic up (white ground)
 DOWN_RED = "#A93226"      # semantic down (white ground)
@@ -329,8 +305,8 @@ def _check_dark_coverage(html: str) -> list[str]:
 
 
 def _social_badge(badge_class: str) -> str:
-    colors = {"sb-p": TAEGUK_BLUE, "sb-r": TAEGUK_RED, "sb-s": TAEGUK_BLUE}
-    return colors.get(badge_class, TAEGUK_BLUE)
+    colors = {"sb-p": ACCENT, "sb-r": ALERT_RED, "sb-s": ACCENT}
+    return colors.get(badge_class, ACCENT)
 
 
 def _arrow(val) -> str:
@@ -460,7 +436,7 @@ def _compact_row(cat: str, headline: str, url: str, src: str, body: str = "") ->
         return _v2_row(_v2_kicker(src, cat), headline, url, body)
     tag_line = "&emsp;".join(x for x in (cat, src) if x)
     return (f'<div style="margin-bottom:11px;padding-left:12px;'
-            f'border-left:3px solid {TAEGUK_BLUE};">'
+            f'border-left:3px solid {ACCENT};">'
             + (f'<div style="font-family:Arial,sans-serif;font-size:10px;color:{MUTE};'
                f'text-transform:uppercase;letter-spacing:1px;font-weight:600;'
                f'margin-bottom:2px;">{tag_line}</div>' if tag_line else "")
@@ -472,7 +448,7 @@ def _compact_row(cat: str, headline: str, url: str, src: str, body: str = "") ->
 
 
 def _item_block(cat: str, src: str, headline: str, body: str, url: str,
-                 bar_color: str = TAEGUK_BLUE, extra_html: str = "") -> str:
+                 bar_color: str = ACCENT, extra_html: str = "") -> str:
     """One card treatment for every list item in the brief.
 
     Top stories, overnight, business, regional and wire items used to carry
@@ -490,10 +466,10 @@ def _item_block(cat: str, src: str, headline: str, body: str, url: str,
         # bars was the most template-looking thing in the brief, and the
         # borders and padding cost height on every item.
         _k = ("<div style='font-family:Arial,sans-serif;font-size:10px;text-transform:uppercase;"
-              "letter-spacing:1px;color:" + TAEGUK_BLUE + ";font-weight:700;margin-bottom:3px;'>" + kicker + "</div>") if kicker else ""
+              "letter-spacing:1px;color:" + ACCENT + ";font-weight:700;margin-bottom:3px;'>" + kicker + "</div>") if kicker else ""
         _b = ("<div style='font-family:Georgia,serif;font-size:13px;line-height:1.5;color:#353C48;margin-top:3px;'>"
               + body + "</div>") if body else ""
-        _rule = "border-left:3px solid " + bar_color + ";padding-left:10px;" if bar_color != TAEGUK_BLUE else ""
+        _rule = "border-left:3px solid " + bar_color + ";padding-left:10px;" if bar_color != ACCENT else ""
         return f"""
             <div class="item-row" style="padding:10px 0;border-bottom:1px solid #E6E8EC;{_rule}">
               {_k}
@@ -503,7 +479,7 @@ def _item_block(cat: str, src: str, headline: str, body: str, url: str,
             </div>"""
     return f"""
             <div class="item-card" style="margin-bottom:8px;padding:10px 13px;background:#fff;border-radius:3px;border-left:3px solid {bar_color};border-top:1px solid #EEF0F3;border-right:1px solid #EEF0F3;border-bottom:1px solid #EEF0F3;">
-              {"<div style='font-size:10px;text-transform:uppercase;letter-spacing:1px;color:" + TAEGUK_BLUE + ";font-weight:700;margin-bottom:4px;'>" + kicker + "</div>" if kicker else ""}
+              {"<div style='font-size:10px;text-transform:uppercase;letter-spacing:1px;color:" + ACCENT + ";font-weight:700;margin-bottom:4px;'>" + kicker + "</div>" if kicker else ""}
               <div style="font-size:14px;font-weight:600;color:#1A222E;font-family:Georgia,serif;line-height:1.4;">
                 {_link_or_text(headline, url)}
               </div>
@@ -587,38 +563,6 @@ def _count_rendered_words(html_body: str) -> int:
     text = _CHROME_WORDS.sub(" ", text)
     text = _re.sub(r"\s+", " ", text)
     return len([w for w in text.split() if any(c.isalnum() for c in w)])
-
-
-def _pledge_is_new(deal: dict, digest: dict, days: int = 7) -> bool:
-    """A pledge project reported within `days` of the issue, or one not in the standing list."""
-    try:
-        from digest import PLEDGE_PROJECTS
-    except Exception:                                           # noqa: BLE001
-        return False
-    name = " ".join(_re.sub(r"[^a-z0-9 ]+", " ", str(deal.get("company", "")).lower()).split())
-    match = None
-    for proj in PLEDGE_PROJECTS:
-        key = " ".join(_re.sub(r"[^a-z0-9 ]+", " ", proj["project"].lower()).split())
-        if name and (key in name or name in key):
-            match = proj
-            break
-    if match is None:
-        return True                     # reported by the model from today's sources
-    try:
-        reported = datetime.strptime(match.get("reported", ""), "%d %b %Y")
-    except ValueError:
-        return False
-    raw = str(digest.get("digest_date", "")).strip()
-    today = None
-    for fmt, text in (("%Y-%m-%d", raw[:10]), ("%A, %B %d, %Y", raw), ("%B %d, %Y", raw)):
-        try:
-            today = datetime.strptime(text, fmt)
-            break
-        except ValueError:
-            continue
-    if today is None:
-        return False
-    return 0 <= (today - reported).days <= days
 
 
 _MON = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug",
@@ -836,7 +780,7 @@ def render(digest: dict) -> str:
 
     # ── 1. Header ────────────────────────────────────────────────────────
     if MAST_STYLE == "white":
-        _mb, _mf, _mk, _md, _mm = "#FFFFFF", "#14181F", TAEGUK_BLUE, "#5A6472", "#6B7280"
+        _mb, _mf, _mk, _md, _mm = "#FFFFFF", "#14181F", ACCENT, "#5A6472", "#6B7280"
     else:
         _mb, _mf, _mk, _md, _mm = BAND, "#fff", "rgba(255,255,255,0.78)", "rgba(255,255,255,0.85)", "rgba(255,255,255,0.72)"
     # The bar under the nameplate: the audio edition when there is one, the
@@ -970,7 +914,7 @@ def render(digest: dict) -> str:
             <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:10px;">
               <tr>
                 <td width="28" style="vertical-align:top;padding-top:2px;">
-                  {f'<div class="glance-num" style="font-family:Georgia,serif;font-size:34px;line-height:0.95;font-weight:700;color:{TAEGUK_RED};">{num}</div>' if DESIGN == "hybrid" else f'<div style="width:24px;height:24px;border-radius:50%;background:{TAEGUK_BLUE};color:#FFFFFF;text-align:center;line-height:24px;font-size:13px;font-weight:700;font-family:Georgia,serif;">{num}</div>'}
+                  {f'<div class="glance-num" style="font-family:Georgia,serif;font-size:34px;line-height:0.95;font-weight:700;color:{ALERT_RED};">{num}</div>' if DESIGN == "hybrid" else f'<div style="width:24px;height:24px;border-radius:50%;background:{ACCENT};color:#FFFFFF;text-align:center;line-height:24px;font-size:13px;font-weight:700;font-family:Georgia,serif;">{num}</div>'}
                 </td>
                 <td style="padding-left:10px;vertical-align:top;">
                   <div style="font-size:14px;line-height:1.6;color:#2C3E50;font-family:Georgia,serif;">{memo_text}</div>
@@ -980,7 +924,7 @@ def render(digest: dict) -> str:
         sections.append(f"""
         <div style="padding:18px 32px 6px;" class="sec">
           <a name="memo" id="memo"></a>
-          <table width="100%" cellpadding="0" cellspacing="0" border="0" class="glance-panel" style="background:#FAEDEE;border-left:3px solid {TAEGUK_BLUE};">
+          <table width="100%" cellpadding="0" cellspacing="0" border="0" class="glance-panel" style="background:#FAEDEE;border-left:3px solid {ACCENT};">
             <tr><td style="padding:0;">{_sec_label("Today at a Glance")}</td></tr>
             <tr><td style="padding:0 20px 8px;">
               {memo_html}
@@ -1006,9 +950,9 @@ def render(digest: dict) -> str:
             body = _emphasis(_esc(story.get("body", "")))
             src_line = _top_story_sources(story)
             url = story.get("url", "")
-            cat_badge = f'<div style="font-size:10px;text-transform:uppercase;letter-spacing:1px;color:{TAEGUK_BLUE};font-weight:700;margin-bottom:4px;">{cat}</div>' if cat else ""
+            cat_badge = f'<div style="font-size:10px;text-transform:uppercase;letter-spacing:1px;color:{ACCENT};font-weight:700;margin-bottom:4px;">{cat}</div>' if cat else ""
             stories_html += f"""
-            <div class="item-card story-card" style="margin-bottom:10px;padding:12px 15px;background:#fff;border-radius:3px;border-left:3px solid {TAEGUK_BLUE};border-top:1px solid #EEF0F3;border-right:1px solid #EEF0F3;border-bottom:1px solid #EEF0F3;">
+            <div class="item-card story-card" style="margin-bottom:10px;padding:12px 15px;background:#fff;border-radius:3px;border-left:3px solid {ACCENT};border-top:1px solid #EEF0F3;border-right:1px solid #EEF0F3;border-bottom:1px solid #EEF0F3;">
               {cat_badge}
               <h3 style="margin:0 0 6px 0;font-size:{"22px" if DESIGN in ("refined", "hybrid") and _si == 0 else "16px"};font-weight:{"700" if DESIGN in ("refined", "hybrid") else "600"};color:{INK};font-family:Georgia,serif;line-height:{"1.25" if DESIGN in ("refined", "hybrid") and _si == 0 else "1.4"};">
                 {_link_or_text(headline, url)}
@@ -1059,7 +1003,7 @@ def render(digest: dict) -> str:
                 f'<tr>'
                 f'<td style="padding:7px 10px 7px 0;vertical-align:top;white-space:nowrap;'
                 f'font-family:Arial,sans-serif;font-size:10px;font-weight:700;'
-                f'letter-spacing:0.5px;text-transform:uppercase;color:{TAEGUK_BLUE};'
+                f'letter-spacing:0.5px;text-transform:uppercase;color:{ACCENT};'
                 f'border-bottom:1px solid #EEF0F3;">{cat}</td>'
                 f'<td style="padding:7px 0;vertical-align:top;font-family:Georgia,serif;'
                 f'font-size:13px;line-height:1.45;color:{INK};'
@@ -1070,7 +1014,7 @@ def render(digest: dict) -> str:
                 f'</tr>')
         if DESIGN != "v2":
             flash_html = (f'<table width="100%" cellpadding="0" cellspacing="0" border="0" '
-                          f'class="flash-table" style="border-top:2px solid {TAEGUK_BLUE};">'
+                          f'class="flash-table" style="border-top:2px solid {ACCENT};">'
                           f'{flash_html}</table>')
         sections.append(f"""
         <div {_SEC}>
@@ -1088,9 +1032,9 @@ def render(digest: dict) -> str:
         <a name="key-stat" id="key-stat"></a>
         <div {_SEC}>
           {_sec_label("Stat of the Day")}
-          <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#FBEDEE;border-top:2px solid {TAEGUK_BLUE};border-bottom:1px solid #E4E7EB;border-radius:3px;">
+          <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#FBEDEE;border-top:2px solid {ACCENT};border-bottom:1px solid #E4E7EB;border-radius:3px;">
             <tr><td style="padding:14px 16px;">
-              <div style="font-family:Georgia,serif;font-size:26px;font-weight:700;color:{TAEGUK_BLUE};line-height:1;">{_esc(str(key_stat.get("number", "")))}</div>
+              <div style="font-family:Georgia,serif;font-size:26px;font-weight:700;color:{ACCENT};line-height:1;">{_esc(str(key_stat.get("number", "")))}</div>
               <div style="font-family:Georgia,serif;font-size:14px;color:{INK};margin-top:5px;line-height:1.4;">{_esc(key_stat.get("label", ""))}</div>
               {"<div style='font-family:Georgia,serif;font-size:13px;color:#353C48;margin-top:4px;line-height:1.5;'>" + _emphasis(_esc(key_stat.get("context", ""))) + "</div>" if key_stat.get("context") else ""}
               {"<div style='font-family:Arial,sans-serif;font-size:11px;color:#55607A;margin-top:7px;'>" + _esc(key_stat.get("source", "")) + "</div>" if key_stat.get("source") else ""}
@@ -1116,9 +1060,9 @@ def render(digest: dict) -> str:
     if biz_econ:
         biz_html = ""
         biz_sector_colors = {
-            "tech": TAEGUK_BLUE, "auto": TAEGUK_BLUE, "energy": TAEGUK_BLUE,
-            "finance": TAEGUK_BLUE, "manufacturing": TAEGUK_BLUE,
-            "real-estate": TAEGUK_BLUE, "macro": TAEGUK_RED,
+            "tech": ACCENT, "auto": ACCENT, "energy": ACCENT,
+            "finance": ACCENT, "manufacturing": ACCENT,
+            "real-estate": ACCENT, "macro": ALERT_RED,
         }
         for item in biz_econ:
             companies = item.get("companies") or []
@@ -1135,7 +1079,7 @@ def render(digest: dict) -> str:
                 headline=_emphasis(_esc(item.get("headline", ""))),
                 body=_emphasis(_esc(item.get("body_text", ""))),
                 url=item.get("url", ""),
-                bar_color=biz_sector_colors.get(_str(item.get("sector", "")), TAEGUK_BLUE),
+                bar_color=biz_sector_colors.get(_str(item.get("sector", "")), ACCENT),
                 extra_html=company_tags,
             )
         sections.append(f"""
@@ -1210,7 +1154,7 @@ def render(digest: dict) -> str:
                      if _url.startswith("http") else _src)
             _ctx = " ".join(x for x in (_emphasis(_esc(_str(s.get("context")))), _link) if x)
             _ohtml += (f'<div class="v2-it" style="padding:11px 0 12px;border-top:1px solid #E3E6EA;">'
-                       f'<div style="font-size:12px;font-weight:700;line-height:1.35;color:{TAEGUK_BLUE};margin-bottom:2px;">'
+                       f'<div style="font-size:12px;font-weight:700;line-height:1.35;color:{ACCENT};margin-bottom:2px;">'
                        f'{_esc(_who)}</div>'
                        + (f'<div style="font-family:Georgia, serif;font-size:15px;font-weight:700;line-height:1.3;color:#111418;">'
                           f'{_emphasis(_esc(_str(s.get("topic"))))}</div>' if _str(s.get("topic")) else "")
@@ -1236,7 +1180,7 @@ def render(digest: dict) -> str:
             <table width="100%" cellpadding="0" cellspacing="0" border="0" style="border-bottom:1px solid #E8E8E8;">
               <tr>
                 <td width="54" style="padding:9px 12px 9px 0;vertical-align:top;">
-                  <table cellpadding="0" cellspacing="0" border="0" style="background:{TAEGUK_BLUE};">
+                  <table cellpadding="0" cellspacing="0" border="0" style="background:{ACCENT};">
                     <tr><td align="center" style="padding:4px 0 5px;width:46px;">
                       <div style="font-family:Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;color:rgba(255,255,255,0.82);">{_esc(cal.get("month", ""))}</div>
                       <div style="font-family:Georgia,serif;font-size:16px;font-weight:700;color:#fff;line-height:1;">{_esc(str(cal.get("day", "")))}</div>
@@ -1320,20 +1264,20 @@ def render(digest: dict) -> str:
                 if not post:
                     continue
                 url = xp.get("url", "")
-                link = (f'<a href="{_esc(url)}" style="font-size:10px;color:{TAEGUK_BLUE};text-decoration:none;">View on X</a>'
+                link = (f'<a href="{_esc(url)}" style="font-size:10px;color:{ACCENT};text-decoration:none;">View on X</a>'
                         if url and str(url).startswith("http") else "")
                 xp_html += (f'<div style="margin-bottom:9px;padding-bottom:9px;border-bottom:1px solid #F0E1E2;">'
                             f'<div style="font-size:13px;font-weight:600;color:{INK};">{name}'
                             + (f' <span style="color:#55607A;font-weight:400;">@{handle}</span>' if handle else "")
                             + f'</div>'
                             f'<div style="font-size:13px;font-family:Georgia,serif;color:#2C3E50;line-height:1.45;margin:2px 0 3px;">&ldquo;{post}&rdquo;</div>'
-                            + (f'<div style="font-size:11px;color:{TAEGUK_BLUE};line-height:1.4;margin-bottom:3px;"><strong>Context:</strong> {note}</div>' if note else "")
+                            + (f'<div style="font-size:11px;color:{ACCENT};line-height:1.4;margin-bottom:3px;"><strong>Context:</strong> {note}</div>' if note else "")
                             + f'{link}</div>')
             if xp_html:
                 sa_html += (f'<div style="margin-bottom:14px;padding:13px 0 13px 16px;background:#FFFFFF;'
-                            f'border-left:3px solid {TAEGUK_BLUE};">'
+                            f'border-left:3px solid {ACCENT};">'
                             f'<div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;'
-                            f'color:{TAEGUK_BLUE};margin-bottom:9px;">Officials on X</div>'
+                            f'color:{ACCENT};margin-bottom:9px;">Officials on X</div>'
                             f'{xp_html}'
                             f'<div style="font-size:10px;color:#55607A;line-height:1.4;margin-top:2px;">'
                             f'Direct posts by tracked official accounts, attributed as posted. Not independently verified beyond the post.</div>'
@@ -1347,7 +1291,7 @@ def render(digest: dict) -> str:
             note = _esc(s.get("analyst_note", ""))
             url = s.get("url", "")
             badge_color = _social_badge(s.get("badge_class", "sb-p"))
-            source_link = f'<a href="{_esc(url)}" style="font-size:10px;color:{TAEGUK_BLUE};text-decoration:none;">Source</a>' if url and url != "#" and url.startswith("http") else ""
+            source_link = f'<a href="{_esc(url)}" style="font-size:10px;color:{ACCENT};text-decoration:none;">Source</a>' if url and url != "#" and url.startswith("http") else ""
             sa_html += f"""
             <div style="margin-bottom:12px;padding:12px;background:#F8F9FA;border-radius:6px;border-left:3px solid {badge_color};">
               <table cellpadding="0" cellspacing="0" border="0" style="margin-bottom:6px;">
@@ -1362,7 +1306,7 @@ def render(digest: dict) -> str:
                 </tr>
               </table>
               <p style="margin:0 0 6px 0;font-size:13px;line-height:1.5;font-family:Georgia,serif;color:#353C48;font-style:italic;">&ldquo;{quote}&rdquo;</p>
-              {"<p style='margin:0;font-size:11px;color:" + TAEGUK_BLUE + ";'><strong>Analyst:</strong> " + note + "</p>" if note else ""}
+              {"<p style='margin:0;font-size:11px;color:" + ACCENT + ";'><strong>Analyst:</strong> " + note + "</p>" if note else ""}
               {source_link}
             </div>"""
         # Op-Eds. A column and a peer-reviewed paper are different kinds of
@@ -1375,8 +1319,8 @@ def render(digest: dict) -> str:
             summary = _emphasis(_esc(op.get("summary", "")))
             url = op.get("url", "")
             sa_html += f"""
-            <div style="margin-bottom:13px;padding-left:12px;border-left:3px solid {TAEGUK_BLUE};">
-              <div style="font-family:Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;color:{TAEGUK_BLUE};">{src}</div>
+            <div style="margin-bottom:13px;padding-left:12px;border-left:3px solid {ACCENT};">
+              <div style="font-family:Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;color:{ACCENT};">{src}</div>
               <div style="font-family:Georgia,serif;font-size:14px;font-weight:600;color:{INK};line-height:1.35;margin-top:2px;">
                 {_link_or_text(title, url)}
               </div>
@@ -1392,7 +1336,7 @@ def render(digest: dict) -> str:
             summary = _emphasis(_esc(a.get("summary", "")))
             implication = _esc(a.get("policy_implication", ""))
             url = a.get("url", "")
-            read_link = f'<a href="{_esc(url)}" style="font-size:11px;color:{TAEGUK_BLUE};">Read</a>' if url and url != "#" and url.startswith("http") else ""
+            read_link = f'<a href="{_esc(url)}" style="font-size:11px;color:{ACCENT};">Read</a>' if url and url != "#" and url.startswith("http") else ""
             title_html = f'<div style="font-family:Georgia,serif;font-size:14px;font-weight:600;color:{INK};line-height:1.35;margin:2px 0 3px;">{_link_or_text(title, url)}</div>' if title else ""
             _tier_chip = (f'<span style="display:inline-block;margin-left:6px;padding:1px 6px;'
                           f'border-radius:3px;background:#E7EBF0;font-family:Arial,sans-serif;'
@@ -1403,7 +1347,7 @@ def render(digest: dict) -> str:
               <div style="font-family:Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;color:#55607A;">{src}{_tier_chip}</div>
               {title_html}
               <div style="font-size:13px;line-height:1.4;font-family:Georgia,serif;color:#353C48;">{summary}</div>
-              {"<div style='font-size:11px;color:" + TAEGUK_BLUE + ";margin-top:3px;'><strong>Implication:</strong> " + implication + "</div>" if implication else ""}
+              {"<div style='font-size:11px;color:" + ACCENT + ";margin-top:3px;'><strong>Implication:</strong> " + implication + "</div>" if implication else ""}
               {read_link}
             </div>"""
         if sa_html.strip():
@@ -1446,7 +1390,7 @@ def render(digest: dict) -> str:
          this, then what you can do with it, then the legal line - and the
          legal line breaks onto white so the document ends rather than
          trailing off. -->
-    <table width="100%" cellpadding="0" cellspacing="0" border="0" class="sec footer" style="background:#14181F;border-top:3px solid {TAEGUK_RED};">
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" class="sec footer" style="background:#14181F;border-top:3px solid {ALERT_RED};">
       {otd_block}
       <tr><td style="padding:26px 32px 6px;text-align:center;">
         <!-- CSIS Korea Chair lockup, built in HTML rather than as an image:
@@ -1508,7 +1452,7 @@ def render(digest: dict) -> str:
     body = "\n".join(sections)
     if DESIGN == "v2":
         body = _v2_finish(body, next(iter(_v2_more.values()), "").split("#")[0])
-    _links =[f'<a href="#{_a}" style="color:{TAEGUK_BLUE};text-decoration:underline;'
+    _links =[f'<a href="#{_a}" style="color:{ACCENT};text-decoration:underline;'
               f'text-underline-offset:2px;white-space:nowrap;">{_l}</a>'
               for _l, _a in _NAV if f'a name="{_a}"' in body]
     _nav_html = ""
@@ -1881,14 +1825,14 @@ _V2_DARK_EXEMPT = {_V2_NAVY, _V2_FOOT}
 # off-white card rather than a code, so the cards are white again too.
 # Flag red and blue stay exempt from the dark map: they are the alert
 # kicker and the ROK card rule, drawn as borders with their own dark rules.
-_V2_DARK_EXEMPT |= {TAEGUK_RED, TAEGUK_BLUE}
+_V2_DARK_EXEMPT |= {ALERT_RED, ACCENT}
 _V2_DARK_BG.update({"#EAD6D8": "#3A4048"})      # the pledge bar's unfilled part
 # The section numerals on the navy bar: a muted light blue (7.3:1), quiet
 # beside the white name. They were red, which read as an alert on every bar;
 # red is kept for alerts. They keep their colour in dark mode, as the bars do.
 _V2_NUM = "#CC9FA3"
 # The stat's body under its navy bar: the flag blue, white type, both schemes.
-_V2_STAT_BG = TAEGUK_BLUE
+_V2_STAT_BG = ACCENT
 # The sign-off card: black in both schemes, with light type.
 _V2_BLACK = "#14181F"
 _V2_ON_BLACK = "#CC9FA3"      # 9.7:1 on the black card
@@ -2107,13 +2051,13 @@ def _v2_kicker(src: str, cat: str = "", date: str = "", color: str = _V2_TEAL, o
 def _v2_alert(cat: str, bar_color: str) -> bool:
     """An item classic marks red for what it reports (coercion, a military move), not for its sector."""
     slugs = set(_re.findall(r"[a-z]+(?:-[a-z]+)+", _re.sub(r"<[^>]+>", "", cat or "")))
-    return bar_color == TAEGUK_RED and bool(slugs & _V2_ALERT_CATS)
+    return bar_color == ALERT_RED and bool(slugs & _V2_ALERT_CATS)
 
 
 def _v2_item(cat, src, headline, body, url, bar_color, extra_html) -> str:
     """The house item: kicker, serif headline, body. A hairline between items, no box."""
     return (f'<div class="v2-it" style="padding:11px 0 12px;border-top:1px solid {_V2_HAIR};">'
-            + _v2_kicker(src, cat, color=TAEGUK_RED if _v2_alert(cat, bar_color) else _V2_TEAL)
+            + _v2_kicker(src, cat, color=ALERT_RED if _v2_alert(cat, bar_color) else _V2_TEAL)
             + f'<div style="{_V2_HEAD}">{_link_or_text(headline, url, style=_V2_LINK)}</div>'
             + (f'<div style="font-size:14px;line-height:1.5;color:{_V2_BODY};margin-top:4px;">{body}</div>'
                if body else "")
@@ -2159,7 +2103,7 @@ def _v2_cal_row(month: str, day: str, label: str, title: str, why: str = "", whe
     return ('<table width="100%" cellpadding="0" cellspacing="0" border="0" class="v2-it" '
             f'style="border-top:1px solid {_V2_HAIR};"><tr>'
             f'<td width="58" valign="top" style="padding:10px 12px 10px 0;vertical-align:top;font-family:{_V2_SANS};">'
-            f'<table cellpadding="0" cellspacing="0" border="0" class="v2-date" style="background:{TAEGUK_BLUE};"><tr>'
+            f'<table cellpadding="0" cellspacing="0" border="0" class="v2-date" style="background:{ACCENT};"><tr>'
             f'<td align="center" style="width:46px;padding:4px 0 5px;text-align:center;font-family:{_V2_SANS};">'
             f'<div style="font-size:11px;font-weight:700;letter-spacing:1px;line-height:1.3;color:{_V2_FOOT};">{month}</div>'
             f'<div style="font-family:{_V2_SERIF};font-size:16px;font-weight:700;line-height:1.1;color:#FFFFFF;">{day}</div>'
@@ -2367,7 +2311,7 @@ def _v2_lists(section: str) -> str:
                               '<div style="margin-top:6px;')
     # The Gallup spotlight: a ruled note under the figures, not a tinted panel.
     # Teal on the tint measured 4.2:1.
-    section = section.replace(f"padding:8px 12px;background:#FBF0F1;border-radius:3px;border-left:3px solid {TAEGUK_BLUE};",
+    section = section.replace(f"padding:8px 12px;background:#FBF0F1;border-radius:3px;border-left:3px solid {ACCENT};",
                               f"padding:8px 0 0;border-top:1px solid {_V2_HAIR};")
     # The party tiles' labels: letterspaced capitals set a 250px floor under
     # three nowrap cells, wider than a 320px phone once the stylesheet goes.
@@ -2382,9 +2326,9 @@ def _v2_lists(section: str) -> str:
                       r'(text-transform:uppercase;)margin-bottom:5px;',
                       r'font-size:12px;\1letter-spacing:0.5px;\2margin-bottom:2px;', section)
     # The imagery report: no rule down its side, the kicker in the house form.
-    section = section.replace(f'<div style="margin-bottom:20px;padding:16px;border-left:3px solid {TAEGUK_BLUE};">',
+    section = section.replace(f'<div style="margin-bottom:20px;padding:16px;border-left:3px solid {ACCENT};">',
                               '<div style="margin:10px 0 12px;">')
-    section = section.replace(f'font-size:11px;text-transform:uppercase;letter-spacing:0.5px;color:{TAEGUK_BLUE};'
+    section = section.replace(f'font-size:11px;text-transform:uppercase;letter-spacing:0.5px;color:{ACCENT};'
                               'font-weight:600;margin-bottom:6px;',
                               f'font-size:12px;color:{_V2_TEAL};font-weight:700;margin-bottom:2px;')
     section = section.replace("font-size:17px;font-weight:700;", "font-size:15px;font-weight:700;")
@@ -2395,7 +2339,7 @@ def _v2_lists(section: str) -> str:
                       section)
     # Its figure keeps classic's Georgia, in navy: the one large serif number
     # in the brief, as in classic. Set here because the restyle would make it sans.
-    section = section.replace(f'font-family:Georgia,serif;font-size:26px;font-weight:700;color:{TAEGUK_BLUE};line-height:1;',
+    section = section.replace(f'font-family:Georgia,serif;font-size:26px;font-weight:700;color:{ACCENT};line-height:1;',
                               f'font-family:{_V2_SERIF};font-size:26px;font-weight:700;color:{_V2_NAVY};line-height:1;')
     return section
 
@@ -2470,10 +2414,10 @@ def _v2_card(section: str, more: dict | None = None) -> str:
 _V2_PW_BG = "#2B2F36"
 _V2_PW_MAP = {
     _V2_INK: "#F1F2F4", _V2_BODY: "#D5D9DF", _V2_META: "#AEB5BF", _V2_TEAL: "#EE7F89",
-    _V2_NAVY: "#EAB4B9", TAEGUK_RED: "#FF9CA3", _V2_HAIR: "#474D57", _V2_ACCENT: "#E07F88",
+    _V2_NAVY: "#EAB4B9", ALERT_RED: "#FF9CA3", _V2_HAIR: "#474D57", _V2_ACCENT: "#E07F88",
 }
 _V2_PW_PRINT_BG = "#E9EBEE"
-_V2_PW_PRINT_MAP = {TAEGUK_RED: DOWN_RED, _V2_HAIR: "#CDD2D9", _V2_TINT_RULE: "#C3CAD4"}
+_V2_PW_PRINT_MAP = {ALERT_RED: DOWN_RED, _V2_HAIR: "#CDD2D9", _V2_TINT_RULE: "#C3CAD4"}
 _V2_DARK_BG[_V2_PW_BG] = "#353A42"
 _V2_DARK_EXEMPT |= {_V2_PW_PRINT_BG} | set(_V2_PW_MAP.values()) | set(_V2_PW_PRINT_MAP.values())
 
@@ -2489,56 +2433,10 @@ def _v2_pw_shade(rest: str) -> tuple:
 
 # ── ROK government cards ────────────────────────────────────────────────────
 
-def _v2_agency(raw) -> str:
-    """The agency as its card names it: the president's office under one name, the rest in English."""
-    s = _en_label(raw)
-    if _re.search(r"blue house|president|presidential|cheong ?wa ?dae|大統領|대통령", s, _re.I):
-        return "Presidential Office"
-    return s.strip() or "Government"
-
-
-def _v2_rok_source(item: dict, agency: str) -> str:
-    """The card's source line: "Primary" and the document for a government URL, else the outlet.
-
-    Outlets by their publisher names (_v2_outlet). A "Reported" line naming
-    the outlet the line above already names is left out ("Yonhap" over
-    "Reported Yonhap"), and a bare "X" reads "Post on X".
-    """
-    url = str(item.get("url") or "")
-    label = str(item.get("source_label") or "").strip()
-    rows, first = [], ""
-    a = f"color:{_V2_INK};font-weight:700;text-decoration:none;"
-
-    def named(n):
-        n = _v2_outlet(n)
-        return "Post on X" if n.strip().lower() == "x" else n
-    if url.startswith("http"):
-        if _linkq.is_primary_url(url):
-            rows.append(f'<b style="color:{_V2_TEAL};">Primary</b> '
-                        f'<a href="{_esc(url)}" style="{a}">{_esc(named(label) if label else agency)}</a>')
-        else:
-            name = label if label and _linkq.label_matches_url(label, url) else _linkq.publisher_name(url)
-            first = named(name)
-            rows.append(f'<a href="{_esc(url)}" style="{a}">{_esc(first)}</a>')
-    elif label:
-        first = named(label)
-        rows.append(f'<b>Source</b> {_esc(first)}')
-    sec_url, sec_label = str(item.get("secondary_url") or ""), _esc(str(item.get("secondary_label") or ""))
-    sec = named(sec_label) if sec_label else ""
-    if sec and first and _re.sub(r"<[^>]+>", "", sec).strip().lower() == first.strip().lower():
-        pass
-    elif sec_url.startswith("http"):
-        rows.append(f'<b>Reported</b> <a href="{_esc(sec_url)}" style="{a}">{sec or "coverage"}</a>')
-    elif sec:
-        rows.append(f'<b>Reported</b> {sec}')
-    return "<br>".join(rows)
-
-
 # Classic's ROK card fill (its gov-grid cells), with a hairline a shade
 # darker so the card holds its shape on the white section card. Dark mode:
 # classic's own map takes #FAF5F5 to #22262C; the edge gets the dark border.
 _V2_ROK_FILL = "#FAF5F5"
-_V2_ROK_EDGE = "#E1E6ED"
 _V2_DARK_BG.setdefault(_V2_ROK_FILL, "#22262C")
 
 
@@ -2579,11 +2477,6 @@ def _v2_stat(key_stat: dict, href: str = "") -> str:
 
 
 # ── US-Korea trade tracker ──────────────────────────────────────────────────
-
-_V2_TARIFF_COLOUR = {"ACTIVE": TAEGUK_RED, "ESCALATION": TAEGUK_RED, "REDUCED": UP_GREEN,
-                     "NEGOTIATING": _V2_TEAL}
-_V2_AMBER = "#9A5B00"      # pending, not in force: 5.9:1 on white (classic's "elevated" amber)
-
 
 # ── Brand assets ────────────────────────────────────────────────────────────
 # The official Korea Chair lockup (CSIS | Geopolitics and Foreign Policy
@@ -3097,24 +2990,6 @@ def _v2_status_facts(digest: dict) -> list:
     return facts
 
 
-def _v2_status(digest: dict) -> str:
-    """The tracker facts no other part of the brief states, as one meta line in Pyongyang Watch.
-
-    This was the Peninsula status line at the top, which the owner removed.
-    Its other facts are shown where they belong: Kim's last appearance in the
-    numbers strip and Pyongyang Watch, the sites with new reporting and the
-    elevated count in the location watch, a changed tariff rate in the trade
-    tracker. What is left is the KCNA watch flag with its trend and the
-    provocations logged; nothing when the trackers hold neither.
-    """
-    facts = [f for f in _v2_status_facts(digest)
-             if f.startswith(("KCNA", "No KCNA")) or "provocation" in f]
-    if not facts:
-        return ""
-    return (f'<!--c--><div class="v2-trk-line" style="font-size:12px;line-height:1.5;color:{_V2_META};margin-top:4px;">'
-            + " ".join(facts) + '</div><!--/c-->')
-
-
 def _v2_tomorrow(digest: dict, limit: int = 3) -> list:
     """What is scheduled for the day after the issue: the model's calendar, the
     fixed observances and the committee schedules, as short lines, at most `limit`.
@@ -3184,12 +3059,6 @@ def _v2_signoff(digest: dict) -> str:
         '<table width="100%" cellpadding="0" cellspacing="0" border="0" class="v2-card v2-signoff" '
         f'style="background:{_V2_BLACK};"><tr><td class="v2-in" style="padding:16px 20px 14px;font-family:{_V2_SANS};">'
         f'{inner}</td></tr></table>') + '<!--/c-->')
-
-
-def _v2_bottom_line(text: str) -> str:
-    """Classic's callout: a rule down the left and "Bottom line:" in the accent."""
-    return (f'<div class="v2-bl" style="margin:12px 0 6px;padding:1px 0 1px 12px;border-left:3px solid {_V2_ACCENT};'
-            f'font-size:14px;line-height:1.55;color:{_V2_BODY};"><b style="color:{_V2_NAVY};">Bottom line:</b> {text}</div>')
 
 
 def _v2_footer(digest: dict, now) -> str:
