@@ -1274,9 +1274,11 @@ SPLIT_CAPS = {
     "frame": {
         "government": {"taiwan": 6, "india": 6, "sea": 10},
         "press": {"taiwan": 10, "india": 10, "sea": 14},
-        "beijing_statements": 10, "beijing_media": 4, "wire": 6, "visits": 24,
+        "beijing_statements": 10, "beijing_media": 4, "wire": 6, "visits": 10,
     },
-    "taiwan": {"government": 18, "press": 44, "editorial": 12},
+    # Taiwan's press block was the largest request (96,000 input tokens in test
+    # 9) and filled its lists with room to spare; 44 -> 32.
+    "taiwan": {"government": 18, "press": 32, "editorial": 12},
     "india": {"government": 18, "press": 56, "editorial": 12},
     "sea": {"government": 28, "press": 66, "editorial": 16},
 }
@@ -2402,6 +2404,9 @@ def _robust_json_parse(raw: str) -> dict:
 # tried on a test send without editing code. Both must be in
 # pipeline_health.KNOWN_MODEL_IDS; the smoke test checks the defaults.
 FAST_MODEL = os.environ.get("DIGEST_FAST_MODEL") or "claude-sonnet-5"
+# Extraction requests (the visits panel, what Beijing said): find and list,
+# no editorial judgment. Twenty times cheaper than the fast model per token.
+EXTRACT_MODEL = os.environ.get("DIGEST_EXTRACT_MODEL") or "claude-haiku-5-5"
 PRIMARY_MODEL = os.environ.get("DIGEST_PRIMARY_MODEL") or "claude-opus-5"
 
 # Adaptive thinking; budget_tokens is rejected on this generation. Effort
@@ -2462,6 +2467,8 @@ MODEL_PRICING = {
     "claude-sonnet-5":   {"input": 2.00, "output": 10.00, "cache_write": 2.50, "cache_read": 0.20},
     "claude-opus-4-8":   {"input": 5.00, "output": 25.00, "cache_write": 6.25, "cache_read": 0.50},
     "claude-sonnet-4-6": {"input": 3.00, "output": 15.00, "cache_write": 3.75, "cache_read": 0.30},
+    # Prompts up to 100K tokens; the visits and Beijing requests stay far below.
+    "claude-haiku-5-5":  {"input": 0.10, "output": 0.50, "cache_write": 0.125, "cache_read": 0.01},
 }
 
 
@@ -2659,7 +2666,7 @@ def _part_usable(part, keys) -> bool:
 
 
 def _run_part(client, label: str, shared: str, specific: str, max_tokens: int,
-              effort: str, keys, essential: bool = False) -> dict:
+              effort: str, keys, essential: bool = False, first_model: str | None = None) -> dict:
     """One request of the split path, with its own ladder: the fast model at
     `effort`; ONE cheap retry on the fast model at low effort after an empty,
     truncated or unparseable reply; then the strong model for this part only,
@@ -2667,7 +2674,7 @@ def _run_part(client, label: str, shared: str, specific: str, max_tokens: int,
     essential returns {} when every step fails (its lists stay empty and the
     validator decides); the frame is essential and raises."""
     messages = _part_blocks(shared, specific)
-    ladder = ((FAST_MODEL, effort, max_tokens),
+    ladder = ((first_model or FAST_MODEL, effort, max_tokens),
               (FAST_MODEL, RETRY_EFFORT, max_tokens),
               (PRIMARY_MODEL, STRONG_PART_EFFORT, max(STRONG_PART_MAX_TOKENS, max_tokens)))
     last: Exception | None = None
@@ -2831,7 +2838,8 @@ def _generate_split(client, payload: dict, date_str: str, db_context: str = "",
         try:
             return _run_part(client, "visits", shared,
                              build_visits_prompt(payload, date_str, taken.get("visits") or []),
-                             VISITS_MAX_TOKENS, REGION_EFFORT, ("prc_visits",))
+                             VISITS_MAX_TOKENS, REGION_EFFORT, ("prc_visits",),
+                             first_model=EXTRACT_MODEL)
         except anthropic.BadRequestError:
             raise
         except Exception as e:                               # noqa: BLE001
@@ -2842,7 +2850,8 @@ def _generate_split(client, payload: dict, date_str: str, db_context: str = "",
         try:
             return _run_part(client, "beijing", shared,
                              build_beijing_prompt(sel, date_str, (frame or {}).get("official_line") or []),
-                             BEIJING_MAX_TOKENS, REGION_EFFORT, ("official_line",))
+                             BEIJING_MAX_TOKENS, REGION_EFFORT, ("official_line",),
+                             first_model=EXTRACT_MODEL)
         except anthropic.BadRequestError:
             raise
         except Exception as e:                               # noqa: BLE001

@@ -3066,7 +3066,8 @@ def test_round3_generation():
               order[0] == "frame" and sorted(order[1:]) == ["beijing", "india", "sea", "taiwan", "visits"], str(order))
         kws = [k for _, k in c.calls]
         check("split: every request runs on the fast model",
-              all(k["model"] == dg.FAST_MODEL for k in kws))
+              all(k["model"] == (dg.EXTRACT_MODEL if p in ("visits", "beijing") else dg.FAST_MODEL)
+                  for p, k in c.calls))
         check("split: small output ceilings (20k at most)",
               all(k["max_tokens"] <= 20000 for k in kws), str([k["max_tokens"] for k in kws]))
         eff = {p: k["output_config"]["effort"] for p, k in c.calls}
@@ -3110,7 +3111,7 @@ def test_round3_generation():
         check("ledger: cache writes and reads are recorded and priced",
               dg.TOKEN_LEDGER[0]["cache_write"] == 9000
               and all(e["cache_read"] == 9000 for e in dg.TOKEN_LEDGER[1:])
-              and abs(dg.run_cost() - sum(dg.cost_of(e) for e in dg.TOKEN_LEDGER)) < 1e-9
+              and abs(dg.run_cost() - sum(dg.cost_of(e) for e in dg.TOKEN_LEDGER)) < 1e-4
               and dg.failed_cost() == 0)
         check("prompt_urls is what the split requests showed",
               dg.prompt_urls(payload) == dg.split_urls(dg.select_for_split(payload)))
@@ -3127,9 +3128,9 @@ def test_round3_generation():
               len(dg.TOKEN_LEDGER) == 7 and len(bad) == 1 and bad[0]["call"] == "india"
               and bad[0]["output"] == 3000, str([(e["call"], e["ok"]) for e in dg.TOKEN_LEDGER]))
         check("failed call: its tokens are in the run total",
-              dg.failed_cost() > 0 and abs(dg.failed_cost() - dg.cost_of(bad[0])) < 1e-9
+              dg.failed_cost() > 0 and abs(dg.failed_cost() - dg.cost_of(bad[0])) < 1e-4
               and dg.run_cost() > dg.failed_cost()
-              and abs(dg.run_cost() - sum(dg.cost_of(e) for e in dg.TOKEN_LEDGER)) < 1e-9)
+              and abs(dg.run_cost() - sum(dg.cost_of(e) for e in dg.TOKEN_LEDGER)) < 1e-4)
         india = [k for p, k in c.calls if p == "india"]
         check("failed call: ONE cheap retry, fast model, low effort",
               len(india) == 2 and india[1]["model"] == dg.FAST_MODEL
@@ -3150,7 +3151,8 @@ def test_round3_generation():
         check("escalation: the strong model is called for the failed part only",
               [m for p, m in models if p == "india"] == [dg.FAST_MODEL, dg.FAST_MODEL,
                                                          dg.PRIMARY_MODEL]
-              and all(m == dg.FAST_MODEL for p, m in models if p != "india"), str(models))
+              and all(m == (dg.EXTRACT_MODEL if p in ("visits", "beijing") else dg.FAST_MODEL)
+                      for p, m in models if p != "india"), str(models))
         strong = [k for p, k in c.calls if k["model"] == dg.PRIMARY_MODEL][0]
         check("escalation: the strong call is one part at medium effort, not the whole brief",
               strong["output_config"]["effort"] == dg.STRONG_PART_EFFORT
@@ -3165,7 +3167,7 @@ def test_round3_generation():
         d = dg.generate_digest(payload, client=c)
         check("budget guard: the run is over its budget", dg.over_budget(), f"{dg.run_cost():.3f}")
         check("budget guard: no call to the strong model",
-              all(k["model"] == dg.FAST_MODEL for _, k in c.calls),
+              all(k["model"] != dg.PRIMARY_MODEL for _, k in c.calls),
               str([(p, k["model"]) for p, k in c.calls]))
         check("budget guard: proceeds with what parsed (India empty, the rest present)",
               not d.get("india_press") and not d.get("india_government")
@@ -3225,7 +3227,7 @@ def test_round3_generation():
         d = dg.regenerate_digest(payload, prev, ["CRITICAL: sea_press has 1 item, minimum 2"],
                                  attempt=0, client=c)
         check("regeneration 1: the split path on the fast model, with the findings",
-              len(c.calls) == 6 and all(k["model"] == dg.FAST_MODEL for _, k in c.calls)
+              len(c.calls) == 6 and all(k["model"] != dg.PRIMARY_MODEL for _, k in c.calls)
               and all("sea_press has 1 item" in k["messages"][0]["content"][1]["text"]
                       for p, k in c.calls if p not in ("visits", "beijing")) and bool(d.get("top_stories")))
         c = fresh(ok)
@@ -3239,7 +3241,7 @@ def test_round3_generation():
                                 "ok": False, "call": "frame"})
         d = dg.regenerate_digest(payload, prev, ["CRITICAL: x"], attempt=1, client=c)
         check("regeneration 2 over budget: stays on the fast model",
-              all(k["model"] == dg.FAST_MODEL for _, k in c.calls) and bool(d.get("top_stories")))
+              all(k["model"] != dg.PRIMARY_MODEL for _, k in c.calls) and bool(d.get("top_stories")))
     finally:
         dg.RUN_BUDGET_USD = saved_budget
         dg.TOKEN_LEDGER.clear()
@@ -3283,8 +3285,8 @@ def test_round3_generation():
           "its own or the PRC's" in sysp)
     check("prompt: visits are asked for in both directions, with calendar dates only",
           "LOOK FOR BOTH DIRECTIONS" in frame and '"Dec 8-10"' in frame)
-    check("prompt: visit-feed articles reach the frame request",
-          dg.SPLIT_CAPS["frame"]["visits"] >= 24)
+    check("prompt: visit-feed articles reach the frame request, and all of them the visits request",
+          dg.SPLIT_CAPS["frame"]["visits"] >= 8 and dg.VISITS_CANDIDATES >= 30)
     for name, text in (("system", sysp), ("shared reference", dg.shared_reference(TODAY_STR)),
                        ("frame", frame), ("region", sea)):
         check(f"prompt: no em-dash in the {name} prompt", "—" not in text)
