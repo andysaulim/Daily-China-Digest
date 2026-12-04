@@ -1266,11 +1266,13 @@ SPLIT_CAPS = {
     },
     "taiwan": {"government": 18, "press": 44, "editorial": 12},
     "india": {"government": 18, "press": 56, "editorial": 12},
-    "sea": {"government": 26, "press": 56, "editorial": 14},
+    "sea": {"government": 28, "press": 66, "editorial": 16},
 }
 # Summary lengths in the split prompts: (head of the group, lower-ranked half).
 _FRAME_CHARS = (800, 450)        # the frame writes 2-3 sentences and one-line coverage
-_REGION_CHARS = (1200, 700)
+# Dec 4 2026: cut to (1200, 700) to save about five cents an issue, and the
+# issues thinned from 2,994 words (test 4) to 2,267 (test 7); restored.
+_REGION_CHARS = (1500, 900)
 _ANALYSIS_CHARS = 1800           # a Local Analysis quote must be found in this text
 _VISIT_CHARS = 700
 
@@ -2062,7 +2064,9 @@ def frame_taken(frame: dict) -> dict:
     return {"urls": urls, "headlines": heads, "visits": visits}
 
 
-_REGION_WORDS = {"taiwan": "450 to 650", "india": "450 to 650", "sea": "800 to 1,150"}
+# Raised Dec 4 2026: the model writes to the bottom of a range, and tests 5 to 7
+# came in under the 2,200-word floor of the band.
+_REGION_WORDS = {"taiwan": "600 to 800", "india": "550 to 750", "sea": "1,000 to 1,300"}
 
 
 def build_region_prompt(payload: dict, date_str: str, sel: dict, region: str,
