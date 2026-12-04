@@ -1065,9 +1065,21 @@ def multi_capital_stories(articles: list, groups: dict | None = None) -> list:
         if best is None or _relevance_score(a) > _relevance_score(best):
             by_id[info["id"]]["articles"][place] = a
     out = sorted(by_id.values(), key=lambda g: (-len(g["places"]), g["id"]))
+    kept = []
     for g in out:
         g["articles"] = [g["articles"][p] for p in g["places"] if p in g["articles"]]
-    return out[:MULTI_CAPITAL_MAX]
+        # Test 8: the four stories found in most places were Nvidia's chips
+        # and Kim Jong Un in Beijing, wire stories every paper reprinted. A
+        # story qualifies only when its headlines are not about a third
+        # country or US companies, or they name a place in the region.
+        heads = " . ".join(str(a.get("title") or "") for a in g["articles"])
+        low = norm_text(heads)
+        foreign = (has_terms(low, _THIRD_COUNTRY_TERMS)
+                   or any(t in low for t in ("nvidia", "jensen huang", "u.s.", " us ")))
+        if foreign and not has_terms(low, any_region_terms()):
+            continue
+        kept.append(g)
+    return kept[:MULTI_CAPITAL_MAX]
 
 
 def _story_bonus(info: dict | None) -> int:
@@ -1887,6 +1899,54 @@ def _feedback_block(feedback, previous: dict | None, keys) -> str:
             + json.dumps(prev, ensure_ascii=False)[:6000] + "\n")
 
 
+VISITS_MAX_TOKENS = 8000
+VISITS_CANDIDATES = 40
+
+
+def visit_candidates(payload: dict) -> list:
+    """Every collected article that may report official travel: the visit
+    searches and any title that reports a visit and names China, regional and
+    PRC, best scored first. Wires are context, never a source here."""
+    seen, out = set(), []
+    for a in corpus_articles(payload):
+        u = a.get("url")
+        if not u or u in seen or region_of(a) == "wire":
+            continue
+        if a.get("visit") or looks_like_visit(a):
+            seen.add(u)
+            out.append(a)
+    out.sort(key=lambda a: -_relevance_score(a))
+    return out[:VISITS_CANDIDATES]
+
+
+def build_visits_prompt(payload: dict, date_str: str, listed: list) -> str:
+    """A small request that does one thing: list every official visit the
+    articles report. Tests 4 to 8 shipped one or two visits because the frame
+    had twenty other things to do and the regional requests skipped visits
+    they had used in a list."""
+    cands = visit_candidates(payload)
+    have = "\n".join(f"- {v.get('official')} ({v.get('direction')}, {v.get('destination')})"
+                      for v in listed if isinstance(v, dict)) or "(none)"
+    return f"""THIS REQUEST: THE VISITS PANEL of today's brief ({date_str}). Return ONE JSON object with exactly one key: prc_visits. Your only job is to find EVERY official visit these articles report, in both directions, and list it.
+
+{_RULE}
+VISIT ARTICLES ({len(cands)}: the visit searches and every headline that reports travel and names China)
+{_RULE}
+{_article_json(cands, _VISIT_CHARS)}
+
+{_RULE}
+ALREADY LISTED by another request (return them again only if you can add the dates; otherwise skip them)
+{_RULE}
+{have}
+
+{_RULE}
+WHAT TO RETURN
+{_RULE}
+{_spec_visits().replace(_rng("prc_visits") + " items.", "0-8 items.")}
+
+Go through the articles one by one. A Chinese minister or vice-minister co-chairing a meeting in the region, a regional prime minister meeting a provincial party secretary in China, an opposition party delegation from Taiwan in Beijing: each is a visit. Return ONLY valid JSON. Begin your response with {{ and end it with }}."""
+
+
 def _multi_capital_block(sel: dict) -> str:
     """BLOCK M: the stories carried in two or more places, found by code."""
     stories = sel.get("multi_capital") or []
@@ -2146,7 +2206,7 @@ the lists, return shorter lists: a short list is acceptable, a padded one is not
 
 {_spec_shape()}
 
-- {gov_key}: {_rng(gov_key)} items from BLOCK A. What this place's ministries, agencies and named officials said or released about China today. Every government statement on China in BLOCK A makes it, unless it duplicates one you placed, repeats a top story or is not about China.
+- {gov_key}: {_rng(gov_key)} items from BLOCK A. What this place's ministries, agencies and named officials said or released about China today. Every government statement on China in BLOCK A makes it, unless it duplicates one you placed, repeats a top story or is not about China. In a parliament, only a minister's reply, a government statement or a committee report is a government item; an opposition member's speech is not, and a speech that only compares something domestic to China ("our parliament will look like China's") is not about China.
 - {press_key}: {_rng(press_key)} items from BLOCK B. Different outlets; include vernacular outlets when the block has them. No outlet more than twice.
 - prc_visits: 0-{REGION_VISITS_MAX} items. OFFICIAL TRAVEL that the articles above report and the frame has not listed: a Chinese official (vice-minister or above, provincial leader, envoy, PLA delegation or port call) in this place, or an official of this place (minister or above, military chief, party leader; for Taiwan also opposition leaders, mayors, magistrates and legislators) in China. A Chinese minister co-chairing a meeting held here counts. Not ambassadors' routine calls, not business delegations. Same fields and rules as the frame's prc_visits: direction ("to_region" or "to_china"), official, title, destination (one country for "to_region"; the Chinese city for "to_china"), from (ONLY for "to_china"), dates ("Dec 8" or "Dec 8-10", or "" when the article gives no date), status ("announced", "under way" or "concluded"), detail (one sentence, at most 30 words), source, url. An article used here may also be used in a list. An empty array when there are none.
   Visits the frame already listed (do not repeat them):
@@ -2727,9 +2787,26 @@ def _generate_split(client, payload: dict, date_str: str, db_context: str = "",
             print(f"   ⚠ {region}: {type(e).__name__}: {str(e)[:200]}")
             return {}
 
-    with cf.ThreadPoolExecutor(max_workers=len(REGIONAL_REGIONS)) as ex:
+    def _visits() -> dict:
+        try:
+            return _run_part(client, "visits", shared,
+                             build_visits_prompt(payload, date_str, taken.get("visits") or []),
+                             VISITS_MAX_TOKENS, REGION_EFFORT, ("prc_visits",))
+        except anthropic.BadRequestError:
+            raise
+        except Exception as e:                               # noqa: BLE001
+            print(f"   ⚠ visits: {type(e).__name__}: {str(e)[:200]}")
+            return {}
+
+    with cf.ThreadPoolExecutor(max_workers=len(REGIONAL_REGIONS) + 1) as ex:
         futures = {r: ex.submit(_region, r) for r in REGIONAL_REGIONS}
+        vfut = ex.submit(_visits)
         regions = {r: f.result() for r, f in futures.items()}
+        visits_part = vfut.result()
+    if visits_part.get("prc_visits"):
+        frame = dict(frame)
+        frame["prc_visits"] = list(frame.get("prc_visits") or []) + [
+            v for v in visits_part["prc_visits"] if isinstance(v, dict)]
     if not any(regions.values()):
         raise RuntimeError("no regional request returned a usable reply")
     digest = merge_parts(frame, regions, payload, date_str)

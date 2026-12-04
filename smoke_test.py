@@ -2984,6 +2984,8 @@ class _FakeClient:
         text = content[-1]["text"] if isinstance(content, list) else content
         if text.startswith("THIS REQUEST: THE FRAME"):
             return "frame"
+        if text.startswith("THIS REQUEST: THE VISITS PANEL"):
+            return "visits"
         for region, word in (("taiwan", "TAIWAN"), ("india", "INDIA"), ("sea", "SOUTHEAST ASIA")):
             if text.startswith(f"THIS REQUEST: THE {word} PART"):
                 return region
@@ -3015,6 +3017,7 @@ def _split_replies():
                                         if (region == "sea") == (e.get("country") != "India")
                                         and region != "taiwan"]}
     parts["single"] = full
+    parts["visits"] = {"prc_visits": []}
     return parts
 
 
@@ -3037,8 +3040,8 @@ def test_round3_generation():
         c = fresh(ok)
         d = dg.generate_digest(payload, client=c)
         order = [p for p, _ in c.calls]
-        check("split: four requests, the frame first",
-              order[0] == "frame" and sorted(order[1:]) == ["india", "sea", "taiwan"], str(order))
+        check("split: five requests, the frame first, then the regions and the visits panel",
+              order[0] == "frame" and sorted(order[1:]) == ["india", "sea", "taiwan", "visits"], str(order))
         kws = [k for _, k in c.calls]
         check("split: every request runs on the fast model",
               all(k["model"] == dg.FAST_MODEL for k in kws))
@@ -3063,7 +3066,7 @@ def test_round3_generation():
         check("split: the regional requests carry the frame's top-story headlines",
               all(replies["frame"]["top_stories"][0]["headline"][:30]
                   in k["messages"][0]["content"][1]["text"]
-                  for p, k in c.calls if p != "frame"))
+                  for p, k in c.calls if p not in ("frame", "visits")))
         check("split: a regional request carries only its own region's articles",
               U["in_press"] not in dict(c.calls)["taiwan"]["messages"][0]["content"][1]["text"]
               and U["tw_press"] not in dict(c.calls)["india"]["messages"][0]["content"][1]["text"])
@@ -3077,10 +3080,10 @@ def test_round3_generation():
                                                     for r in dg.REGIONAL_REGIONS)
               and len(d["editorials"]) >= 2, str(len(d.get("editorials") or [])))
         check("merge: digest_date is written by code", bool(d.get("digest_date")))
-        check("ledger: four calls, all usable",
-              len(dg.TOKEN_LEDGER) == 4 and all(e["ok"] for e in dg.TOKEN_LEDGER))
+        check("ledger: five calls, all usable",
+              len(dg.TOKEN_LEDGER) == 5 and all(e["ok"] for e in dg.TOKEN_LEDGER))
         check("ledger: each entry names its request and effort",
-              {e["call"] for e in dg.TOKEN_LEDGER} == {"frame", "taiwan", "india", "sea"}
+              {e["call"] for e in dg.TOKEN_LEDGER} == {"frame", "taiwan", "india", "sea", "visits"}
               and all(e.get("effort") for e in dg.TOKEN_LEDGER))
         check("ledger: cache writes and reads are recorded and priced",
               dg.TOKEN_LEDGER[0]["cache_write"] == 9000
@@ -3099,7 +3102,7 @@ def test_round3_generation():
         d = dg.generate_digest(payload, client=c)
         bad = [e for e in dg.TOKEN_LEDGER if not e["ok"]]
         check("failed call: the truncated reply is in the ledger",
-              len(dg.TOKEN_LEDGER) == 5 and len(bad) == 1 and bad[0]["call"] == "india"
+              len(dg.TOKEN_LEDGER) == 6 and len(bad) == 1 and bad[0]["call"] == "india"
               and bad[0]["output"] == 3000, str([(e["call"], e["ok"]) for e in dg.TOKEN_LEDGER]))
         check("failed call: its tokens are in the run total",
               dg.failed_cost() > 0 and abs(dg.failed_cost() - dg.cost_of(bad[0])) < 1e-9
@@ -3112,7 +3115,7 @@ def test_round3_generation():
         check("failed call: the digest still carries India", bool(d.get("india_press")))
         lines = "\n".join(dg.cost_lines())
         check("cost log: one line per call, the failure marked, a total that includes it",
-              lines.count("\n") == 5 and "FAILED" in lines and "failed call" in lines, lines)
+              lines.count("\n") == 6 and "FAILED" in lines and "failed call" in lines, lines)
 
         # 3. Two failures: the strong model, for that request only.
         def india_twice(part, kwargs, n):
@@ -3184,9 +3187,9 @@ def test_round3_generation():
         d = dg.regenerate_digest(payload, prev, ["CRITICAL: sea_press has 1 item, minimum 2"],
                                  attempt=0, client=c)
         check("regeneration 1: the split path on the fast model, with the findings",
-              len(c.calls) == 4 and all(k["model"] == dg.FAST_MODEL for _, k in c.calls)
+              len(c.calls) == 5 and all(k["model"] == dg.FAST_MODEL for _, k in c.calls)
               and all("sea_press has 1 item" in k["messages"][0]["content"][1]["text"]
-                      for _, k in c.calls) and bool(d.get("top_stories")))
+                      for p, k in c.calls if p != "visits") and bool(d.get("top_stories")))
         c = fresh(ok)
         d = dg.regenerate_digest(payload, prev, ["CRITICAL: x"], attempt=1, client=c)
         check("regeneration 2: one call on the strong model",
@@ -4023,6 +4026,28 @@ def test_round3b_after_test3():
     run._gate_coverage_story(d7, {"tier1": c7})
     check("coverage: a line on another story is moved out, judged by its own headline",
           d7["top_stories"][0]["coverage"] == [], str(d7["top_stories"][0]["coverage"]))
+
+    # B ignores wire stories every paper reprinted (test 8: Nvidia, Kim Jong Un)
+    NV8 = [_art("Jensen Huang considered Alice Huang for Nvidia's China role, US lawmakers say",
+                f"https://{d}/nv", "US lawmakers said.", n, r, "press", c, fulltext=True)
+           for d, n, r, c in (("thehindu.com", "The Hindu", "india", "India"),
+                              ("thestar.com.my", "The Star", "sea", "Malaysia"),
+                              ("straitstimes.com", "Straits Times", "sea", "Singapore"))]
+    check("B: a US company story reprinted in three places is not a regional story",
+          dg.select_for_split({"tier1": NV8})["multi_capital"] == [])
+    VC = [_art("Chinese vice minister co-chairs ASEAN-China transport meeting in Tagaytay",
+               "https://www.pna.gov.ph/vc", "Xu Chengguang co-chaired.", "PNA", "sea", "press", "Philippines",
+               fulltext=True),
+          _art("Missing Chinese tourists worry Thai officials", "https://www.bangkokpost.com/t",
+               "Officials met.", "Bangkok Post", "sea", "press", "Thailand", fulltext=True)]
+    vcands = dg.visit_candidates({"tier1": VC})
+    check("visits: the visits request sees travel stories from any feed, and only those",
+          [a["url"] for a in vcands] == ["https://www.pna.gov.ph/vc"])
+    check("visits: the visits request asks for every visit and lists what is already listed",
+          "Your only job is to find EVERY official visit" in dg.build_visits_prompt(
+              {"tier1": VC}, "Dec 4", [{"official": "Anutin", "direction": "to_china", "destination": "Xiamen"}])
+          and "Anutin (to_china, Xiamen)" in dg.build_visits_prompt({"tier1": VC}, "Dec 4",
+              [{"official": "Anutin", "direction": "to_china", "destination": "Xiamen"}]))
     src = inspect_source(run._enforce_tags)
     check("coverage: a relayed ministry is printed as the ministry, via the paper",
           '", via "' in src or "via {paper}" in src)
