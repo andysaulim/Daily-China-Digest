@@ -1669,7 +1669,7 @@ def test_word_count_is_one_definition():
           all(sec in wk for sec in wordcount.REGION_SECTIONS) and "us_china" not in wk, str(list(wk)))
     check("weekly carries coverage, analysis kinds and visits, and no wire",
           "also_today" not in wk and wk["prc_visits"] and wk["editorials"][1]["kind"] == "column"
-          and wk["top_stories"][0]["coverage"] == ["Taiwan: Taiwan MND", "Taiwan: 自由時報"],
+          and wk["top_stories"][0]["coverage"] == ["Taiwan: Taiwan MND", "Taiwan: 自由時報 (pan-green)"],
           str(wk["top_stories"][0]))
     for mod in ("run.py", "digest.py", "weekly.py", "update_readme.py", "wordcount.py",
                 "pipeline_health.py", "build_test_fixture.py"):
@@ -3948,6 +3948,53 @@ def test_round3b_after_test3():
           and "Anutin (to_china, Xiamen)" in dg.build_region_prompt(
               make_payload(), TODAY_STR, dg.select_for_split(make_payload()), "sea",
               {"urls": set(), "headlines": [], "visits": fr["prc_visits"]}))
+
+    # B: one story in several capitals is found by code and leads the frame
+    MA = [_art("Chinese research ship Tan Suo Er Hao enters Philippine EEZ off Ilocos Norte",
+               "https://www.gmanetwork.com/m1", "The Philippine Coast Guard said the Chinese research "
+               "ship entered the EEZ.", "GMA News", "sea", "press", "Philippines", fulltext=True),
+          _art("Chinese research ship off Ilocos Norte draws Philippine protest", "https://www.inquirer.net/m2",
+               "Manila protested the Chinese research ship off Ilocos Norte.", "Inquirer News", "sea", "press",
+               "Philippines", fulltext=True),
+          _art("Chinese research ship spotted off Ilocos Norte as Vietnam watches Philippine standoff",
+               "https://e.vnexpress.net/m3", "Vietnamese media followed the Chinese research ship off "
+               "Ilocos Norte.", "VnExpress International", "sea", "press", "Vietnam", fulltext=True),
+          _art("Chinese research ship near Philippines: Taiwan coast guard monitors Ilocos Norte waters",
+               "https://focustaiwan.tw/m4", "Taiwan's coast guard monitored the Chinese research ship near "
+               "Ilocos Norte.", "Focus Taiwan", "taiwan", "press", "Taiwan", fulltext=True)]
+    msel = dg.select_for_split({"tier1": MA})
+    mc = msel["multi_capital"]
+    check("B: a story carried in three places is found, one article per place",
+          len(mc) == 1 and set(mc[0]["places"]) == {"Philippines", "Vietnam", "Taiwan"}
+          and len(mc[0]["articles"]) == 3, str([(g["places"], len(g["articles"])) for g in mc]))
+    mfp = dg.build_frame_prompt({"tier1": MA}, "Dec 4", msel)
+    check("B: the frame request is told to lead with it, one line from each place",
+          "BLOCK M" in mfp and "ONE entry from EACH place" in mfp and "https://e.vnexpress.net/m3" in mfp)
+    check("B: no block on a day without one", "BLOCK M" not in dg.build_frame_prompt(
+        make_payload(), TODAY_STR, dg.select_for_split(make_payload())))
+    # A: own words verified, lean labelled
+    QA = "https://www.rappler.com/qa"
+    qart = _art("Coast guard tracks Chinese ship", QA, "The coast guard called it \"unauthorized marine "
+                "scientific research\" inside the EEZ.", "Rappler", "sea", "press", "Philippines", fulltext=True)
+    qd = {"sea_press": [{"url": QA, "source": "Rappler", "headline": "h", "country": "Philippines",
+                         "body_text": 'Rappler said it was "unauthorized marine scientific research" and '
+                                      '"a blatant provocation" by Beijing.'}]}
+    run._PP_STATS.clear()
+    run._verify_inline_quotes(qd, {"tier1": [qart]})
+    bt = qd["sea_press"][0]["body_text"]
+    check("A: a phrase found in the article keeps its quotation marks, an invented one loses them",
+          '"unauthorized marine scientific research"' in bt and '"a blatant provocation"' not in bt
+          and "a blatant provocation" in bt, bt)
+    ld = {"taiwan_press": [{"url": "https://news.ltn.com.tw/x", "source": "自由時報 Liberty Times"}],
+          "top_stories": [{"url": "https://www.chinatimes.com/y", "source": "China Times (state-linked)",
+                           "coverage": [{"url": "https://udn.com/z", "source": "UDN"}]}]}
+    run._label_lean(ld, {})
+    check("A: Taiwan outlets carry their party lean, beside state-linked where both apply",
+          ld["taiwan_press"][0]["source"].endswith("(pan-green)")
+          and ld["top_stories"][0]["source"] == "China Times (state-linked, pan-blue)"
+          and ld["top_stories"][0]["coverage"][0]["source"] == "UDN (pan-blue)")
+    check("A: the prompt asks for the source's own words and keeps headline tone",
+          "THEIR OWN WORDS" in dg.SYSTEM_PROMPT and "KEEPS ITS TONE" in dg.SYSTEM_PROMPT)
     src = inspect_source(run._enforce_tags)
     check("coverage: a relayed ministry is printed as the ministry, via the paper",
           '", via "' in src or "via {paper}" in src)
