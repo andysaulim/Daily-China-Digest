@@ -429,7 +429,8 @@ def _enforce_tags(digest: dict, payload: dict) -> list[str]:
     arts = _article_index(payload)
     tagged = _has_tags(payload)
     stats = {"lang_fixed": 0, "state_linked_labelled": 0, "moved": 0,
-             "misfiled_dropped": 0, "wire_in_press": 0, "country_filled": 0}
+             "misfiled_dropped": 0, "wire_in_press": 0, "country_filled": 0,
+             "relayed_attributed": 0}
 
     def _label_state_linked(item: dict):
         changed = False
@@ -448,6 +449,14 @@ def _enforce_tags(digest: dict, payload: dict) -> list[str]:
         art = arts.get(_item_url(item))
         if not art:
             return
+        # A relayed government article is a press report of the ministry's
+        # words: the item is attributed to the outlet that ran it, and says so.
+        if section in GOVERNMENT_SECTIONS and art.get("relayed"):
+            item["relayed"] = True
+            pub = str(art.get("publisher") or "").strip()
+            if pub and pub.lower() not in str(item.get("source") or "").lower():
+                item["source"] = pub
+                stats["relayed_attributed"] += 1
         if art.get("state_linked") and _label_state_linked(item):
             stats["state_linked_labelled"] += 1
         if section == "official_line":
@@ -583,6 +592,13 @@ def _enforce_tags(digest: dict, payload: dict) -> list[str]:
                     stats["misfiled_dropped"] += 1
                     log.append(f"    - editorials: dropped '{_primary_title(item)[:45]}' "
                                f"(source is {_region_of(art)}/{_kind_of(art)}, not regional press)")
+                    continue
+                # The collector tags what came from a paper's editorial column.
+                # An untagged article is a news story, whatever its headline.
+                if art and not art.get("editorial"):
+                    stats["misfiled_dropped"] += 1
+                    log.append(f"    - editorials: dropped '{_primary_title(item)[:45]}' "
+                               f"(the article is not tagged editorial)")
                     continue
                 kept.append(item)
             digest["editorials"] = kept

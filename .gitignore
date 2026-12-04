@@ -23,3 +23,13 @@ render_v*.py
 published_ledger.smoke.json
 preview.html
 preview_web.html
+
+# Audio edition: lives on gh-pages only (pruned to the 30 newest there)
+public/digest_*.mp3
+public/latest.mp3
+public/digest_*.txt
+public/digest_*.vtt
+public/digest_*.chapters.json
+public/listen/
+public/podcast.json
+public/podcast.xml
