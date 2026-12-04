@@ -1770,6 +1770,39 @@ def test_audio():
           "Korea" not in page and "Korea" not in feed)
 
 
+def test_audit_gate_rules():
+    """Three rules from the Dec 4 2026 audit, each enforced in code."""
+    print("\n[run.py: wires, Beijing and verbatim statements]")
+    import run, digest as dg, collect
+    payload = {"tier1": [
+        {"url": "https://wire.example/a", "title": "Wire story on a patrol",
+         "region": "wire", "kind": "press", "lang": "EN"},
+        {"url": "https://prc.example/c", "title": "Defense ministry statement",
+         "region": "prc", "kind": "government", "lang": "EN"}]}
+    d = {"taiwan_press": [{"headline": "Wire story on a patrol", "body_text": "x",
+                           "source": "Reuters", "url": "https://wire.example/a"}],
+         "also_today": [{"headline": "Defense ministry statement", "body_text": "x",
+                         "source": "MND", "url": "https://prc.example/c",
+                         "category": "Southeast Asia"}]}
+    run._enforce_tags(d, payload)
+    cats = {it["url"]: it.get("category") for it in d["also_today"]}
+    check("a wire article never stays in a regional press list", d["taiwan_press"] == [],
+          str(d["taiwan_press"]))
+    check("it moves to the wire under that region's name",
+          cats.get("https://wire.example/a") == "Taiwan", str(cats))
+    check("a PRC article on the wire is always filed under Beijing",
+          cats.get("https://prc.example/c") == "Beijing", str(cats))
+    src = open("digest.py", encoding="utf-8").read()
+    check("the prompt accepts no paraphrase as an official statement",
+          'prefix with "Per' not in src and "only paraphrases, there is no item" in src)
+    check("the prompt has no wire exception for press lists",
+          "with one exception" not in src and "one wire exception" not in src)
+    tagged = collect.STATE_LINKED_SOURCES
+    check("Want Want titles and Khmer Times are tagged state-linked",
+          all(any(k in n for n in tagged) for k in
+              ("China Times", "CTi", "Commercial Times", "Khmer Times")), str(sorted(tagged)))
+
+
 def test_style_strip():
     section("run.py: emphasis only where the renderer converts it")
     import run
@@ -1819,7 +1852,8 @@ if __name__ == "__main__":
               test_length_trim_and_caps, test_word_count_is_one_definition, test_state_merge,
               test_email_size_guard, test_archive_and_pdf, test_health, test_cost_report,
               test_workflow_and_docs, test_subject_line, test_cost_is_recorded,
-              test_fixture_files, test_audio, test_style_strip):
+              test_fixture_files, test_audio, test_style_strip,
+              test_audit_gate_rules):
         try:
             t()
         except Exception as e:                               # noqa: BLE001

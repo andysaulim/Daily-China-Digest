@@ -281,10 +281,16 @@ TAIWAN_PRESS_FEEDS = {
                                           "https://news.ltn.com.tw/rss/world.xml"),  # unverified
     "聯合報 United Daily News":    _press("Taiwan", "ZH-TW", "udn.com",
                                           "https://udn.com/rssfeed/news/2/6640?ch=news"),  # unverified
+    # state_linked basis (China Times, Commercial Times, CTi): all three belong to
+    # Want Want China Times Media Group. Want Want's annual reports record PRC
+    # government subsidies, and the Financial Times reported in 2019 that China
+    # Times and CTi editors took daily calls from the Taiwan Affairs Office. The
+    # state in question is the PRC, not Taiwan. Tagged on Andy's decision, Dec 4 2026.
     "中國時報 China Times":        _press("Taiwan", "ZH-TW", "chinatimes.com",
-                                          "https://www.chinatimes.com/rss/realtimenews-chinese.xml"),  # unverified
+                                          "https://www.chinatimes.com/rss/realtimenews-chinese.xml",  # unverified
+                                          state_linked=True),
     "經濟日報 Economic Daily News": _press("Taiwan", "ZH-TW", "money.udn.com"),
-    "工商時報 Commercial Times":   _press("Taiwan", "ZH-TW", "ctee.com.tw"),
+    "工商時報 Commercial Times":   _press("Taiwan", "ZH-TW", "ctee.com.tw", state_linked=True),
     "ETtoday 新聞雲":              _press("Taiwan", "ZH-TW", "ettoday.net",
                                           "https://feeds.feedburner.com/ettoday/china"),  # unverified
     "風傳媒 Storm Media":          _press("Taiwan", "ZH-TW", "storm.mg"),
@@ -298,13 +304,13 @@ TAIWAN_PRESS_FEEDS = {
     "TVBS 新聞":                   _press("Taiwan", "ZH-TW", "news.tvbs.com.tw"),
     "三立新聞 SETN":               _press("Taiwan", "ZH-TW", "setn.com"),
     "民視新聞 FTV":                _press("Taiwan", "ZH-TW", "ftvnews.com.tw"),
-    "中天新聞 CTi":                _press("Taiwan", "ZH-TW", "ctinews.com"),
+    "中天新聞 CTi":                _press("Taiwan", "ZH-TW", "ctinews.com", state_linked=True),
     "天下雜誌 CommonWealth":       _press("Taiwan", "ZH-TW", "cw.com.tw"),
     "關鍵評論網 The News Lens":    _press("Taiwan", "ZH-TW", "thenewslens.com"),
     # Editorials and leaders (feed the `editorials` list)
     "自由時報 社論":               _press("Taiwan", "ZH-TW", "talk.ltn.com.tw", q="(社論 OR 自由廣場) (中國 OR 中共 OR 兩岸)", editorial=True),
     "聯合報 社論":                 _press("Taiwan", "ZH-TW", "udn.com", q="(社論 OR 黑白集) (中國 OR 中共 OR 兩岸 OR 大陸)", editorial=True),
-    "中國時報 社論":               _press("Taiwan", "ZH-TW", "chinatimes.com", q="(社論 OR 中時社論 OR 旺報社評) (兩岸 OR 大陸 OR 中共)", editorial=True),
+    "中國時報 社論":               _press("Taiwan", "ZH-TW", "chinatimes.com", q="(社論 OR 中時社論 OR 旺報社評) (兩岸 OR 大陸 OR 中共)", editorial=True, state_linked=True),
 }
 
 
@@ -710,8 +716,11 @@ SEA_PRESS_FEEDS = {
     "星暹日報 Sing Sian Yer Pao":  _press("Thailand", "ZH", "singsianyerpao.com", state_linked=True),
     # ── Cambodia ───────────────────────────────────────────────────────────
     "Phnom Penh Post":             _press("Cambodia", "EN", "phnompenhpost.com"),
+    # state_linked basis: Khmer Times is widely described as aligned with the
+    # Cambodian government (the state here is Cambodia). Andy's decision, Dec 4 2026.
     "Khmer Times":                 _press("Cambodia", "EN", "khmertimeskh.com",
-                                          "https://www.khmertimeskh.com/feed/"),  # unverified
+                                          "https://www.khmertimeskh.com/feed/",  # unverified
+                                          state_linked=True),
     "CamboJA News":                _press("Cambodia", "EN", "cambojanews.com",
                                           "https://cambojanews.com/feed/"),  # unverified
     "Kiripost":                    _press("Cambodia", "EN", "kiripost.com"),
