@@ -41,13 +41,11 @@ _LEAD_TITLES = (
     ("From Taiwan's press", "Taiwan: press"),
     ("From India's government", "India: government"),
     ("From India's press", "India: press"),
-    ("From governments in Southeast Asia", "Southeast Asia: governments"),
-    ("From the press in Southeast Asia", "Southeast Asia: press"),
-    ("From the editorial pages", "Editorials"),
+    ("Visits", "Visits"),
+    ("From Southeast Asia", "Southeast Asia"),
+    ("Local analysis", "Local analysis"),
     ("What Beijing said", "What Beijing said"),
-    ("The rest of the news", "The round-up"),
     ("Coming up", "Coming up"),
-    ("Finally, the markets", "Markets"),
     ("That's the China Daily Brief", "Close"),
 )
 # The first lead carries the section cue before its number.
@@ -123,7 +121,7 @@ def _segment_title(text: str, n: int, total: int, digest: dict, source: str,
         url = str(best[1].get("url") or "")
         return _short(best[1].get("headline", "")), url if url.startswith("http") else ""
     if n == total - 1:
-        return ("Markets and close" if "market" in head.lower() else "Close"), ""
+        return "Close", ""
     words = re.sub(r"^[^:]{0,40}:\s*", "", head).split()[:6]
     return (" ".join(words).rstrip(",.;:") + "…") if words else f"Part {n + 1}", ""
 
@@ -288,16 +286,16 @@ def _long_date(date_slug: str) -> str:
 
 
 _CSS = """
-:root{--bg:#FFFFFF;--ink:#14181F;--muted:#5A6472;--navy:#072B52;--accent:#B5301C;
---line:#E3E6EA;--card:#F6F7F9;--chip:#EEF2F8;--active:#E8EEF8;color-scheme:light dark}
-@media (prefers-color-scheme:dark){:root{--bg:#0F1318;--ink:#E7EAEE;--muted:#9AA4B1;
---navy:#C9D8F0;--accent:#FF9B88;--line:#262D37;--card:#161B22;--chip:#1C2430;--active:#1B2638}}
+:root{--bg:#FFFFFF;--ink:#14181F;--muted:#5A6472;--navy:#7A0A12;--accent:#A0000E;
+--line:#E3E6EA;--card:#F6F7F9;--chip:#F6ECED;--active:#FAEDEE;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#121212;--ink:#E8E6E1;--muted:#9AA3AE;
+--navy:#E88F97;--accent:#E65C68;--line:#3A4048;--card:#1C1F23;--chip:#2A2224;--active:#33262A}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);
 font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 a{color:var(--accent)}
-.flag{height:3px;background:#EF4027}.flag+.flag{background:#072B52}
+.flag{height:3px;background:#7A0A12}.flag+.flag{background:#B40010}
 .wrap{max-width:720px;margin:0 auto;padding:0 16px}
 header{padding:22px 0 16px;border-bottom:1px solid var(--line)}
 .kicker{font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted)}

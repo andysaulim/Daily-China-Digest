@@ -47,7 +47,7 @@ _TABLE_TAG = re.compile(r"<table\b|</table>")
 _ANCHOR = re.compile(r'<a name="([\w-]+)" id="[\w-]+"></a>')
 
 # Menu labels for sections the email's contents line does not name.
-_EXTRA_SHORT = {"memo": "Glance", "markets": "Numbers"}
+_EXTRA_SHORT = {"memo": "Glance"}
 
 
 def _warn(title: str, message) -> None:

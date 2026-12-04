@@ -850,7 +850,7 @@ def _coverage_lines(item: dict) -> list[str]:
         who = _label(c.get("source"))
         ww = _words(who)
         if who and ww and len(ww & _words(line)) / len(ww) < 0.5:
-            line = f"{who}: {line}" if not _place_cue(c.get("place") or "") else f"{who}: {line}"
+            line = f"{who}: {line}"
         else:
             line = _lower_first(line)
         cue = _place_cue(str(c.get("place") or ""))
@@ -956,11 +956,12 @@ def build_script(digest: dict) -> str:
         if item.get("so_what"):
             told_text += " " + _clip(speakable(item["so_what"]), 45)
         cue = f"{CUE_CHINA} {LEAD_CUES[n]}" if n == 0 else LEAD_CUES[n]
-        segs.append([f"{cue} {_lower_first(told_text)}"])
-        cov = _coverage_lines(item)
-        if cov:
-            coverage.append(cov)
-            segs.append(cov)            # the same list: the trim below shortens it in place
+        # The story, then how it was reported, in one segment. The trim
+        # below shortens this same list in place, never below the story.
+        lead_seg = [f"{cue} {_lower_first(told_text)}", *_coverage_lines(item)]
+        segs.append(lead_seg)
+        if len(lead_seg) > 1:
+            coverage.append(lead_seg)
 
     # ── The number of the day, unless it is a lead story's figure again.
     ks = digest.get("key_stat") or {}
@@ -1082,7 +1083,7 @@ def build_script(digest: dict) -> str:
     for key, floor in ROUNDUP_TRIM:
         if key == "coverage":
             for cov in reversed(coverage):
-                while len(cov) > floor and total() > AUDIO_WORDS:
+                while len(cov) > 1 + floor and total() > AUDIO_WORDS:
                     cov.pop()
             continue
         for k, _, items in sections:

@@ -177,6 +177,9 @@ PRESS_SOURCE_CAP = 2
 GMAIL_CLIP_BYTES = 102_400
 EMAIL_BYTES_WARN = 78_000
 EMAIL_BYTES_CRITICAL = 96_000
+# The size trim aims this far under the warning line: the Listen bar and the
+# online / PDF links are added to the email after the trim has measured it.
+EMAIL_BYTES_HEADROOM = 1_500
 
 
 def check_email_size(html: str) -> list[str]:
@@ -216,7 +219,8 @@ _HOLLOW_RE = re.compile(
     r"specific (topics|details) were not (detailed|provided|disclosed)|"
     r"no (further|additional) details were (provided|available|given)|"
     r"addressed (a range of|several|various) (topics|issues|questions)|"
-    r"details (remain|were) (unclear|unavailable))",
+    r"details (remain|were) (unclear|unavailable)|"
+    r"published a piece (on|about)|carried a piece (on|about))",
     re.IGNORECASE,
 )
 
@@ -1060,6 +1064,9 @@ _STORY_STOP = _STOP_WORDS | frozenset("""
     vietnamese hanoi indonesia indonesian jakarta malaysia malaysian singapore singaporean
     thailand thai bangkok cambodia cambodian myanmar laos brunei timor asean asia asian
     southeast south north east west sea strait island region regional mainland prc
+    japan japanese tokyo korea korean seoul pyongyang america american washington europe
+    european germany german berlin france french britain british london russia russian
+    moscow australia australian canada united kingdom hong kong
     ministry minister ministers government council office agency department bureau commission
     cabinet parliament legislature court police customs military army navy naval force forces
     coastguard guard embassy administration authority authorities officials official
@@ -1083,6 +1090,13 @@ _STORY_WEAK = frozenset("pla plan ccg pcg ccp cpc kmt dpp tpp brics apec quad".s
 _STORY_COMPOUNDS = (("coast guard", "coastguard"), ("water cannon", "watercannon"),
                     ("median line", "medianline"), ("rare earth", "rareearth"),
                     ("export control", "exportcontrol"))
+# A capitalized run that contains one of these is the name of an institution
+# ("Mainland Affairs Council", "Taiwan Affairs Office", "General Administration
+# of Customs"): none of its words is an anchor.
+_STORY_INSTITUTION = frozenset("""
+    ministry council office agency department bureau commission administration authority
+    coastguard navy army force command committee secretariat parliament court cabinet
+""".split())
 _STORY_WORD_RE = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]+)?")
 
 
@@ -1107,6 +1121,7 @@ def _story_scan(text: str, run_base: int = 0):
     runs: dict = {}
     proper: set = set()
     run_id = run_base
+    institution_runs: set = set()
     prev_end, prev_cap, in_run_len = -1, False, 0
     sentence_start = True
     for m in _STORY_WORD_RE.finditer(t):
@@ -1116,7 +1131,11 @@ def _story_scan(text: str, run_base: int = 0):
             sentence_start = True
         is_cap = raw[0].isupper()
         acronym = len(raw) >= 2 and raw.isupper()
-        joined = prev_cap and is_cap and prev_end >= 0 and re.fullmatch(r"[ \-]", gap) is not None
+        # A hyphen joins whatever follows it ("Wen-chieh", "Li-wun"); a space
+        # joins two capitalized words.
+        joined = prev_end >= 0 and prev_cap and (gap == "-" or (is_cap and gap == " "))
+        if joined:
+            is_cap = True
         if joined:
             in_run_len += 1
         else:
@@ -1133,8 +1152,16 @@ def _story_scan(text: str, run_base: int = 0):
                 for other, ids in runs.items():
                     if run_id in ids:
                         proper.add(other)
+        if w in _STORY_INSTITUTION:
+            institution_runs.add(run_id)
         prev_end, prev_cap = m.end(), is_cap
         sentence_start = False
+    # Words that occur only inside an institution's name are not anchors.
+    for w in list(tokens):
+        if runs[w] and runs[w] <= institution_runs:
+            tokens.discard(w)
+            proper.discard(w)
+            runs.pop(w, None)
     return tokens, runs, proper, run_id
 
 
@@ -1303,19 +1330,25 @@ def _collapse_same_story(digest: dict, payload: dict | None = None) -> list[str]
         #    story already kept is removed.
         order = sorted((i for i in range(len(items)) if i not in gone and sigs[i] is not None),
                        key=lambda i: (-rank.get(_item_url(items[i]), 0), i))
-        kept_idx: list = []
+        # A group is every item on one story; an item joins a group when it
+        # matches ANY member (four outlets on one hearing need not all match
+        # the first), and only a group's first, best-ranked member is kept.
+        groups: list = []
         for i in order:
-            dup = next((k for k in kept_idx if _same_story(sigs[i], sigs[k])), None)
-            if dup is not None and left > floor:
+            home = next((g for g in groups if any(_same_story(sigs[i], sigs[k]) for k in g)),
+                        None)
+            if home is None:
+                groups.append([i])
+                continue
+            home.append(i)
+            if left > floor:
                 stats["dropped"] += 1
                 gone[i] = "dropped"
                 left -= 1
                 log.append(f"    - {section}: dropped '{_primary_title(items[i])[:45]}' "
-                           f"(same story as '{_primary_title(items[dup])[:35]}')")
-                _note_drop(section, items[i],
-                           f"same story as '{_primary_title(items[dup])[:50]}' in the same list")
-            else:
-                kept_idx.append(i)
+                           f"(same story as '{_primary_title(items[home[0]])[:35]}')")
+                _note_drop(section, items[i], f"same story as "
+                           f"'{_primary_title(items[home[0]])[:50]}' in the same list")
         digest[section] = [it for i, it in enumerate(items) if i not in gone]
     _PP_STATS["same_story"] = stats
     return log
@@ -1349,7 +1382,14 @@ def _enforce_section_caps(digest: dict) -> list[str]:
         items = digest.get(section)
         if isinstance(items, list) and len(items) > max_ct:
             log.append(f"    - {section}: trimmed {len(items)} -> {max_ct} (cap)")
+            for extra in items[max_ct:]:
+                _note_drop(section, extra, f"over the cap of {max_ct}")
             digest[section] = items[:max_ct]
+    for ts, cov in _coverage_entries(digest):
+        if len(cov) > COVERAGE_MAX:
+            log.append(f"    - coverage: trimmed {len(cov)} -> {COVERAGE_MAX} (cap) on "
+                       f"'{_primary_title(ts)[:40]}'")
+            ts["coverage"] = cov[:COVERAGE_MAX]
     return log
 
 
@@ -1369,24 +1409,19 @@ def _rank_by_url(payload: dict | None) -> dict:
     return out
 
 
-def _trim_to_length(digest: dict, rank: dict | None = None) -> list[str]:
-    """Cut tail items until the digest is inside the length target.
+def _trim_one(digest: dict, rank: dict | None = None):
+    """Remove ONE item, following _TRIM_STAGES, and return a description of
+    it, or None when everything trimmable is at its floor.
 
-    The prompt asks for 2,000-3,000 words and the model reliably overshoots
-    (run 116: 2,322 against a 1,900 target, after a regeneration that was
-    itself meant to fix length). Trimming here is deterministic, free, and
-    follows _TRIM_ORDER: editorial quotes, then the wire, then the press
-    lists, then the government lists, never top_stories or official_line.
+    Inside a stage the cut comes from the list with the most items above its
+    floor; inside the list it is the lowest-ranked item (collector score for
+    its URL, ties to the tail). After the lists: one coverage line, from the
+    story that has the most, never below COVERAGE_TRIM_FLOOR for a story that
+    has any. top_stories, official_line and prc_visits are never touched.
     """
-    log = []
-    start = _count_words(digest)
-    if start <= WORD_TARGET_HIGH:
-        return log
-
     rank = rank or {}
 
     def _weakest(items):
-        """Index of the item to drop: lowest collector score, ties go to the tail."""
         best_i, best_score = len(items) - 1, None
         for i, it in enumerate(items):
             sc = rank.get((it.get("url") or "").strip(), 0) if isinstance(it, dict) else 0
@@ -1394,55 +1429,126 @@ def _trim_to_length(digest: dict, rank: dict | None = None) -> list[str]:
                 best_i, best_score = i, sc
         return best_i
 
-    removed = 0
-    for section, floor in _TRIM_ORDER:
-        items = digest.get(section)
-        if not isinstance(items, list):
-            continue
-        while len(items) > floor and _count_words(digest) > WORD_TARGET_HIGH:
+    for stage in _TRIM_STAGES:
+        best, surplus = None, 0
+        for section in stage:
+            items = digest.get(section)
+            if isinstance(items, list) and len(items) - _TRIM_FLOOR[section] > surplus:
+                best, surplus = section, len(items) - _TRIM_FLOOR[section]
+        if best:
+            items = digest[best]
             dropped = items.pop(_weakest(items))
-            removed += 1
-            log.append(f"    - length: dropped from {section}: "
-                       f"'{_primary_title(dropped)[:50]}'")
-        if _count_words(digest) <= WORD_TARGET_HIGH:
-            break
+            _note_drop(best, dropped, "cut for length")
+            return f"{best}: '{_primary_title(dropped)[:50]}'"
+    longest = None
+    for ts, cov in _coverage_entries(digest):
+        if len(cov) > COVERAGE_TRIM_FLOOR and (longest is None or len(cov) > len(longest[1])):
+            longest = (ts, cov)
+    if longest:
+        ts, cov = longest
+        dropped = cov.pop(_weakest(cov))
+        _note_drop("coverage", dropped, "cut for length")
+        return f"coverage of '{_primary_title(ts)[:30]}': '{_primary_title(dropped)[:40]}'"
+    return None
 
+
+def _trim_to_length(digest: dict, rank: dict | None = None) -> list[str]:
+    """Cut items until the digest is inside the length target.
+
+    The prompt asks for 2,200-3,400 words and the model reliably overshoots
+    (run 116: 2,322 against a 1,900 target, after a regeneration that was
+    itself meant to fix length). Trimming here is deterministic, free, and
+    follows _TRIM_STAGES: the press lists, Local Analysis down to two, the
+    government lists, then coverage lines; never top_stories, official_line
+    or prc_visits.
+    """
+    log = []
+    start = _count_words(digest)
+    if start <= WORD_TARGET_HIGH:
+        return log
+    removed = 0
+    while _count_words(digest) > WORD_TARGET_HIGH:
+        what = _trim_one(digest, rank)
+        if what is None:
+            break
+        removed += 1
+        log.append(f"    - length: dropped from {what}")
     end = _count_words(digest)
     if removed:
         log.insert(0, f"    - length: {start} -> {end} words "
-                      f"({removed} tail item(s) cut to reach {WORD_TARGET_HIGH})")
-    elif end > WORD_CEILING:
-        log.append(f"    - length: {end} words, over the ceiling but the tail "
-                   f"sections are already at their floors")
+                      f"({removed} item(s) cut to reach {WORD_TARGET_HIGH})")
+    if end > WORD_CEILING:
+        log.append(f"    - length: {end} words, over the ceiling but the trimmable "
+                   f"lists are already at their floors")
     _PP_STATS["words_before_trim"] = start
     _PP_STATS["items_trimmed_for_length"] = removed
     return log
 
 
+def _trim_to_bytes(digest: dict, render, rank: dict | None = None,
+                   limit: int | None = None, max_cuts: int = 60) -> tuple[str, list[str]]:
+    """Cut items, in the same order as the length trim, until the rendered
+    email is under the Gmail warning line. Returns (html, log).
+
+    A full issue at the Dec 2026 caps does not fit: the Southeast Asia lists
+    grew to 8 and 14, vernacular originals cost three bytes a character, and
+    the first test issue was already 84.7 KB against a 96 KB block. The word
+    trim cannot see that, because original-language text is not counted as
+    words. `render` is render_html; it is called once per cut.
+    """
+    limit = EMAIL_BYTES_WARN if limit is None else limit
+    log: list[str] = []
+    html = render(digest)
+    start = len(html.encode("utf-8"))
+    cuts = 0
+    while len(html.encode("utf-8")) >= limit and cuts < max_cuts:
+        what = _trim_one(digest, rank)
+        if what is None:
+            break
+        cuts += 1
+        log.append(f"    - size: dropped from {what}")
+        html = render(digest)
+    if cuts:
+        log.insert(0, f"    - size: {start:,} -> {len(html.encode('utf-8')):,} bytes "
+                      f"({cuts} item(s) cut to get under {limit:,})")
+    _PP_STATS["items_trimmed_for_size"] = cuts
+    return html, log
 
 
 def _dedupe_within(digest: dict) -> list[str]:
-    """One article = one entry; one event once per list.
+    """One article = one entry.
 
-    This brief is ABOUT several outlets and ministries covering the same PRC
-    action, so the old "one topic, one entry across the whole digest" rule
-    would delete the product: a Taipei paper and a Manila paper on the same
-    drill are two items, by design. What is still a duplicate:
-
-      * the same URL anywhere (kept in the earliest section of _DEDUPE_ORDER);
+      * the same URL anywhere is kept once: top stories first, then their
+        coverage entries, then the lists in _DEDUPE_ORDER. A coverage entry
+        may not reuse any top story's URL;
       * the same headline, exactly, anywhere (a syndicated copy);
-      * a near-identical headline (60 percent of tokens) INSIDE one list;
-      * a near-identical headline between the wire (also_today) and anything
-        already placed, because the wire is the residual tier and must not
-        repeat a story the reader has just read.
+      * a near-identical headline (60 percent of tokens) INSIDE one list.
 
-    Quote sections are deduplicated only against themselves, on the quotation.
+    Whether two differently worded items are the same STORY is decided by
+    _collapse_same_story, which runs after this. Quote sections are
+    deduplicated only against themselves, on the quotation.
     """
     log = []
     seen_urls: dict[str, str] = {}
     seen_sigs: list[tuple[str, set, str]] = []
     seen_quotes: dict[str, set] = {}
     removed = 0
+
+    for ts in (digest.get("top_stories") or []):
+        if isinstance(ts, dict) and _item_url(ts):
+            seen_urls.setdefault(_item_url(ts), "top_stories")
+    for ts, cov in _coverage_entries(digest):
+        kept = []
+        for entry in cov:
+            url = _item_url(entry) if isinstance(entry, dict) else ""
+            if not url or url in seen_urls:
+                removed += 1
+                log.append(f"    - coverage: removed '{_primary_title(entry)[:50]}' "
+                           f"({'same URL as ' + seen_urls[url] if url else 'no url'})")
+                continue
+            seen_urls[url] = "coverage"
+            kept.append(entry)
+        ts["coverage"] = kept
 
     for section in _DEDUPE_ORDER:
         items = digest.get(section)
@@ -1457,11 +1563,11 @@ def _dedupe_within(digest: dict) -> list[str]:
             if section in _QUOTE_SECTIONS:
                 q = _norm_title(item.get(_QUOTE_FIELD[section]) or "")
                 bucket = seen_quotes.setdefault(section, set())
-                # An editorial is also an article: no URL twice.
+                # A Local Analysis item is also an article: no URL twice.
                 if (q and q in bucket) or (section == "editorials" and url
                                            and url in seen_urls):
                     removed += 1
-                    log.append(f"    - {section}: removed '{title[:50]}' (already quoted)")
+                    log.append(f"    - {section}: removed '{title[:50]}' (already quoted or used)")
                     continue
                 if q:
                     bucket.add(q)
@@ -1472,16 +1578,18 @@ def _dedupe_within(digest: dict) -> list[str]:
             toks = _headline_tokens(title)
             nt = _norm_title(title)
             dup_reason = None
-            if url and url in seen_urls:
+            if section == "top_stories":
+                first = sum(1 for k in kept if _item_url(k) == url) == 0
+                if url and not first:
+                    dup_reason = "same URL as top_stories"
+            elif url and url in seen_urls:
                 dup_reason = f"same URL as {seen_urls[url]}"
-            else:
+            if not dup_reason:
                 for prev_sec, prev_toks, prev_title in seen_sigs:
                     if nt and nt == _norm_title(prev_title):
                         dup_reason = f"same headline as {prev_sec}"
                         break
-                    if len(toks) < 4 or not prev_toks:
-                        continue
-                    if prev_sec != section and section != "also_today":
+                    if len(toks) < 4 or not prev_toks or prev_sec != section:
                         continue
                     overlap = len(toks & prev_toks) / min(len(toks), len(prev_toks))
                     if overlap >= 0.6:
@@ -1503,7 +1611,7 @@ def _dedupe_within(digest: dict) -> list[str]:
 def _drop_hollow_items(digest: dict) -> list[str]:
     log = []
     n = 0
-    for section in REGION_SECTIONS + ("also_today", "official_line"):
+    for section in REGION_SECTIONS + ("official_line",):
         items = digest.get(section)
         if not isinstance(items, list):
             continue
@@ -1517,6 +1625,7 @@ def _drop_hollow_items(digest: dict) -> list[str]:
             if _HOLLOW_RE.search(text) and len(body.split()) < 45:
                 n += 1
                 log.append(f"    - {section}: dropped hollow item '{_primary_title(item)[:50]}'")
+                _note_drop(section, item, "hollow: the body says nothing happened")
                 continue
             kept.append(item)
         digest[section] = kept
@@ -1575,9 +1684,9 @@ def _enforce_source_diversity(digest: dict, cap: int = PRESS_SOURCE_CAP) -> list
     """No outlet more than `cap` times in one press list.
 
     A press list is there to show which outlets carried a story and how. The
-    third item from one paper moves to the wire when there is room, and is
-    dropped otherwise. Government lists are not capped: one ministry can
-    properly make three statements in a day.
+    third item from one paper is deleted and logged (it used to move to the
+    wire section). Government lists are not capped: one ministry can properly
+    make three statements in a day.
     """
     log = []
     for section in PRESS_SECTIONS:
@@ -1590,21 +1699,9 @@ def _enforce_source_diversity(digest: dict, cap: int = PRESS_SOURCE_CAP) -> list
             key = _normalize_source(item.get("source", "") if isinstance(item, dict) else "")
             counts[key] = counts.get(key, 0) + 1
             if key and counts[key] > cap:
-                also = digest.setdefault("also_today", [])
-                if isinstance(also, list) and len(also) < SECTION_CAPS["also_today"][1]:
-                    moved = {"headline": item.get("headline", ""),
-                             "body_text": item.get("body_text", ""),
-                             "source": item.get("source", ""), "url": item.get("url", ""),
-                             "category": _REGION_CATEGORY[_SECTION_REGION[section]]}
-                    for f in ("lang", "original_headline", "state_linked"):
-                        if item.get(f):
-                            moved[f] = item[f]
-                    also.append(moved)
-                    log.append(f"    - source cap: moved '{_primary_title(item)[:40]}' "
-                               f"({item.get('source')}) from {section} to also_today")
-                else:
-                    log.append(f"    - source cap: dropped '{_primary_title(item)[:40]}' "
-                               f"({item.get('source')}) from {section}")
+                log.append(f"    - source cap: dropped '{_primary_title(item)[:40]}' "
+                           f"({item.get('source')}) from {section}")
+                _note_drop(section, item, f"a third item from one outlet (cap {cap})")
                 continue
             kept.append(item)
         digest[section] = kept
@@ -1660,6 +1757,15 @@ def _dedupe_cross_day(digest: dict, prev_urls: set, prev_titles: set) -> list[st
                 continue
             kept.append(it)
         digest[section] = kept
+    for ts, cov in _coverage_entries(digest):
+        kept = []
+        for entry in cov:
+            if _item_url(entry) and _item_url(entry) in prev_urls:
+                removed += 1
+                log.append(f"    - coverage: already published '{_primary_title(entry)[:50]}'")
+                continue
+            kept.append(entry)
+        ts["coverage"] = kept
     _PP_STATS["cross_day_removed"] = removed
     return log
 
@@ -1674,6 +1780,14 @@ def _record_ledger(digest: dict, today_iso: str) -> None:
             if u or t:
                 entries.append({"date": today_iso, "url": u, "title": _norm_title(t),
                                 "headline": t[:120]})
+    # A coverage entry is an article that ran: tomorrow's brief must not run
+    # it again. Its ledger title is its original headline, or its line.
+    for _ts, cov in _coverage_entries(digest):
+        for entry in cov:
+            if isinstance(entry, dict) and _item_url(entry):
+                t = str(entry.get("original_headline") or entry.get("line") or "")
+                entries.append({"date": today_iso, "url": _item_url(entry),
+                                "title": _norm_title(t), "headline": t[:120]})
     cutoff = datetime.strptime(today_iso, "%Y-%m-%d").date() - timedelta(days=_LEDGER_WINDOW_DAYS)
     pruned = []
     for e in entries:
@@ -1717,27 +1831,222 @@ def _drop_stub_quotes(digest: dict) -> list[str]:
     return log
 
 
+# ─────────────────────────────────────────────────────────────────────────────
+# VISITS TRACKER (prc_visits)
+# ─────────────────────────────────────────────────────────────────────────────
+#
+# CLAUDE.md says "No trackers". That note removed the TRACKERS chapter of
+# Sep 2026: tables rebuilt on every run from hard-coded baselines in the
+# source code (_TRADE_BASELINES, bp_tracker.json), which printed months-old
+# figures as current fact. This is a different thing. Every entry here was
+# reported in a collected article and passed the URL gate on the day it was
+# reported; nothing is ever written to visits_tracker.json from anything but a
+# gated digest item; and an entry leaves the page when its dates pass. It is
+# memory of the brief's own sourced reporting, not standing furniture.
+
+VISIT_DIRECTIONS = ("to_region", "to_china")
+_VISIT_DATE_RE = re.compile(
+    r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})"
+    r"(?:\s*(?:-|–|to|through|and)\s*(?:(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+)?"
+    r"(\d{1,2}))?", re.IGNORECASE)
+_VISIT_DATE_DMY_RE = re.compile(
+    r"\b(\d{1,2})(?:\s*(?:-|–|to)\s*(\d{1,2}))?\s+"
+    r"(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*", re.IGNORECASE)
+
+
+def _visit_key(v: dict) -> str:
+    """direction + official + destination: one trip to one place."""
+    direction = str(v.get("direction") or "to_region").strip().lower()
+    return "|".join((direction, _norm_title(str(v.get("official") or "")),
+                     _norm_title(str(v.get("destination") or ""))))
+
+
+def _visit_end_date(dates: str, ref):
+    """The last day named in a visit's `dates` text ("Dec 8-10", "Dec 30 to
+    Jan 2", "8-10 December"), or None when no date can be read. The year is
+    the one that puts the date nearest `ref`."""
+    from datetime import date as _date
+    text = str(dates or "")
+    mon = day = None
+    m = _VISIT_DATE_RE.search(text)
+    if m:
+        mon = _MONTH_NUM[(m.group(3) or m.group(1)).lower()[:3]]
+        day = int(m.group(4) or m.group(2))
+    else:
+        m = _VISIT_DATE_DMY_RE.search(text)
+        if m:
+            mon = _MONTH_NUM[m.group(3).lower()[:3]]
+            day = int(m.group(2) or m.group(1))
+    if not mon:
+        return None
+    best = None
+    for year in (ref.year - 1, ref.year, ref.year + 1):
+        try:
+            d = _date(year, mon, day)
+        except ValueError:
+            continue
+        if best is None or abs((d - ref).days) < abs((best - ref).days):
+            best = d
+    return best
+
+
+def _visit_expired(v: dict, today) -> bool:
+    end = _visit_end_date(v.get("dates"), today)
+    if end is not None:
+        return end < today
+    try:
+        last = datetime.strptime(str(v.get("last_reported") or v.get("first_reported")),
+                                 "%Y-%m-%d").date()
+    except Exception:                                        # noqa: BLE001
+        return True
+    return (today - last).days > VISIT_NO_DATE_EXPIRY_DAYS
+
+
+def _load_visits(path: Path | None = None) -> list:
+    try:
+        data = json.loads((path or VISITS_JSON).read_text(encoding="utf-8"))
+        visits = data.get("visits") if isinstance(data, dict) else None
+        return [v for v in (visits or []) if isinstance(v, dict)]
+    except Exception:                                        # noqa: BLE001
+        return []
+
+
+def _gate_visits(digest: dict, payload: dict, stored: list | None, today) -> list[str]:
+    """Shape and scope of today's prc_visits entries, then carry forward the
+    stored visits that have not ended.
+
+    Today's entries have already been through the URL gate. Here: the fields
+    the block needs are present, the status and direction are ones the
+    renderer knows, a wire article is not a source (a PRC article is, as are
+    regional government and press articles), and "Taiwan" is never the
+    destination of a Chinese official. first_reported is set by code.
+    """
+    log: list[str] = []
+    arts = _article_index(payload)
+    tagged = _has_tags(payload)
+    stored = [v for v in (stored or []) if isinstance(v, dict)]
+    by_key = {_visit_key(v): v for v in stored}
+    today_iso = today.isoformat()
+    kept, seen = [], set()
+    for v in (digest.get(VISITS_SECTION) or []):
+        if not isinstance(v, dict):
+            continue
+        reason = None
+        direction = str(v.get("direction") or "to_region").strip().lower().replace(" ", "_")
+        status = str(v.get("status") or "").strip().lower().replace("underway", "under way")
+        art = arts.get(_item_url(v))
+        if not all(str(v.get(f) or "").strip() for f in ("official", "destination", "detail")):
+            reason = "official, destination or detail missing"
+        elif direction not in VISIT_DIRECTIONS:
+            reason = f"unknown direction '{direction}'"
+        elif status not in VISIT_STATUSES:
+            reason = f"unknown status '{v.get('status')}'"
+        elif direction == "to_region" and _norm_title(str(v["destination"])) in (
+                "taiwan", "china", "prc", "hong kong", "macau"):
+            reason = "not a destination for a Chinese official's visit to the region"
+        elif direction == "to_china" and not str(v.get("from") or "").strip():
+            reason = "a visit to China needs the visitor's country in `from`"
+        elif art and tagged and _region_of(art) == "wire":
+            reason = "a wire article is not a source for the visits tracker"
+        key = _visit_key({**v, "direction": direction})
+        if not reason and key in seen:
+            reason = "the same visit twice"
+        if reason:
+            log.append(f"    - prc_visits: dropped '{_primary_title(v)[:40]}' ({reason})")
+            _note_drop(VISITS_SECTION, v, reason)
+            continue
+        seen.add(key)
+        v["direction"], v["status"] = direction, status
+        if direction == "to_region":
+            v.pop("from", None)
+        prior = by_key.get(key)
+        v["first_reported"] = (prior or {}).get("first_reported") or today_iso
+        v.pop("carried", None)
+        kept.append(v)
+
+    carried = 0
+    for v in sorted(stored, key=lambda x: str(x.get("last_reported") or ""), reverse=True):
+        key = _visit_key(v)
+        if key in seen or _visit_expired(v, today) or not _item_url(v):
+            continue
+        seen.add(key)
+        entry = {k: v[k] for k in ("direction", "official", "title", "destination", "from",
+                                   "dates", "status", "detail", "source", "url",
+                                   "first_reported") if v.get(k)}
+        entry["carried"] = True
+        kept.append(entry)
+        carried += 1
+    if carried:
+        log.append(f"    - prc_visits: {carried} visit(s) carried forward from the tracker")
+    if kept or VISITS_SECTION in digest:
+        digest[VISITS_SECTION] = kept
+    _PP_STATS["visits"] = {"today": len(kept) - carried, "carried": carried}
+    return log
+
+
+def _update_visits_tracker(digest: dict, today, path: Path | None = None) -> int:
+    """Merge today's gated prc_visits into visits_tracker.json. Called on a
+    LIVE run only, after the send succeeded (state is written on success; a
+    test or dry run reads this file and never writes it). Entries carried
+    forward keep their stored record; expired ones are pruned."""
+    path = path or VISITS_JSON
+    today_iso = today.isoformat()
+    stored = {_visit_key(v): v for v in _load_visits(path)}
+    for v in (digest.get(VISITS_SECTION) or []):
+        if not isinstance(v, dict) or v.get("carried") or not _item_url(v):
+            continue
+        key = _visit_key(v)
+        rec = {k: v[k] for k in ("direction", "official", "title", "destination", "from",
+                                 "dates", "status", "detail", "source", "url") if v.get(k)}
+        rec["first_reported"] = (stored.get(key) or {}).get("first_reported") \
+            or v.get("first_reported") or today_iso
+        rec["last_reported"] = today_iso
+        stored[key] = rec
+    live = [v for v in stored.values() if not _visit_expired(v, today)]
+    live.sort(key=lambda v: (str(v.get("first_reported") or ""), _visit_key(v)))
+    path.write_text(json.dumps({"visits": live}, ensure_ascii=False, indent=1) + "\n",
+                    encoding="utf-8")
+    print(f"   ✓ Visits tracker updated ({len(live)} open visit(s))")
+    return len(live)
+
+
 def _postprocess_digest(digest: dict, payload: dict, prev_urls: set, prev_titles: set,
-                        today) -> tuple[dict, list[str]]:
+                        today, visits: list | None = None) -> tuple[dict, list[str]]:
+    """`visits` is the stored tracker (run._load_visits()); None means none."""
     _PP_STATS.clear()
     log = []
     if payload.get("market_indicators") and not digest.get("market_indicators"):
         digest["market_indicators"] = payload["market_indicators"]
+    # The wire section is gone. A model that still returns one loses it here,
+    # before anything can read it.
+    if "also_today" in digest:
+        old = digest.pop("also_today")
+        n = len(old) if isinstance(old, list) else 0
+        if n:
+            log.append(f"    - also_today: stripped {n} item(s) (the wire section was dropped)")
+            _PP_STATS["also_today_stripped"] = n
     log += _strip_style(digest)
-    log += _repair_and_gate_urls(digest, payload)
+    log += _repair_and_gate_urls(digest, payload,
+                                 tracker_urls={_item_url(v) for v in (visits or [])})
     # Tags next: the gate has just made every article item's URL trustworthy,
     # and everything after this (dedup, caps, trim) should see each item in
     # the list it belongs to.
     log += _enforce_tags(digest, payload)
+    log += _gate_relayed_government(digest, payload)
+    log += _gate_headline_only(digest, payload)
     log += _dedupe_cross_day(digest, prev_urls, prev_titles)
     log += _dedupe_within(digest)
+    log += _collapse_same_story(digest, payload)
     log += _drop_hollow_items(digest)
     log += _drop_stub_quotes(digest)
     log += _drop_stale_calendar(digest, today)
     log += _enforce_source_diversity(digest)
-    # Caps first (a slice), then length (drops tail items). Both run after the
-    # filters above so they measure what will actually ship.
+    log += _gate_visits(digest, payload, visits, today)
+    # Caps first (a slice), then the Southeast Asia lists into country order,
+    # then length (drops the weakest items). All three run after the filters
+    # above so they measure what will actually ship.
     log += _enforce_section_caps(digest)
+    log += _sort_sea_by_country(digest)
     log += _trim_to_length(digest, rank=_rank_by_url(payload))
     digest["source_count"] = len({a.get("source") for a in _corpus(payload) if a.get("source")})
     return digest, log
@@ -1885,18 +2194,49 @@ def validate_digest(digest: dict, payload: dict | None = None, today=None,
                     or item.get("quote") or item.get("detail") or "").strip()
             if section in _ARTICLE_SECTIONS and len(body) < 20:
                 thin += 1
-            if section in ("top_stories", "also_today") + PRESS_SECTIONS:
+            if section in ("top_stories",) + PRESS_SECTIONS:
                 key = _normalize_source(item.get("source", ""))
                 if key:
                     source_counts[key] = source_counts.get(key, 0) + 1
+    # Coverage entries are article items: same URL rules, and their own shape.
+    cov_total, cov_places, long_lines, stories_with = 0, set(), 0, 0
+    for ts, cov in _coverage_entries(digest):
+        if len(cov) > COVERAGE_MAX:
+            w.append(f"COVERAGE CRITICAL: {len(cov)} entries on one top story (max {COVERAGE_MAX})")
+        stories_with += 1 if cov else 0
+        for entry in cov:
+            if not isinstance(entry, dict):
+                continue
+            cov_total += 1
+            url = _item_url(entry)
+            if not url.startswith("http"):
+                bad_urls += 1
+            elif url in seen_urls:
+                w.append(f"COVERAGE CRITICAL: a coverage entry repeats a URL used in "
+                         f"{seen_urls[url]}: {url[:80]}")
+            else:
+                seen_urls[url] = "coverage"
+            if entry.get("place"):
+                cov_places.add(str(entry["place"]))
+            if len(str(entry.get("line") or "").split()) > COVERAGE_LINE_WORDS + 8:
+                long_lines += 1
+    n_top = len(digest.get("top_stories") or [])
+    if n_top and not cov_total:
+        w.append("COVERAGE: no top story carries a coverage entry; the brief shows no story "
+                 "as reported across the region")
+    elif cov_total:
+        if len(cov_places) == 1 and cov_total >= 3:
+            w.append(f"COVERAGE: all {cov_total} coverage entries are from {next(iter(cov_places))}")
+        if long_lines:
+            w.append(f"COVERAGE: {long_lines} line(s) well over {COVERAGE_LINE_WORDS} words")
     if bad_urls:
         w.append(f"BAD URLS: {bad_urls} placeholder or invalid URL(s)")
     if thin:
         w.append(f"THIN BODIES: {thin} article item(s) with under 20 characters")
     for src, n in source_counts.items():
         if n > 7:
-            w.append(f"SOURCE DIVERSITY: '{src}' appears {n} times across top stories, "
-                     f"the press lists and the wire")
+            w.append(f"SOURCE DIVERSITY: '{src}' appears {n} times across top stories "
+                     f"and the press lists")
 
     # Verbatim-quote check: a quote must appear in some collected text, in
     # English or (for a translated quote) in its kept original.
@@ -1924,6 +2264,24 @@ def validate_digest(digest: dict, payload: dict | None = None, today=None,
                  if isinstance(it, dict) and len(str(it.get("quote") or "").split()) > 40)
     if long_q:
         w.append(f"EDITORIALS: {long_q} quote(s) over 40 words; the section is one line each")
+    eds = [it for it in (digest.get("editorials") or []) if isinstance(it, dict)]
+    bad_kind = sum(1 for it in eds if it.get("kind") not in wordcount.ANALYSIS_KINDS)
+    if bad_kind:
+        w.append(f"LOCAL ANALYSIS: {bad_kind} item(s) without a kind of "
+                 f"{', '.join(wordcount.ANALYSIS_KINDS)}")
+    if len(eds) >= 3 and len({str(it.get("country") or "") for it in eds}) == 1:
+        w.append(f"LOCAL ANALYSIS: all {len(eds)} items are from "
+                 f"{eds[0].get('country') or 'one place'}")
+    if "also_today" in digest:
+        w.append("WIRE SECTION CRITICAL: the digest still carries also_today, which was dropped")
+    bad_visit = sum(1 for v in (digest.get(VISITS_SECTION) or [])
+                    if not isinstance(v, dict) or v.get("status") not in VISIT_STATUSES
+                    or v.get("direction") not in VISIT_DIRECTIONS
+                    or not str(v.get("url") or "").startswith("http")
+                    or not v.get("first_reported"))
+    if bad_visit:
+        w.append(f"VISITS CRITICAL: {bad_visit} prc_visits entr(ies) without a known status, "
+                 f"direction, url or first_reported date")
 
     # Regional shape. None of this blocks: a quiet day in one capital is not a
     # reason to withhold the brief. It is here so a brief that is all Taiwan
@@ -1946,11 +2304,16 @@ def validate_digest(digest: dict, payload: dict | None = None, today=None,
     if len(sea_items) >= 4 and len(sea_countries) == 1:
         w.append(f"REGIONAL BALANCE: every Southeast Asia item is from "
                  f"{next(iter(sea_countries))}")
-    bad_cat = sum(1 for it in (digest.get("also_today") or [])
-                  if isinstance(it, dict) and it.get("category") not in WIRE_CATEGORIES)
-    if bad_cat:
-        w.append(f"WIRE CATEGORY: {bad_cat} also_today item(s) outside "
-                 f"{', '.join(WIRE_CATEGORIES)}")
+    if len(sea_items) >= 6 and len(sea_countries) < 3:
+        w.append(f"SEA BREADTH: {len(sea_items)} Southeast Asia items from only "
+                 f"{len(sea_countries)} countr(ies)")
+    per_country: dict[str, int] = {}
+    for it in (digest.get("sea_press") or []):
+        if isinstance(it, dict) and it.get("country"):
+            per_country[str(it["country"])] = per_country.get(str(it["country"]), 0) + 1
+    crowded = [f"{c} ({n})" for c, n in per_country.items() if n > 3]
+    if crowded and len(per_country) < 5:
+        w.append(f"SEA BREADTH: more than three sea_press items from {', '.join(crowded)}")
     no_orig = sum(1 for sec in REGION_SECTIONS for it in (digest.get(sec) or [])
                   if isinstance(it, dict) and it.get("lang")
                   and not str(it.get("original_headline") or "").strip())
@@ -1959,11 +2322,18 @@ def validate_digest(digest: dict, payload: dict | None = None, today=None,
 
     te = _PP_STATS.get("tag_enforcement") or {}
     if te.get("wire_in_press"):
-        w.append(f"WIRES: {te['wire_in_press']} wire article(s) in a regional press list "
-                 f"(allowed only when no regional outlet carried the story)")
+        w.append(f"WIRES: {te['wire_in_press']} wire article(s) deleted from a regional press list")
     if te.get("misfiled_dropped"):
         w.append(f"MISFILED: {te['misfiled_dropped']} item(s) dropped for sitting in a list "
                  f"their article's region/kind tags do not name")
+
+    # There is no wire section to catch what the gates remove, so the report
+    # names it: every item a gate deleted, with the reason.
+    dropped_log = _PP_STATS.get("dropped_log") or []
+    if dropped_log:
+        more = f" (+{len(dropped_log) - 8} more)" if len(dropped_log) > 8 else ""
+        w.append(f"DROPPED BY GATES: {len(dropped_log)} item(s): "
+                 + "; ".join(dropped_log[:8]) + more)
 
     banned = _banned_phrases(digest)
     if banned:
@@ -1976,7 +2346,8 @@ def validate_digest(digest: dict, payload: dict | None = None, today=None,
     # judge whether the omission was right. Advisory: a ministry feed also
     # carries statements that are not about China.
     if payload:
-        used = set(seen_urls)
+        used = set(seen_urls) | {_item_url(v) for v in (digest.get(VISITS_SECTION) or [])
+                                 if isinstance(v, dict)}
         try:
             from digest import prompt_urls
             shown = prompt_urls(payload)
@@ -2161,7 +2532,10 @@ def run_pipeline(args: argparse.Namespace) -> int:
     print("\n🤖 Generating digest...")
     from digest import generate_digest, regenerate_digest, TOKEN_LEDGER, run_cost
     digest = generate_digest(payload, db_context=db_context)
-    digest, pp_log = _postprocess_digest(digest, payload, prev_urls, prev_titles, today)
+    # Read on every run, written only by a live run after the send (below).
+    stored_visits = _load_visits()
+    digest, pp_log = _postprocess_digest(digest, payload, prev_urls, prev_titles, today,
+                                         visits=stored_visits)
     for line in pp_log:
         print(line)
     DIGEST_JSON.write_text(json.dumps(digest, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -2196,7 +2570,8 @@ def run_pipeline(args: argparse.Namespace) -> int:
             except Exception as e:                           # noqa: BLE001
                 print(f"   ⚠ Regeneration failed: {e}")
                 break
-            digest, pp_log = _postprocess_digest(digest, payload, prev_urls, prev_titles, today)
+            digest, pp_log = _postprocess_digest(digest, payload, prev_urls, prev_titles, today,
+                                                 visits=stored_visits)
             for line in pp_log:
                 print(line)
             DIGEST_JSON.write_text(json.dumps(digest, ensure_ascii=False, indent=2),
@@ -2205,7 +2580,11 @@ def run_pipeline(args: argparse.Namespace) -> int:
             print("\n   ✖ CRITICAL findings after all retries. The brief will NOT be sent.")
             print("     HTML is still rendered for review (digest.html).")
 
+    post_send_report = [f for f in findings
+                        if f.startswith(("DROPPED BY GATES", "UNPLACED"))]
     metrics.update({
+        "post_send_report": post_send_report,
+        "dropped_by_gates": list(_PP_STATS.get("dropped_log") or []),
         "validation_attempts": attempts,
         "validation_passed": validation_passed,
         "critical": [f for f in findings if "CRITICAL" in f],
@@ -2245,6 +2624,28 @@ def run_pipeline(args: argparse.Namespace) -> int:
     digest["web_url"] = f"{base}/{today_iso}.html"
     digest["pdf_url"] = f"{base}/{today_iso}.pdf"
     digest["archive_url"] = f"{base}/archive.html"
+
+    # SIZE: a full issue at the Dec 2026 caps does not fit under Gmail's
+    # clipping limit, and the word trim cannot see vernacular originals. So the
+    # email is rendered once here and, if it is over the warning line, items
+    # are cut in the same order as the length trim until it is under. This
+    # runs BEFORE the audio edition so the script reads the brief that ships.
+    # The blocking gate (check_email_size, below) is untouched.
+    if validation_passed:
+        try:
+            _html, size_log = _trim_to_bytes(digest, render_html, rank=_rank_by_url(payload),
+                                             limit=EMAIL_BYTES_WARN - EMAIL_BYTES_HEADROOM)
+            for line in size_log:
+                print(line)
+            if size_log:
+                DIGEST_JSON.write_text(json.dumps(digest, ensure_ascii=False, indent=2),
+                                       encoding="utf-8")
+                metrics["word_count"] = _count_words(digest)
+                metrics["sections"] = {k: len(digest.get(k) or []) for k in SECTION_CAPS}
+                metrics["postprocess"] = dict(_PP_STATS)
+                metrics["dropped_by_gates"] = list(_PP_STATS.get("dropped_log") or [])
+        except Exception as _e:                              # noqa: BLE001
+            print(f"   ⚠ Size trim skipped (non-fatal): {_e}")
 
     # AUDIO: the audio edition is produced HERE, before the render, so the
     # email and the archived page both carry the Listen bar that render.py
@@ -2319,6 +2720,13 @@ def run_pipeline(args: argparse.Namespace) -> int:
         if sent and not test_mode:
             _record_ledger(digest, today_iso)
             LAST_SENT_TXT.write_text(today_iso + "\n", encoding="utf-8")
+            # The visits tracker is state: written here and nowhere else, so a
+            # test send, a dry run or a blocked send never changes it.
+            if not args.no_track:
+                try:
+                    _update_visits_tracker(digest, today)
+                except Exception as e:                       # noqa: BLE001
+                    print(f"⚠ Visits tracker update failed (non-fatal): {e}")
             # (The audio edition is produced before the render; see AUDIO above.)
         elif not sent:
             print("   ❌ Send failed; the run is marked failed so the alert and the next "

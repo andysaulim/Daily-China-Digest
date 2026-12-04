@@ -20,6 +20,17 @@ REGION_TITLES = {
 KIND_TITLES = {"government": "government", "press": "press"}
 
 
+def _group_label(kind: str, group: dict) -> str:
+    """A group's kind, or what sets it apart: the analysis and visit groups are
+    kind "press" (or "government" for the PRC notices) with a flag."""
+    specs = [collect.FEEDS[n] for n in group]
+    if specs and all(sp["visit"] for sp in specs):
+        return "official travel"
+    if specs and all(sp["editorial"] for sp in specs):
+        return "local analysis"
+    return KIND_TITLES[kind]
+
+
 def _describe(url: str) -> tuple[str, str]:
     """(route, what is fetched) for one candidate URL."""
     if "news.google.com" in url:
@@ -34,7 +45,8 @@ def _row(name: str, spec: dict) -> str:
     cands = spec["candidates"]
     route, first = _describe(cands[0])
     # The last candidate is the search of last resort; show it when it differs
-    # from the first, with the windowed twin (`when:Nd`) folded away.
+    # from the first, with the windowed twin (`when:Nd`) folded away. For a
+    # feed with site-limited searches it is the first of those.
     fallback = ""
     if len(cands) > 1:
         fb_route, fb = _describe(cands[-1])
@@ -44,7 +56,13 @@ def _row(name: str, spec: dict) -> str:
     if spec["state_linked"]:
         flags.append("state-linked")
     if spec["editorial"]:
-        flags.append("editorial")
+        flags.append(f"analysis: {spec['analysis_kind']}")
+    if spec["visit"]:
+        flags.append("visit")
+    if spec.get("relay"):
+        flags.append(f"relay x{len(spec['merge_sets'][0])}")
+    if spec.get("fulltext"):
+        flags.append("fulltext")
     if spec["gate"] == "none":
         flags.append("ungated")
     cells = [name, spec["country"], spec["lang"], route, first, fallback, ", ".join(flags)]
@@ -53,12 +71,36 @@ def _row(name: str, spec: dict) -> str:
 
 def _matrix() -> list[str]:
     """Feed counts by region x kind x language."""
-    count = Counter((s["region"], s["kind"], s["lang"]) for s in collect.FEEDS.values())
-    rows = ["| Region | Kind | Feeds | By language |", "| --- | --- | --- | --- |"]
+    rows = ["| Region | Group | Kind | Feeds | By language |", "| --- | --- | --- | --- | --- |"]
     for region, kind, feeds, _hours in collect.FEED_GROUPS:
-        langs = {lang: n for (r, k, lang), n in count.items() if r == region and k == kind}
+        langs = Counter(collect.FEEDS[n]["lang"] for n in feeds)
         by_lang = ", ".join(f"{lang} {n}" for lang, n in sorted(langs.items(), key=lambda kv: (-kv[1], kv[0])))
-        rows.append(f"| {REGION_TITLES[region]} | {kind} | {len(feeds)} | {by_lang} |")
+        rows.append(f"| {REGION_TITLES[region]} | {_group_label(kind, feeds)} | {kind} | {len(feeds)} | {by_lang} |")
+    return rows
+
+
+def _sea_by_country() -> list[str]:
+    """Southeast Asia is laid out by country in the brief; this is what each
+    country has to draw on."""
+    rows = ["| Country | Government | Press | Local analysis | Official travel |",
+            "| --- | --- | --- | --- | --- |"]
+    sea = [sp for sp in collect.FEEDS.values() if sp["region"] == "sea"]
+    for country in collect._SEA_COUNTRIES:
+        mine = [sp for sp in sea if sp["country"] == country]
+        gov = sum(1 for sp in mine if sp["kind"] == "government")
+        press = sum(1 for sp in mine if sp["kind"] == "press" and not sp["editorial"] and not sp["visit"])
+        analysis = sum(1 for sp in mine if sp["editorial"])
+        visit = sum(1 for sp in mine if sp["visit"])
+        rows.append(f"| {country} | {gov} | {press} | {analysis} | {visit} |")
+    return rows
+
+
+def _analysis_by_kind() -> list[str]:
+    rows = ["| Region | editorial | column | think tank |", "| --- | --- | --- | --- |"]
+    for region in ("taiwan", "india", "sea"):
+        kinds = Counter(sp["analysis_kind"] for sp in collect.FEEDS.values()
+                        if sp["region"] == region and sp["editorial"])
+        rows.append(f"| {REGION_TITLES[region]} | {kinds['editorial']} | {kinds['column']} | {kinds['think tank']} |")
     return rows
 
 
@@ -81,6 +123,8 @@ def build() -> str:
         f"{len(collect.STATE_LINKED_SOURCES)} are tagged state-linked.",
         "",
         "Every collected article is tagged `region`, `kind`, `country`, `lang` and `state_linked`.",
+        f"{len(collect.ANALYSIS_SOURCES)} feeds are local analysis (`editorial: true` with an `analysis_kind` of",
+        f"editorial, column or think tank) and {len(collect.VISIT_SOURCES)} are official-travel searches (`visit: true`).",
         "",
         "Routing rules:",
         "",
@@ -88,8 +132,17 @@ def build() -> str:
         "  search last. The first candidate that yields a recent, China-related item wins.",
         "- A native RSS URL marked `# unverified` in `collect.py` could not be fetched when it was added.",
         "  It is safe only because the search sits behind it; confirm it against `feed_health.json`.",
-        "- A government feed tries its own RSS, then a `site:` search of its own domain, then a search",
-        "  for how the press reports it by name. An item from that last search is tagged `relayed`.",
+        "- A government feed fetches its own pages (its RSS, else a `site:` search of its own domain) AND",
+        "  a relay search for how the press reports it by name, and merges the two. A relay search is",
+        "  limited by `site:` to the press domains of that country in the search's own language (the",
+        f"  regional English papers for ASEAN and for a country with fewer than four), {collect.RELAY_SITES_PER_QUERY} domains to a",
+        f"  search and up to {collect.RELAY_MAX_QUERIES} searches (`relay xN` in the Flags column). An item from one is tagged",
+        "  `relayed`; it is dropped when Google News names a publisher that `publisher_region` does not",
+        "  place in the feed's region, or when its headline marks an opinion piece.",
+        "- An official-travel feed runs the same site-limited searches in the host country's press and",
+        "  keeps only headlines about a visit, a meeting or a port call.",
+        "- A feed in a language other than English ends with the same search in the country's English",
+        "  Google News edition, for the languages that have no edition of their own.",
         "- A publisher's general RSS is filtered to China-related items in the feed's own language.",
         "  A vernacular Google News search is not filtered again: its query carried that language's",
         "  word for China. Feeds marked ungated are about China by construction.",
@@ -104,9 +157,17 @@ def build() -> str:
         "",
         *_matrix(),
         "",
+        "## Local analysis feeds by kind",
+        "",
+        *_analysis_by_kind(),
+        "",
+        "## Southeast Asia by country",
+        "",
+        *_sea_by_country(),
+        "",
     ]
     for region, kind, group, hours in collect.FEED_GROUPS:
-        out.append(f"## {REGION_TITLES[region]}: {KIND_TITLES[kind]} ({len(group)}, {hours}h window)")
+        out.append(f"## {REGION_TITLES[region]}: {_group_label(kind, group)} ({len(group)}, {hours}h window)")
         out.append("")
         out.append("| Source | Country | Lang | Route | First candidate | Search of last resort | Flags |")
         out.append("| --- | --- | --- | --- | --- | --- | --- |")

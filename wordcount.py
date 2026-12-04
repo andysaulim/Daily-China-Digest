@@ -70,11 +70,13 @@ SECTION_CAPS = {
     # column or a regional think tank's paper. The key name did not change.
     "editorials":        (0, 6),
     "official_line":     (1, 5),
-    # PRC officials travelling to India or Southeast Asia: a tracker, carried
-    # forward by run.py from visits_tracker.json until the visit ends. Only
-    # `detail` is counted as words. There is no wire section (`also_today`
-    # was dropped on Dec 4 2026).
-    "prc_visits":        (0, 6),
+    # Official travel in both directions: PRC officials in India or Southeast
+    # Asia ("to_region") and regional leaders, and Taiwan's opposition and
+    # local politicians, in China ("to_china"). A tracker, carried forward by
+    # run.py from visits_tracker.json until the visit ends. Only `detail` is
+    # counted as words. There is no wire section (`also_today` was dropped on
+    # Dec 4 2026).
+    "prc_visits":        (0, 8),
     "calendar_watch":    (0, 5),
 }
 

@@ -38,6 +38,63 @@ FULLTEXT_WARN_BELOW = 20         # enriched items per run
 BASELINE_WARN_DAYS = 60
 BASELINE_ALERT_DAYS = 120
 SEND_GAP_ALERT_DAYS = 2
+# A feed is dead when it has returned nothing on this many distinct DAYS.
+# collect.py counts consecutive empty RUNS (feed_health.json `empty_runs`),
+# and five test dispatches on Dec 4 2026 raised "dead for 5+ runs" for feeds
+# that had been empty for one afternoon. The alert is decided here, on dates.
+DEAD_FEED_DAYS = 5
+FEED_HEALTH_FILE = ROOT / "feed_health.json"
+
+
+def _day(text):
+    try:
+        return datetime.strptime(str(text)[:10], "%Y-%m-%d").date()
+    except (TypeError, ValueError):
+        return None
+
+
+def empty_days(rec: dict):
+    """Distinct days a feed has been empty, from its feed_health.json record,
+    or None when the record cannot say.
+
+    `first_empty` (the day the current empty streak began) is used when the
+    collector records it. Otherwise the streak began the day after `last_ok`.
+    A feed that has never returned an entry has neither, so its days are
+    unknown: it is reported as never having worked, not as dead for N days.
+    """
+    if not isinstance(rec, dict) or not int(rec.get("empty_runs") or 0):
+        return 0
+    seen = _day(rec.get("last_seen"))
+    if seen is None:
+        return None
+    start = _day(rec.get("first_empty"))
+    if start is not None:
+        return (seen - start).days + 1
+    ok = _day(rec.get("last_ok"))
+    if ok is not None:
+        return (seen - ok).days
+    return None
+
+
+def dead_feeds(names: list, ledger: dict | None = None) -> tuple[list, list]:
+    """Split the collector's dead list ("Feed name (7 runs)") into feeds empty
+    for DEAD_FEED_DAYS or more distinct days and feeds that have never
+    returned an entry. A feed empty for many runs on few days is in neither."""
+    if ledger is None:
+        try:
+            ledger = json.loads(FEED_HEALTH_FILE.read_text(encoding="utf-8"))
+        except Exception:                                    # noqa: BLE001
+            ledger = {}
+    dead, never = [], []
+    for entry in names or []:
+        name = str(entry).rsplit(" (", 1)[0] if str(entry).endswith(" runs)") else str(entry)
+        rec = (ledger or {}).get(name)
+        days = empty_days(rec) if rec else None
+        if days is None:
+            never.append(name)
+        elif days >= DEAD_FEED_DAYS:
+            dead.append(f"{name} ({days} days)")
+    return dead, never
 
 
 def check(payload: dict | None = None, digest: dict | None = None) -> dict:
@@ -123,8 +180,15 @@ def check(payload: dict | None = None, digest: dict | None = None) -> dict:
         if fr.get("major_empty"):
             warnings.append(f"FEEDS: major feeds empty: {', '.join(fr['major_empty'])}")
         if fr.get("dead"):
-            alerts.append(f"FEEDS: dead for 5+ runs: {', '.join(fr['dead'][:12])}"
-                          + (" ..." if len(fr['dead']) > 12 else ""))
+            # Days, not runs: see DEAD_FEED_DAYS.
+            dead, never = dead_feeds(fr["dead"], payload.get("feed_health_ledger"))
+            if dead:
+                alerts.append(f"FEEDS: empty on {DEAD_FEED_DAYS}+ days: {', '.join(dead[:12])}"
+                              + (" ..." if len(dead) > 12 else ""))
+            if never:
+                warnings.append(f"FEEDS: {len(never)} feed(s) have never returned an entry "
+                                f"(no day count is recorded for them): {', '.join(never[:8])}"
+                                + (" ..." if len(never) > 8 else ""))
         if fr.get("feeds_total") and fr.get("feeds_ok", 0) < 0.6 * fr["feeds_total"]:
             alerts.append(f"FEEDS: {fr.get('feeds_ok')}/{fr.get('feeds_total')} feeds "
                           f"returned entries; check for a Google News block")

@@ -23,7 +23,23 @@
       "source": "Example Outlet",
       "src_line": "Example Outlet · Jan 1",
       "url": "https://example.org/demo/top-1",
-      "so_what": ""
+      "so_what": "",
+      "coverage": [
+        {
+          "place": "Taiwan",
+          "kind": "government",
+          "source": "Example Ministry",
+          "line": "Placeholder for one sentence on how this government or outlet reported the story.",
+          "url": "https://example.org/demo/coverage-1"
+        },
+        {
+          "place": "India",
+          "kind": "press",
+          "source": "Example Express",
+          "line": "Placeholder for one sentence on how this government or outlet reported the story.",
+          "url": "https://example.org/demo/coverage-2"
+        }
+      ]
     },
     {
       "headline": "Example top story 2: a PRC action as reported in the region",
@@ -32,7 +48,16 @@
       "source": "Example Outlet",
       "src_line": "Example Outlet · Jan 1",
       "url": "https://example.org/demo/top-2",
-      "so_what": ""
+      "so_what": "",
+      "coverage": [
+        {
+          "place": "Philippines",
+          "kind": "press",
+          "source": "Example Inquirer",
+          "line": "Placeholder for one sentence on how this government or outlet reported the story.",
+          "url": "https://example.org/demo/coverage-3"
+        }
+      ]
     },
     {
       "headline": "Example top story 3: a PRC action as reported in the region",
@@ -41,7 +66,8 @@
       "source": "Example Outlet",
       "src_line": "Example Outlet · Jan 1",
       "url": "https://example.org/demo/top-3",
-      "so_what": ""
+      "so_what": "",
+      "coverage": []
     }
   ],
   "taiwan_government": [
@@ -165,14 +191,27 @@
       "quote": "Placeholder for one verbatim line from the editorial, translated.",
       "original_quote": "範例：社論原文一句。",
       "lang": "ZH-TW",
-      "url": "https://example.org/demo/editorial-1"
+      "url": "https://example.org/demo/editorial-1",
+      "kind": "editorial",
+      "author": null
     },
     {
       "source": "Example Express",
       "country": "India",
       "headline": "Example editorial headline",
       "quote": "Placeholder for one verbatim line from the editorial.",
-      "url": "https://example.org/demo/editorial-2"
+      "url": "https://example.org/demo/editorial-2",
+      "kind": "column",
+      "author": "Example Writer"
+    },
+    {
+      "source": "Example Institute",
+      "country": "Singapore",
+      "kind": "think tank",
+      "author": "Example Fellow",
+      "headline": "Example commentary headline",
+      "quote": "Placeholder for one verbatim line from a regional think tank's commentary.",
+      "url": "https://example.org/demo/editorial-3"
     }
   ],
   "official_line": [
@@ -188,34 +227,31 @@
       "url": "https://example.org/demo/official-1"
     }
   ],
-  "also_today": [
+  "prc_visits": [
     {
-      "headline": "Example wire item 1",
-      "body_text": "Placeholder one-liner.",
-      "source": "Example Outlet",
-      "url": "https://example.org/demo/wire-1",
-      "category": "Taiwan"
+      "direction": "to_region",
+      "official": "Example Official",
+      "title": "Example title",
+      "destination": "Vietnam",
+      "dates": "Jan 8-10",
+      "status": "announced",
+      "detail": "Placeholder for one sentence on who the official meets, as the source reports it.",
+      "source": "Example Ministry",
+      "url": "https://example.org/demo/visit-1",
+      "first_reported": "2026-01-01"
     },
     {
-      "headline": "Example wire item 2",
-      "body_text": "Placeholder one-liner.",
-      "source": "Example Outlet",
-      "url": "https://example.org/demo/wire-2",
-      "category": "India"
-    },
-    {
-      "headline": "Example wire item 3",
-      "body_text": "Placeholder one-liner.",
-      "source": "Example Outlet",
-      "url": "https://example.org/demo/wire-3",
-      "category": "Southeast Asia"
-    },
-    {
-      "headline": "Example wire item 4",
-      "body_text": "Placeholder one-liner.",
-      "source": "Example Outlet",
-      "url": "https://example.org/demo/wire-4",
-      "category": "Beijing"
+      "direction": "to_china",
+      "official": "Example Leader",
+      "title": "Example title",
+      "destination": "Beijing",
+      "from": "India",
+      "dates": "Jan 3",
+      "status": "under way",
+      "detail": "Placeholder for one sentence on the meeting, as the source reports it.",
+      "source": "Example Express",
+      "url": "https://example.org/demo/visit-2",
+      "first_reported": "2026-01-01"
     }
   ],
   "calendar_watch": [

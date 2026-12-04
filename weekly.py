@@ -24,7 +24,7 @@ RULES:
 - NO COMPOSITE FACTS: Do NOT merge separate developments into a single combined claim. State only the specific events each digest actually reported, exactly as reported.
 - NO EXTRAPOLATION: Do not project, predict, or assume plans unless a daily digest explicitly reported that plan.
 - NO INTERPRETATION: do not write that something "signals", "suggests", "underscores" or "comes amid". No "this is significant", "notably", "importantly".
-- Quotes are verbatim from the digests' official_line statements and editorials quotes, or they are not used.
+- Quotes are verbatim from the digests' official_line statements and editorials quotes (the region's own analysis: editorials, columns and regional think tanks), or they are not used.
 - Return ONLY valid JSON. No markdown fences, no preamble."""
 
 
@@ -107,6 +107,9 @@ def _summarize_digest(d: dict) -> dict:
                 "category": s.get("category_tag", ""),
                 "source": s.get("source", ""),
                 "body": (s.get("body") or "")[:300],
+                # How the region carried it: place and outlet of each coverage line.
+                "coverage": [f"{c.get('place', '')}: {c.get('source', '')}"
+                             for c in (s.get("coverage") or []) if isinstance(c, dict)],
             }
             for s in (d.get("top_stories") or []) if isinstance(s, dict)
         ],
@@ -116,8 +119,9 @@ def _summarize_digest(d: dict) -> dict:
     out.update({
         "editorials": [
             {"source": s.get("source", ""), "country": s.get("country", ""),
+             "kind": s.get("kind") or "editorial", "author": s.get("author"),
              "quote": (s.get("quote") or "")[:300]}
-            for s in (d.get("editorials") or [])[:3] if isinstance(s, dict)
+            for s in (d.get("editorials") or [])[:4] if isinstance(s, dict)
         ],
         "official_line": [
             {"speaker": s.get("speaker", ""), "role": s.get("role", ""),
@@ -125,7 +129,11 @@ def _summarize_digest(d: dict) -> dict:
              "statement": (s.get("statement") or "")[:300]}
             for s in (d.get("official_line") or [])[:4] if isinstance(s, dict)
         ],
-        "also_today": _heads(d.get("also_today"), 4),
+        "prc_visits": [
+            {k: v.get(k) for k in ("direction", "official", "title", "destination", "from",
+                                   "dates", "status", "source") if v.get(k)}
+            for v in (d.get("prc_visits") or [])[:8] if isinstance(v, dict)
+        ],
         "market_indicators": {
             k: mkt.get(k) for k in ("sse_composite", "hang_seng", "usd_cny", "brent")
             if mkt.get(k) is not None

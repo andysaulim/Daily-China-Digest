@@ -92,6 +92,8 @@ def update_readme(metrics: dict | None = None) -> bool:
     health = m.get("health") or {}
     alerts = len(health.get("alerts") or [])
     official = len(digest.get("official_line") or [])
+    coverage = sum(len(t.get("coverage") or []) for t in (digest.get("top_stories") or [])
+                   if isinstance(t, dict))
 
     new_table = (
         "| Metric | Value |\n"
@@ -102,7 +104,8 @@ def update_readme(metrics: dict | None = None) -> bool:
         f"| Sources cited in digest | {unique_sources} |\n"
         f"| Google News URLs canonicalised | {resolved} |\n"
         f"| Items enriched with article text | {fulltext} |\n"
-        f"| Top stories / official line / editorials | {top_count} / {official} / {len(digest.get('editorials') or [])} |\n"
+        f"| Top stories / official line / local analysis | {top_count} / {official} / {len(digest.get('editorials') or [])} |\n"
+        f"| Coverage lines on top stories / official travel | {coverage} / {len(digest.get('prc_visits') or [])} |\n"
         f"| Taiwan / India / Southeast Asia items | {regional['taiwan']} / {regional['india']} / {regional['sea']} |\n"
         f"| Vernacular-source items | {vernacular} |\n"
         f"| Word count | ~{word_count:,} |\n"

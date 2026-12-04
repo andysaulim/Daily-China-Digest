@@ -77,6 +77,12 @@ U = {
     "kh_press": "https://www.khmertimeskh.com/501800001/ream-joint-exercise/",
     "my_press": "https://www.thestar.com.my/news/nation/2026/09/04/wisma-putra-weekly-briefing",
     "ph_editorial": "https://www.inquirer.net/opinion/editorial/450002",
+    "in_column": "https://www.thehindu.com/opinion/lead/border-talks-column/article70000002.ece",
+    "sg_thinktank": "https://www.example-institute.sg/commentary/scarborough-2026-09",
+    "ph_bare": "https://www.philstar.com/headlines/2026/09/04/2470001/bare-headline",
+    "kh_relay": "https://www.outside-paper.example/asia/cambodia-ream-statement",
+    "ph_press2": "https://www.rappler.com/philippines/dfa-protest-water-cannon-scarborough",
+    "prc_visit": "https://www.fmprc.gov.cn/wjdt_674879/202609/t20260903_visit.shtml",
     "prc_gov": "https://www.fmprc.gov.cn/fyrbt_673021/202609/t20260903_1.shtml",
     "prc_press": "http://www.news.cn/english/20260903/mofa-philippines.html",
     "wire1": "https://www.reuters.com/world/asia-pacific/scarborough-water-cannon-2026-09-03/",
@@ -92,6 +98,10 @@ ID_HEAD = "Kapal penjaga pantai China terdeteksi di Laut Natuna Utara"
 ZH_STATEMENT = "黄岩岛是中国固有领土，菲方应立即停止侵权挑衅"
 EDITORIAL_LINE = ("A coast guard that fires water cannons at fishermen has stopped "
                   "pretending this is about law.")
+COLUMN_LINE = ("Twenty-three rounds of talks have produced a vocabulary for the border and "
+               "no line on a map.")
+THINKTANK_LINE = ("Beijing is testing how much pressure Manila will absorb before a treaty "
+                  "ally is asked to act.")
 
 
 def make_payload():
@@ -175,6 +185,37 @@ def make_payload():
                  f"In its editorial, the paper said: \"{EDITORIAL_LINE}\" It called on the "
                  f"government to publish the footage.", "Inquirer Editorial", "sea", "press",
                  "Philippines", editorial=True, publisher="Philippine Daily Inquirer"),
+            # The Local Analysis pool: a signed column and a regional think tank,
+            # tagged the way the collector tags them.
+            _art("Talks without a map", U["in_column"],
+                 f"The writer, a former ambassador, argues: \"{COLUMN_LINE}\" He calls for "
+                 f"clarification of the Line of Actual Control.", "The Hindu Opinion", "india",
+                 "press", "India", editorial=True, analysis_kind="column"),
+            _art("Scarborough Shoal and the limits of restraint", U["sg_thinktank"],
+                 f"In a commentary the institute's fellow writes: \"{THINKTANK_LINE}\"",
+                 "Example Institute", "sea", "press", "Singapore", editorial=True,
+                 analysis_kind="think tank"),
+            # Headline only: the summary is the title and fulltext did not enrich it.
+            _art("Marcos to raise shoal incident at ASEAN meeting", U["ph_bare"],
+                 "Marcos to raise shoal incident at ASEAN meeting", "Philippine Star", "sea",
+                 "press", "Philippines"),
+            # A relay search for the Cambodian defense ministry that found a
+            # report by an outlet from outside the region.
+            _art("Cambodia says Ream exercise with China is routine", U["kh_relay"],
+                 "A defense ministry spokesman said the Ream exercise was routine and aimed at "
+                 "no third country.", "Cambodia Ministry of National Defence", "sea",
+                 "government", "Cambodia", relayed=True, publisher="Outside Paper"),
+            # A second Philippine outlet on the story that is a top story.
+            _art("DFA files protest as Beijing blames Manila for Scarborough Shoal collision",
+                 U["ph_press2"],
+                 "The foreign affairs department said it filed a protest after China's coast "
+                 "guard blamed a Philippine vessel for the collision near Scarborough Shoal.",
+                 "Rappler", "sea", "press", "Philippines", fulltext=True),
+        ],
+        "tier4": [
+            _art("外交部发言人宣布：王毅将访问越南", U["prc_visit"],
+                 "应越南外交部长邀请，中共中央政治局委员、外交部长王毅将于9月8日至10日访问越南。",
+                 "外交部", "prc", "government", "China", "ZH"),
         ],
         "market_indicators": {
             "sse_composite": {"value": "3,450.12", "change_pct": 0.4, "as_of": "Sep 3"},
@@ -215,7 +256,27 @@ def make_digest():
              "headline": "Beijing warns Manila after Scarborough Shoal collision",
              "body": "The China Coast Guard said a Philippine vessel dangerously approached one of "
                      "its ships near Scarborough Shoal, the Inquirer reported.",
-             "src_line": "Philippine Daily Inquirer", "so_what": None},
+             "src_line": "Philippine Daily Inquirer", "so_what": None,
+             "coverage": [
+                 # A second Philippine outlet on the story: kept. The model wrote
+                 # the wrong place and no kind; both come from the article.
+                 {"place": "Vietnam", "source": "Rappler", "url": U["ph_press2"],
+                  "line": "Rappler reported that the foreign affairs department filed a "
+                          "protest after Beijing blamed a Philippine vessel."},
+                 # A wire article is never coverage: dropped.
+                 {"place": "Philippines", "kind": "press", "source": "Reuters",
+                  "url": U["wire1"], "line": "Reuters reported a fisheries vessel was damaged."},
+                 # Headline-only article: dropped.
+                 {"place": "Philippines", "kind": "press", "source": "Philippine Star",
+                  "url": U["ph_bare"], "line": "The Star reported Marcos would raise it."},
+                 # The top story's own article: dropped.
+                 {"place": "Philippines", "kind": "press", "source": "Inquirer",
+                  "url": U["ph_press"], "line": "The Inquirer reported the warning."},
+                 # Not in the corpus: dropped by the URL gate.
+                 {"place": "India", "kind": "press", "source": "Invented Daily",
+                  "url": "https://www.example-invented.org/coverage/1",
+                  "line": "An entry whose article was never collected."},
+             ]},
             {"url": U["in_press"], "source": "The Hindu", "category_tag": "India",
              "headline": "India, China hold 23rd round of border talks",
              "body": "The Special Representatives met in New Delhi for the 23rd round of boundary "
@@ -292,6 +353,12 @@ def make_digest():
                          "in the Paracels",
              "body_text": "The spokesperson said Vietnam opposes the survey activity in the "
                           "Hoang Sa archipelago, which the statement called illegal."},
+            # Relayed by an outlet from outside the region: deleted.
+            {"url": U["kh_relay"], "source": "Outside Paper", "country": "Cambodia",
+             "kicker": "Ministry of National Defence",
+             "headline": "Cambodia says Ream exercise with China is routine",
+             "body_text": "A defense ministry spokesman said the Ream exercise was routine and "
+                          "aimed at no third country, the paper reported."},
         ],
         "sea_press": [
             {"url": U["vn_press"], "source": "VnExpress", "kicker": "Paracels",
@@ -304,13 +371,18 @@ def make_digest():
              "headline": "Chinese coast guard ship detected in the North Natuna Sea",
              "body_text": "The paper reported that Bakamla detected a China Coast Guard ship in "
                           "the North Natuna Sea."},
+            # Written from a title alone: deleted. The model also got the country wrong.
+            {"url": U["ph_bare"], "source": "Philippine Star", "kicker": "ASEAN",
+             "country": "Malaysia", "headline": "Marcos to raise shoal incident at ASEAN meeting",
+             "body_text": "The Philippine Star reported that Marcos will raise the shoal "
+                          "incident at the ASEAN meeting."},
             # state_linked article with no label in the source line.
             {"url": U["kh_press"], "source": "Khmer Times", "kicker": "Ream",
              "country": "Cambodia",
              "headline": "China, Cambodia begin joint naval exercise at Ream",
              "body_text": "The paper reported that the exercise at Ream Naval Base will run for "
                           "five days."},
-            # A PRC outlet in a regional list: moves to the wire as "Beijing".
+            # A PRC outlet in a regional list: deleted (there is no wire section).
             {"url": U["prc_press"], "source": "Xinhua", "kicker": "Scarborough",
              "country": "Philippines",
              "headline": "China urges Philippines to stop provocations: spokesperson",
@@ -330,7 +402,16 @@ def make_digest():
         "editorials": [
             {"source": "Philippine Daily Inquirer", "country": "Philippines",
              "headline": "Editorial: Water cannons are not diplomacy",
-             "quote": EDITORIAL_LINE, "original_quote": None, "url": U["ph_editorial"]},
+             "quote": EDITORIAL_LINE, "original_quote": None, "url": U["ph_editorial"],
+             "kind": "editorial", "author": "The Editors"},
+            # A signed column the model called an editorial: kind comes from the article.
+            {"source": "The Hindu", "country": "Philippines", "kind": "editorial",
+             "author": "A Former Ambassador", "headline": "Talks without a map",
+             "quote": COLUMN_LINE, "original_quote": None, "url": U["in_column"]},
+            # A regional think tank, with no kind or author given.
+            {"source": "Example Institute", "country": "Singapore",
+             "headline": "Scarborough Shoal and the limits of restraint",
+             "quote": THINKTANK_LINE, "original_quote": None, "url": U["sg_thinktank"]},
             # A news story offered as an editorial (no editorial tag): dropped.
             {"source": "Philippine Daily Inquirer", "country": "Philippines",
              "headline": "Beijing warns Manila after Scarborough Shoal collision",
@@ -363,14 +444,23 @@ def make_digest():
              "statement": "Firmly opposed.", "original_zh": None, "addressed_to": "Taiwan",
              "context": "c", "source": "外交部", "url": U["prc_gov"]},
         ],
+        # The wire section was dropped; a model that still returns it loses it.
         "also_today": [
             {"url": U["wire2"], "source": "AFP", "category": "India",
              "headline": "India, China agree on patrol arrangements along disputed border",
              "body_text": "Both sides confirmed the patrol arrangement, AFP reported."},
-            # Category outside the four: set from the article's region.
-            {"url": U["tw_press3"], "source": "UDN", "category": "Politics",
-             "headline": "KMT lawmaker proposes cross-strait city forum in December",
-             "body_text": "The lawmaker said the forum would be held in Taipei, UDN reported."},
+        ],
+        "prc_visits": [
+            {"direction": "to_region", "official": "Wang Yi",
+             "title": "Politburo member and foreign minister", "destination": "Vietnam",
+             "dates": "Sep 8-10", "status": "announced",
+             "detail": "Wang Yi will visit Vietnam at the invitation of its foreign minister, "
+                       "the ministry announced.",
+             "source": "外交部", "url": U["prc_visit"]},
+            {"direction": "to_china", "official": "A KMT lawmaker", "title": "Legislator",
+             "destination": "Shanghai", "from": "Taiwan", "dates": "Sep 3", "status": "concluded",
+             "detail": "The lawmaker proposed a cross-strait city forum, UDN reported.",
+             "source": "UDN", "url": U["tw_press3"]},
         ],
         "calendar_watch": [
             {"month": "Oct", "day": 1, "headline": "PRC National Day", "detail": "77th anniversary."},
@@ -386,6 +476,24 @@ def _processed():
     payload = make_payload()
     d, log = run._postprocess_digest(make_digest(), payload, set(), set(), TODAY)
     return d, payload, log
+
+
+def _find(digest, url):
+    """(where, item) for the item or coverage entry that cites `url`."""
+    import wordcount
+    for sec in wordcount.ITEM_SECTIONS:
+        for it in digest.get(sec) or []:
+            if isinstance(it, dict) and it.get("url") == url:
+                return sec, it
+    for ts in digest.get("top_stories") or []:
+        for c in ts.get("coverage") or []:
+            if c.get("url") == url:
+                return "coverage", c
+    return None, None
+
+
+def _coverage(digest):
+    return [c for ts in digest.get("top_stories") or [] for c in ts.get("coverage") or []]
 
 
 def _heads(digest, sec):
@@ -583,8 +691,9 @@ def test_digest_module():
     check("(c) vernacular items carry lang and a verbatim original_headline",
           "original_headline" in sysp and "VERBATIM, in its own language and script" in sysp
           and "FAITHFUL English translation" in sysp)
-    check("(d) editorials quote a paper's own editorial, never a news story",
-          "NEVER quote a news story" in sysp and "at most 40 words" in sysp)
+    check("(d) local analysis quotes the region's own analysis, never a news story",
+          "NEVER quote a news story" in sysp and "at most 40 words" in sysp
+          and "LOCAL ANALYSIS (the editorials list)" in sysp)
     check("(e) official_line narrowed to Taiwan, India, Southeast Asia, South China Sea",
           "ONLY when the statement is about Taiwan, India, Southeast Asia" in sysp
           and "South China Sea" in sysp)
@@ -617,7 +726,60 @@ def test_digest_module():
     for field in ("kicker", "country", "lang", "original_headline", "original_quote",
                   "original_zh", "category_tag", "src_line", "so_what", "addressed_to"):
         check(f"prompt names the field {field}", field in prompt)
-    check("also_today categories", '"Taiwan", "India", "Southeast Asia", "Beijing"' in prompt)
+    check("the wire section is gone from both prompts",
+          "- also_today:" not in prompt and "also_today" not in sysp
+          and "Do not return an also_today key" in prompt)
+    check("an unplaced flagged item is reported after the send, not forced into a list",
+          "named in the post-send report" in prompt and "also_today entry at minimum" not in prompt)
+
+    # Contract v2: coverage, Local Analysis, selection rules 1 to 5.
+    for field in ("coverage", "place", "line", "kind", "author", "direction", "destination",
+                  "status", "dates"):
+        check(f"prompt names the field {field}", field in prompt)
+    check("coverage: 0 to 4 entries, one sentence of 30 words, never the story's own url",
+          "coverage (0 to 4 entries" in prompt and "at most 30 words" in prompt
+          and "never this story's own url" in prompt
+          and "COVERAGE (on each top story)" in sysp)
+    check("coverage: no wire, PRC or headline-only article; two places preferred",
+          "A wire-tagged or PRC-tagged article is never a coverage entry" in sysp
+          and "at least two different places" in sysp)
+    check("local analysis: editorial, column or think tank from the region, with kind and author",
+          all(k in sysp for k in ('"editorial"', '"column"', '"think tank"', "analysis_kind"))
+          and "null for an unsigned editorial" in sysp
+          and "a Western think tank, a PRC outlet" in sysp)
+    check("local analysis: one per outlet, spread across the three regions",
+          "At most one item per outlet or institute" in sysp
+          and "at least one from each region" in sysp)
+    check("the brief quotes local analysis and writes none",
+          "it writes none of its own" in sysp and "THIS IS A TOPLINE OF NEWS, NOT ANALYSIS" in sysp)
+    check("rule 1: one story once per list; a shared spokesperson is not a shared story",
+          "ONE STORY, ONCE PER LIST" in sysp and "share a spokesperson" in sysp
+          and "a regional list never repeats a top story" in sysp)
+    check("rule 2: relevance; the US, Japan, Korea and Europe do not qualify",
+          "RELEVANCE, THE TEST FOR EVERY ITEM" in sysp
+          and "United States, Japan, Korea or Europe does not qualify" in sysp)
+    order = [sysp.find(t) for t in ("military and coast guard activity", "sovereignty, border",
+                                    "economic coercion", "diplomacy and summits",
+                                    "influence operations, espionage and cyber",
+                                    "technology and infrastructure", "Business features")]
+    check("rule 3: the priority order is stated, in order",
+          all(p > 0 for p in order) and order == sorted(order), str(order))
+    check("rule 4: a government list takes a relayed report only from an outlet of the region",
+          "its publisher is an outlet OF THAT REGION" in sysp
+          and "NEVER a government item" in sysp)
+    check("rule 5: no headline-only items in top stories, the lists or coverage",
+          "NO HEADLINE-ONLY ITEMS in top_stories, the six regional lists or coverage" in sysp)
+    check("Southeast Asia is briefed for breadth: five countries, three per country, short bodies",
+          "at least FIVE different countries" in prompt
+          and "No more than THREE" in prompt and "1-2 sentences (25-40 words)" in prompt)
+    check("visits: both directions, the scope and the announcement sources are briefed",
+          '"to_region"' in prompt and '"to_china"' in prompt
+          and "at the invitation of" in prompt and "vice-minister level or above" in prompt
+          and "An ambassador's routine calls".lower() in prompt.lower()
+          and '"announced", "under way", "concluded"' in prompt)
+    check("the article JSON carries analysis_kind for the analysis pool",
+          '"analysis_kind": "column"' in prompt and '"analysis_kind": "think tank"' in prompt
+          and '"analysis_kind": "editorial"' in prompt)
     for gone in ("us_china", "china_world", "business_economy", "overnight_items",
                  "social_statements", "prc_government", "npc_politburo", "personnel_changes",
                  "editor_note", "opeds_today", "xinhua_delta", "pattern_note",
@@ -625,11 +787,14 @@ def test_digest_module():
         check(f"prompt no longer mentions {gone}", gone not in prompt and gone not in sysp)
 
     # Length discipline must agree between the prompt and the validator.
-    check("prompt states the 2,000-3,000 target", "2,000 and 3,000" in prompt)
+    check("prompt states the 2,200-3,400 target", "2,200 and 3,400" in prompt)
+    check("the code ceiling is 3,600 and sits above the prompt's band",
+          run.WORD_TARGET_HIGH == run.WORD_CEILING == 3600
+          and wordcount.WORD_PROMPT_HIGH == 3400 and wordcount.WORD_TARGET_LOW == 2200)
     check("prompt floor matches validator floor",
           f"HARD MINIMUM {run.WORD_FLOOR_CRITICAL:,}" in prompt, str(run.WORD_FLOOR_CRITICAL))
     check("validator floor is the contract's 1,200", run.WORD_FLOOR_CRITICAL == 1200)
-    check("prompt ceiling stated", "exceed 3,000" in prompt)
+    check("prompt ceiling stated", "exceed 3,400" in prompt)
     check("briefed as a topline", "TOPLINE OF THE DAY" in prompt and "NO INTERPRETATION." in prompt)
     check("regional balance briefed", "BALANCE ACROSS THE THREE REGIONS" in prompt)
     check("government statements must be placed",
@@ -714,6 +879,16 @@ def test_ranker():
     hs = digest.select_for_prompt(heavy)
     check("Taiwan is capped at its own allowance",
           len(hs["press"]["taiwan"]) == digest.PROMPT_CAPS["press"])
+    check("Southeast Asia has the largest allowances, so every country has candidates",
+          digest.prompt_cap("press", "sea") > digest.prompt_cap("press", "taiwan")
+          == digest.prompt_cap("press", "india")
+          and digest.prompt_cap("government", "sea") > digest.prompt_cap("government", "india")
+          and digest.prompt_cap("press", "sea") >= 3 * 12)
+    check("the prompt shows no more articles than before the Southeast Asia rise",
+          sum(digest.prompt_cap(g, r) for g in ("government", "press", "editorial")
+              for r in digest.REGIONAL_REGIONS)
+          + sum(digest.PROMPT_CAPS[g] for g in ("beijing_statements", "beijing_media", "wire"))
+          <= 192)
     check("every India item survives a heavy Taiwan day", len(hs["press"]["india"]) == 4)
     sea_first = [a["country"] for a in hs["press"]["sea"][:3]]
     check("Southeast Asia takes one per country before a second from any",
@@ -721,6 +896,80 @@ def test_ranker():
     shown = digest.prompt_urls(heavy)
     check("prompt_urls reports what was shown", "https://in.example/0" in shown
           and len(shown) < 267)
+
+
+def test_story_groups_and_aim():
+    section("digest.py ranker: same-story clusters stay together; off-aim stories rank down")
+    import digest
+    mk = lambda i, title, src, region="taiwan", country="Taiwan", **kw: _art(
+        title, f"https://sg.example/{i}", "China Taiwan PLA drill", src, region, "press",
+        country, fulltext=True, **kw)
+    arts = [
+        mk(1, "PLA carrier Fujian transits Taiwan Strait with escorts", "Paper A"),
+        mk(2, "Fujian carrier group transits Taiwan Strait, ministry says", "Paper B"),
+        mk(3, "Carrier Fujian and escorts transit the Taiwan Strait", "Paper C", "sea",
+           "Philippines"),
+        mk(4, "Paper A lifestyle feature on night markets in Tainan", "Paper A"),
+        mk(5, "Unrelated story about semiconductor subsidies in Hsinchu", "Paper D"),
+        mk(6, "Paper B second item about fishing quotas near Penghu", "Paper B"),
+    ]
+    groups = digest.story_groups(arts)
+    ids = {groups[a["url"]]["id"] for a in arts[:3] if a["url"] in groups}
+    check("three outlets on one story share one story id", len(ids) == 1
+          and all(a["url"] in groups for a in arts[:3]), str(groups))
+    check("the group knows its sources and places",
+          groups[arts[0]["url"]]["sources"] == 3 and groups[arts[0]["url"]]["places"] == 2)
+    check("a story only one outlet carried has no story id",
+          all(a["url"] not in groups for a in arts[3:]))
+    check("one outlet's two articles are not a shared story",
+          not digest.story_groups([arts[0], mk(9, "PLA carrier Fujian transits Taiwan Strait "
+                                                  "with escorts again", "Paper A")]))
+    # Without the bonus Paper A's first pick would be whichever scores higher;
+    # with it, every outlet's first pick is its piece on the shared story.
+    for a in arts[3:]:
+        a["summary"] = "China Taiwan PLA drill coast guard incursion"     # outscores the cluster
+    ranked = digest.rank_for_prompt([a for a in arts if a["region"] == "taiwan"], 10,
+                                    groups=groups)
+    first_two = {a["url"] for a in ranked[:2]}
+    check("each outlet's first article is its piece on the shared story",
+          first_two == {arts[0]["url"], arts[1]["url"]}, str([a["title"][:30] for a in ranked]))
+    plain = digest.rank_for_prompt([a for a in arts if a["region"] == "taiwan"], 10)
+    check("without story groups the cluster is spread behind higher-scoring singles",
+          {a["url"] for a in plain[:2]} != first_two, str([a["title"][:30] for a in plain]))
+    prompt = digest.build_user_prompt({"tier1": arts}, TODAY_STR)
+    check("the model is shown the story id on each clustered article",
+          prompt.count('"story": "s1"') == 3)
+    check("story matching is a hint, never a gate: run.py has its own test",
+          "story_groups" not in open("run.py", encoding="utf-8").read())
+
+    # Rule 2 in the ranker: a third-country story is ranked down, not removed.
+    sc = digest._relevance_score
+    senate = _art("Chip chief grilled by US Senate over smuggling to China", "https://oa.example/1",
+                  "Senators questioned the executive about chips reaching China.", "IN Paper",
+                  "india", "press", "India", fulltext=True)
+    border = _art("China renames places in Arunachal, New Delhi objects", "https://oa.example/2",
+                  "The ministry rejected the names.", "IN Paper 2", "india", "press", "India",
+                  fulltext=True)
+    tokyo = _art("東京月台命案激起日本民憤　中國官方迄無回應", "https://oa.example/3", "", "TW Paper",
+                 "taiwan", "press", "Taiwan", "ZH-TW")
+    envoy = _art("Germany's envoy in Taipei: a Taiwan contingency is a European contingency",
+                 "https://oa.example/4", "", "TW Paper 2", "taiwan", "press", "Taiwan")
+    check("a US Senate story in an Indian paper carries the off-aim penalty",
+          digest._off_aim_penalty(senate) == digest._OFF_AIM_PENALTY
+          and sc(senate) < sc(border), f"{sc(senate)} vs {sc(border)}")
+    check("a Tokyo crime story in a Taiwanese paper carries it too (Chinese title)",
+          digest._off_aim_penalty(tokyo) == digest._OFF_AIM_PENALTY)
+    check("a third-country actor IN the region is on aim", digest._off_aim_penalty(envoy) == 0)
+    check("the penalty never applies to a ministry, a wire or a vernacular title it cannot read",
+          digest._off_aim_penalty(dict(senate, kind="government")) == 0
+          and digest._off_aim_penalty(dict(senate, region="wire")) == 0
+          and digest._off_aim_penalty(_art("अमेरिकी सीनेट में सुनवाई", "https://oa.example/5", "",
+                                           "HI Paper", "india", "press", "India", "HI")) == 0)
+    check("ranked down, not removed: the story still reaches the model",
+          senate["url"] in digest.prompt_urls({"tier1": [senate, border]}))
+    half = digest._article_json([border] * 4, tail_chars=10)
+    check("the lower half of a group is sent with a shorter summary",
+          half.count("The ministry rejected the names.") == 2)
 
 
 def test_run_postprocess_and_validate():
@@ -733,11 +982,11 @@ def test_run_postprocess_and_validate():
     check("hallucinated known-domain URL repaired by headline",
           d["top_stories"][1]["url"] == U["ph_press"], joined)
     check("vernacular item repaired by its original headline",
-          any(it["url"] == U["tw_press_zh"] for it in d["taiwan_press"]), joined)
+          _find(d, U["tw_press_zh"])[1] is not None, joined)
     check("fabricated unknown-domain item deleted",
           not any("Institute" in h for h in _heads(d, "sea_press")), joined)
-    check("unsourced deletions counted", run._PP_STATS.get("items_dropped_unsourced") == 1,
-          str(run._PP_STATS))
+    check("unsourced deletions counted (one list item, one coverage entry)",
+          run._PP_STATS.get("items_dropped_unsourced") == 2, str(run._PP_STATS))
     check("same URL as a top story removed from the press list",
           not any(it["url"] == U["tw_press"] for it in d["taiwan_press"]), joined)
     check("hollow item dropped", "Wisma Putra holds weekly briefing" not in _heads(d, "sea_press"), joined)
@@ -753,10 +1002,10 @@ def test_run_postprocess_and_validate():
     mac = next(it for it in d["taiwan_government"] if it["url"] == U["tw_gov_zh"])
     check("vernacular item given lang and the verbatim original headline",
           mac.get("lang") == "ZH-TW" and mac.get("original_headline") == ZH_TW_GOV_HEAD, str(mac))
-    hi = next(it for it in d["india_press"] if it["url"] == U["in_press_hi"])
+    hi = _find(d, U["in_press_hi"])[1]
     check("paraphrased 'original' replaced by the collected title",
           hi.get("original_headline") == HI_HEAD, str(hi.get("original_headline")))
-    ie = next(it for it in d["india_press"] if it["url"] == U["in_press2"])
+    ie = _find(d, U["in_press2"])[1]
     check("invented original removed from an English article's item",
           "lang" not in ie and "original_headline" not in ie, str(ie))
     vn = next(it for it in d["sea_press"] if it["url"] == U["vn_press"])
@@ -774,21 +1023,101 @@ def test_run_postprocess_and_validate():
           and any(it["url"] == U["tw_press2"] for it in d["taiwan_press"]), joined)
     check("wire article dropped from a government list",
           not any(it["url"] == U["wire2"] for it in d["india_government"]), joined)
-    check("PRC outlet moved from a regional list to the wire as Beijing",
-          not any(it["url"] == U["prc_press"] for it in d["sea_press"])
-          and any(it["url"] == U["prc_press"] and it["category"] == "Beijing"
-                  for it in d["also_today"]), joined)
+    check("PRC outlet in a regional list is deleted and named in the drop log",
+          _find(d, U["prc_press"])[0] == "official_line"
+          and not any(it["url"] == U["prc_press"] for it in d["sea_press"])
+          and any("China urges Philippines" in x and "PRC source" in x
+                  for x in run._PP_STATS["dropped_log"]), joined)
     check("relayed government item attributed to the outlet that reported it",
           mac.get("source") == "中央社" and mac.get("relayed") is True
           and mac.get("kicker") == "Mainland Affairs Council", str(mac))
-    check("news story and wire report dropped from editorials; the tagged editorial kept",
-          [e["url"] for e in d["editorials"]] == [U["ph_editorial"]], joined)
-    check("wire category corrected from the article's region",
-          next(it for it in d["also_today"] if it["url"] == U["tw_press3"])["category"] == "Taiwan")
-    check("the same event may run in more than one list (it is the product)",
-          any("41 PLA aircraft" in h for h in _heads(d, "taiwan_government"))
-          and any("41 aircraft" in h for h in _heads(d, "top_stories"))
-          and any("41 PLA aircraft" in h for h in _heads(d, "taiwan_press")))
+    check("news story and wire report dropped from Local Analysis; the tagged pieces kept",
+          [e["url"] for e in d["editorials"]]
+          == [U["ph_editorial"], U["in_column"], U["sg_thinktank"]], joined)
+    ed, col, tt = d["editorials"]
+    check("analysis kind comes from the article's analysis_kind; absent means editorial",
+          (ed["kind"], col["kind"], tt["kind"]) == ("editorial", "column", "think tank"),
+          str([e["kind"] for e in d["editorials"]]))
+    check("an unsigned editorial has no author; a signed column keeps the byline given",
+          ed["author"] is None and col["author"] == "A Former Ambassador"
+          and tt["author"] is None)
+    check("an analysis item's country is the article's, not the model's",
+          col["country"] == "India" and tt["country"] == "Singapore")
+    two = {"editorials": [
+        {"source": "Philippine Daily Inquirer", "headline": "A", "quote": EDITORIAL_LINE,
+         "url": U["ph_editorial"]},
+        {"source": "Philippine Daily Inquirer (opinion)", "headline": "B",
+         "quote": "Another line from the same paper, long enough to count.",
+         "url": U["in_column"]}]}
+    run._PP_STATS.clear()
+    run._enforce_tags(two, payload)
+    check("at most one analysis item per outlet", len(two["editorials"]) == 1, str(two))
+    check("the wire section is stripped from a digest that still returns it",
+          "also_today" not in d and run._PP_STATS.get("also_today_stripped") == 1
+          and "also_today" not in run.SECTION_CAPS)
+
+    # Coverage entries are article items: URL gate, tag gate, dedup.
+    cov = d["top_stories"][1]["coverage"]
+    check("coverage: only the regional, sourced, non-bare entry survives of five",
+          [c["url"] for c in cov] == [U["ph_press2"]], str(cov))
+    check("coverage: place and kind are set from the article, not the model",
+          cov[0]["place"] == "Philippines" and cov[0]["kind"] == "press", str(cov[0]))
+    check("coverage: wire, headline-only, own-url and unsourced entries are each logged",
+          all(any(t in x for x in run._PP_STATS["dropped_log"]) for t in (
+              "not regional coverage", "headline only", "the top story's own article",
+              "url not in the collected articles")), str(run._PP_STATS["dropped_log"]))
+    c0 = d["top_stories"][0]["coverage"]
+    check("rule 1: a list item on a top story's story becomes a line in its coverage",
+          [c["url"] for c in c0] == [U["tw_gov"], U["tw_press_zh"]]
+          and not any("41" in h for h in _heads(d, "taiwan_government") + _heads(d, "taiwan_press")),
+          str(c0))
+    check("a moved government item is coverage of kind government, a paper's of kind press",
+          [(c["place"], c["kind"]) for c in c0] == [("Taiwan", "government"), ("Taiwan", "press")])
+    check("a moved vernacular item keeps lang and its verbatim original headline",
+          c0[1].get("lang") == "ZH-TW" and c0[1].get("original_headline") == ZH_TW_HEAD)
+    check("a coverage line is one sentence of at most 30 words",
+          all(len(c["line"].split()) <= 30 and c["line"].count(". ") == 0 for c in c0 + cov),
+          str([c["line"] for c in c0]))
+    urls = [it["url"] for sec in run._ARTICLE_SECTIONS for it in d[sec]] + \
+           [c["url"] for c in _coverage(d)]
+    check("no URL twice across the lists and coverage", len(urls) == len(set(urls)))
+    check("a different story in the same region is left where it is",
+          any(it["url"] == U["tw_press2"] for it in d["taiwan_press"])
+          and any(it["url"] == U["tw_gov_zh"] for it in d["taiwan_government"]))
+
+    # Rule 4: relayed government items by publisher region.
+    check("rule 4: a relayed report by an outlet from outside the region is deleted",
+          _find(d, U["kh_relay"])[1] is None
+          and any("Outside Paper" in x for x in run._PP_STATS["dropped_log"]), joined)
+    check("rule 4: a relayed report by an outlet of the region stays, attributed to it",
+          any(it["url"] == U["tw_gov_zh"] and it["source"] == "中央社"
+              for it in d["taiwan_government"]))
+    # Rule 5: headline-only.
+    check("rule 5: an item whose article has no text beyond its title is deleted",
+          _find(d, U["ph_bare"])[1] is None, joined)
+    check("an article with a real summary or fulltext is not headline-only",
+          run._article_has_text({"title": "T", "summary": "x", "fulltext": True})
+          and run._article_has_text({"title": "陸委會聲明", "summary": "陸委會表示，中共片面啟用航路，破壞台海現狀，政府表達嚴正抗議。"})
+          and not run._article_has_text({"title": "A headline here", "summary": ""})
+          and not run._article_has_text({"title": "A headline here",
+                                         "summary": "A headline here Outlet Name"}))
+    # Country guarantee and order for Southeast Asia.
+    check("every sea item carries the article's country",
+          all(it.get("country") == next(a for a in run._corpus(payload)
+                                        if a["url"] == it["url"])["country"]
+              for sec in ("sea_government", "sea_press") for it in d[sec]))
+    check("sea lists are in country order (Philippines, Vietnam, Indonesia, ... Cambodia)",
+          [it["country"] for it in d["sea_press"]] == ["Vietnam", "Indonesia", "Cambodia"]
+          and [it["country"] for it in d["sea_government"]] == ["Philippines", "Vietnam"],
+          str([it["country"] for it in d["sea_press"]]))
+    # Official travel.
+    v = d["prc_visits"]
+    check("visits: both entries pass the gate with direction, status and first_reported",
+          [(x["direction"], x["status"], x["first_reported"]) for x in v]
+          == [("to_region", "announced", TODAY.isoformat()),
+              ("to_china", "concluded", TODAY.isoformat())], str(v))
+    check("visits: a PRC government article is an allowed source",
+          v[0]["url"] == U["prc_visit"])
 
     # A payload with no tags (a cache from before the restructure) moves nothing.
     bare = make_payload()
@@ -798,7 +1127,8 @@ def test_run_postprocess_and_validate():
     d0, _ = run._postprocess_digest(make_digest(), bare, set(), set(), TODAY)
     check("no tag, no move: untagged corpus leaves list membership alone",
           any(it["url"] == U["prc_press"] for it in d0["sea_press"])
-          and any(it["url"] == U["wire2"] for it in d0["india_government"]))
+          and any(it["url"] == U["wire2"] for it in d0["india_government"])
+          and any(it["url"] == U["kh_relay"] for it in d0["sea_government"]))
 
     findings = run.validate_digest(d, payload=payload, today=TODAY, check_links=False)
     critical = [f for f in findings if "CRITICAL" in f]
@@ -808,9 +1138,14 @@ def test_run_postprocess_and_validate():
     check("word count computed", run._count_words(d) > 300, str(run._count_words(d)))
     check("every important story makes it: the unused flagged item is named",
           any(f.startswith("UNPLACED") and "Reuters" in f for f in findings), str(findings))
+    check("what the gates deleted is named for the post-send report",
+          any(f.startswith("DROPPED BY GATES") and "Outside Paper" in f for f in findings)
+          or any(f.startswith("DROPPED BY GATES") for f in findings), str(findings))
+    check("a government statement used as coverage is not reported as unplaced",
+          not any(f.startswith("UNPLACED") and "Taiwan MND" in f for f in findings))
     check("placed government statements are not reported as unplaced",
           not any(f.startswith("UNPLACED") and "MEA" in f for f in findings))
-    check("no quote flagged: the editorial line and both statements are in the corpus",
+    check("no quote flagged: the three analysis lines and both statements are in the corpus",
           not any(f.startswith("QUOTES") for f in findings), str(findings))
 
     # Break it: too few top stories, wrong date, duplicate memo, empty minimums.
@@ -819,7 +1154,7 @@ def test_run_postprocess_and_validate():
     bad["digest_date"] = "Thursday, September 3, 2026"
     bad["morning_memo"] = ["same", "same", "same"]
     bad["taiwan_press"] = []
-    bad["sea_press"] = []
+    bad["sea_press"] = bad["sea_press"][:1]
     bad["official_line"] = []
     bad["india_press"] = []
     bad["india_government"] = []
@@ -836,9 +1171,10 @@ def test_run_postprocess_and_validate():
     # Advisory language check: interpretation and national-mood generalizing.
     lang_bad = json.loads(json.dumps(d))
     lang_bad["taiwan_press"][0]["body_text"] = "The move signals a shift. Taiwanese media fear escalation."
+    lang_bad["top_stories"][0]["coverage"][0]["line"] = "The ministry's note underscores the pattern."
     adv = run.validate_digest(lang_bad, payload=payload, today=TODAY, check_links=False)
     check("analysis words and generalization are reported",
-          any(f.startswith("ANALYSIS LANGUAGE: 2") for f in adv), str([f for f in adv if "ANALYSIS" in f]))
+          any(f.startswith("ANALYSIS LANGUAGE: 3") for f in adv), str([f for f in adv if "ANALYSIS" in f]))
     check("a quoted source's own words are not policed",
           not run._banned_phrases({"editorials": [{"quote": "This signals a new era."}]}))
 
@@ -863,25 +1199,33 @@ def test_run_postprocess_and_validate():
     check("mass unsourced is critical", any("UNSOURCED CRITICAL" in f for f in findings), str(findings))
     check("source normalization", run._normalize_source("Reuters China") == run._normalize_source("Reuters"))
 
-    # Outlet cap inside one press list.
+    # Outlet cap inside one press list. Overflow is deleted and logged: there
+    # is no wire section for it to move to.
     d4 = {"sea_press": [{"url": f"https://x/{i}", "source": "One Paper", "country": "Vietnam",
                          "headline": f"Distinct headline number {i} zeta{i} eta{i} theta{i}",
-                         "body_text": "b"} for i in range(4)], "also_today": []}
+                         "body_text": "b"} for i in range(4)]}
+    run._PP_STATS.clear()
     run._enforce_source_diversity(d4)
-    check("no outlet more than twice in one press list",
-          len(d4["sea_press"]) == run.PRESS_SOURCE_CAP and len(d4["also_today"]) == 2
-          and d4["also_today"][0]["category"] == "Southeast Asia", str(d4))
+    check("no outlet more than twice in one press list; the overflow is deleted and logged",
+          len(d4["sea_press"]) == run.PRESS_SOURCE_CAP and "also_today" not in d4
+          and len(run._PP_STATS["dropped_log"]) == 2
+          and "third item from one outlet" in run._PP_STATS["dropped_log"][0], str(d4))
 
     # Dedup scope.
     d5 = {"top_stories": [{"url": "https://x/1", "headline": "PLA drill encircles Taiwan with carrier group"}],
           "taiwan_press": [{"url": "https://x/2", "headline": "PLA drill encircles Taiwan with carrier group, ministry says"},
                            {"url": "https://x/3", "headline": "Ministry says PLA drill encircles Taiwan with carrier group"}],
-          "sea_press": [{"url": "https://x/4", "headline": "PLA drill encircles Taiwan with carrier group"}],
-          "also_today": [{"url": "https://x/5", "headline": "Carrier group joins PLA drill that encircles Taiwan"}]}
+          "sea_press": [{"url": "https://x/4", "headline": "PLA drill encircles Taiwan with carrier group"}]}
+    d5["top_stories"][0]["coverage"] = [
+        {"url": "https://x/2", "line": "A line that reuses a press item's article.", "place": "Taiwan"},
+        {"url": "https://x/1", "line": "A line that reuses the top story's article.", "place": "Taiwan"},
+        {"url": "https://x/2", "line": "The same article a second time.", "place": "Taiwan"}]
     run._dedupe_within(d5)
+    check("coverage takes its article first: a list does not repeat a coverage URL",
+          [c["url"] for c in d5["top_stories"][0]["coverage"]] == ["https://x/2"]
+          and not any(it["url"] == "https://x/2" for it in d5["taiwan_press"]), str(d5))
     check("near-duplicate inside one list removed", len(d5["taiwan_press"]) == 1)
     check("identical (syndicated) headline removed across lists", len(d5["sea_press"]) == 0)
-    check("the wire does not repeat a placed story", len(d5["also_today"]) == 0)
 
 
 def test_ledger_roundtrip(tmp_name="published_ledger.smoke.json"):
@@ -894,9 +1238,14 @@ def test_ledger_roundtrip(tmp_name="published_ledger.smoke.json"):
         d, _, _ = _processed()
         run._record_ledger(d, "2026-09-03")
         entries = run._load_ledger()
-        n_articles = sum(len(d.get(s) or []) for s in run._ARTICLE_SECTIONS)
-        check("ledger records every article section", len(entries) == n_articles,
+        n_articles = sum(len(d.get(s) or []) for s in run._ARTICLE_SECTIONS) + len(_coverage(d))
+        check("ledger records every article section and every coverage entry",
+              len(entries) == n_articles and len(_coverage(d)) == 3,
               f"{len(entries)} vs {n_articles}")
+        check("a coverage article is not run again tomorrow",
+              U["ph_press2"] in run._ledger_recent(entries, TODAY)[0])
+        check("the visits tracker is not ledgered: a visit must be able to stay on the page",
+              U["prc_visit"] not in run._ledger_recent(entries, TODAY)[0])
         urls, titles, heads = run._ledger_recent(entries, TODAY)
         check("ledger recent returns yesterday's entries", U["vn_press"] in urls and len(heads) >= 10)
         check("official_line is not ledgered (a statement, not an article)",
@@ -951,7 +1300,14 @@ def test_render():
             continue
         check(f"render: fixture populates {sec}", bool(items))
         for it in items:
-            label = (it.get("headline") or it.get("topic") or "")[:34]
+            label = (it.get("headline") or it.get("topic") or it.get("official") or "")[:34]
+            if sec == "prc_visits":
+                check(f"render: prc_visits shows the official '{label}'",
+                      _squash(it["official"]) in seen)
+                check(f"render: prc_visits shows the detail for '{label}'",
+                      _squash(it["detail"])[:50] in seen)
+                check(f"render: prc_visits links '{label}'", it["url"] in links, it["url"])
+                continue
             if sec == "official_line":
                 check(f"render: official_line shows the statement '{label}'",
                       _squash(it["statement"])[:60] in seen)
@@ -969,14 +1325,23 @@ def test_render():
                       _squash(it["original_headline"]) in seen)
             if it.get("url"):
                 check(f"render: {sec} links '{label}'", it["url"] in links, it["url"])
+    cov = _coverage(d)
+    check("render: fixture populates coverage", len(cov) >= 3)
+    for c in cov:
+        check(f"render: coverage shows the line '{c['line'][:30]}'", _squash(c["line"])[:50] in seen)
+        check(f"render: coverage links '{c['line'][:30]}'", c["url"] in links, c["url"])
+    check("render: Local Analysis shows a signed column's author",
+          _squash("A Former Ambassador") in seen)
     for memo in d["morning_memo"]:
         check(f"render: morning memo shows '{memo[:30]}'", _squash(memo) in seen)
     check("render: state-linked label reaches the reader", "statelinked" in seen)
     check("render: sea items show their country", "vietnam" in seen and "indonesia" in seen)
     check("render: no placeholder links",
           'href="#"' not in html.replace('href="#top"', "") and 'href=""' not in html)
-    check("render: an unavailable market figure is never shown as a number",
-          "1.75%" not in html and "3,450.12" in html)
+    # The market strip was removed from the page (contract v2): the figures stay
+    # in the payload and the prompt, and nothing renders them.
+    check("render: the market strip is not rendered",
+          "1.75%" not in html and "3,450.12" not in html)
     check("render: utility links present",
           all(u in links for u in (d["web_url"], d["archive_url"])))
 
@@ -1013,7 +1378,7 @@ def test_render():
     check("render: no prose field ships literal ** to the reader", not leaks, ", ".join(leaks))
     lost = sorted({where for tok, where in marks.items() if tok not in mh})
     check("render: every marked prose field is rendered", not lost, ", ".join(lost))
-    check("render: the markdown walk covered the schema", len(marks) >= 20, str(len(marks)))
+    check("render: the markdown walk covered the schema", len(marks) >= 14, str(len(marks)))
     check("render: memo emphasis converted", "**MARKMEMO**" not in mh and "MARKMEMO" in mh)
     xss = copy.deepcopy(d)
     xss["top_stories"][0]["body"] = "**<script>alert(1)</script>** and **A Name**"
@@ -1044,10 +1409,11 @@ def _long_digest(seed=3):
         d[sec] = [{"headline": u(9), "body_text": u(80), "source": f"Outlet {i}",
                    "kicker": "Topic", "country": "Vietnam",
                    "url": f"https://ex.com/{sec}/{i}"} for i in range(cap + 2)]
-    d["also_today"] = [{"headline": u(9), "body_text": u(30), "source": f"Wire {i}",
-                        "category": "India", "url": f"https://ex.com/w/{i}"} for i in range(14)]
     d["editorials"] = [{"headline": u(9), "quote": u(40), "source": f"Paper {i}",
-                        "country": "India", "url": f"https://ex.com/e/{i}"} for i in range(7)]
+                        "country": "India", "url": f"https://ex.com/e/{i}"} for i in range(8)]
+    for i, ts in enumerate(d["top_stories"]):
+        ts["coverage"] = [{"place": "India", "kind": "press", "source": f"Cov {i}{j}",
+                           "line": u(28), "url": f"https://ex.com/c/{i}/{j}"} for j in range(6)]
     return d
 
 
@@ -1058,24 +1424,34 @@ def test_length_trim_and_caps():
           run.SECTION_CAPS == {"top_stories": (3, 5), "morning_memo": (3, 3),
                                "taiwan_government": (0, 4), "taiwan_press": (1, 6),
                                "india_government": (0, 4), "india_press": (0, 6),
-                               "sea_government": (0, 5), "sea_press": (1, 8),
-                               "editorials": (0, 5), "official_line": (1, 5),
-                               "also_today": (0, 12), "calendar_watch": (0, 5)},
+                               "sea_government": (0, 8), "sea_press": (2, 14),
+                               "editorials": (0, 6), "official_line": (1, 5),
+                               "prc_visits": (0, 8), "calendar_watch": (0, 5)},
           str(run.SECTION_CAPS))
-    check("trim order is the contract's",
-          run._TRIM_ORDER == (("editorials", 0), ("also_today", 4), ("sea_press", 2),
-                              ("india_press", 1), ("taiwan_press", 2), ("sea_government", 0),
+    check("Southeast Asia's lists are the longest",
+          run.SECTION_CAPS["sea_press"][1] > run.SECTION_CAPS["taiwan_press"][1]
+          and run.SECTION_CAPS["sea_government"][1] > run.SECTION_CAPS["india_government"][1])
+    check("coverage is capped at 0 to 4 per story", wordcount.COVERAGE_CAP == (0, 4)
+          and run.COVERAGE_MAX == 4)
+    check("trim order is the contract's: press, Local Analysis to two, governments",
+          run._TRIM_ORDER == (("sea_press", 4), ("india_press", 1), ("taiwan_press", 2),
+                              ("editorials", 2), ("sea_government", 1),
                               ("india_government", 0), ("taiwan_government", 0)),
           str(run._TRIM_ORDER))
-    check("top_stories and official_line are never in the trim order",
-          not {"top_stories", "official_line"} & {s for s, _ in run._TRIM_ORDER})
+    check("the stages are the trim order, grouped",
+          tuple(sec for stage in run._TRIM_STAGES for sec in stage)
+          == tuple(sec for sec, _ in run._TRIM_ORDER))
+    check("top_stories, official_line and prc_visits are never in the trim order",
+          not {"top_stories", "official_line", "prc_visits"} & {s for s, _ in run._TRIM_ORDER})
 
     # Over-cap is a counting mistake: slice it, never pay for a regeneration.
     d = _long_digest()
     run._enforce_section_caps(d)
     check("over-cap sections sliced to the cap",
           all(len(d[s]) == run.SECTION_CAPS[s][1]
-              for s in wordcount.REGION_SECTIONS + ("also_today", "editorials")))
+              for s in wordcount.REGION_SECTIONS + ("editorials",)))
+    check("over-cap coverage sliced to four per story",
+          all(len(ts["coverage"]) == 4 for ts in d["top_stories"]))
 
     d = _long_digest()
     started = {k: len(v) for k, v in d.items() if isinstance(v, list)}
@@ -1085,24 +1461,82 @@ def test_length_trim_and_caps():
     run._enforce_section_caps(d)
     check("still over the ceiling after the caps, so the trim has work to do",
           wordcount.count_words(d) > run.WORD_CEILING, str(wordcount.count_words(d)))
+    visits_before = json.dumps(d["prc_visits"], ensure_ascii=False)
     run._trim_to_length(d)
     after = wordcount.count_words(d)
     check("trim reaches the target band", after <= run.WORD_TARGET_HIGH, f"{before} -> {after}")
     check("trim reports what it cut", run._PP_STATS.get("items_trimmed_for_length", 0) > 0)
-    check("editorials are the first thing cut", len(d["editorials"]) == 0)
-    check("the wire is cut second and keeps its floor of four", len(d["also_today"]) == 4)
+    check("the press lists give first, the longest surplus first",
+          len(d["sea_press"]) < run.SECTION_CAPS["sea_press"][1])
+    check("Local Analysis is not cut while a press list can still give",
+          len(d["editorials"]) == run.SECTION_CAPS["editorials"][1]
+          or all(len(d[s]) == run._TRIM_FLOOR[s] for s in wordcount.PRESS_SECTIONS))
     check("government lists untouched while press lists can still give",
-          all(len(d[s]) == run.SECTION_CAPS[s][1] for s in wordcount.GOVERNMENT_SECTIONS))
+          all(len(d[s]) == run.SECTION_CAPS[s][1] for s in wordcount.GOVERNMENT_SECTIONS)
+          or all(len(d[s]) == run._TRIM_FLOOR[s] for s in wordcount.PRESS_SECTIONS))
     for sec, floor in run._TRIM_ORDER:
         if isinstance(started.get(sec), int) and started[sec] >= floor:
             check(f"{sec} floor of {floor} respected", len(d[sec]) >= floor, str(len(d[sec])))
     check("top_stories never trimmed", len(d["top_stories"]) == 3, str(len(d["top_stories"])))
     check("official_line never trimmed", len(d["official_line"]) == 2, str(len(d["official_line"])))
+    check("prc_visits never trimmed",
+          json.dumps(d["prc_visits"], ensure_ascii=False) == visits_before)
+    check("what the trim cut is named for the post-send report",
+          any("cut for length" in x for x in run._PP_STATS.get("dropped_log") or []))
+
+    # Stage by stage, with bodies long enough that everything must give.
+    big = _long_digest()
+    run._enforce_section_caps(big)
+    for sec in wordcount.REGION_SECTIONS:
+        for it in big[sec]:
+            it["body_text"] = " ".join(["word"] * 400)
+    order = []
+    while True:
+        what = run._trim_one(big)
+        if what is None:
+            break
+        order.append(what.split(":")[0].split(" of ")[0])
+    first = {name: order.index(name) for name in dict.fromkeys(order)}
+    check("stage order: press lists, then Local Analysis, then governments, then coverage",
+          max(first[s] for s in wordcount.PRESS_SECTIONS) < first["editorials"]
+          < min(first[s] for s in wordcount.GOVERNMENT_SECTIONS)
+          and max(first[s] for s in wordcount.GOVERNMENT_SECTIONS) < first["coverage"], str(first))
+    check("every list ends at its floor: sea_press 4, Local Analysis 2, sea_government 1",
+          all(len(big[sec]) == floor for sec, floor in run._TRIM_ORDER),
+          str({sec: len(big[sec]) for sec, _ in run._TRIM_ORDER}))
+    check("coverage is trimmed last and never below one for a story that has any",
+          all(len(ts["coverage"]) == 1 for ts in big["top_stories"]))
+    check("the first cut comes from the list with the most above its floor",
+          order[0] == "sea_press" and "taiwan_press" in order[:12] and "india_press" in order[:12],
+          str(order[:12]))
+
+    # The size trim: same order, driven by rendered bytes instead of words.
+    sized = _long_digest()
+    run._enforce_section_caps(sized)
+    fake = lambda dg: "x" * (1000 * sum(len(dg.get(sec) or []) for sec in wordcount.REGION_SECTIONS))
+    n0 = sum(len(sized[sec]) for sec in wordcount.REGION_SECTIONS)
+    html, slog = run._trim_to_bytes(sized, fake, limit=(n0 - 5) * 1000 + 1)
+    check("size trim cuts until the rendered email is under the line",
+          len(html) == (n0 - 5) * 1000 and run._PP_STATS.get("items_trimmed_for_size") == 5
+          and len(sized["top_stories"]) == 3, str(slog[:2]))
+    check("size trim leaves an email already under the line alone",
+          run._trim_to_bytes(_long_digest(), lambda dg: "small")[1] == [])
+    check("size trim stops at the floors instead of looping",
+          run._PP_STATS.get("items_trimmed_for_size") == 0
+          and len(run._trim_to_bytes({"sea_press": [{"headline": "h"}] * 4},
+                                     lambda dg: "y" * 200000)[1]) == 0)
+    rsrc = open("run.py", encoding="utf-8").read()
+    check("the size trim runs before the audio edition and the final render",
+          0 < rsrc.find("_trim_to_bytes(digest, render_html") < rsrc.find("podcast.attach(")
+          < rsrc.find("html = render_html(digest)"))
+    check("the Gmail size gate is untouched",
+          run.EMAIL_BYTES_WARN == 78_000 and run.EMAIL_BYTES_CRITICAL == 96_000
+          and run.GMAIL_CLIP_BYTES == 102_400)
 
     # If every trimmable section is already at its floor, the trim must SAY the
     # digest is still long rather than silently shipping over the ceiling.
     floored, _, _ = _processed()
-    filler = " ".join(["word"] * 500)
+    filler = " ".join(["word"] * 900)
     for sec, floor in run._TRIM_ORDER:
         floored[sec] = [{"headline": "h", "body_text": filler} for _ in range(floor)]
     log = run._trim_to_length(floored)
@@ -1117,12 +1551,12 @@ def test_length_trim_and_caps():
     _w = "patrol shoal refinery notice licence deadline ministry vessel envoy summit".split()
     _body = lambda n: " ".join(_r.choice(_w) for _ in range(n))
     rd = {"top_stories": [{"headline": "Top", "body": _body(80), "url": "https://x/top"}],
-          "editorials": [], "also_today": [],
+          "editorials": [],
           "sea_press": [{"headline": f"Filler {i}", "body_text": _body(700),
-                         "url": f"https://x/f{i}"} for i in range(5)]
+                         "url": f"https://x/f{i}"} for i in range(6)]
                        + [{"headline": "Manila summons the ambassador", "body_text": _body(700),
                            "url": "https://x/key"}]}
-    rk = {f"https://x/f{i}": 0 for i in range(5)}
+    rk = {f"https://x/f{i}": 0 for i in range(6)}
     rk["https://x/key"] = 170
     run._PP_STATS.clear()
     rlog = run._trim_to_length(rd, rank=rk)
@@ -1177,10 +1611,24 @@ def test_word_count_is_one_definition():
           wordcount.count_words({"us_china": [{"headline": "a b c"}],
                                  "overnight_items": [{"headline": "a b c"}]}) == 0)
     check("re_line is counted", wordcount.count_words({"re_line": "a b c"}) == 3)
+    check("a coverage line is counted; its original headline and source are not",
+          wordcount.count_words({"top_stories": [{"headline": "a", "coverage": [
+              {"line": "b c d", "original_headline": "x y z", "source": "p q"}]}]}) == 4)
+    check("the wire section is not counted",
+          wordcount.count_words({"also_today": [{"headline": "a b c", "body_text": "d"}]}) == 0)
+    check("a visit counts its detail only",
+          wordcount.count_words({"prc_visits": [{"official": "A B", "title": "C D",
+                                                 "destination": "E", "dates": "Dec 4",
+                                                 "detail": "one two three"}]}) == 3)
+    check("the validator sees coverage lines and visit details as reader text",
+          {loc.split("[")[0] + "." + loc.rsplit(".", 1)[-1] for loc, _ in run._all_text(d)}
+          >= {"top_stories.line", "prc_visits.detail"})
     check("run.py reads its sections from wordcount",
           run.SECTION_CAPS is wordcount.SECTION_CAPS
           and run.REGION_SECTIONS is wordcount.REGION_SECTIONS
-          and set(run._ALL_ITEM_SECTIONS) | {"calendar_watch"} == set(wordcount.ITEM_SECTIONS))
+          and set(run._ALL_ITEM_SECTIONS) | {"calendar_watch", run.VISITS_SECTION}
+          == set(wordcount.ITEM_SECTIONS)
+          and "also_today" not in wordcount.ITEM_SECTIONS)
     check("every trimmed, deduped and gated section exists in the schema",
           {s for s, _ in run._TRIM_ORDER} | set(run._ARTICLE_SECTIONS)
           <= set(wordcount.ITEM_SECTIONS))
@@ -1191,12 +1639,16 @@ def test_word_count_is_one_definition():
     wk = weekly._summarize_digest(d)
     check("weekly summarises every regional list",
           all(sec in wk for sec in wordcount.REGION_SECTIONS) and "us_china" not in wk, str(list(wk)))
+    check("weekly carries coverage, analysis kinds and visits, and no wire",
+          "also_today" not in wk and wk["prc_visits"] and wk["editorials"][1]["kind"] == "column"
+          and wk["top_stories"][0]["coverage"] == ["Taiwan: Taiwan MND", "Taiwan: 自由時報"],
+          str(wk["top_stories"][0]))
     for mod in ("run.py", "digest.py", "weekly.py", "update_readme.py", "wordcount.py",
                 "pipeline_health.py", "build_test_fixture.py"):
         msrc = open(mod, encoding="utf-8").read()
         stale = [s for s in ("overnight_items", "business_economy", "china_world",
                              "social_statements", "prc_government", "npc_politburo",
-                             "personnel_changes") if s in msrc]
+                             "personnel_changes", "WIRE_CATEGORIES") if s in msrc]
         check(f"{mod} names no removed section", not stale, ", ".join(stale))
 
 
@@ -1379,6 +1831,46 @@ def test_health():
           sum("COVERAGE" in x for x in rep["alerts"] + rep["warnings"]) == 1, str(rep))
 
 
+def test_dead_feeds_count_days():
+    section("pipeline_health.py: a dead feed is counted in days, not runs")
+    import pipeline_health as ph
+    ledger = {
+        # Five test dispatches in one afternoon: five empty runs, zero days.
+        "Afternoon": {"empty_runs": 5, "last_ok": "2026-12-04", "last_seen": "2026-12-04"},
+        "Two days": {"empty_runs": 9, "last_ok": "2026-12-02", "last_seen": "2026-12-04"},
+        "A week": {"empty_runs": 7, "last_ok": "2026-11-27", "last_seen": "2026-12-04"},
+        "Never": {"empty_runs": 6, "last_ok": None, "last_seen": "2026-12-04"},
+        "Streak": {"empty_runs": 6, "last_ok": None, "first_empty": "2026-11-29",
+                   "last_seen": "2026-12-04"},
+        "Fine": {"empty_runs": 0, "last_ok": "2026-12-04", "last_seen": "2026-12-04"},
+    }
+    check("empty days come from dates", [ph.empty_days(ledger[k]) for k in
+                                         ("Afternoon", "Two days", "A week", "Never", "Streak", "Fine")]
+          == [0, 2, 7, None, 6, 0])
+    names = [f"{k} ({v['empty_runs']} runs)" for k, v in ledger.items() if v["empty_runs"] >= 5]
+    dead, never = ph.dead_feeds(names, ledger)
+    check("five runs in one day is not a dead feed", not any("Afternoon" in x for x in dead)
+          and not any("Two days" in x for x in dead), str(dead))
+    check("a feed empty on five or more days is", dead == ["A week (7 days)", "Streak (6 days)"],
+          str(dead))
+    check("a feed that never returned an entry is listed apart, without a day count",
+          never == ["Never"])
+    payload = make_payload()
+    payload["feed_report"]["dead"] = names
+    payload["feed_health_ledger"] = ledger
+    rep = ph.check(payload, make_digest())
+    check("the alert names days and only the feeds that earned it",
+          any(a.startswith("FEEDS: empty on 5+ days: A week (7 days), Streak (6 days)")
+              for a in rep["alerts"]) and not any("5+ runs" in a for a in rep["alerts"]),
+          str(rep["alerts"]))
+    check("never-worked feeds are a warning, not an alert",
+          any("never returned an entry" in w and "Never" in w for w in rep["warnings"]))
+    payload["feed_report"]["dead"] = ["Afternoon (5 runs)"]
+    rep = ph.check(payload, make_digest())
+    check("the Dec 4 false alarm does not fire", not any("FEEDS" in a for a in rep["alerts"]),
+          str(rep["alerts"]))
+
+
 def test_cost_report():
     section("cost_report.py (spend visibility)")
     import cost_report, digest
@@ -1527,8 +2019,21 @@ def test_fixture_files():
           any(it.get("lang") for s in wordcount.REGION_SECTIONS for it in demo[s])
           and all(it.get("original_headline") for s in wordcount.REGION_SECTIONS
                   for it in demo[s] if it.get("lang")))
-    check("demo wire categories are the four",
-          all(it.get("category") in run.WIRE_CATEGORIES for it in demo["also_today"]))
+    check("demo has no wire section", "also_today" not in demo)
+    demo_cov = [c for ts in demo["top_stories"] for c in ts.get("coverage") or []]
+    check("demo top stories carry coverage in the contract's shape",
+          len(demo_cov) >= 3 and all(set(c) >= {"place", "kind", "source", "line", "url"}
+                                     and c["kind"] in wordcount.COVERAGE_KINDS for c in demo_cov)
+          and all(len(ts.get("coverage") or []) <= 4 for ts in demo["top_stories"]))
+    check("demo Local Analysis shows all three kinds, with an author only where signed",
+          {e["kind"] for e in demo["editorials"]} == set(wordcount.ANALYSIS_KINDS)
+          and all((e["author"] is None) == (e["kind"] == "editorial") for e in demo["editorials"]))
+    check("demo visits show both directions",
+          {v["direction"] for v in demo["prc_visits"]} == set(run.VISIT_DIRECTIONS)
+          and all(v["status"] in run.VISIT_STATUSES and v.get("first_reported")
+                  for v in demo["prc_visits"])
+          and all(bool(v.get("from")) == (v["direction"] == "to_china")
+                  for v in demo["prc_visits"]))
     check("demo is labelled as illustrative", "example.org" in json.dumps(demo))
     try:
         import render
@@ -1546,6 +2051,10 @@ def test_fixture_files():
           and any(it.get("lang") == "HI" and it.get("original_headline") == HI_HEAD
                   for it in built["india_press"])
           and all(it.get("country") for it in built["sea_press"] + built["sea_government"]))
+    check("fixture builder writes no coverage line, analysis quote or visit of its own",
+          all(ts["coverage"] == [] for ts in built["top_stories"])
+          and built["editorials"] == [] and built["prc_visits"] == []
+          and "also_today" not in built)
     check("fixture builder invents nothing: every URL is in the corpus",
           {it["url"] for s in run._ARTICLE_SECTIONS for it in built.get(s) or []}
           <= {a["url"] for a in run._corpus(make_payload())})
@@ -1584,7 +2093,7 @@ def _audio_fixture():
     # The demo's placeholder bodies are identical, which the script rightly
     # treats as one story told many times. Give each item its own words.
     import wordcount
-    for sec in wordcount.REGION_SECTIONS + ("also_today",):
+    for sec in wordcount.REGION_SECTIONS:
         for it in d[sec]:
             it["body_text"] = _fresh_words(18)
     for it in d["top_stories"]:
@@ -1611,9 +2120,16 @@ def _max_caps_digest():
                            "statement": f"Statementmark{i} " + u(30), "original_zh": "范例原文。",
                            "context": u(12), "source": "Ministry", "url": f"https://example.org/o/{i}"}
                           for i in range(cap("official_line"))]
-    d["also_today"] = [{"headline": u(9), "body_text": u(14), "source": f"Wire {i}",
-                        "category": "India", "url": f"https://example.org/w/{i}"}
-                       for i in range(cap("also_today"))]
+    for i, ts in enumerate(d["top_stories"]):
+        ts["coverage"] = [{"place": ("India", "Philippines", "Taiwan", "Vietnam")[j],
+                           "kind": "press", "source": f"Outlet {i}{j}", "line": u(26),
+                           "url": f"https://example.org/c/{i}/{j}"}
+                          for j in range(wordcount.COVERAGE_CAP[1])]
+    d["prc_visits"] = [{"direction": "to_region", "official": f"Official{i}", "title": u(3),
+                        "destination": "Vietnam", "dates": "Jan 8-10", "status": "announced",
+                        "detail": u(26), "source": "Ministry",
+                        "url": f"https://example.org/v/{i}", "first_reported": "2026-01-01"}
+                       for i in range(cap("prc_visits"))]
     d["calendar_watch"] = [{"month": "Jan", "day": str(10 + i), "headline": u(6), "detail": u(12)}
                            for i in range(cap("calendar_watch"))]
     return d
@@ -1690,10 +2206,15 @@ def test_audio():
     spoken = [o for o in originals if o in s]
     check("audio: no original-language field is read aloud", not spoken, str(spoken)[:120])
 
-    cues = [podcast.CUE_MEMO, podcast.CUE_CHINA, podcast.CUE_TAIWAN_GOV, podcast.CUE_TAIWAN_PRESS,
-            podcast.CUE_INDIA_GOV, podcast.CUE_INDIA_PRESS, podcast.CUE_SEA_GOV,
-            podcast.CUE_SEA_PRESS, podcast.CUE_EDITORIALS, podcast.CUE_BEIJING,
-            podcast.CUE_ROUNDUP, podcast.CUE_AHEAD, podcast.CUE_MARKETS, podcast.CLOSE_LEAD]
+    # CUE_ROUNDUP went with the wire section and CUE_MARKETS with the market
+    # strip; a cue the audio module no longer defines is not expected, and one
+    # cue shared by two lists (Southeast Asia) is expected once.
+    cue_names = ("CUE_MEMO", "CUE_CHINA", "CUE_TAIWAN_GOV", "CUE_TAIWAN_PRESS", "CUE_INDIA_GOV",
+                 "CUE_INDIA_PRESS", "CUE_SEA_GOV", "CUE_SEA_PRESS", "CUE_EDITORIALS",
+                 "CUE_BEIJING", "CUE_AHEAD", "CUE_MARKETS", "CLOSE_LEAD")
+    cues = list(dict.fromkeys(getattr(podcast, n) for n in cue_names if hasattr(podcast, n)))
+    check("audio: the wire roundup cue is gone with the wire section",
+          not hasattr(podcast, "CUE_ROUNDUP"))
     pos = [s.find(c) for c in cues]
     check("audio: every section cue is spoken", all(p >= 0 for p in pos),
           ", ".join(c for c, p in zip(cues, pos) if p < 0))
@@ -1781,17 +2302,23 @@ def test_audit_gate_rules():
          "region": "prc", "kind": "government", "lang": "EN"}]}
     d = {"taiwan_press": [{"headline": "Wire story on a patrol", "body_text": "x",
                            "source": "Reuters", "url": "https://wire.example/a"}],
-         "also_today": [{"headline": "Defense ministry statement", "body_text": "x",
-                         "source": "MND", "url": "https://prc.example/c",
-                         "category": "Southeast Asia"}]}
+         "sea_press": [{"headline": "Defense ministry statement", "body_text": "x",
+                        "source": "MND", "url": "https://prc.example/c",
+                        "country": "Vietnam"}]}
+    run._PP_STATS.clear()
     run._enforce_tags(d, payload)
-    cats = {it["url"]: it.get("category") for it in d["also_today"]}
+    dropped = run._PP_STATS.get("dropped_log") or []
     check("a wire article never stays in a regional press list", d["taiwan_press"] == [],
           str(d["taiwan_press"]))
-    check("it moves to the wire under that region's name",
-          cats.get("https://wire.example/a") == "Taiwan", str(cats))
-    check("a PRC article on the wire is always filed under Beijing",
-          cats.get("https://prc.example/c") == "Beijing", str(cats))
+    check("it is deleted, not moved: there is no wire section, and the drop is logged",
+          "also_today" not in d and any("Wire story on a patrol" in x and "wire article" in x
+                                        for x in dropped), str(dropped))
+    check("a PRC article in a regional list is deleted and logged the same way",
+          d["sea_press"] == [] and any("Defense ministry statement" in x and "PRC source" in x
+                                       for x in dropped), str(dropped))
+    check("the validator names what the gates deleted",
+          any(f.startswith("DROPPED BY GATES: 2 item(s)")
+              for f in run.validate_digest(d, today=TODAY, check_links=False)))
     src = open("digest.py", encoding="utf-8").read()
     check("the prompt accepts no paraphrase as an official statement",
           'prefix with "Per' not in src and "only paraphrases, there is no item" in src)
@@ -1800,7 +2327,7 @@ def test_audit_gate_rules():
     check("the first call has a tight output ceiling and one cheap parse retry",
           dg.FAST_MAX_OUTPUT_TOKENS <= 40000 and "attempt == 1 and digest is None" in src)
     check("the prompt caps one story at once per list",
-          "ONE STORY, ONE PLACE PER LIST" in dg.SYSTEM_PROMPT)
+          "ONE STORY, ONCE PER LIST" in dg.SYSTEM_PROMPT)
     check("an English headline with a vernacular publisher suffix is English",
           collect._title_lang("Taiwan says ship left", "ZH-TW", "Taiwan") == "EN")
     import send_email
@@ -1819,20 +2346,26 @@ def test_style_strip():
          "morning_memo": ["**Name** did *41* things.", "b", "c"],
          "key_stat": {"number": "*41*", "label": "**label**", "context": "ctx"},
          "top_stories": [{"headline": "**Head**line", "body": "**Name** said *41*.",
-                          "src_line": "*Outlet*", "so_what": "**Vote** on Dec 9."}],
+                          "src_line": "*Outlet*", "so_what": "**Vote** on Dec 9.",
+                          "coverage": [{"line": "The **ministry** said *41*, with a dash — here.",
+                                        "source": "*Paper*",
+                                        "original_headline": "原文 — 標題"}]}],
          "sea_press": [{"headline": "H *x*", "body_text": "**Name** kept.", "kicker": "**K**"}],
          "editorials": [{"headline": "E", "quote": "A **quoted** line."}],
          "official_line": [{"speaker": "**S**", "statement": "*said*", "context": "**ctx**",
                             "original_zh": "原文"}],
-         "also_today": [{"headline": "**W**", "body_text": "*kept*"}],
+         "prc_visits": [{"official": "**V**", "detail": "*d*", "source": "*S*"}],
          "calendar_watch": [{"headline": "**C**", "detail": "*d*"}]}
     run._strip_style(d)
     flat = json.dumps({k: v for k, v in d.items()}, ensure_ascii=False)
-    kept = [d["top_stories"][0]["body"], d["sea_press"][0]["body_text"],
-            d["also_today"][0]["body_text"], d["morning_memo"][0]]
+    kept = [d["top_stories"][0]["body"], d["sea_press"][0]["body_text"], d["morning_memo"][0]]
     check("emphasis survives in body, body_text and the memo",
-          kept == ["**Name** said *41*.", "**Name** kept.", "*kept*", "**Name** did *41* things."],
+          kept == ["**Name** said *41*.", "**Name** kept.", "**Name** did *41* things."],
           str(kept))
+    cov = d["top_stories"][0]["coverage"][0]
+    check("a coverage line loses its emphasis markup and its em-dash; its original is untouched",
+          cov["line"] == "The ministry said 41, with a dash, here." and cov["source"] == "Paper"
+          and cov["original_headline"] == "原文 — 標題", str(cov))
     for k in kept:
         flat = flat.replace(json.dumps(k, ensure_ascii=False), "")
     check("no asterisk survives in any other field", "*" not in flat, flat[:300])

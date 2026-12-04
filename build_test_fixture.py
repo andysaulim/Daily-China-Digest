@@ -137,6 +137,9 @@ def build_digest(payload: dict, date_str: str = "") -> dict:
                     "src_line": " · ".join(x for x in (_outlet(a), (a.get("pub_date") or "")[:10]) if x),
                     "url": a["url"],
                     "so_what": "",
+                    # A coverage line is one sentence the model writes about
+                    # another outlet's article. Left empty, like the quotes.
+                    "coverage": [],
                 })
                 break
     digest["top_stories"] = top[: SECTION_CAPS["top_stories"][1]]
@@ -160,8 +163,8 @@ def build_digest(payload: dict, date_str: str = "") -> dict:
                     rows.append(_region_item(a, section))
         digest[section] = rows
 
-    # Editorials need a verbatim line the model lifts from the article. Without
-    # a model there is no honest quote to print, so the list stays empty.
+    # Local Analysis needs a verbatim line the model lifts from the piece.
+    # Without a model there is no honest quote to print, so the list stays empty.
     digest["editorials"] = []
 
     # What Beijing said: the PRC government's own pages. The statement is the
@@ -181,19 +184,9 @@ def build_digest(payload: dict, date_str: str = "") -> dict:
         official.append(row)
     digest["official_line"] = official
 
-    # The wire: what is left, regional first.
-    wire = []
-    for region in ("taiwan", "india", "sea", "prc", "wire"):
-        for kind in ("government", "press"):
-            for a in by.get((region, kind), []):
-                if len(wire) >= SECTION_CAPS["also_today"][1]:
-                    break
-                if a.get("editorial") or not take(a):
-                    continue
-                wire.append({"headline": _clean_title(a), "body_text": _summary(a)[:160],
-                             "source": _outlet(a), "url": a["url"],
-                             "category": REGION_LABEL.get(region, "Beijing")})
-    digest["also_today"] = wire
+    # Official travel is a tracker the model fills from announcements; there
+    # is no honest entry to build without one. There is no wire section.
+    digest["prc_visits"] = []
 
     digest["calendar_watch"] = []
 

@@ -118,11 +118,8 @@ ALERT_RED = "#CD2E3A"
 ACCENT = "#A0000E"
 NAVY = "#4A1B1F"          # masthead / footer ground (shared across the four briefs)
 BAND = "#B40010"          # nameplate band: the brief's identity colour
-NAVY_DATA = "#3D050A"     # market strip ground
 INK = "#1A222E"
 BLUE_ON_NAVY = "#E88F97"
-UP_GREEN = "#2E7D4F"      # semantic up (white ground)
-DOWN_RED = "#A93226"      # semantic down (white ground)
 MONO = "'Courier New',Courier,monospace"
 SANS = "Arial,Helvetica,sans-serif"
 SERIF = "Georgia,'Times New Roman',serif"
@@ -186,7 +183,7 @@ _DARK_BG = {
 }
 
 # Colours that need no dark variant: they already sit on a dark ground
-# (masthead, market strip, footer, accent chips) or are white on
+# (masthead, footer, accent chips) or are white on
 # an accent fill.
 _DARK_EXEMPT = {
     "#260B0D", "#CC9FA3",   # hybrid status line: already a dark strip in both modes
@@ -236,7 +233,6 @@ def _dark_mode_css() -> str:
         "      .wrapper .sec-bar { background:#0B0E13 !important; }",
         "      .wrapper .item-card, .wrapper .story-card { background:#262A30 !important; border-color:#3A4048 !important; }",
         "      .wrapper .item-row { border-bottom-color:#3A4048 !important; }",
-        "      .wrapper .mkt-table td { border-color:rgba(255,255,255,0.08) !important; }",
         "      .wrapper .cal-table { border-color:#3A4048 !important; }",
         "      .wrapper td[style*=\"border-bottom:1px solid #E8E8E8\"], .wrapper table[style*=\"border-bottom:1px solid #E8E8E8\"] { border-color:#3A4048 !important; }",
     ]
@@ -1495,10 +1491,6 @@ def render(digest: dict) -> str:
       h2 {{ font-size:13px !important; }}
       h3 {{ font-size:14px !important; }}
       .key-stat-num {{ font-size:26px !important; }}
-      /* (A10) Market strip STAYS 3-across on mobile - smaller mono, tighter pad */
-      .mkt-table td {{ padding:8px 4px 10px !important; }}
-      .mkt-table div[style*="font-size:16px"] {{ font-size:14px !important; }}
-      .mkt-table div[style*="font-size:14px"] {{ font-size:13px !important; }}
       /* Calendar watch */
       .cal-table td[width="50"] {{ width:40px !important; padding:8px 6px 8px 0 !important; }}
       .cal-date {{ font-size:16px !important; }}
@@ -1519,8 +1511,6 @@ def render(digest: dict) -> str:
       .wrapper {{ width:100% !important; max-width:680px !important; }}
       .sec, .footer {{ padding:16px 22px !important; }}
       h1 {{ font-size:22px !important; }}
-      /* (A5) Market strip numbers don't collide at 621px */
-      .mkt-table td {{ padding:10px 10px 12px !important; }}
     }}
 {_DARK_CSS}
   </style>
@@ -1695,7 +1685,7 @@ _V2_RECOLOR = {
 # _check_dark_coverage reads these too.
 _V2_DARK_TEXT = {
     _V2_INK: "#E8E6E1", _V2_BODY: "#C4C8CE", _V2_META: "#9AA3AE",
-    _V2_TEAL: "#E65C68", _V2_NAVY: "#E88F97", "#3D4149": "#C4C8CE",
+    _V2_TEAL: "#EC7480", _V2_NAVY: "#E88F97", "#3D4149": "#C4C8CE",
 }
 _V2_DARK_BG = {_V2_GROUND: "#121212"}
 # Already light on navy in both schemes.
@@ -3046,13 +3036,9 @@ _V2_CSS = """
       .wrapper .v2-mk { padding:7px 10px 7px 12px !important; }
       .wrapper .v2-csis { font-size:24px !important; line-height:22px !important; }
       .wrapper .mast-meta { padding-top:2px !important; }
-      .v2-cell div[style*="font-size:16px"] { font-size:15px !important; }
       .wrapper .v2-tint { padding-left:11px !important; }
       .wrapper .mast-band { padding:22px 12px 16px !important; }
       .wrapper .v2-toc { line-height:1.6 !important; }
-      .v2-hn > tbody > tr > td { padding:2px 0 !important; }
-      .v2-cell { width:32% !important; min-width:96px; }
-      .wrapper .v2-c4 { border-left:0 !important; }
       /* The first screen: everything above the first story a little tighter,
          nothing removed. With these and the wrapping contents line, the first
          top story's headline at 375px moved from 1,278/1,327/1,408px to
@@ -3060,7 +3046,6 @@ _V2_CSS = """
       .wrapper .v2-wm { max-width:56px !important; }
       .wrapper .listen-bar td { padding-top:9px !important; padding-bottom:9px !important; }
       .wrapper .listen-bar .listen-sub { display:none !important; }
-      .v2-cell { padding:7px 0 6px !important; }
       /* Classic sets h3 at 14px on a phone; a top story under an item's 15px read as the lesser of the two. */
       .wrapper .v2-it h3 { font-size:15px !important; }
       .wrapper .v2-rg > .v2-rc { width:100% !important; max-width:none !important; padding-right:0 !important; }
@@ -3089,7 +3074,6 @@ _V2_CSS = """
       .wrapper .listen-bar .listen-title { color:#E8E6E1 !important; }
       .wrapper .listen-bar .listen-sub { color:#9AA3AE !important; }
       .wrapper .listen-bar .listen-btn { color:#E88F97 !important; border-color:#E88F97 !important; }
-      .wrapper .v2-cell { border-color:#3A4048 !important; }
       .wrapper .v2-signoff { border:1px solid #3A4048 !important; }
       .wrapper .v2-pw { border:1px solid #5A5253 !important; }
       .v2-pre { color:#E8E6E1 !important; }
