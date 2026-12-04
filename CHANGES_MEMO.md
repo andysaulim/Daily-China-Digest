@@ -80,6 +80,21 @@ piece's own headline.
 - **Dead feeds** counted in days in the collector too.
 - Feeds: 532, of which 257 not in English. Smoke suite: 1,865 checks.
 
+## Round 3b: after tests 3 and 4
+
+Test 3 cost $1.22 with one failed call counted and took 10 minutes. Its faults: Taiwan
+bodies and a coverage line in Chinese, Poland's and Germany's ministers on the Visits
+panel, one Xiamen meeting listed twice, a paper labeled as a government in coverage,
+and a 110,000-token frame request. Fixes: a small translation request plus an
+English-only gate, a visits scope test and one-visit-per-meeting rule, relayed ministries
+shown as "ministry, via paper", a smaller frame at low effort.
+
+Test 4 cost $0.80 with no failed calls, took 6.4 minutes, ran about 3,000 words and
+measured 83.5 KB. Its remaining faults, fixed after it and tested offline only: one
+ministry twice under a story under two feed names, ABS-CBN and ABS-CBN News together,
+a ministry page title as an original headline, President Marcos as the speaker of a
+coast guard item, and Poland's prime minister and the G20 under Upcoming.
+
 ## What did not change
 
 Source-or-skip, the fail-closed send, state written only on success, the once-a-day
