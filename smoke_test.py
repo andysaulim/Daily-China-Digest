@@ -4088,6 +4088,21 @@ def test_round3b_after_test3():
               {"tier1": VC}, "Dec 4", [{"official": "Anutin", "direction": "to_china", "destination": "Xiamen"}])
           and "Anutin (to_china, Xiamen)" in dg.build_visits_prompt({"tier1": VC}, "Dec 4",
               [{"official": "Anutin", "direction": "to_china", "destination": "Xiamen"}]))
+
+    # What Beijing said stays on the region (test 11: Germany, a Ming-dynasty Weibo post)
+    ol = {"official_line": [
+        {"topic": "South China Sea cooperation with Indonesia", "addressed_to": "South China Sea claimants",
+         "statement": "China has always been committed to working with maritime neighbors, including Indonesia."},
+        {"topic": "German FM's visit to China", "addressed_to": "other",
+         "statement": "China and Germany are all-round strategic partners."},
+        {"topic": "Ming dynasty tributary ties with Sanfoqi", "addressed_to": "other",
+         "statement": "The Ming dynasty's investiture of the Sanfoqi king gave the region tribute."},
+        {"topic": "Zhujiajian patrols", "addressed_to": "Taiwan",
+         "statement": "The formation is patrolling waters east of China's Taiwan island."}]}
+    run._gate_official_scope(ol)
+    check("beijing: statements about Germany or Ming tribute are dropped, the region's stay",
+          [o["topic"][:12] for o in ol["official_line"]] == ["South China ", "Zhujiajian p"],
+          str([o["topic"] for o in ol["official_line"]]))
     src = inspect_source(run._enforce_tags)
     check("coverage: a relayed ministry is printed as the ministry, via the paper",
           '", via "' in src or "via {paper}" in src)
