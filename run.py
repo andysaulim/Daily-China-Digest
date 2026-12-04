@@ -177,8 +177,14 @@ PRESS_SOURCE_CAP = 2
 GMAIL_CLIP_BYTES = 102_400
 EMAIL_BYTES_WARN = 78_000
 EMAIL_BYTES_CRITICAL = 96_000
-# The size trim aims this far under the warning line: the Listen bar and the
-# online / PDF links are added to the email after the trim has measured it.
+# The size trim (_trim_to_bytes) starts when the rendered email passes this,
+# and cuts until it is this far under it: the Listen bar is added to the email
+# after the trim has measured it. Measured by the renderer on Dec 4 2026:
+# about 21 KB fixed, 1.0-1.2 KB a regional item, 0.75 KB a coverage row,
+# 1.1 KB a Local Analysis entry or visit, 1.35 KB a Beijing statement. An
+# issue at every cap is about 110 KB, so this trim is required, not a
+# courtesy. The warning (78 KB) and the block (96 KB) are unchanged.
+EMAIL_BYTES_TRIM = 90_000
 EMAIL_BYTES_HEADROOM = 1_500
 
 
@@ -1488,7 +1494,8 @@ def _trim_to_length(digest: dict, rank: dict | None = None) -> list[str]:
 def _trim_to_bytes(digest: dict, render, rank: dict | None = None,
                    limit: int | None = None, max_cuts: int = 60) -> tuple[str, list[str]]:
     """Cut items, in the same order as the length trim, until the rendered
-    email is under the Gmail warning line. Returns (html, log).
+    email is under EMAIL_BYTES_TRIM (90 KB). Returns (html, log). Bounded:
+    at most `max_cuts` cuts, and it stops when every list is at its floor.
 
     A full issue at the Dec 2026 caps does not fit: the Southeast Asia lists
     grew to 8 and 14, vernacular originals cost three bytes a character, and
@@ -1496,7 +1503,7 @@ def _trim_to_bytes(digest: dict, render, rank: dict | None = None,
     trim cannot see that, because original-language text is not counted as
     words. `render` is render_html; it is called once per cut.
     """
-    limit = EMAIL_BYTES_WARN if limit is None else limit
+    limit = EMAIL_BYTES_TRIM if limit is None else limit
     log: list[str] = []
     html = render(digest)
     start = len(html.encode("utf-8"))
@@ -2627,14 +2634,18 @@ def run_pipeline(args: argparse.Namespace) -> int:
 
     # SIZE: a full issue at the Dec 2026 caps does not fit under Gmail's
     # clipping limit, and the word trim cannot see vernacular originals. So the
-    # email is rendered once here and, if it is over the warning line, items
-    # are cut in the same order as the length trim until it is under. This
+    # email is rendered once here and, if it is over EMAIL_BYTES_TRIM, items
+    # are cut in the same order as the length trim until it is under 90 KB. This
     # runs BEFORE the audio edition so the script reads the brief that ships.
     # The blocking gate (check_email_size, below) is untouched.
     if validation_passed:
         try:
-            _html, size_log = _trim_to_bytes(digest, render_html, rank=_rank_by_url(payload),
-                                             limit=EMAIL_BYTES_WARN - EMAIL_BYTES_HEADROOM)
+            first_bytes = len(render_html(digest).encode("utf-8"))
+            size_log = []
+            if first_bytes >= EMAIL_BYTES_TRIM:
+                _html, size_log = _trim_to_bytes(digest, render_html, rank=_rank_by_url(payload),
+                                                 limit=EMAIL_BYTES_TRIM - EMAIL_BYTES_HEADROOM)
+            metrics["html_bytes_before_size_trim"] = first_bytes
             for line in size_log:
                 print(line)
             if size_log:

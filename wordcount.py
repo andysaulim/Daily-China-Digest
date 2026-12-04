@@ -60,9 +60,13 @@ SECTION_CAPS = {
     "top_stories":       (3, 5),
     "morning_memo":      (3, 3),
     "taiwan_government": (0, 4),
-    "taiwan_press":      (1, 6),
+    # Taiwan and India press were 6 until the byte budget was worked out (Dec 4
+    # 2026): about 21 KB of fixed chrome, 1.1 KB a regional item, 0.75 KB a
+    # coverage row. At 5 and 5 a normal full issue lands near 85 KB of Gmail's
+    # 102 KB; an issue at every cap does not fit and run._trim_to_bytes cuts it.
+    "taiwan_press":      (1, 5),
     "india_government":  (0, 4),
-    "india_press":       (0, 6),
+    "india_press":       (0, 5),
     # Southeast Asia is ten-plus countries, so its lists are the longest.
     "sea_government":    (0, 8),
     "sea_press":         (2, 14),

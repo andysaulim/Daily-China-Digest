@@ -1320,7 +1320,9 @@ def test_render():
             else:
                 check(f"render: {sec} shows the headline '{label}'",
                       _squash(it["headline"]) in seen)
-            if it.get("original_headline"):
+            # An original that is the same text as the English headline is shown once.
+            if it.get("original_headline") and \
+                    _squash(it["original_headline"]) != _squash(it.get("headline") or ""):
                 check(f"render: {sec} shows the original headline '{label}'",
                       _squash(it["original_headline"]) in seen)
             if it.get("url"):
@@ -1422,8 +1424,8 @@ def test_length_trim_and_caps():
     import run, wordcount
     check("caps are the contract's",
           run.SECTION_CAPS == {"top_stories": (3, 5), "morning_memo": (3, 3),
-                               "taiwan_government": (0, 4), "taiwan_press": (1, 6),
-                               "india_government": (0, 4), "india_press": (0, 6),
+                               "taiwan_government": (0, 4), "taiwan_press": (1, 5),
+                               "india_government": (0, 4), "india_press": (0, 5),
                                "sea_government": (0, 8), "sea_press": (2, 14),
                                "editorials": (0, 6), "official_line": (1, 5),
                                "prc_visits": (0, 8), "calendar_watch": (0, 5)},
@@ -1532,6 +1534,9 @@ def test_length_trim_and_caps():
     check("the Gmail size gate is untouched",
           run.EMAIL_BYTES_WARN == 78_000 and run.EMAIL_BYTES_CRITICAL == 96_000
           and run.GMAIL_CLIP_BYTES == 102_400)
+    check("the size trim starts at 90 KB, under the 96 KB block",
+          run.EMAIL_BYTES_WARN < run.EMAIL_BYTES_TRIM == 90_000 < run.EMAIL_BYTES_CRITICAL
+          and "first_bytes >= EMAIL_BYTES_TRIM" in rsrc)
 
     # If every trimmable section is already at its floor, the trim must SAY the
     # digest is still long rather than silently shipping over the ceiling.
@@ -2207,11 +2212,10 @@ def test_audio():
     check("audio: no original-language field is read aloud", not spoken, str(spoken)[:120])
 
     # CUE_ROUNDUP went with the wire section and CUE_MARKETS with the market
-    # strip; a cue the audio module no longer defines is not expected, and one
-    # cue shared by two lists (Southeast Asia) is expected once.
+    # strip. One cue shared by two lists (Southeast Asia) is expected once.
     cue_names = ("CUE_MEMO", "CUE_CHINA", "CUE_TAIWAN_GOV", "CUE_TAIWAN_PRESS", "CUE_INDIA_GOV",
                  "CUE_INDIA_PRESS", "CUE_SEA_GOV", "CUE_SEA_PRESS", "CUE_EDITORIALS",
-                 "CUE_BEIJING", "CUE_AHEAD", "CUE_MARKETS", "CLOSE_LEAD")
+                 "CUE_BEIJING", "CUE_AHEAD", "CLOSE_LEAD")
     cues = list(dict.fromkeys(getattr(podcast, n) for n in cue_names if hasattr(podcast, n)))
     check("audio: the wire roundup cue is gone with the wire section",
           not hasattr(podcast, "CUE_ROUNDUP"))

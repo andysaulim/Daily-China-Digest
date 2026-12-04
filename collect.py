@@ -1800,7 +1800,7 @@ def publisher_region(name_or_url: str) -> str | None:
     key = _norm_publisher(value)
     if key in _PUB_NAMES:
         return _PUB_NAMES[key]
-    for piece in re.split(r"\s+[-|–—:]\s+|\s*[｜|]\s*", value):
+    for piece in re.split(r"\s+[-|\u2013\u2014:]\s+|\s*[｜|]\s*", value):
         key = _norm_publisher(piece)
         if key and key in _PUB_NAMES:
             return _PUB_NAMES[key]
@@ -1822,8 +1822,8 @@ def publisher_state_linked(name_or_url: str) -> bool:
 _OPINION_TITLE = re.compile(
     r"^\W{0,3}(?:opinion|editorial|commentary|comment|column|op-?ed|letters?(?:\s+to\s+the\s+editor)?"
     r"|view(?:point)?|perspective|guest\s+(?:column|essay)|express\s+view|nst\s+leader"
-    r"|the\s+straits\s+times\s+says|toi\s+edit)\b\s*[:|\]\-–—]"
-    r"|[|:–—-]\s*(?:opinion|editorial|commentary|columns?|op-?ed)\s*$"
+    r"|the\s+straits\s+times\s+says|toi\s+edit)\b\s*[:|\]\-\u2013\u2014]"
+    r"|[|:\u2013\u2014-]\s*(?:opinion|editorial|commentary|columns?|op-?ed)\s*$"
     r"|社論|社论|社評|社评|專論|专论|專欄|专栏|投書|时评|時評|自由開講|自由廣場|名家論壇|觀點投書"
     r"|संपादकीय|अग्रलेख|தலையங்கம்|সম্পাদকীয়|บทบรรณาธิการ|tajuk\s+rencana|\bopini\s*:|\bbình\s+luận\s*:",
     re.IGNORECASE)
@@ -1929,7 +1929,7 @@ _VISIT_TERMS = re.compile(
 # carries one of these is promoted to "editorial".
 _EDITORIAL_MARK = re.compile(
     r"^\W{0,3}(?:editorial|nst\s+leader|the\s+straits\s+times\s+says|st\s+editorial|express\s+view"
-    r"|toi\s+edit|our\s+view)\b|[|:–—-]\s*editorial\s*$"
+    r"|toi\s+edit|our\s+view)\b|[|:\u2013\u2014-]\s*editorial\s*$"
     r"|社論|社论|社評|社评|黑白集|संपादकीय|अग्रलेख|தலையங்கம்|সম্পাদকীয়|సంపాదకీయం|മുഖപ്രസംഗം|ಸಂಪಾದಕೀಯ"
     r"|บทบรรณาธิการ|tajuk\s+rencana|\beditoryal\b",
     re.IGNORECASE,
