@@ -1074,9 +1074,9 @@ def multi_capital_stories(articles: list, groups: dict | None = None) -> list:
         # country or US companies, or they name a place in the region.
         heads = " . ".join(str(a.get("title") or "") for a in g["articles"])
         low = norm_text(heads)
-        foreign = (has_terms(low, _THIRD_COUNTRY_TERMS)
-                   or any(t in low for t in ("nvidia", "jensen huang", "u.s.", " us ")))
-        if foreign and not has_terms(low, any_region_terms()):
+        # Test 9 added a Hong Kong murder trial and a Trump-Putin-Xi column:
+        # the headlines must name a place in the region.
+        if not has_terms(low, any_region_terms()):
             continue
         kept.append(g)
     return kept[:MULTI_CAPITAL_MAX]
@@ -1947,6 +1947,46 @@ WHAT TO RETURN
 Go through the articles one by one. A Chinese minister or vice-minister co-chairing a meeting in the region, a regional prime minister meeting a provincial party secretary in China, an opposition party delegation from Taiwan in Beijing: each is a visit. Return ONLY valid JSON. Begin your response with {{ and end it with }}."""
 
 
+BEIJING_MAX_TOKENS = 8000
+BEIJING_CANDIDATES = 24
+
+
+def _norm_stmt(text) -> str:
+    """The first eight words of a statement, letters only: one quotation
+    returned by two requests is one item."""
+    return " ".join(re.findall(r"[a-z0-9]+", str(text or "").lower())[:8])
+
+
+def build_beijing_prompt(sel: dict, date_str: str, listed: list) -> str:
+    """A small request that does one thing: every PRC statement on the region,
+    verbatim. Tests 3 to 9 returned 3, 3, 2, 3, 1, 2 and 1 statements from the
+    frame, which has twenty other jobs."""
+    f = sel["frame"]
+    cands = list(f["beijing_statements"]) + [a for a in f["beijing_media"]
+                                            if a not in f["beijing_statements"]]
+    cands = cands[:BEIJING_CANDIDATES]
+    have = "\n".join(f"- {o.get('speaker')}: {o.get('topic')}" for o in listed
+                      if isinstance(o, dict)) or "(none)"
+    return f"""THIS REQUEST: WHAT BEIJING SAID, for today's brief ({date_str}). Return ONE JSON object with exactly one key: official_line. Your only job is to find EVERY statement by a PRC official in these articles about Taiwan, India, a Southeast Asian state, ASEAN or the South China Sea, and quote it.
+
+{_RULE}
+PRC STATEMENTS AND STATE MEDIA ({len(cands)} articles)
+{_RULE}
+{_article_json(cands, _SUMMARY_CHARS)}
+
+{_RULE}
+ALREADY LISTED by another request (do not repeat them)
+{_RULE}
+{have}
+
+{_RULE}
+WHAT TO RETURN
+{_RULE}
+{_spec_official_line()}
+
+Go through the articles one by one: the foreign ministry briefing, the Taiwan Affairs Office, the defense ministry, the coast guard, the commerce ministry, any ministry. Return ONLY valid JSON. Begin your response with {{ and end it with }}."""
+
+
 def _multi_capital_block(sel: dict) -> str:
     """BLOCK M: the stories carried in two or more places, found by code."""
     stories = sel.get("multi_capital") or []
@@ -2798,11 +2838,36 @@ def _generate_split(client, payload: dict, date_str: str, db_context: str = "",
             print(f"   ⚠ visits: {type(e).__name__}: {str(e)[:200]}")
             return {}
 
-    with cf.ThreadPoolExecutor(max_workers=len(REGIONAL_REGIONS) + 1) as ex:
+    def _beijing() -> dict:
+        try:
+            return _run_part(client, "beijing", shared,
+                             build_beijing_prompt(sel, date_str, (frame or {}).get("official_line") or []),
+                             BEIJING_MAX_TOKENS, REGION_EFFORT, ("official_line",))
+        except anthropic.BadRequestError:
+            raise
+        except Exception as e:                               # noqa: BLE001
+            print(f"   ⚠ beijing: {type(e).__name__}: {str(e)[:200]}")
+            return {}
+
+    with cf.ThreadPoolExecutor(max_workers=len(REGIONAL_REGIONS) + 2) as ex:
         futures = {r: ex.submit(_region, r) for r in REGIONAL_REGIONS}
         vfut = ex.submit(_visits)
+        bfut = ex.submit(_beijing)
         regions = {r: f.result() for r, f in futures.items()}
         visits_part = vfut.result()
+        beijing_part = bfut.result()
+    extra = [o for o in (beijing_part.get("official_line") or []) if isinstance(o, dict)]
+    if extra:
+        frame = dict(frame)
+        have = list(frame.get("official_line") or [])
+        seen = {(str(o.get("url") or ""), _norm_stmt(o.get("statement"))) for o in have if isinstance(o, dict)}
+        seen_stmt = {_norm_stmt(o.get("statement")) for o in have if isinstance(o, dict)}
+        for o in extra:
+            k = _norm_stmt(o.get("statement"))
+            if k and k not in seen_stmt and (str(o.get("url") or ""), k) not in seen:
+                have.append(o)
+                seen_stmt.add(k)
+        frame["official_line"] = have
     if visits_part.get("prc_visits"):
         frame = dict(frame)
         frame["prc_visits"] = list(frame.get("prc_visits") or []) + [
