@@ -36,9 +36,9 @@ government statements and words. The brief quotes local analysis; it writes none
   and `original_quote`. Fed by 122 feeds tagged `editorial: true` with `analysis_kind`.
 - **What Beijing said** (`official_line`, 1-5). Verbatim, with `original_zh`. A
   paraphrase is no item.
-- **Feeds.** 516 in `collect.FEEDS`, tagged `region`, `kind`, `country`, `lang`,
-  `state_linked`, `editorial`/`analysis_kind`, `visit`. 247 are not in English. Native RSS
-  first, Google News as fallback, about 655 Google News requests a run. A ministry
+- **Feeds.** 532 in `collect.FEEDS`, tagged `region`, `kind`, `country`, `lang`,
+  `state_linked`, `editorial`/`analysis_kind`, `visit`. 257 are not in English. Native RSS
+  first, Google News as fallback, about 700 Google News requests a run. State news agencies and ministry newspapers (`collect.STATE_MEDIA_HOSTS`) are press with `state_linked`, never government. A government relay item must name both China (`collect.CHINA_TERMS`, per language) and the ministry or minister in its headline. A ministry
   "relay" search is limited to that country's own papers; `collect.publisher_region`
   says which region an outlet belongs to. Many native URLs and several think-tank domains
   are marked `# unverified`: the build container could not reach them.
@@ -57,9 +57,15 @@ government statements and words. The brief quotes local analysis; it writes none
   do not fit an email**: a maximum issue measures 106,631 bytes against the 96 KB block,
   a normal full one 83,571. The same trim therefore also runs when the rendered email
   passes 90,000 bytes.
-- **Cost.** The first call has a 40,000-token output ceiling and an unparseable reply
-  gets one cheap retry before the stronger model. The first test issue cost $1.85
-  because the first call ran away to 81,689 tokens. See the build memo for later runs.
+- **Cost.** Generation is SPLIT (Dec 4 2026, round 3): a frame request (top stories with
+  coverage, visits, Beijing, calendar) and three regional requests (Taiwan, India,
+  Southeast Asia, each with its own Local analysis candidates) run on the fast model at
+  medium and low effort with 12,000 to 16,000-token ceilings; the regional three run
+  concurrently and share a cached system prompt and reference block. An unparseable part
+  gets one cheap retry, then the strong model for that part only, unless the run has
+  passed `RUN_BUDGET_USD` ($1.50). Every call is in `TOKEN_LEDGER`, failed ones included:
+  test 2 reported $0.86 while its two failed calls cost about as much again. The single
+  call path remains as the fallback.
 - **Design is a port of the Korea brief, in red** (ground `#7A0A12`). `render.py` and
   `web_page.py` were generated once from the Korea repo and are edited here directly;
   Korea-only code was pruned. `DESIGN = "v2"`. The archive page is `web_page.build(...)`
@@ -85,7 +91,7 @@ government statements and words. The brief quotes local analysis; it writes none
 
 ```
 collect.py  ->  resolve.py  ->  fulltext.py  ->  digest.py  ->  run.py post-process
-516 feeds       Google News     article body     Sonnet 5,       URL gate, dedup,
+532 feeds       Google News     article body     Sonnet 5,       URL gate, dedup,
 (247 non-EN)    -> real URLs    for the model    Opus 5 retry    ledger, style
      -> validate (CRITICAL blocks) -> podcast.py (live only) -> render.py -> web_page.py archive -> send_email.py
                                                                        -> ledger, last_sent.txt, metrics.jsonl
