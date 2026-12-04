@@ -2,10 +2,8 @@
 China Daily Brief: HTML renderer
 CSIS Freeman Chair
 
-Ported from the Korea Daily Brief renderer (Dec 2026) so the two briefs share one design;
-the palette is that design with every blue turned red. The sections this brief renders are
-the "China brief sections" block inside render(); the Korea-only sections further down are
-dormant because this digest never carries their keys.
+Shares one design with the sibling daily briefs; this brief's accent is red. The sections
+it renders are the "China brief sections" block inside render().
 Takes structured digest JSON from Claude and renders a styled HTML email.
 Uses table-based layout for maximum email client compatibility.
 """
@@ -82,7 +80,7 @@ def _clean_src(raw: str) -> str:
             return raw
     # Remove inline URLs from mixed text
     cleaned = _re.sub(r'https?://\S+', '', raw).strip()
-    # Middle dots between outlets ("NK News · KCNA") read as machine-made
+    # Middle dots between outlets ("Reuters · CNA") read as machine-made
     # formatting; the linked form of the same line already uses a slash.
     cleaned = _re.sub(r'\s*\u00b7\s*', ' / ', cleaned)
     # Collapse multiple spaces
@@ -112,14 +110,14 @@ def _esc(text) -> str:
     )
 
 
-# ── Design system: Taegukgi palette ──────────────────────────────────────
-# Blue is the default accent; red is reserved for alert contexts. Monospace
+# ── Design system: palette ───────────────────────────────────────────────
+# ACCENT is the default accent; ALERT_RED is reserved for alert contexts. Monospace
 # ('Courier New') is reserved for machine-measured values — prices, counts,
 # percentages, dates in data displays. Human prose stays Georgia/Arial.
 ALERT_RED = "#CD2E3A"
 ACCENT = "#A0000E"
 NAVY = "#4A1B1F"          # masthead / footer ground (shared across the four briefs)
-BAND = "#B40010"          # nameplate band — Korea's identity colour (taeguk blue)
+BAND = "#B40010"          # nameplate band: the brief's identity colour
 NAVY_DATA = "#3D050A"     # market strip ground
 INK = "#1A222E"
 BLUE_ON_NAVY = "#E88F97"
@@ -179,7 +177,6 @@ _DARK_BG = {
     "#F7F8FA":  "#1A1D22",  # utility bar
     "#FAF5F5":  "#22262C",  # table header rows
     "#FAEDEE":  "#3E1C1F",  # Today at a Glance
-    "#FBF0F1":  "#2F1618",  # Gallup spotlight
     "#FBF0F1":  "#2A1518",  # discourse flag
     "#FFFDF7":  "#2A2519",  # location card, elevated
     "#FFF8F8":  "#2A1B1C",  # location card, alert
@@ -191,7 +188,7 @@ _DARK_BG = {
 }
 
 # Colours that need no dark variant: they already sit on a dark ground
-# (masthead, market strip, KCNA panel, footer, accent chips) or are white on
+# (masthead, market strip, footer, accent chips) or are white on
 # an accent fill.
 _DARK_EXEMPT = {
     "#260B0D", "#CC9FA3",   # hybrid status line: already a dark strip in both modes
@@ -214,8 +211,8 @@ _DARK_EXEMPT = {
     "#2F1618", "#1A1D22", "#2A1518", "#3E1C1F", "#22262C", "#2A1D15",
     "#16281C", "#2A2E34",
     "#F0F0F0",  # retired utility band; kept so an old copy still maps
-    # The KCNA panel and the market strip are dark grounds in both schemes,
-    # so their type and status dots are already light-on-dark.
+    # The market strip is a dark ground in both schemes, so its type and
+    # status dots are already light-on-dark.
     "#E0E0E0", "#E8E8E8", "#F0F0F0", "#E2C8CA", "#CC9FA3", "#A0AEC0", "#D8DEE8",
     "#27AE60", "#C0392B", "#69C88E", "#E8697A",
 }
@@ -239,16 +236,10 @@ def _dark_mode_css() -> str:
         "      .wrapper .footer { background:#0B0E13 !important; }",
         "      .wrapper .footer-end { background:#1a1a1a !important; }",
         "      .wrapper .sec-bar { background:#0B0E13 !important; }",
-        "      .wrapper .kcna-dark, .wrapper .kcna-dark table, .wrapper .kcna-dark > div { background:#380A0E !important; }",
-        # Not the divs inside the ROK Government and Location Watch cards: the
-        # card is the cell, and painting each line's div a shade lighter than
-        # the cell striped every card in dark mode.
         "      .wrapper .item-card, .wrapper .story-card { background:#262A30 !important; border-color:#3A4048 !important; }",
-        "      .wrapper .sentiment-spotlight { background:#2F1618 !important; }",
         "      .wrapper .item-row { border-bottom-color:#3A4048 !important; }",
-        "      .wrapper .sentiment-discourse { background:#2A1518 !important; }",
         "      .wrapper .mkt-table td { border-color:rgba(255,255,255,0.08) !important; }",
-        "      .wrapper .sentiment-table td, .wrapper .cal-table { border-color:#3A4048 !important; }",
+        "      .wrapper .cal-table { border-color:#3A4048 !important; }",
         "      .wrapper td[style*=\"border-bottom:1px solid #E8E8E8\"], .wrapper table[style*=\"border-bottom:1px solid #E8E8E8\"] { border-color:#3A4048 !important; }",
     ]
     for light, dark in _DARK_TEXT.items():
@@ -390,7 +381,7 @@ def _sec_label(label: str, color: str = RING_ON_DARK) -> str:
         return _v2_bar(label)
     if SECTION_STYLE == "rule":
         _t = label.replace("&amp;", "&")
-        _t = _t[:1].upper() + _t[1:].lower().replace("kcna", "KCNA").replace("rok", "ROK").replace("us-korea", "US-Korea").replace("& ", "&amp; ")
+        _t = _t[:1].upper() + _t[1:].lower().replace("& ", "&amp; ")
         return (f'<div class="sec-rule" style="border-top:3px solid #14181F;padding-top:8px;margin-bottom:12px;">'
                 f'<span style="font-family:Georgia,serif;font-size:21px;font-weight:700;color:#14181F;">{_t}</span></div>')
     return (
@@ -409,8 +400,7 @@ def _sec_label(label: str, color: str = RING_ON_DARK) -> str:
 def _subhead(text: str) -> str:
     """A group label inside a section.
 
-    ROK Government already grouped its contents this way; Analysis and The
-    Wire did not, which is why both read as undifferentiated streams.
+    Without one, Analysis and The Wire read as undifferentiated streams.
     """
     if DESIGN == "v2":
         return _v2_subhead(text)
@@ -495,8 +485,7 @@ LISTEN_STYLE = "card"
 
 # "classic": every item in a bordered card. "refined": the first top story as a
 # lead with a larger headline, secondary items as a ruled list. "hybrid": the
-# classic cards and bars, plus a lead headline, large glance numerals and a
-# status line (approval, days since Kim was seen) under the market strip.
+# classic cards and bars, plus a lead headline and large glance numerals.
 # "v2": the CSIS newsletter system (grey ground, white cards, navy bars, teal
 # kickers, one sans), as the China Room brief. Styling only; see the "Design
 # v2" block below.
@@ -523,8 +512,7 @@ _CHROME_WORDS = _re.compile(
 
 
 # The Wire's group headings. The model writes its categories already cased
-# ("DPRK", "ROK Economy", "US-Korea"); str.title() turned them into "Dprk",
-# "Rok Economy" and "Us-Korea". Known categories in any case map to their
+# ("PLA", "US-China"); str.title() turned them into "Pla" and "Us-China". Known categories in any case map to their
 # display form; anything else is shown as written (a lower-case slug gets a
 # capital first letter).
 _WIRE_LABELS = {k.lower(): k for k in (
@@ -598,7 +586,7 @@ def _issue_day(digest: dict):
 
 
 def hill_event_text(ev: dict, spoken: bool = False) -> str:
-    """'Senate Foreign Relations hearing: The U.S.-ROK alliance', from a schedule entry.
+    """'Senate Foreign Relations hearing: U.S. policy toward Taiwan', from a schedule entry.
 
     Built only from the fields the committee schedule carried. The Senate
     listing words every title "Hearings to examine ...", and a committee feed
@@ -615,7 +603,7 @@ def hill_event_text(ev: dict, spoken: bool = False) -> str:
     title = _re.sub(r"\s*[-–|,]\s*(?:\w+day,?\s+)?[A-Z][a-z]{2,8}\.? \d{1,2}, 20\d\d\s*$", "", title)
     title = title.rstrip(". ")
     if spoken:
-        # "a Senate Foreign Relations hearing on the U.S.-ROK alliance": the
+        # "a Senate Foreign Relations hearing on U.S. policy toward Taiwan": the
         # printed colon form read aloud is two headlines in a row.
         if title[1:2].islower():
             title = title[:1].lower() + title[1:]
@@ -876,7 +864,7 @@ def render(digest: dict) -> str:
             </td>
             <td width="25%" align="center" style="padding:11px 6px 13px;border-left:1px solid rgba(255,255,255,0.10);">
               <div style="font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#8FA0B5;">USD/CNY</div>
-              <div style="font-family:{MONO};font-size:16px;font-weight:700;margin-top:3px;">{_esc(str(krw.get("value", "—")))}</div>
+              <div style="font-family:{MONO};font-size:16px;font-weight:700;margin-top:3px;">{_esc(str(cny.get("value", "—")))}</div>
               <div style="font-family:{MONO};font-size:11px;margin-top:2px;">{_arrow(krw.get("change_pct", 0))}</div>
             </td>
             <td width="25%" align="center" style="padding:11px 6px 13px;border-left:1px solid rgba(255,255,255,0.10);">
@@ -891,7 +879,6 @@ def render(digest: dict) -> str:
             </td>
           </tr>
         </table>
-        {_status_line(digest) if DESIGN == "hybrid" else ""}
         """)
     if DESIGN == "v2" and markets:
         sections.pop()          # v2 shows its number strip under the glance
