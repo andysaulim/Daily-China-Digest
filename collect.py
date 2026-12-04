@@ -1511,7 +1511,13 @@ def _collect_feeds(feeds: dict) -> list:
         via_gn = bool(info.get("url") and _is_gn(info["url"]))
         relayed = info.get("url") in _RELAY_URLS
         for entry in kept:
-            lang = _title_lang(entry.get("title", ""), spec["lang"], spec["country"])
+            # Google News appends " - Publisher" to a title. A Chinese or Arabic
+            # outlet name there made an English headline read as vernacular, and
+            # the brief then printed the English title twice (Dec 4 2026).
+            _t = entry.get("title", "")
+            if via_gn and " - " in _t:
+                _t = _t.rsplit(" - ", 1)[0]
+            lang = _title_lang(_t, spec["lang"], spec["country"])
             extra = {
                 "region": spec["region"],
                 "kind": spec["kind"],

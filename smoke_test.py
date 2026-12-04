@@ -1797,6 +1797,15 @@ def test_audit_gate_rules():
           'prefix with "Per' not in src and "only paraphrases, there is no item" in src)
     check("the prompt has no wire exception for press lists",
           "with one exception" not in src and "one wire exception" not in src)
+    check("the first call has a tight output ceiling and one cheap parse retry",
+          dg.FAST_MAX_OUTPUT_TOKENS <= 40000 and "attempt == 1 and digest is None" in src)
+    check("the prompt caps one story at once per list",
+          "ONE STORY, ONE PLACE PER LIST" in dg.SYSTEM_PROMPT)
+    check("an English headline with a vernacular publisher suffix is English",
+          collect._title_lang("Taiwan says ship left", "ZH-TW", "Taiwan") == "EN")
+    import send_email
+    check("the sender name is the chair",
+          "CSIS Freeman Chair <" in open("send_email.py", encoding="utf-8").read())
     tagged = collect.STATE_LINKED_SOURCES
     check("Want Want titles and Khmer Times are tagged state-linked",
           all(any(k in n for n in tagged) for k in

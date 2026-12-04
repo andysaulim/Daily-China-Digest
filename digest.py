@@ -128,6 +128,13 @@ INTERNATIONAL WIRES (region "wire"):
 - A wire article NEVER fills taiwan_press, india_press or sea_press. If no regional outlet in the input carried a material regional development, it goes in also_today under that region's category, with the wire named as the source.
 - Never use a wire article in a government list or as an editorial.
 
+ONE STORY, ONE PLACE PER LIST:
+- A story appears at most ONCE in any one list and at most THREE times in the whole brief (for example a top story, one regional press item and one wire line). Four papers on one hearing is one item: pick the outlet with the most detail and drop the rest. If a story is a top story, a regional list repeats it only when that outlet adds a fact or a named reaction the top story lacks.
+- THE TEST FOR EVERY ITEM: it reports something the PRC did, said or decided that touches Taiwan, India or Southeast Asia, or something a government, company or court in those places did about China. A story set in the United States, Japan, Korea or Europe does not qualify because a regional paper ran it; neither does a story where China is only the backdrop. If the day is thin, the list is short.
+- NO HEADLINE-ONLY ITEMS in the regional lists or top_stories: if the input gives you only a title and no article text, the item goes to also_today as one line or is dropped. A body that says only that an outlet "reported on" or "published a piece about" the headline is not an item.
+- A relayed article belongs in a government list only when its text quotes or directly reports a named ministry, agency or official OF THAT REGION and the outlet is a news report, not a commentary. An opinion piece is never a government item.
+- A wire line takes the category of the place the story concerns; "Beijing" is only for the PRC's own statements and actions that fit no regional heading.
+
 PRC MEDIA (region "prc", kind "press"): reaction and context only. Never in a regional list. It may be the source of an official_line item only when it carries a PRC official's verbatim statement, or of an also_today line with category "Beijing".
 
 USING THE ARTICLE TEXT YOU ARE GIVEN:
@@ -888,7 +895,7 @@ THE SIX REGIONAL LISTS all share one item shape:
 - sea_government: {_rng("sea_government")} items from BLOCK A / SOUTHEAST ASIA. More than one country when the block has more than one.
 - sea_press: {_rng("sea_press")} items from BLOCK B / SOUTHEAST ASIA. More than one country when the block has more than one; include vernacular outlets when the block has them. No outlet more than twice.
 
-- editorials: {_rng("editorials")} items. One verbatim line each from a regional newspaper's OWN editorial or leader, ONLY from BLOCK B2 articles (tagged "editorial": true; never a news story, wire report, interview or outside op-ed). Each: source, country, headline (the editorial's headline; a faithful English translation if it is not in English), quote (ONE sentence, at most 40 words, verbatim from the article text; a faithful translation if the editorial is not in English), original_quote (the verbatim original sentence when translated, else null), lang (only when not English), url (copy verbatim from input). At most one per newspaper. An empty array when the input carries no identifiable editorial.
+- editorials: {_rng("editorials")} items. One verbatim line each from a regional newspaper's OWN editorial or leader, ONLY from BLOCK B2 articles (tagged "editorial": true; never a news story, wire report, interview or outside op-ed; a signed column under a writer's name is not the paper's editorial), and only when the editorial is about China and Taiwan, India or Southeast Asia. Each: source, country, headline (the editorial's headline; a faithful English translation if it is not in English), quote (ONE sentence, at most 40 words, verbatim from the article text; a faithful translation if the editorial is not in English), original_quote (the verbatim original sentence when translated, else null), lang (only when not English), url (copy verbatim from input). At most one per newspaper. An empty array when the input carries no identifiable editorial.
 
 - official_line: {_rng("official_line")} items. WHAT BEIJING SAID today, in its own words, ONLY about Taiwan, India, Southeast Asia or the South China Sea. From BLOCK C first, then any article quoting a PRC official. Each: speaker (name, e.g. the spokesperson, as the source gives it), role (title, as the source gives it), topic (under 60 chars), statement (VERBATIM quotation, English, 12 to 70 words; a faithful translation if the source is Chinese. If the source only paraphrases, there is no item. A fragment of three or four words is not a statement: quote a longer sentence around it or drop the item), original_zh (the verbatim Chinese when the source is Chinese, else null), addressed_to (one of "Taiwan", "India", "Philippines", "Vietnam", "ASEAN", "South China Sea claimants", "other"), context (1 sentence: what prompted the statement, only from today's articles), source, url (copy verbatim from input). One statement per topic; a single press conference can supply at most 3.
 
@@ -1028,6 +1035,11 @@ _EFFORT = "high"
 # June 15 run died on an unparseable (truncated) reply after a 310 s Sonnet
 # call. An unused ceiling costs nothing; hitting it costs a full retry.
 MAX_OUTPUT_TOKENS = 96000     # thinking tokens count against this; 128k is the model cap
+# The first call gets a tighter ceiling. Dec 4 2026: it ran 892 s, returned
+# 81,689 output tokens that would not parse and cost $1.01 of a $1.85 run. A
+# good issue is about 15,000 output tokens, so 40,000 is ample and bounds a
+# runaway at about $0.58.
+FAST_MAX_OUTPUT_TOKENS = 40000
 
 # NO ASSISTANT PREFILL. The previous code opened the reply with an assistant
 # turn containing '{"' to force JSON. Claude 4.6+ and the 5-series reject that
@@ -1177,10 +1189,16 @@ def generate_digest(payload: dict, db_context: str = "") -> dict:
 
     for attempt in range(MAX_ATTEMPTS):
         try:
-            retry_model = FAST_MODEL if attempt == 0 else PRIMARY_MODEL
+            # One cheap retry after an unparseable reply before paying for the
+            # stronger model: a malformed reply is usually a one-off, and the
+            # stronger model costs about four times as much per issue.
+            cheap = attempt == 0 or (attempt == 1 and digest is None)
+            retry_model = FAST_MODEL if cheap else PRIMARY_MODEL
 
             if attempt == 0 or digest is None:
-                digest = _call_claude(client, user_prompt, model=retry_model)
+                digest = _call_claude(
+                    client, user_prompt, model=retry_model,
+                    max_tokens=FAST_MAX_OUTPUT_TOKENS if cheap else MAX_OUTPUT_TOKENS)
             else:
                 word_deficit = max(0, wordcount.WORD_TARGET_LOW - _count_digest_words(digest))
                 expansion_prompt = (

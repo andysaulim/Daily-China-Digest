@@ -2279,8 +2279,15 @@ def _v2_asset(digest: dict, name: str, mime: str = "image/png") -> str:
         # test send deploys nothing, so a Pages URL showed a broken image the
         # first day. assets/ is checked in, so this URL exists as soon as the
         # change is merged. Fonts stay on Pages, which serves them as fonts.
-        repo = __import__("os").environ.get("GITHUB_REPOSITORY") or "andysaulim/Daily-China-Digest"
-        return f"https://raw.githubusercontent.com/{repo}/main/assets/{name}"
+        # A test send from a branch points at that branch: Dec 4 2026, the first
+        # test issue went out with a broken wordmark because assets/ was not on
+        # main yet.
+        env = __import__("os").environ
+        repo = env.get("GITHUB_REPOSITORY") or "andysaulim/Daily-China-Digest"
+        ref = env.get("GITHUB_REF_NAME") or "main"
+        if env.get("GITHUB_REF_TYPE", "branch") != "branch":
+            ref = "main"
+        return f"https://raw.githubusercontent.com/{repo}/{ref}/assets/{name}"
     return f"{base}assets/{name}"
 
 
