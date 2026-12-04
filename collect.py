@@ -1653,6 +1653,32 @@ def _site_limited(query: str, sites: list, days: int, edition: str,
 # International and Focus Taiwan are state-funded and listed here so they can
 # never be filed as the government; whether they should also print
 # "(state-linked)" is the owner's call and they are not tagged.
+# Party lean of Taiwan's main outlets, printed beside the source because
+# whether a China story comes from the green or the blue press is part of how
+# Taiwan reads China. Only the outlets whose lean is standard usage in Taiwan
+# and in foreign coverage of its media are listed; the rest carry no tag.
+# Basis: the Liberty Times group (Liberty Times, Taipei Times) and FTV, founded
+# by DPP politicians, are pan-green; the United Daily News group and the Want
+# Want China Times group (China Times, Commercial Times, CTi) are pan-blue, as
+# is TVBS. Added Dec 4 2026 at the owner's request; for review by the Freeman
+# Chair.
+TAIWAN_LEAN_HOSTS = {
+    "ltn.com.tw": "pan-green", "taipeitimes.com": "pan-green", "ftvnews.com.tw": "pan-green",
+    "udn.com": "pan-blue", "chinatimes.com": "pan-blue", "ctee.com.tw": "pan-blue",
+    "ctinews.com": "pan-blue", "ctitv.com.tw": "pan-blue", "tvbs.com.tw": "pan-blue",
+}
+
+
+def taiwan_lean(url: str) -> str:
+    """"pan-green", "pan-blue" or "" for an article URL."""
+    m = re.match(r"https?://([^/?#]+)", str(url or "").strip().lower())
+    host = m.group(1) if m else ""
+    for dom, lean in TAIWAN_LEAN_HOSTS.items():
+        if host == dom or host.endswith("." + dom):
+            return lean
+    return ""
+
+
 STATE_MEDIA_HOSTS = (
     # Taiwan
     "cna.com.tw", "focustaiwan.tw", "rti.org.tw", "taiwantoday.tw",

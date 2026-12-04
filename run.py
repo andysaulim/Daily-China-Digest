@@ -546,6 +546,107 @@ def _label_state_linked(item: dict) -> bool:
     return changed
 
 
+def _label_lean(digest: dict, payload: dict) -> list[str]:
+    """Append a Taiwan outlet's party lean to its source line, from
+    collect.TAIWAN_LEAN_HOSTS by the article's URL: "Liberty Times
+    (pan-green)", "China Times (state-linked, pan-blue)". Code, never the model."""
+    try:
+        import collect
+        lean_of = collect.taiwan_lean
+    except Exception:                                        # noqa: BLE001
+        return []
+    n = 0
+
+    def _tag(item: dict):
+        nonlocal n
+        lean = lean_of(_item_url(item))
+        if not lean:
+            return
+        item["lean"] = lean
+        for f in ("source", "src_line"):
+            v = item.get(f)
+            if not isinstance(v, str) or not v.strip() or lean in v:
+                continue
+            v = v.strip()
+            if v.endswith("(state-linked)"):
+                item[f] = v[:-1] + f", {lean})"
+            else:
+                item[f] = f"{v} ({lean})"
+            n += 1
+    for sec in ("top_stories", "editorials") + tuple(
+            f"{r}_{k}" for r in ("taiwan", "india", "sea") for k in ("government", "press")):
+        for it in digest.get(sec) or []:
+            if isinstance(it, dict):
+                _tag(it)
+    for _ts, cov in _coverage_entries(digest):
+        for e in cov:
+            if isinstance(e, dict):
+                _tag(e)
+    _PP_STATS["lean_labelled"] = n
+    return [f"    - lean: {n} Taiwan source line(s) labelled pan-green or pan-blue"] if n else []
+
+
+_INLINE_QUOTE_RE = re.compile(r'[“"]([^”"]{6,200})[”"]')
+
+
+def _verify_inline_quotes(digest: dict, payload: dict) -> list[str]:
+    """Each item carries the source's own words in quotation marks (THEIR OWN
+    WORDS). For an English article with text in hand, a quoted phrase that is
+    not in the article loses its quotation marks: the words stay, they are no
+    longer presented as the source's. A vernacular article's quotes are
+    translations and are not checked here."""
+    import digest as _d
+    if not _d.corpus_has_fulltext(payload):
+        return []
+    arts = _article_index(payload)
+    fixed, checked, with_quote, items = 0, 0, 0, 0
+
+    def _fix(item: dict, fields):
+        nonlocal fixed, checked, with_quote, items
+        art = arts.get(_item_url(item))
+        items += 1
+        found_any = False
+        for f in fields:
+            v = item.get(f)
+            if not isinstance(v, str):
+                continue
+            if _INLINE_QUOTE_RE.search(v):
+                found_any = True
+            if not art or _is_vernacular(art) or not _d.article_has_text(art):
+                continue
+            text = f"{art.get('title') or ''} {art.get('summary') or ''}"
+
+            def _one(m):
+                nonlocal fixed, checked
+                phrase = m.group(1).strip()
+                if len(phrase.split()) < 2:
+                    return m.group(0)
+                checked += 1
+                if _quote_in_text(phrase, text):
+                    return m.group(0)
+                fixed += 1
+                return phrase
+            item[f] = _INLINE_QUOTE_RE.sub(_one, v)
+        if found_any:
+            with_quote += 1
+    for sec in ("top_stories",) + tuple(
+            f"{r}_{k}" for r in ("taiwan", "india", "sea") for k in ("government", "press")):
+        for it in digest.get(sec) or []:
+            if isinstance(it, dict):
+                _fix(it, ("body", "body_text"))
+    for _ts, cov in _coverage_entries(digest):
+        for e in cov:
+            if isinstance(e, dict):
+                _fix(e, ("line",))
+    _PP_STATS["own_words"] = {"items": items, "with_quote": with_quote,
+                              "checked": checked, "unquoted": fixed}
+    log = [f"    - own words: {with_quote} of {items} item(s) quote the source"]
+    if fixed:
+        log.append(f"    - own words: {fixed} quoted phrase(s) not found in the article "
+                   "lost their quotation marks")
+    return log
+
+
 def _headline_from_page_title(title: str) -> str:
     """The headline inside a page title that carries site chrome. Test 4
     printed "全球資訊網- 新聞與公告- 新聞稿- 本部 - 國防部發布新聞稿，… - 中華民國
@@ -2260,7 +2361,11 @@ def _gate_coverage_story(digest: dict, payload: dict) -> list[str]:
                 continue
             vern = _is_vernacular(art)
             head = str(entry.get("line") or "") if vern else _clean_title(art)
-            if _same_story(ts_sig, _story_sig({"headline": head}, art)):
+            # The entry is judged by its own headline (or, for a vernacular
+            # article, its line), not by the whole article text: test 7 kept a
+            # Thai line on Fujian cooperation under Indonesia's South China Sea
+            # story because the Thai article's summary shared enough words.
+            if _same_story(ts_sig, _story_sig({"headline": head})):
                 kept.append(entry)
                 continue
             line = str(entry.get("line") or "").strip()
@@ -2972,6 +3077,8 @@ def _postprocess_digest(digest: dict, payload: dict, prev_urls: set, prev_titles
     log += _gate_key_stat(digest)
     log += _enforce_source_diversity(digest)
     log += _gate_visits(digest, payload, visits, today)
+    log += _verify_inline_quotes(digest, payload)
+    log += _label_lean(digest, payload)
     # Caps first (a slice), then the Southeast Asia lists into country order,
     # then length (drops the weakest items). All three run after the filters
     # above so they measure what will actually ship.

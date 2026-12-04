@@ -112,6 +112,8 @@ VERNACULAR SOURCES (items whose "lang" is not "EN"):
 - Output "original_headline": the article's title, VERBATIM, in its own language and script, character for character. Do not transliterate, shorten, correct or re-punctuate it.
 - Output "headline": a FAITHFUL English translation of that headline. Translate what it says; do not improve it, soften it, sharpen it or swap in a wire-style headline. If the original headline is a question, the translation is a question. If it uses a term for a place or a party that an English-language outlet would phrase differently, keep the source's term in translation.
 - For English-language items omit lang and original_headline entirely, and use the outlet's own headline as the headline (trim only a trailing outlet name).
+- THEIR OWN WORDS: the brief shows HOW each place frames China, so every top-story body, every body_text and every coverage line carries at least one short phrase in quotation marks taken word for word from the article: the term the outlet or ministry chose ("unauthorized marine scientific research", "gray-zone harassment", "strategic choice and top priority", "infiltration"). For a non-English article the phrase is a faithful translation of the article's own words. Quote the source's choice of words; never characterize it yourself ("a hawkish take", "a sharp rebuke" are analysis and are forbidden). Post-processing removes the quotation marks from any phrase it cannot find in the article.
+- A TRANSLATED HEADLINE KEEPS ITS TONE: an exclamation, a loaded word or a sarcastic question in the original stays in the English ("Outrageous! Beijing hypes claim that Batanes belongs to China", not "Report on Batanes claim").
 - NO FILLER: never a sentence that says what an article does not contain ("The report gives no further detail", "No further information was given"). End the item instead.
 - A US company, a US court or the US Congress is not the story of this brief: an item about Nvidia, a congressional hearing or US export rules belongs only when a government or company IN the region acts on it, and then that action is the item.
 - EVERYTHING THE READER READS IS IN ENGLISH: headline, body, body_text, line, quote, detail, statement. A Chinese, Hindi, Thai or any other non-English article is TRANSLATED into English in those fields, never copied. Its own words go ONLY in original_headline, original_quote or original_zh.
@@ -972,6 +974,9 @@ def _story_tokens(title: str) -> set:
     t = str(title or "").lower()
     toks = {w for w in re.split(r"[^a-z0-9\u00c0-\u024f\u1e00-\u1eff]+", t)
             if len(w) > 3 and w not in _STORY_STOP and not w.isdigit()}
+    # "Philippine" and "Philippines", "ship" and "ships" are one word here.
+    toks = {w[:-1] if len(w) > 4 and w.endswith("s") and not w.endswith("ss") else w
+            for w in toks}
     cjk = "".join(_CJK_RE.findall(t))
     toks.update(cjk[i:i + 2] for i in range(len(cjk) - 1))
     return toks
@@ -1019,10 +1024,50 @@ def story_groups(articles: list) -> dict:
     for g in groups:
         n += 1
         info = {"id": f"s{n}", "sources": len({_src(a) for a in g}),
-                "places": len({_place(a) for a in g})}
+                "places": len({_place(a) for a in g}),
+                "place_names": sorted({_place_name(a) for a in g})}
         for a in g:
             out[a["url"]] = info
     return out
+
+
+def _place_name(a: dict) -> str:
+    """Taiwan, India, or the Southeast Asian country, as the reader sees it."""
+    r = region_of(a)
+    if r == "taiwan":
+        return "Taiwan"
+    if r == "india":
+        return "India"
+    return str(a.get("country") or "Southeast Asia").strip() or "Southeast Asia"
+
+
+MULTI_CAPITAL_MIN_PLACES = 2
+MULTI_CAPITAL_MAX = 4
+
+
+def multi_capital_stories(articles: list, groups: dict | None = None) -> list:
+    """The stories that the press or governments of two or more places carried
+    today, most places first: [{"id", "places": [...], "articles": [...]}],
+    at most one article per place (the best scored). The frame leads with
+    these when they are PRC actions, and their coverage takes one line from
+    each place. Found by headline matching, so a story told in different
+    languages with no shared names can be missed."""
+    groups = groups if groups is not None else story_groups(articles)
+    by_id: dict = {}
+    for a in articles:
+        info = groups.get(a.get("url"))
+        if not info or len(info.get("place_names") or []) < MULTI_CAPITAL_MIN_PLACES:
+            continue
+        by_id.setdefault(info["id"], {"id": info["id"], "places": info["place_names"],
+                                      "articles": {}})
+        place = _place_name(a)
+        best = by_id[info["id"]]["articles"].get(place)
+        if best is None or _relevance_score(a) > _relevance_score(best):
+            by_id[info["id"]]["articles"][place] = a
+    out = sorted(by_id.values(), key=lambda g: (-len(g["places"]), g["id"]))
+    for g in out:
+        g["articles"] = [g["articles"][p] for p in g["places"] if p in g["articles"]]
+    return out[:MULTI_CAPITAL_MAX]
 
 
 def _story_bonus(info: dict | None) -> int:
@@ -1263,6 +1308,22 @@ def usable_for_region(a: dict, enriched: bool) -> bool:
     return True
 
 
+_VISIT_TITLE_RE = re.compile(
+    r"\b(?:visits?|visiting|arrives?|arrived|state visit|official visit|delegation|"
+    r"port call|talks in (?:beijing|new delhi|hanoi|jakarta|manila|bangkok|kuala lumpur|"
+    r"singapore|phnom penh|vientiane|naypyitaw)|co-?chair(?:s|ed)?)\b"
+    r"|访华|訪華|访问|訪問|会见|會見|赴陸|訪中|率团|率團|thăm|kunjungan|lawatan|เยือน|दौरा|यात्रा",
+    re.IGNORECASE)
+
+
+def looks_like_visit(a: dict) -> bool:
+    """A title that reports official travel and names China."""
+    title = str(a.get("title") or "")
+    if region_of(a) == "wire" or not _VISIT_TITLE_RE.search(title):
+        return False
+    return about_china(a, title)
+
+
 def _two_sided(articles: list, limit: int, side) -> list:
     """Rank a block so both sides of it are represented: half the allowance to
     each side that can fill it, the rest to whichever has more."""
@@ -1307,11 +1368,17 @@ def select_for_split(payload: dict, scale: float = 1.0, filtered: bool | None = 
     # Official travel, both directions: the PRC's own announcements and the
     # host side's. Thirty rather than fourteen, and split so that neither side
     # can fill the block: test 2 shipped two visits.
-    visits = _two_sided([a for a in arts if a.get("visit")], cap(fc["visits"]),
-                        lambda a: region_of(a) == "prc")
+    # Dec 4 2026, test 5: the visit feeds caught two visits while a regional
+    # press story on China's transport vice minister in Tagaytay never reached
+    # this block. Any article whose title reports official travel joins it.
+    visits = _two_sided([a for a in arts if a.get("visit") or looks_like_visit(a)],
+                        cap(fc["visits"]), lambda a: region_of(a) == "prc")
     rest = [a for a in arts if not a.get("visit")]
     out = {"frame": {"government": {}, "press": {}, "visits": visits}, "regions": {},
-           "story_groups": groups, "enriched": enriched}
+           "story_groups": groups, "enriched": enriched,
+           "multi_capital": multi_capital_stories(
+               [a for a in arts if region_of(a) in REGIONAL_REGIONS
+                and usable_for_region(a, enriched)], groups)}
     for region in REGIONAL_REGIONS:
         mine = [a for a in rest if region_of(a) == region and usable_for_region(a, enriched)]
         by_country = region == "sea"
@@ -1351,7 +1418,10 @@ def _split_groups(sel: dict) -> list:
 
 
 def split_urls(sel: dict) -> set:
-    return {a.get("url") for g in _split_groups(sel) for a in g if a.get("url")}
+    urls = {a.get("url") for g in _split_groups(sel) for a in g if a.get("url")}
+    for story in sel.get("multi_capital") or []:
+        urls.update(a.get("url") for a in story["articles"] if a.get("url"))
+    return urls
 
 
 def fulltext_priority(payload: dict, scale: float = 1.6) -> list:
@@ -1766,6 +1836,7 @@ FRAME_KEYS = ("digest_date", "re_line", "morning_memo", "key_stat", "top_stories
 # interleaves the three regions and the section cap (6) is applied after the
 # gates, so a surplus here is what survives a failed quote check.
 REGION_ANALYSIS_MAX = 3
+REGION_VISITS_MAX = 3
 
 
 def shared_reference(date_str: str, today=None) -> str:
@@ -1814,6 +1885,31 @@ def _feedback_block(feedback, previous: dict | None, keys) -> str:
             + json.dumps(prev, ensure_ascii=False)[:6000] + "\n")
 
 
+def _multi_capital_block(sel: dict) -> str:
+    """BLOCK M: the stories carried in two or more places, found by code."""
+    stories = sel.get("multi_capital") or []
+    if not stories:
+        return ""
+    parts = []
+    for g in stories:
+        parts.append(f"--- STORY {g['id']}: carried in {', '.join(g['places'])} ---\n"
+                     + _article_json(g["articles"], _FRAME_CHARS[1], mark_bare=sel.get("enriched", False)))
+    return f"""
+{_RULE}
+BLOCK M: ONE STORY, SEVERAL CAPITALS (found by code: the same story in the press or governments of two or more places)
+{_RULE}
+This block is the brief's reason to exist: one Chinese move, read in several
+capitals side by side. When a story here is an ACTION BY THE PRC (SELECTION
+RULE for top_stories), it LEADS top_stories, most places first, and its
+coverage takes ONE entry from EACH place listed, using these articles, before
+a second entry from any place; each line quotes that outlet's or ministry's
+own words (THEIR OWN WORDS). The url of the top story itself is the article
+from the place the action touches most directly. A story here that is not a
+PRC action is not a top story: leave it to the regional requests.
+
+""" + "\n\n".join(parts)
+
+
 def build_frame_prompt(payload: dict, date_str: str, sel: dict, db_context: str = "",
                        feedback=None, previous: dict | None = None, today=None) -> str:
     """The frame request: top stories with coverage, the three-line memo, the
@@ -1859,6 +1955,7 @@ VERIFIED UPCOMING DATES (past dates already removed; today is {date_str})
 {_RULE}
 {upcoming_block}
 {market_block}{db_block}{_covered_block(payload)}
+{_multi_capital_block(sel)}
 {_RULE}
 BLOCK A: REGIONAL GOVERNMENTS (kind "government"; the head of each region's block)
 {_RULE}
@@ -1961,7 +2058,8 @@ def frame_taken(frame: dict) -> dict:
         for c in ts.get("coverage") or []:
             if isinstance(c, dict) and c.get("url"):
                 urls.add(str(c["url"]).strip())
-    return {"urls": urls, "headlines": heads}
+    visits = [v for v in (frame or {}).get("prc_visits") or [] if isinstance(v, dict)]
+    return {"urls": urls, "headlines": heads, "visits": visits}
 
 
 _REGION_WORDS = {"taiwan": "450 to 650", "india": "450 to 650", "sea": "800 to 1,150"}
@@ -1994,7 +2092,10 @@ def build_region_prompt(payload: dict, date_str: str, sel: dict, region: str,
                      "article's country tag.")
     else:
         body_rule = "body_text 2 sentences, 35-50 words."
-    return f"""THIS REQUEST: THE {title} PART of today's brief. Return ONE JSON object with exactly these keys: {gov_key}, {press_key}, editorials. Use ONLY the articles in this request; every one of them is tagged region "{region}".
+    visits_listed = "\n".join(
+        f"- {v.get('official')} ({v.get('direction')}, {v.get('destination')})"
+        for v in (taken.get("visits") or []) if isinstance(v, dict)) or "(none)"
+    return f"""THIS REQUEST: THE {title} PART of today's brief. Return ONE JSON object with exactly these keys: {gov_key}, {press_key}, editorials, prc_visits. Use ONLY the articles in this request; every one of them is tagged region "{region}".
 {_covered_block(payload)}
 {_RULE}
 TOP STORIES ALREADY CHOSEN (written by the frame request; they lead the brief)
@@ -2043,6 +2144,9 @@ the lists, return shorter lists: a short list is acceptable, a padded one is not
 
 - {gov_key}: {_rng(gov_key)} items from BLOCK A. What this place's ministries, agencies and named officials said or released about China today. Every government statement on China in BLOCK A makes it, unless it duplicates one you placed, repeats a top story or is not about China.
 - {press_key}: {_rng(press_key)} items from BLOCK B. Different outlets; include vernacular outlets when the block has them. No outlet more than twice.
+- prc_visits: 0-{REGION_VISITS_MAX} items. OFFICIAL TRAVEL that the articles above report and the frame has not listed: a Chinese official (vice-minister or above, provincial leader, envoy, PLA delegation or port call) in this place, or an official of this place (minister or above, military chief, party leader; for Taiwan also opposition leaders, mayors, magistrates and legislators) in China. A Chinese minister co-chairing a meeting held here counts. Not ambassadors' routine calls, not business delegations. Same fields and rules as the frame's prc_visits: direction ("to_region" or "to_china"), official, title, destination (one country for "to_region"; the Chinese city for "to_china"), from (ONLY for "to_china"), dates ("Dec 8" or "Dec 8-10", or "" when the article gives no date), status ("announced", "under way" or "concluded"), detail (one sentence, at most 30 words), source, url. An article used here may also be used in a list. An empty array when there are none.
+  Visits the frame already listed (do not repeat them):
+{visits_listed}
 
 {_spec_editorials().replace("- editorials: " + _rng("editorials") + " items.", f"- editorials: 0-{REGION_ANALYSIS_MAX} items, the strongest first, from this region only.").replace(" Spread across Taiwan, India and Southeast Asia: one from each region that has a qualifying piece before a second from any.", "")}
 
@@ -2056,6 +2160,7 @@ FINAL CHECKS before you return:
 7. Every editorials quote is a 12 to 40 word sentence from the body of a BLOCK B2 article, not its headline; a translated quote carries the verbatim original_quote.
 8. Zero emojis and zero em-dashes; no "signals", "suggests", "underscores" or "comes amid".
 9. Every headline and body_text is written in English, translated from the article; non-English text appears only in original_headline and original_quote.
+10. Every Chinese official (vice-minister or above) reported in this place, and every official of this place reported in China, is ALSO in prc_visits, even when you used the same article in a list: a Chinese minister co-chairing a meeting here is a visit.
 
 Return ONLY valid JSON. Begin your response with {{ and end it with }}. No code fences, no preamble, no commentary before or after the JSON."""
 
@@ -2081,6 +2186,15 @@ def merge_parts(frame: dict, regions: dict, payload: dict, date_str: str) -> dic
         merged.extend(g[depth] for g in per_region if len(g) > depth)
         depth += 1
     digest["editorials"] = merged
+    # Visits from every request: the frame's first, then each region's. The
+    # visits gate drops repeats (same official and place, or one dated meeting).
+    visits = [v for v in (frame or {}).get("prc_visits") or [] if isinstance(v, dict)]
+    for region in REGIONAL_REGIONS:
+        rv = (regions.get(region) or {}).get("prc_visits")
+        if isinstance(rv, list):
+            visits += [v for v in rv if isinstance(v, dict)][:REGION_VISITS_MAX]
+    if visits or "prc_visits" in (frame or {}):
+        digest["prc_visits"] = visits
     if payload.get("market_indicators"):
         digest["market_indicators"] = payload["market_indicators"]
     return digest
@@ -2585,6 +2699,10 @@ def _generate_split(client, payload: dict, date_str: str, db_context: str = "",
           + f" ({len(_SHOWN['urls'])} different articles"
           + ("" if sel["enriched"] else "; NO article has fetched text, nothing is filtered")
           + ")")
+    mc = sel.get("multi_capital") or []
+    print(f"   Stories carried in two or more places (BLOCK M): {len(mc)}"
+          + "".join(f"\n     - {g['id']}: {', '.join(g['places'])}: "
+                    f"{str(g['articles'][0].get('title'))[:70]}" for g in mc))
     shared = shared_reference(date_str)
     frame = _run_part(
         client, "frame", shared,
