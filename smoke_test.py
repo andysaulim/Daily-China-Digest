@@ -3926,6 +3926,28 @@ def test_round3b_after_test3():
            "label": "Taiwan's 2027 defense budget in NT dollars", "url": "c"}}
     run._gate_key_stat(dk2)
     check("stat: a new figure stays", dk2["key_stat"] is not None)
+
+    # Visits come from every request, and travel stories outside the visit feeds reach BLOCK F
+    fr = {"top_stories": [], "prc_visits": [{"direction": "to_china", "official": "Anutin", "destination": "Xiamen",
+                                              "from": "Thailand", "url": "u1"}]}
+    rg = {"sea": {"sea_government": [], "sea_press": [], "editorials": [],
+                  "prc_visits": [{"direction": "to_region", "official": "Xu Chengguang",
+                                  "destination": "Philippines", "url": "u2"}]}}
+    md = dg.merge_parts(fr, rg, {}, "Dec 4")
+    check("visits: the regional requests add the visits their articles report",
+          [v["official"] for v in md["prc_visits"]] == ["Anutin", "Xu Chengguang"])
+    check("visits: a regional travel story joins BLOCK F",
+          dg.looks_like_visit({"title": "Chinese vice minister co-chairs ASEAN-China transport meeting in Tagaytay",
+                               "region": "sea", "kind": "press", "summary": ""})
+          and not dg.looks_like_visit({"title": "Chinese tourists missing in Thailand", "region": "sea",
+                                        "kind": "press", "summary": ""}))
+    check("visits: the regional prompt asks for prc_visits and lists the frame's",
+          "prc_visits" in dg.build_region_prompt(make_payload(), TODAY_STR, dg.select_for_split(make_payload()),
+                                                 "sea", {"urls": set(), "headlines": [],
+                                                         "visits": fr["prc_visits"]})
+          and "Anutin (to_china, Xiamen)" in dg.build_region_prompt(
+              make_payload(), TODAY_STR, dg.select_for_split(make_payload()), "sea",
+              {"urls": set(), "headlines": [], "visits": fr["prc_visits"]}))
     src = inspect_source(run._enforce_tags)
     check("coverage: a relayed ministry is printed as the ministry, via the paper",
           '", via "' in src or "via {paper}" in src)

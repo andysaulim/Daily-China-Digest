@@ -1263,6 +1263,22 @@ def usable_for_region(a: dict, enriched: bool) -> bool:
     return True
 
 
+_VISIT_TITLE_RE = re.compile(
+    r"\b(?:visits?|visiting|arrives?|arrived|state visit|official visit|delegation|"
+    r"port call|talks in (?:beijing|new delhi|hanoi|jakarta|manila|bangkok|kuala lumpur|"
+    r"singapore|phnom penh|vientiane|naypyitaw)|co-?chair(?:s|ed)?)\b"
+    r"|访华|訪華|访问|訪問|会见|會見|赴陸|訪中|率团|率團|thăm|kunjungan|lawatan|เยือน|दौरा|यात्रा",
+    re.IGNORECASE)
+
+
+def looks_like_visit(a: dict) -> bool:
+    """A title that reports official travel and names China."""
+    title = str(a.get("title") or "")
+    if region_of(a) == "wire" or not _VISIT_TITLE_RE.search(title):
+        return False
+    return about_china(a, title)
+
+
 def _two_sided(articles: list, limit: int, side) -> list:
     """Rank a block so both sides of it are represented: half the allowance to
     each side that can fill it, the rest to whichever has more."""
@@ -1307,8 +1323,11 @@ def select_for_split(payload: dict, scale: float = 1.0, filtered: bool | None = 
     # Official travel, both directions: the PRC's own announcements and the
     # host side's. Thirty rather than fourteen, and split so that neither side
     # can fill the block: test 2 shipped two visits.
-    visits = _two_sided([a for a in arts if a.get("visit")], cap(fc["visits"]),
-                        lambda a: region_of(a) == "prc")
+    # Dec 4 2026, test 5: the visit feeds caught two visits while a regional
+    # press story on China's transport vice minister in Tagaytay never reached
+    # this block. Any article whose title reports official travel joins it.
+    visits = _two_sided([a for a in arts if a.get("visit") or looks_like_visit(a)],
+                        cap(fc["visits"]), lambda a: region_of(a) == "prc")
     rest = [a for a in arts if not a.get("visit")]
     out = {"frame": {"government": {}, "press": {}, "visits": visits}, "regions": {},
            "story_groups": groups, "enriched": enriched}
@@ -1766,6 +1785,7 @@ FRAME_KEYS = ("digest_date", "re_line", "morning_memo", "key_stat", "top_stories
 # interleaves the three regions and the section cap (6) is applied after the
 # gates, so a surplus here is what survives a failed quote check.
 REGION_ANALYSIS_MAX = 3
+REGION_VISITS_MAX = 3
 
 
 def shared_reference(date_str: str, today=None) -> str:
@@ -1961,7 +1981,8 @@ def frame_taken(frame: dict) -> dict:
         for c in ts.get("coverage") or []:
             if isinstance(c, dict) and c.get("url"):
                 urls.add(str(c["url"]).strip())
-    return {"urls": urls, "headlines": heads}
+    visits = [v for v in (frame or {}).get("prc_visits") or [] if isinstance(v, dict)]
+    return {"urls": urls, "headlines": heads, "visits": visits}
 
 
 _REGION_WORDS = {"taiwan": "450 to 650", "india": "450 to 650", "sea": "800 to 1,150"}
@@ -1994,7 +2015,10 @@ def build_region_prompt(payload: dict, date_str: str, sel: dict, region: str,
                      "article's country tag.")
     else:
         body_rule = "body_text 2 sentences, 35-50 words."
-    return f"""THIS REQUEST: THE {title} PART of today's brief. Return ONE JSON object with exactly these keys: {gov_key}, {press_key}, editorials. Use ONLY the articles in this request; every one of them is tagged region "{region}".
+    visits_listed = "\n".join(
+        f"- {v.get('official')} ({v.get('direction')}, {v.get('destination')})"
+        for v in (taken.get("visits") or []) if isinstance(v, dict)) or "(none)"
+    return f"""THIS REQUEST: THE {title} PART of today's brief. Return ONE JSON object with exactly these keys: {gov_key}, {press_key}, editorials, prc_visits. Use ONLY the articles in this request; every one of them is tagged region "{region}".
 {_covered_block(payload)}
 {_RULE}
 TOP STORIES ALREADY CHOSEN (written by the frame request; they lead the brief)
@@ -2043,6 +2067,9 @@ the lists, return shorter lists: a short list is acceptable, a padded one is not
 
 - {gov_key}: {_rng(gov_key)} items from BLOCK A. What this place's ministries, agencies and named officials said or released about China today. Every government statement on China in BLOCK A makes it, unless it duplicates one you placed, repeats a top story or is not about China.
 - {press_key}: {_rng(press_key)} items from BLOCK B. Different outlets; include vernacular outlets when the block has them. No outlet more than twice.
+- prc_visits: 0-{REGION_VISITS_MAX} items. OFFICIAL TRAVEL that the articles above report and the frame has not listed: a Chinese official (vice-minister or above, provincial leader, envoy, PLA delegation or port call) in this place, or an official of this place (minister or above, military chief, party leader; for Taiwan also opposition leaders, mayors, magistrates and legislators) in China. A Chinese minister co-chairing a meeting held here counts. Not ambassadors' routine calls, not business delegations. Same fields and rules as the frame's prc_visits: direction ("to_region" or "to_china"), official, title, destination (one country for "to_region"; the Chinese city for "to_china"), from (ONLY for "to_china"), dates ("Dec 8" or "Dec 8-10", or "" when the article gives no date), status ("announced", "under way" or "concluded"), detail (one sentence, at most 30 words), source, url. An article used here may also be used in a list. An empty array when there are none.
+  Visits the frame already listed (do not repeat them):
+{visits_listed}
 
 {_spec_editorials().replace("- editorials: " + _rng("editorials") + " items.", f"- editorials: 0-{REGION_ANALYSIS_MAX} items, the strongest first, from this region only.").replace(" Spread across Taiwan, India and Southeast Asia: one from each region that has a qualifying piece before a second from any.", "")}
 
@@ -2081,6 +2108,15 @@ def merge_parts(frame: dict, regions: dict, payload: dict, date_str: str) -> dic
         merged.extend(g[depth] for g in per_region if len(g) > depth)
         depth += 1
     digest["editorials"] = merged
+    # Visits from every request: the frame's first, then each region's. The
+    # visits gate drops repeats (same official and place, or one dated meeting).
+    visits = [v for v in (frame or {}).get("prc_visits") or [] if isinstance(v, dict)]
+    for region in REGIONAL_REGIONS:
+        rv = (regions.get(region) or {}).get("prc_visits")
+        if isinstance(rv, list):
+            visits += [v for v in rv if isinstance(v, dict)][:REGION_VISITS_MAX]
+    if visits or "prc_visits" in (frame or {}):
+        digest["prc_visits"] = visits
     if payload.get("market_indicators"):
         digest["market_indicators"] = payload["market_indicators"]
     return digest
