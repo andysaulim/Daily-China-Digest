@@ -70,7 +70,7 @@ jobs:
     # regenerations (one on Opus) can reach 20 minutes. A timeout kill is the
     # worst failure here: the run is marked failed, which a catch-up cron reads
     # as licence to try again from scratch.
-    timeout-minutes: 45
+    timeout-minutes: 60
 
     steps:
       - name: Checkout repo
@@ -152,6 +152,17 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      # ffmpeg masters the audio edition: pauses, the sting, podcast loudness,
+      # ID3 chapters. From PyPI (a static build in the imageio-ffmpeg wheel), not
+      # apt: apt-get on a runner has hung for a job's whole time limit. Never
+      # fatal: without it the episode is plain joined speech, and the brief is
+      # unaffected either way.
+      - name: Install ffmpeg for the audio edition
+        if: steps.guard.outputs.should_run == 'true'
+        timeout-minutes: 2
+        continue-on-error: true
+        run: pip install imageio-ffmpeg || echo "::warning title=ffmpeg not installed::audio will be unmastered"
+
       - name: Offline smoke tests
         if: steps.guard.outputs.should_run != 'false'
         run: python smoke_test.py
@@ -202,6 +213,19 @@ jobs:
           DIGEST_FAST_MODEL: ${{ inputs.model }}
           SEND_TO: ${{ inputs.send_to }}
           TEST_SEND_TO: ${{ vars.TEST_SEND_TO || 'alim@csis.org' }}
+          # Audio edition (podcast.py). With no ELEVENLABS_API_KEY the brief is
+          # unaffected; with one, an MP3, a player page and a podcast feed are
+          # published. OPENAI_API_KEY is deliberately NOT passed: the OpenAI voice
+          # runs only if someone sets TTS_PROVIDER=openai on purpose.
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ vars.ELEVENLABS_VOICE_ID }}
+          ELEVENLABS_MODEL: ${{ vars.ELEVENLABS_MODEL }}
+          TTS_MODEL: ${{ vars.TTS_MODEL }}
+          TTS_VOICE: ${{ vars.TTS_VOICE }}
+          TTS_STYLE: ${{ vars.TTS_STYLE }}
+          TTS_PACE: ${{ vars.TTS_PACE }}
+          # Download counting via OP3 on the feed's enclosures; on unless set to 0.
+          PODCAST_OP3: ${{ vars.PODCAST_OP3 }}
         run: |
           if [ "${{ github.event_name }}" = "push" ] && [ "${{ steps.guard.outputs.should_run }}" = "dry" ]; then
             echo "::notice::DRY RUN (branch push): collection + URL resolution + article fetch, no model, no email."
@@ -246,7 +270,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add xi_tracker.json xinhua_tracker.json bp_tracker.json \
+          git add xi_tracker.json xinhua_tracker.json bp_tracker.json visits_tracker.json \
                   published_ledger.json last_sent.txt url_cache.json feed_health.json \
                   metrics.jsonl public/ README.md 2>/dev/null || true
           if git diff --staged --quiet; then
@@ -270,13 +294,20 @@ jobs:
             git reset -q --mixed "origin/${BRANCH}" 2>/dev/null || true
             git checkout -q "origin/${BRANCH}" -- feed_health.json url_cache.json metrics.jsonl 2>/dev/null || true
             python merge_state.py "$SNAP"
-            git add xi_tracker.json xinhua_tracker.json bp_tracker.json \
+            git add xi_tracker.json xinhua_tracker.json bp_tracker.json visits_tracker.json \
                     published_ledger.json last_sent.txt url_cache.json feed_health.json \
                     metrics.jsonl public/ README.md 2>/dev/null || true
             git commit -q -m "Daily China Digest run $(date -u +%Y-%m-%d) [skip ci]" || true
             sleep $((attempt * 3))
           done
           echo "::warning::Could not push state after 4 attempts"
+
+      # The published page loads its typeface from assets/ on the Pages site;
+      # the email loads the CSIS wordmark from assets/ on main.
+      - name: Publish brand assets with the archive
+        if: steps.guard.outputs.should_run == 'true' && (github.event_name == 'schedule' || inputs.mode == 'live')
+        continue-on-error: true
+        run: mkdir -p public/assets && cp assets/*.woff2 assets/*.png public/assets/
 
       # Archive to GitHub Pages (gh-pages branch, keep_files so old issues stay).
       # Pages must be set to serve from the gh-pages branch once in repo settings.
@@ -288,6 +319,28 @@ jobs:
           personal_token: ${{ secrets.GH_PAT || github.token }}
           publish_dir: ./public
           keep_files: true
+
+      # keep_files preserves every file ever published, which is right for the
+      # HTML archive and wrong for audio: at roughly 5 MB an episode, a year of
+      # daily MP3s alone would pass GitHub Pages' 1 GB site limit. Keep the 30
+      # newest (podcast.FEED_EPISODES, the number the feed advertises).
+      - name: Prune old audio from the published site
+        if: steps.guard.outputs.should_run == 'true' && (github.event_name == 'schedule' || inputs.mode == 'live')
+        continue-on-error: true
+        run: |
+          git fetch -q origin gh-pages || exit 0
+          rm -rf /tmp/ghp && git worktree add -q --detach /tmp/ghp FETCH_HEAD
+          cd /tmp/ghp
+          old=$(ls -1 digest_*.mp3 2>/dev/null | sort | head -n -30)
+          if [ -z "$old" ]; then echo "Nothing to prune"; exit 0; fi
+          for f in $old; do
+            b="${f%.mp3}"; d="${b#digest_}"
+            git rm -q --ignore-unmatch "$f" "$b.txt" "$b.vtt" "$b.chapters.json" "listen/$d.html"
+          done
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "Prune audio older than the 30 newest episodes [skip ci]"
+          git push -q origin HEAD:gh-pages && echo "Pruned: $(echo "$old" | wc -l) episode(s)"
 
       # Feed-health and URL-cache state is worth keeping even from a test run;
       # it never touches the archive, ledger or send marker.

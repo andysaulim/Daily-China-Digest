@@ -1,5 +1,5 @@
 """
-China Daily Brief — Week in Review
+China Daily Brief: Week in Review
 Synthesizes Saturday-through-Friday daily digests into a top-10 weekly edition.
 Run: python weekly.py [--no-send]
 Triggered Fridays at 9:00 AM ET via GitHub Actions, or manually.
@@ -14,36 +14,36 @@ from zoneinfo import ZoneInfo
 import anthropic
 
 
-WEEKLY_SYSTEM_PROMPT = """You are the senior intelligence analyst for the CSIS Korea Chair China Programs. You produce the China Daily Brief — Week in Review edition, a concise synthesis of the week's China-related developments for senior policymakers.
+WEEKLY_SYSTEM_PROMPT = """You produce the China Daily Brief, Week in Review edition, for the CSIS Freeman Chair: a concise consolidation of what the governments and the press of Taiwan, India and Southeast Asia said this week about what China did.
 
-Your readers are experts who received the daily briefs but want a consolidated weekend read highlighting what mattered most this week. Be ruthlessly concise — they've already seen the details. Your job is synthesis, pattern recognition, and what the week's events collectively mean for the US-China relationship, the cross-strait situation, and China's global posture.
+Your readers received the daily briefs and want one weekend read of what mattered most. Be ruthlessly concise. Your job is CONDENSING what the daily briefs reported, attributed to the ministry or outlet that said it. It is not analysis.
 
 RULES:
-- SOURCE-OR-SKIP: Every claim — every date, destination, name, number, and event — must appear explicitly in the daily digest data provided below. If a detail is not in the digests, it does not exist; omit it. An omission is always better than an invention. You have NO other knowledge; do not add anything from memory or general awareness.
+- SOURCE-OR-SKIP: Every claim (every date, place, name, number, and event) must appear explicitly in the daily digest data provided below. If a detail is not in the digests, it does not exist; omit it. An omission is always better than an invention. You have NO other knowledge; do not add anything from memory.
+- ATTRIBUTE, NEVER GENERALIZE: every line names the ministry or outlet that said it. Never write what a country's media, public or government "thinks", "fears" or "views", and never compare coverage across countries.
 - NO COMPOSITE FACTS: Do NOT merge separate developments into a single combined claim. State only the specific events each digest actually reported, exactly as reported.
-- NO EXTRAPOLATION: Do not project, predict, or assume plans unless a daily digest explicitly reported that plan with that specific.
-- Synthesis means CONDENSING what was reported across the week, not generating new connective facts.
-- No editorializing. No "this is significant", "notably", "importantly". Present patterns and let readers draw conclusions.
-- Highlight what CHANGED this week, not what remained stable.
+- NO EXTRAPOLATION: Do not project, predict, or assume plans unless a daily digest explicitly reported that plan.
+- NO INTERPRETATION: do not write that something "signals", "suggests", "underscores" or "comes amid". No "this is significant", "notably", "importantly".
+- Quotes are verbatim from the digests' official_line statements and editorials quotes (the region's own analysis: editorials, columns and regional think tanks), or they are not used.
 - Return ONLY valid JSON. No markdown fences, no preamble."""
 
 
-WEEKLY_USER_PROMPT_TEMPLATE = """Today is {date_str} (Friday). Synthesize this week's daily digests (Saturday through Friday) into a Week in Review.
+WEEKLY_USER_PROMPT_TEMPLATE = """Today is {date_str} (Friday). Consolidate this week's daily digests (Saturday through Friday) into a Week in Review.
 
 DAILY DIGESTS THIS WEEK:
 {digests_json}
 
 Return a JSON object with exactly these fields:
 
-- week_label: string (e.g. "Sep 26 – Oct 2, 2026")
-- re_line: 1-sentence summary of the week's single most important development (under 90 chars)
-- top_10: array of the 10 most consequential stories this week, ranked by significance. Each item: rank (1-10), headline (concise factual string), body (2-3 sentences synthesizing the week's coverage — every date, name, and figure must appear in the source digests), first_reported (date string "YYYY-MM-DD"), category (exactly one of: "US-China", "Cross-Strait", "PLA", "Technology", "Sanctions", "Economy", "Diplomacy", "PRC-Domestic", "Indo-Pacific", "Energy"), sources (array of outlet name strings that covered this story). If fewer than 10 consequential stories occurred, return fewer items — do not pad with trivial ones.
-- us_china_weekly: object summarizing the week's US-China relationship — instruments (array of strings listing the policy instruments in play this week, e.g. "Tariff", "Export Controls", "Diplomacy"), high_point (string: the single most constructive US-China development this week, or null), low_point (string: the single most escalatory development, or null), summary (2-3 sentences on the week's overall trajectory)
-- xi_weekly: object summarizing Xi Jinping's activities — appearances (count of days with Xi coverage), destinations (array of location strings from travel or meetings this week), key_quotes (up to 2 most significant Xi quotes from official_line, each as a string), summary (1-2 sentences on Xi's week)
-- market_weekly: object — sse_change_pct (string weekly SSE Composite move e.g. "+1.2%" or null if unavailable), hsi_change_pct (string weekly Hang Seng move or null), usd_cny_change_pct (string weekly USD/CNY move or null), pboc_action (string describing any PBOC rate decision or null), notes (string with any notable market development or null)
-- calendar_next_week: array of 3-5 key events in the coming 7 days. Each: date (string), headline (string), detail (1-sentence string)
-- bottom_line: 2-3 sentences. The single most important takeaway from this week and what to watch next week. Ruthlessly concise.
-- story_count_total: integer total Tier 1 articles processed across all daily digests this week
+- week_label: string (e.g. "Sep 26 - Oct 2, 2026")
+- re_line: 1-sentence statement of the week's most reported development (under 90 chars)
+- top_10: array of up to 10 PRC actions or regional responses the week's digests carried, most covered first. Each item: rank (1-10), headline (concise factual string), body (2-3 sentences condensing the week's coverage, each fact attributed; every date, name, and figure must appear in the source digests), first_reported (date string "YYYY-MM-DD"), category (exactly one of: "Taiwan", "India", "Southeast Asia", "South China Sea", "Beijing"), sources (array of outlet or ministry names that carried it). If fewer than 10 occurred, return fewer items; do not pad.
+- regions_weekly: array of exactly three objects, one each for region "Taiwan", "India" and "Southeast Asia". Each: region, government (array of up to 3 strings: what a named ministry or official said this week, with the date), press (array of up to 3 strings: what a named outlet reported or wrote this week, with the date). An empty array where the week's digests carried nothing; never a filler line.
+- beijing_weekly: object with key_quotes (up to 3 verbatim PRC statements from the digests' official_line, each as a string naming the speaker and date) and summary (1-2 sentences listing the subjects Beijing made statements on this week, without characterizing them).
+- market_weekly: object with sse_change_pct (string weekly SSE Composite move e.g. "+1.2%" or null if the digests do not carry both ends of the week), hsi_change_pct (string or null), usd_cny_change_pct (string or null), pboc_action (string or null), notes (string or null). Null is the right answer whenever the figure is not in the digests.
+- calendar_next_week: array of 0-5 dated events in the coming 7 days taken from the digests' calendar_watch. Each: date (string), headline (string), detail (1-sentence string)
+- bottom_line: 2 sentences restating the week's two most reported developments, attributed. No forecast and no judgment.
+- story_count_total: integer total of story_count across all daily digests this week
 """
 
 
@@ -78,49 +78,78 @@ def _load_week_digests() -> list[dict]:
 
 
 def _summarize_digest(d: dict) -> dict:
-    """Extract key fields from a daily digest for the weekly prompt."""
-    def _heads(items, n=3):
-        return [{"headline": s.get("headline", ""), "source": s.get("source", "")}
-                for s in (items or [])[:n]]
+    """Extract key fields from a daily digest for the weekly prompt.
+
+    The section list is wordcount's, so a section added to the daily brief is
+    in the weekly's input the same day, and a removed one is gone from it.
+    """
+    import wordcount
+
+    def _heads(items, n):
+        out = []
+        for s in (items or [])[:n]:
+            if not isinstance(s, dict):
+                continue
+            row = {"headline": s.get("headline", ""), "source": s.get("source", "")}
+            for f in ("kicker", "country", "category"):
+                if s.get(f):
+                    row[f] = s[f]
+            out.append(row)
+        return out
 
     mkt = d.get("market_indicators") or {}
-
-    return {
+    out = {
         "date": d.get("_date", d.get("digest_date", "unknown")),
         "re_line": d.get("re_line", ""),
         "top_stories": [
             {
                 "headline": s.get("headline", ""),
-                "category": s.get("category_tag", s.get("category", "")),
+                "category": s.get("category_tag", ""),
                 "source": s.get("source", ""),
-                "body": (s.get("body") or s.get("body_text") or "")[:300],
+                "body": (s.get("body") or "")[:300],
+                # How the region carried it: place and outlet of each coverage line.
+                "coverage": [f"{c.get('place', '')}: {c.get('source', '')}"
+                             for c in (s.get("coverage") or []) if isinstance(c, dict)],
             }
-            for s in (d.get("top_stories") or [])
+            for s in (d.get("top_stories") or []) if isinstance(s, dict)
         ],
-        "us_china": _heads(d.get("us_china"), 4),
-        "china_world": _heads(d.get("china_world"), 4),
-        "business_economy": _heads(d.get("business_economy"), 3),
-        "overnight_headlines": _heads(d.get("overnight_items"), 5),
-        "also_today_headlines": [s.get("headline", "") for s in (d.get("also_today") or [])[:4]],
+    }
+    for sec in wordcount.REGION_SECTIONS:
+        out[sec] = _heads(d.get(sec), 4)
+    out.update({
+        "editorials": [
+            {"source": s.get("source", ""), "country": s.get("country", ""),
+             "kind": s.get("kind") or "editorial", "author": s.get("author"),
+             "quote": (s.get("quote") or "")[:300]}
+            for s in (d.get("editorials") or [])[:4] if isinstance(s, dict)
+        ],
         "official_line": [
-            {
-                "source_label": s.get("source_label", ""),
-                "quote": (s.get("quote_text") or s.get("body_text") or "")[:200],
-            }
-            for s in (d.get("official_line") or [])[:3]
+            {"speaker": s.get("speaker", ""), "role": s.get("role", ""),
+             "topic": s.get("topic", ""), "addressed_to": s.get("addressed_to", ""),
+             "statement": (s.get("statement") or "")[:300]}
+            for s in (d.get("official_line") or [])[:4] if isinstance(s, dict)
         ],
-        "prc_government": [
-            {"ministry": a.get("ministry", ""), "action": a.get("action", "")}
-            for a in (d.get("prc_government") or [])[:3]
+        "prc_visits": [
+            {k: v.get(k) for k in ("direction", "official", "title", "destination", "from",
+                                   "dates", "status", "source") if v.get(k)}
+            for v in (d.get("prc_visits") or [])[:8] if isinstance(v, dict)
         ],
         "market_indicators": {
-            k: mkt.get(k) for k in
-            ("sse_composite", "hsi", "usd_cny", "usd_cnh", "pboc_lpr_1y", "pboc_lpr_5y")
+            k: mkt.get(k) for k in ("sse_composite", "hang_seng", "usd_cny", "brent")
             if mkt.get(k) is not None
         },
         "calendar_watch": (d.get("calendar_watch") or [])[:4],
         "story_count": d.get("story_count", 0),
-    }
+    })
+    return out
+
+
+def _weekly_model() -> str:
+    """The daily brief's fast model. A second hard-coded ID here went stale
+    once already; digest.py's is the one the smoke test and the health check
+    hold to pipeline_health.KNOWN_MODEL_IDS."""
+    import digest
+    return os.environ.get("DIGEST_FAST_MODEL") or digest.FAST_MODEL
 
 
 def generate_weekly(digests: list[dict]) -> dict:
@@ -143,7 +172,7 @@ def generate_weekly(digests: list[dict]) -> dict:
     t0 = time.time()
     collected = []
     with client.messages.stream(
-        model="claude-sonnet-4-6",
+        model=_weekly_model(),
         max_tokens=6000,
         system=[{
             "type": "text",
@@ -202,10 +231,8 @@ def render_weekly(weekly: dict) -> str:
 
     # ── Top 10 ───────────────────────────────────────────────────────────
     CAT_COLORS = {
-        "US-China": "#C0392B", "Cross-Strait": "#1B2A4A", "PLA": "#6E0019",
-        "Technology": "#1A5276", "Sanctions": "#784212", "Economy": "#1E8449",
-        "Diplomacy": "#2980B9", "PRC-Domestic": "#6C3483", "Indo-Pacific": "#17798C",
-        "Energy": "#B7950B",
+        "Taiwan": "#1B2A4A", "India": "#784212", "Southeast Asia": "#17798C",
+        "South China Sea": "#1A5276", "Beijing": "#C0392B",
     }
     top_html = ""
     for item in (weekly.get("top_10") or []):
@@ -238,54 +265,49 @@ def render_weekly(weekly: dict) -> str:
   </tr></table>
 </td></tr>"""
 
-    # ── US-China weekly ──────────────────────────────────────────────────
-    usc = weekly.get("us_china_weekly") or {}
-    usc_instruments = " &nbsp;&middot;&nbsp; ".join(
-        f'<span style="display:inline-block;padding:1px 8px;border-radius:3px;'
-        f'font-size:10px;font-weight:700;color:#fff;background:{NAVY};'
-        f'font-family:{SANS};">{_esc(i)}</span>'
-        for i in (usc.get("instruments") or [])
-    )
-    usc_hi  = _esc(usc.get("high_point") or "")
-    usc_lo  = _esc(usc.get("low_point") or "")
-    usc_sum = _esc(usc.get("summary") or "")
-    usc_html = f"""
-<div style="margin-bottom:10px;">{usc_instruments}</div>
-{"".".join([
-    f'<div style="padding:8px 12px;margin-bottom:6px;border-left:3px solid #27AE60;background:{PANEL};font-family:{SERIF};font-size:13px;color:{INK};line-height:1.5;"><strong style="font-size:10px;font-family:{SANS};text-transform:uppercase;letter-spacing:1px;color:#27AE60;">High point</strong><br>{usc_hi}</div>'
-    if usc_hi else "",
-    f'<div style="padding:8px 12px;margin-bottom:6px;border-left:3px solid #C0392B;background:{PANEL};font-family:{SERIF};font-size:13px;color:{INK};line-height:1.5;"><strong style="font-size:10px;font-family:{SANS};text-transform:uppercase;letter-spacing:1px;color:#C0392B;">Low point</strong><br>{usc_lo}</div>'
-    if usc_lo else "",
-    f'<div style="font-family:{SERIF};font-size:13px;color:{BODY_INK};line-height:1.6;margin-top:8px;">{usc_sum}</div>'
-    if usc_sum else "",
-])}"""
+    # ── The regions: what governments said, what the press carried ───────
+    def _lines(rows, color):
+        return "".join(
+            f'<div style="padding:7px 12px;margin-bottom:5px;border-left:3px solid {color};'
+            f'background:{PANEL};font-family:{SERIF};font-size:13px;color:{INK};'
+            f'line-height:1.5;">{_esc(r)}</div>' for r in (rows or []) if r)
 
-    # ── Xi weekly ────────────────────────────────────────────────────────
-    xi = weekly.get("xi_weekly") or {}
-    xi_appear = xi.get("appearances", 0)
-    xi_dests  = ", ".join(_esc(d) for d in (xi.get("destinations") or []))
-    xi_quotes_html = ""
-    for q in (xi.get("key_quotes") or []):
-        xi_quotes_html += (f'<div style="padding:8px 12px;margin-bottom:6px;'
-                           f'border-left:3px solid {NAVY};background:{PANEL};'
+    regions_html = ""
+    for reg in (weekly.get("regions_weekly") or []):
+        if not isinstance(reg, dict):
+            continue
+        gov = _lines(reg.get("government"), NAVY)
+        press = _lines(reg.get("press"), MUTE)
+        if not gov and not press:
+            continue
+        _sub = (f'font-family:{SANS};font-size:10px;font-weight:700;text-transform:uppercase;'
+                f'letter-spacing:1px;color:{MUTE};margin:8px 0 5px;')
+        regions_html += (
+            f'<div style="font-family:{SERIF};font-size:15px;font-weight:700;color:{NAVY};'
+            f'margin:12px 0 2px;">{_esc(reg.get("region", ""))}</div>'
+            + (f'<div style="{_sub}">Government</div>{gov}' if gov else "")
+            + (f'<div style="{_sub}">Press</div>{press}' if press else ""))
+
+    # ── What Beijing said ────────────────────────────────────────────────
+    bj = weekly.get("beijing_weekly") or {}
+    bj_quotes_html = ""
+    for q in (bj.get("key_quotes") or []):
+        bj_quotes_html += (f'<div style="padding:8px 12px;margin-bottom:6px;'
+                           f'border-left:3px solid {BLUE_ON_NAVY};background:rgba(255,255,255,0.08);'
                            f'font-family:{SERIF};font-size:13px;font-style:italic;'
-                           f'color:{INK};line-height:1.5;">{_esc(q)}</div>')
-    xi_sum = _esc(xi.get("summary") or "")
-    xi_html = f"""
-<div style="font-family:{SANS};font-size:11px;color:rgba(255,255,255,0.70);margin-bottom:9px;">
-  Appearances: {xi_appear} days
-  {f'&nbsp;&middot;&nbsp; Locations: {xi_dests}' if xi_dests else ''}
-</div>
-<div style="font-family:{SERIF};font-size:13px;color:#E8E6E1;line-height:1.55;margin-bottom:10px;">{xi_sum}</div>
-{xi_quotes_html.replace(f'background:{PANEL}', 'background:rgba(255,255,255,0.08)').replace(f'color:{INK}', 'color:#E8E6E1')}"""
-
-    xi_band = (f'<table width="100%" cellpadding="0" cellspacing="0" border="0" '
-               f'style="background:{NAVY};margin-bottom:0;">'
-               f'<tr><td style="padding:16px 20px;">'
-               f'<div style="font-family:{SANS};font-size:11px;font-weight:700;'
-               f'text-transform:uppercase;letter-spacing:2px;color:{BLUE_ON_NAVY};'
-               f'margin-bottom:10px;">Xi Jinping &middot; Week Summary</div>'
-               f'{xi_html}</td></tr></table>')
+                           f'color:#E8E6E1;line-height:1.5;">{_esc(q)}</div>')
+    bj_sum = _esc(bj.get("summary") or "")
+    bj_band = ""
+    if bj_sum or bj_quotes_html:
+        bj_band = (f'<table width="100%" cellpadding="0" cellspacing="0" border="0" '
+                   f'style="background:{NAVY};margin-bottom:0;">'
+                   f'<tr><td style="padding:16px 20px;">'
+                   f'<div style="font-family:{SANS};font-size:11px;font-weight:700;'
+                   f'text-transform:uppercase;letter-spacing:2px;color:{BLUE_ON_NAVY};'
+                   f'margin-bottom:10px;">What Beijing Said &middot; Week Summary</div>'
+                   f'<div style="font-family:{SERIF};font-size:13px;color:#E8E6E1;'
+                   f'line-height:1.55;margin-bottom:10px;">{bj_sum}</div>'
+                   f'{bj_quotes_html}</td></tr></table>')
 
     # ── Markets ──────────────────────────────────────────────────────────
     mkt = weekly.get("market_weekly") or {}
@@ -357,8 +379,9 @@ def render_weekly(weekly: dict) -> str:
     sections = "".join([
         _sec("Top 10 Stories of the Week",
              f'<table width="100%" cellpadding="0" cellspacing="0" border="0">{top_html}</table>'),
-        _sec("US–China Relationship", usc_html) if (usc_html.strip()) else "",
-        f'<div style="padding:0;border-bottom:1px solid {RULE};" class="sec">{xi_band}</div>',
+        _sec("Taiwan, India, Southeast Asia", regions_html) if regions_html else "",
+        f'<div style="padding:0;border-bottom:1px solid {RULE};" class="sec">{bj_band}</div>'
+        if bj_band else "",
         _sec("Markets", mkt_html) if mkt_html.strip() else "",
         _sec("Next Week",
              f'<table width="100%" cellpadding="0" cellspacing="0" border="0">{cal_html}</table>')
@@ -412,7 +435,7 @@ body {{ margin:0;padding:0;background:#F0F0F0; }}
     <table width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
       <td class="mast-main" style="vertical-align:top;">
         <div style="font-family:{SANS};font-size:11px;font-weight:700;letter-spacing:2px;
-          text-transform:uppercase;color:rgba(255,255,255,0.78);margin-bottom:7px;">CSIS China Programs</div>
+          text-transform:uppercase;color:rgba(255,255,255,0.78);margin-bottom:7px;">CSIS Freeman Chair</div>
         <h1 style="margin:0 0 4px 0;font-size:26px;font-weight:700;font-family:{SERIF};
           color:#fff;letter-spacing:0.5px;">Week in Review</h1>
         <div style="margin-top:2px;font-size:16px;font-weight:400;
@@ -430,11 +453,11 @@ body {{ margin:0;padding:0;background:#F0F0F0; }}
 
   <div class="footer" style="background:{NAVY};padding:22px 32px;text-align:center;">
     <div style="font-family:{SERIF};font-size:12px;line-height:1.6;color:rgba(255,255,255,0.80);">
-      You are receiving the China Week in Review as a member of the CSIS China Programs distribution list.
+      You are receiving the China Week in Review as a member of the CSIS Freeman Chair distribution list.
     </div>
     <div style="font-family:{SANS};font-size:10px;text-transform:uppercase;letter-spacing:2px;
       color:rgba(255,255,255,0.45);line-height:2;margin-top:10px;">
-      CSIS China Programs &nbsp;&middot;&nbsp; Week in Review &nbsp;&middot;&nbsp; Generated {gen_time}
+      CSIS Freeman Chair &nbsp;&middot;&nbsp; Week in Review &nbsp;&middot;&nbsp; Generated {gen_time}
     </div>
   </div>
 
@@ -446,7 +469,7 @@ body {{ margin:0;padding:0;background:#F0F0F0; }}
 
 def main():
     import argparse
-    parser = argparse.ArgumentParser(description="China Daily Brief — Week in Review")
+    parser = argparse.ArgumentParser(description="China Daily Brief: Week in Review")
     parser.add_argument("--no-send", action="store_true", help="Render only, no email")
     parser.add_argument("--send-to", default="", help="Override recipients (comma-separated)")
     args = parser.parse_args()

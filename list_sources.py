@@ -1,74 +1,200 @@
 """
-Generate SOURCES.md from the feed dictionaries in collect.py, so the source
+Generate SOURCES.md from the feed registry in collect.py, so the source
 inventory in the repo can never drift from the code. smoke_test.py fails when
 the committed copy is stale.
 
     python list_sources.py
 """
-from urllib.parse import unquote
+from collections import Counter
+from urllib.parse import parse_qs, unquote_plus, urlparse
 
 import collect
 
+REGION_TITLES = {
+    "taiwan": "Taiwan",
+    "india": "India",
+    "sea": "Southeast Asia",
+    "prc": "PRC primary sources",
+    "wire": "International wires on China (context)",
+}
+KIND_TITLES = {"government": "government", "press": "press"}
+
+
+def _group_label(kind: str, group: dict) -> str:
+    """A group's kind, or what sets it apart: the analysis and visit groups are
+    kind "press" (or "government" for the PRC notices) with a flag."""
+    specs = [collect.FEEDS[n] for n in group]
+    if specs and all(sp["visit"] for sp in specs):
+        return "official travel"
+    if specs and all(sp["editorial"] for sp in specs):
+        return "local analysis"
+    if specs and all(sp.get("topic") for sp in specs):
+        return "subject searches"
+    return KIND_TITLES[kind]
+
 
 def _describe(url: str) -> tuple[str, str]:
+    """(route, what is fetched) for one candidate URL."""
     if "news.google.com" in url:
-        q = unquote(url.split("q=", 1)[1].split("&", 1)[0]).replace("+", " ")
-        edition = "GN zh-CN" if "ceid=CN" in url else "GN zh-TW" if "ceid=TW" in url \
-            else "GN zh-HK" if "ceid=HK" in url else "GN en-US"
-        return edition, f"`{q}`"
-    return "direct RSS", f"`{url}`"
+        qs = parse_qs(urlparse(url).query, keep_blank_values=True)
+        q = unquote_plus(url.split("q=", 1)[1].split("&", 1)[0])
+        ceid = (qs.get("ceid") or ["US:en"])[0]
+        return f"GN {ceid}", f"`{q}`"
+    return "native RSS", f"`{url}`"
 
 
-def _table(feeds: dict, tiered: bool) -> list[str]:
-    rows = ["| Source | Lang | Route | Query / feed | Fallback |", "| --- | --- | --- | --- | --- |"]
-    for src, val in feeds.items():
-        url = val[0] if tiered else val
-        tier = f" ({val[1]})" if tiered else ""
-        route, q = _describe(url)
-        lang = "ZH" if src in collect._CHINESE_LANG_SOURCES else "EN"
-        fb = "GN fallback" if src in collect._FALLBACK else ""
-        rows.append(f"| {src}{tier} | {lang} | {route} | {q} | {fb} |")
+def _row(name: str, spec: dict) -> str:
+    cands = spec["candidates"]
+    route, first = _describe(cands[0])
+    # The last candidate is the search of last resort; show it when it differs
+    # from the first, with the windowed twin (`when:Nd`) folded away. For a
+    # feed with site-limited searches it is the first of those.
+    fallback = ""
+    if len(cands) > 1:
+        fb_route, fb = _describe(cands[-1])
+        if fb != first:
+            fallback = f"{fb_route}: {fb}"
+    flags = []
+    if spec["state_linked"]:
+        flags.append("state-linked")
+    if spec["editorial"]:
+        flags.append(f"analysis: {spec['analysis_kind']}")
+    if spec["visit"]:
+        flags.append("visit")
+    if spec.get("relay"):
+        flags.append(f"relay x{len(spec['merge_sets'][0])}")
+    if spec.get("topic"):
+        flags.append(f"subject x{len(spec['merge_sets'][0])}")
+    if spec.get("fulltext"):
+        flags.append("fulltext")
+    if spec["gate"] == "none":
+        flags.append("ungated")
+    cells = [name, spec["country"], spec["lang"], route, first, fallback, ", ".join(flags)]
+    return "| " + " | ".join(c.replace("|", "\\|") for c in cells) + " |"
+
+
+def _matrix() -> list[str]:
+    """Feed counts by region x kind x language."""
+    rows = ["| Region | Group | Kind | Feeds | By language |", "| --- | --- | --- | --- | --- |"]
+    for region, kind, feeds, _hours in collect.FEED_GROUPS:
+        langs = Counter(collect.FEEDS[n]["lang"] for n in feeds)
+        by_lang = ", ".join(f"{lang} {n}" for lang, n in sorted(langs.items(), key=lambda kv: (-kv[1], kv[0])))
+        rows.append(f"| {REGION_TITLES[region]} | {_group_label(kind, feeds)} | {kind} | {len(feeds)} | {by_lang} |")
+    return rows
+
+
+def _sea_by_country() -> list[str]:
+    """Southeast Asia is laid out by country in the brief; this is what each
+    country has to draw on."""
+    rows = ["| Country | Government | Press | Local analysis | Official travel |",
+            "| --- | --- | --- | --- | --- |"]
+    sea = [sp for sp in collect.FEEDS.values() if sp["region"] == "sea"]
+    for country in collect._SEA_COUNTRIES:
+        mine = [sp for sp in sea if sp["country"] == country]
+        gov = sum(1 for sp in mine if sp["kind"] == "government")
+        press = sum(1 for sp in mine if sp["kind"] == "press" and not sp["editorial"] and not sp["visit"])
+        analysis = sum(1 for sp in mine if sp["editorial"])
+        visit = sum(1 for sp in mine if sp["visit"])
+        rows.append(f"| {country} | {gov} | {press} | {analysis} | {visit} |")
+    return rows
+
+
+def _analysis_by_kind() -> list[str]:
+    rows = ["| Region | editorial | column | think tank |", "| --- | --- | --- | --- |"]
+    for region in ("taiwan", "india", "sea"):
+        kinds = Counter(sp["analysis_kind"] for sp in collect.FEEDS.values()
+                        if sp["region"] == region and sp["editorial"])
+        rows.append(f"| {REGION_TITLES[region]} | {kinds['editorial']} | {kinds['column']} | {kinds['think tank']} |")
     return rows
 
 
 def build() -> str:
-    groups = [
-        ("Tier 1: News (24h)", collect.TIER1_FEEDS, False),
-        ("Tier 2: Analysis (36h, strict dates)", collect.TIER2_FEEDS, True),
-        ("Tier 3: Academic (72h, strict dates)", collect.TIER3_FEEDS, True),
-        ("Tier 4: PRC primary and government (48h)", collect.TIER4_FEEDS, False),
-        ("Xi appearance tracker (72h)", collect.XI_TRACKER_FEEDS, False),
-        ("Hidden Reach (72h)", collect.HIDDEN_REACH_FEEDS, False),
-        ("Gray zone (72h)", collect.GRAY_ZONE_FEEDS, False),
-    ]
-    total = sum(len(f) for _, f, _ in groups)
-    zh = len(collect._CHINESE_LANG_SOURCES)
+    feeds = collect.FEEDS
+    total = len(feeds)
+    regional = sum(1 for s in feeds.values() if s["region"] in ("taiwan", "india", "sea"))
+    non_en = len(collect.NON_ENGLISH_SOURCES)
+    langs = sorted({s["lang"] for s in feeds.values()} - {"EN"})
+    native_first = sum(1 for s in feeds.values() if "news.google.com" not in s["candidates"][0])
     out = [
         "# Sources",
         "",
         "Generated by `python list_sources.py` from `collect.py`. Do not edit by hand.",
         "",
-        f"**{total} feeds** across 7 groups, **{zh} Chinese-language**, "
-        f"{len(collect._FALLBACK)} direct feeds with a Google News fallback, "
-        f"{len(collect.PRESTIGE_JOURNALISTS)} correspondents on the byline watch-list.",
+        f"**{total} feeds** in {len(collect.FEED_GROUPS)} groups. {regional} are Taiwan, India or "
+        f"Southeast Asia; {non_en} are in a language other than English "
+        f"({', '.join(langs)}). {native_first} try a publisher's own RSS first, "
+        f"{len(collect._FALLBACK)} of those with a Google News search behind it. "
+        f"{len(collect.STATE_LINKED_SOURCES)} are tagged state-linked.",
+        "",
+        "Every collected article is tagged `region`, `kind`, `country`, `lang` and `state_linked`.",
+        f"{len(collect.ANALYSIS_SOURCES)} feeds are local analysis (`editorial: true` with an `analysis_kind` of",
+        f"editorial, column or think tank) and {len(collect.VISIT_SOURCES)} are official-travel searches (`visit: true`).",
         "",
         "Routing rules:",
         "",
-        "- A direct publisher RSS feed is preferred where one exists: real permalinks, fuller summaries.",
-        "- Google News search feeds cover paywalled or feed-less publishers. Their redirect links are",
-        "  canonicalised by `resolve.py` before the model sees them; unresolved links are kept, never blanked.",
-        "- A direct feed that returns nothing falls back to its Google News query for that run.",
-        "- A feed that dies gets rerouted, never deleted. `feed_health.json` counts consecutive empty runs;",
-        "  five in a row is reported as dead in the run log and the health check.",
-        "- Chinese-language feeds are capped at 12 items each per run; relevance ordering in `digest.py`",
-        "  decides what reaches the prompt.",
+        "- A feed is a list of candidates tried in order: the publisher's own RSS first, a Google News",
+        "  search last. The first candidate that yields a recent, China-related item wins.",
+        "- A native RSS URL marked `# unverified` in `collect.py` could not be fetched when it was added.",
+        "  It is safe only because the search sits behind it; confirm it against `feed_health.json`.",
+        "- A government feed fetches its own pages (its RSS, else a `site:` search of its own domain) AND",
+        "  a relay search for how the press reports it by name, and merges the two. A relay search is",
+        "  limited by `site:` to the press domains of that country in the search's own language (the",
+        f"  regional English papers for ASEAN and for a country with fewer than four), {collect.RELAY_SITES_PER_QUERY} domains to a",
+        f"  search and up to {collect.RELAY_MAX_QUERIES} searches (`relay xN` in the Flags column). An item from one is tagged",
+        "  `relayed`; it is dropped when Google News names a publisher that `publisher_region` does not",
+        "  place in the feed's region, or when its headline marks an opinion piece.",
+        "- Kind `government` is a ministry, cabinet office, presidency, parliament or military speaking:",
+        "  its own site, or a relay held to its own statements. A state news agency or a newspaper a",
+        "  ministry publishes is press, tagged state-linked (`collect.STATE_MEDIA_HOSTS`; the registry",
+        "  refuses one as a government feed).",
+        "- Every government item must name China (`collect.CHINA_TERMS`, per language). A relayed headline",
+        "  must also carry the ministry or minister the relay query names first; a ministry's own RSS item",
+        "  needs the term in its title or summary; a `site:` search of its own pages also keeps a briefing,",
+        "  spokesperson or summit headline.",
+        "- A subject search (`subject xN`) asks one country's papers for a topic rather than for an outlet",
+        "  and keeps only headlines that name China.",
+        "- An official-travel feed runs the same site-limited searches in the host country's press and",
+        "  keeps only headlines about a visit, a meeting or a port call.",
+        "- A feed in a language other than English ends with the same search in the country's English",
+        "  Google News edition, for the languages that have no edition of their own.",
+        "- A publisher's general RSS is filtered to China-related items in the feed's own language.",
+        "  A vernacular Google News search is not filtered again: its query carried that language's",
+        "  word for China. Feeds marked ungated are about China by construction.",
+        f"- Feeds in a language other than English are capped at {collect.VERNACULAR_PER_SOURCE_CAP} items each per run;",
+        "  relevance ordering in `digest.py` decides what reaches the prompt.",
+        "- Google News redirect links are canonicalized by `resolve.py` before the model sees them;",
+        "  unresolved links are kept, never blanked.",
+        "- A feed that dies gets rerouted, never deleted. `feed_health.json` records the day each empty",
+        f"  streak began; a feed empty on {collect.DEAD_FEED_DAYS} or more days is reported as dead in the run log and the",
+        "  health check. Days, not runs: several runs in one day count once.",
+        "",
+        "## Feed counts by region, kind and language",
+        "",
+        *_matrix(),
+        "",
+        "## Local analysis feeds by kind",
+        "",
+        *_analysis_by_kind(),
+        "",
+        "## Southeast Asia by country",
+        "",
+        *_sea_by_country(),
         "",
     ]
-    for title, feeds, tiered in groups:
-        out.append(f"## {title} ({len(feeds)})")
+    for region, kind, group, hours in collect.FEED_GROUPS:
+        out.append(f"## {REGION_TITLES[region]}: {_group_label(kind, group)} ({len(group)}, {hours}h window)")
         out.append("")
-        out.extend(_table(feeds, tiered))
+        out.append("| Source | Country | Lang | Route | First candidate | Search of last resort | Flags |")
+        out.append("| --- | --- | --- | --- | --- | --- | --- |")
+        for name in group:
+            out.append(_row(name, feeds[name]))
         out.append("")
+    out.append("## State-linked outlets")
+    out.append("")
+    out.append("Tagged, not dropped. The basis for each tag is a comment beside the feed in `collect.py`.")
+    out.append("")
+    out.append(", ".join(sorted(collect.STATE_LINKED_SOURCES)))
+    out.append("")
     out.append("## Prestige outlets (item-level flag)")
     out.append("")
     out.append(", ".join(sorted(collect.PRESTIGE_OUTLET_SOURCES)))

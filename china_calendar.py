@@ -19,6 +19,7 @@ scheduled or lunar-dated event is not.
 """
 from __future__ import annotations
 
+import re
 from datetime import date, timedelta
 
 # (month, day, headline, detail). Fixed observances only — nothing that can be
@@ -90,9 +91,113 @@ def upcoming(today: date | None = None, days: int = 30) -> list[dict]:
     return sorted(out, key=lambda item: item["_date"])
 
 
+_MONTH_NUM = {m.lower(): i for i, m in enumerate(_MONTHS, 1)}
+_DATE_RE = re.compile(
+    r"([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2})(?!\d)"                # Oct 19, not "October 2026"
+    r"(?:\s*[-–]\s*(?:([A-Za-z]{3})[a-z]*\.?\s+)?(\d{1,2})(?!\d))?"   # -23 / -Nov 2
+    r"(?:,?\s*(\d{4}))?")                                       # , 2026
+
+
+def _nearest_year(month: int, day: int, today: date) -> date | None:
+    """The occurrence of month/day closest to today (an undated "Jan 5" read
+    in December is next January; "Oct 10" read on 19 October is this year)."""
+    best = None
+    for year in (today.year - 1, today.year, today.year + 1):
+        try:
+            cand = date(year, month, day)
+        except ValueError:
+            continue
+        if best is None or abs((cand - today).days) < abs((best - today).days):
+            best = cand
+    return best
+
+
+def normalize(item, today: date | None = None) -> dict | None:
+    """One calendar item in the shape every reader uses, or None.
+
+    Same contract as the Korea brief's calendar module, which the shared
+    renderer calls: both {month, day, headline, detail} (what the prompt asks
+    for) and {date, event, detail} are accepted, and the result always carries
+    month ("Oct"), day (int, first day of a range), headline, detail, source,
+    and the ISO start and end dates in _date and _end. An item with no day
+    that can be read ("November", "after the election") is not a calendar
+    entry and returns None.
+    """
+    if not isinstance(item, dict):
+        return None
+    today = today or date.today()
+    headline = str(item.get("headline") or item.get("event") or "").strip()
+    if not headline:
+        return None
+    start = end = None
+    month = str(item.get("month") or "").strip()[:3].lower()
+    if month in _MONTH_NUM and str(item.get("day") or "").strip():
+        try:
+            start = _nearest_year(_MONTH_NUM[month], int(str(item["day"]).split("-")[0]), today)
+        except (TypeError, ValueError):
+            start = None
+        end = start
+    if start is None:
+        m = _DATE_RE.search(str(item.get("date") or ""))
+        if m and m.group(1).lower() in _MONTH_NUM:
+            mon, d1 = _MONTH_NUM[m.group(1).lower()], int(m.group(2))
+            try:
+                start = (date(int(m.group(5)), mon, d1) if m.group(5)
+                         else _nearest_year(mon, d1, today))
+            except ValueError:
+                start = None
+            if start and m.group(4):
+                emon = _MONTH_NUM.get((m.group(3) or m.group(1)).lower(), mon)
+                try:
+                    end = date(start.year + (1 if emon < start.month else 0), emon, int(m.group(4)))
+                except ValueError:
+                    end = start
+            else:
+                end = start
+    if start is None:
+        return None
+    out = dict(item)
+    out.update({
+        "month": _MONTHS[start.month - 1],
+        "day": start.day,
+        "headline": headline,
+        "detail": str(item.get("detail") or item.get("note") or "").strip(),
+        "source": item.get("source") or "",
+        "_date": start.isoformat(),
+        "_end": (end or start).isoformat(),
+    })
+    out.pop("event", None)
+    out.pop("note", None)
+    return out
+
+
+# What a reader of this brief would not act on. The prompt says so; this
+# catches what gets through anyway. Unlike the Korea module, an anniversary is
+# NOT off topic here: this calendar's computed floor is nothing but fixed
+# observances, and PRC statements cluster on them.
+_OFF_TOPIC = re.compile(
+    r"\b(baseball|football|soccer|cricket|playoffs?|postseason|stamps?|K-?pop|concert|"
+    r"idol|drama|film festival|box office|esports?)\b", re.I)
+
+
+def off_topic(item: dict) -> bool:
+    text = f'{item.get("headline") or item.get("event") or ""} {item.get("detail") or ""}'
+    return bool(_OFF_TOPIC.search(text))
+
+
+def happening_on(items: list | None, day: date) -> list[dict]:
+    """Normalized calendar items whose span includes `day`."""
+    out = []
+    for item in items or []:
+        n = normalize(item, day)
+        if n and n["_date"] <= day.isoformat() <= n["_end"]:
+            out.append(n)
+    return out
+
+
 # 60 days, not Korea's 30. Korea has thirteen fixed observances spread evenly
-# enough that a month always contains one. This calendar has long gaps — the
-# stretch from early September to early November holds none — and a horizon
+# enough that a month always contains one. This calendar has long gaps (the
+# stretch from early September to early November holds none) and a horizon
 # that returns nothing for two months defeats the point of computing them.
 _HORIZON_DAYS = 60
 
@@ -104,24 +209,19 @@ def merge(model_items: list | None, today: date | None = None,
     The model's items come first: an event it found in today's reporting is
     more informative than an anniversary anyone could look up. Recurring dates
     fill the remaining slots so the section is never empty, and are skipped
-    when the model already reported the same day.
+    when the model already reported the same day. A model item whose date
+    cannot be read, or that is already over, is not upcoming and is dropped.
     """
     today = today or date.today()
     merged: list[dict] = []
     seen_days: set[tuple[str, int]] = set()
 
-    for item in (model_items or []):
-        if not isinstance(item, dict):
-            continue
-        headline = str(item.get("headline") or "").strip()
-        if not headline:
+    for raw in (model_items or []):
+        item = normalize(raw, today)
+        if item is None or item["_end"] < today.isoformat() or off_topic(item):
             continue
         merged.append(item)
-        month = str(item.get("month") or "").strip()[:3]
-        try:
-            seen_days.add((month, int(item.get("day"))))
-        except (TypeError, ValueError):
-            pass
+        seen_days.add((item["month"], item["day"]))
 
     for item in upcoming(today, days):
         if len(merged) >= limit:

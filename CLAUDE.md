@@ -1,16 +1,104 @@
 # China Daily Brief: operating notes
 
-Automated daily China intelligence brief for the CSIS Korea Chair. Sibling of the
-Korea, Japan and Australia-Pacific briefs; this file is the ops memory the other
-three keep in `CLAUDE.md` / `AUDIT` / `CHANGES_MEMO`.
+Automated daily brief for the CSIS Freeman Chair in China Studies. The question it
+answers every morning: how do the media and governments of Taiwan, India and
+Southeast Asia report what China is doing? Sibling of the Korea, Japan and
+Australia-Pacific briefs. It replaced the general China brief on Dec 4 2026.
+
+## The Dec 2026 rebuild (read this first; it overrides older bullets below)
+
+Mission, in Andy's words: a daily newsletter showing how India, Southeast Asia and Taiwan
+are reporting and looking at China, through local reporting, local analysis, and
+government statements and words. The brief quotes local analysis; it writes none.
+
+- **Page order.** Today at a glance, What China did, Stat of the day, Visits, Taiwan,
+  India, Southeast Asia, Local analysis, What Beijing said, Upcoming. No market strip and
+  no wire: both were dropped Dec 4 2026 (`market_indicators` stays in the prompt as
+  background; `also_today` is stripped if a reply carries it).
+- **What China did** (`top_stories`, 3-5). Each story carries `coverage` (0-4): one line
+  per capital on how a government or outlet there reported the same action. Several
+  outlets on ONE story live here, not in the regional lists.
+- **Regions.** `taiwan_government` (0-4) / `taiwan_press` (1-5), `india_government` (0-4) /
+  `india_press` (0-5), `sea_government` (0-8) / `sea_press` (2-14). Taiwan and India render
+  as Government and Press. Southeast Asia renders BY COUNTRY: one block per country in a
+  fixed order (Philippines, Vietnam, Indonesia, Malaysia, Singapore, Thailand, Cambodia,
+  Myanmar, Laos, Brunei, Timor-Leste, ASEAN), government items first. The code takes each
+  item's country from the article's feed tag, not from the model.
+- **Visits** (`prc_visits`, 0-8), the one dark card, ported from the Korea brief's DPRK
+  panel. Two directions: `to_region` (Chinese officials in India or Southeast Asia) and
+  `to_china` (regional officials in China; for Taiwan, opposition leaders, mayors and
+  legislators crossing the strait). `visits_tracker.json` carries an announced or
+  under-way visit forward until it ends. This is not the tracker chapter removed on
+  Sep 5: every entry comes from a gated, sourced article, and the file is written only
+  after a successful live send.
+- **Local analysis** (`editorials`, 0-6, trim floor 2). A quoted sentence from an
+  editorial, a signed column or a think tank BASED IN THE REGION, with `kind`, `author`
+  and `original_quote`. Fed by 122 feeds tagged `editorial: true` with `analysis_kind`.
+- **What Beijing said** (`official_line`, 1-5). Verbatim, with `original_zh`. A
+  paraphrase is no item.
+- **Feeds.** 532 in `collect.FEEDS`, tagged `region`, `kind`, `country`, `lang`,
+  `state_linked`, `editorial`/`analysis_kind`, `visit`. 257 are not in English. Native RSS
+  first, Google News as fallback, about 700 Google News requests a run. State news agencies and ministry newspapers (`collect.STATE_MEDIA_HOSTS`) are press with `state_linked`, never government. A government relay item must name both China (`collect.CHINA_TERMS`, per language) and the ministry or minister in its headline. A ministry
+  "relay" search is limited to that country's own papers; `collect.publisher_region`
+  says which region an outlet belongs to. Many native URLs and several think-tank domains
+  are marked `# unverified`: the build container could not reach them.
+- **Gates in `run.py`, beyond source-or-skip.** An item sits only in the list its
+  article's region and kind name. A wire or PRC article never fills a regional list. A
+  relayed government item must come from an outlet of that region and must not be an
+  opinion piece. A headline-only item is dropped. One story appears once per list: the
+  same-story test merges on shared names and numbers and is unit-tested against the Dec 4
+  headlines in both directions. No outlet more than twice in a press list. Whatever a
+  gate drops is logged as DROPPED BY GATES and recorded in the metrics.
+- **Length and size.** Prompt band 2,200-3,400 words, code ceiling 3,600,
+  `WORD_FLOOR_CRITICAL` 1,200 until the feeds have a week of history. Trim order:
+  `sea_press` (floor 4), `india_press` (1), `taiwan_press` (2), `editorials` (2),
+  `sea_government` (1), India and Taiwan government (0), coverage last (floor 1 per
+  story). `top_stories`, `official_line` and `prc_visits` are never trimmed. **Full caps
+  do not fit an email**: a maximum issue measures 106,631 bytes against the 96 KB block,
+  a normal full one 83,571. The same trim therefore also runs when the rendered email
+  passes 90,000 bytes.
+- **Cost.** Generation is SPLIT (Dec 4 2026, round 3): a frame request (top stories with
+  coverage, visits, Beijing, calendar) and three regional requests (Taiwan, India,
+  Southeast Asia, each with its own Local analysis candidates) run on the fast model at
+  low effort with 12,000 to 20,000-token ceilings; the regional three run
+  concurrently and share a cached system prompt and reference block. An unparseable part
+  gets one cheap retry, then the strong model for that part only, unless the run has
+  passed `RUN_BUDGET_USD` ($1.50). Every call is in `TOKEN_LEDGER`, failed ones included:
+  test 2 reported $0.86 while its two failed calls cost about as much again. The single
+  call path remains as the fallback. A small fourth-model request (`repair_english`)
+  translates any reader-facing field that came back in another language; `_gate_english`
+  drops what is still not English. Test 4 (Dec 4): $0.80, no failed calls, 6.4 minutes.
+- **Design is a port of the Korea brief, in red** (ground `#7A0A12`). `render.py` and
+  `web_page.py` were generated once from the Korea repo and are edited here directly;
+  Korea-only code was pruned. `DESIGN = "v2"`. The archive page is `web_page.build(...)`
+  with the email HTML as fallback. Fonts and the wordmark are in `assets/`; a test send
+  from a branch loads the wordmark from that branch. Red is both the brand color and the
+  alarm color. Sender name: CSIS Freeman Chair.
+- **Emphasis.** `run._strip_style` removes `**` everywhere except `body`, `body_text` and
+  `morning_memo`; the renderer turns it into a 2px underline, never bold.
+- **Audio edition.** `podcast.py` assembles the script from the printed digest (no model
+  pass), in the same voice as the Korea brief, and reads Southeast Asia country by
+  country. Live runs only, after validation, never in a test send, and it never raises:
+  no `ELEVENLABS_API_KEY` means a brief without audio. Speech synthesis has not been run.
+- **Baselines.** `_POLITICAL_LEADERS` covers the PRC, Taiwan, India, the Southeast Asian
+  states and ASEAN, re-verified Dec 4 2026 by web search read from result summaries. No
+  person has reviewed it. `_VERIFIED_UPCOMING` was rebuilt Dec 4 2026 around regional
+  events (ASEAN chair, Lunar New Year, India-China talks); only three dates were
+  confirmed to the day, so recheck it in late December (NPC date) and January (Singapore's
+  ASEAN calendar). `_KEY_DATES` was not rechecked.
+- **State-linked tags** include the Want Want titles (China Times, Commercial Times, CTi;
+  the state is the PRC), Khmer Times and Kampuchea Thmey (the state is Cambodia). The
+  basis for each is beside the feed in `collect.py`.
+- **Dead feeds are counted in days**, not runs: several runs in one day once raised a
+  false alert.
 
 ## Pipeline
 
 ```
 collect.py  ->  resolve.py  ->  fulltext.py  ->  digest.py  ->  run.py post-process
-269 feeds       Google News     article body     Sonnet 5,       URL gate, dedup,
-(56 ZH)         -> real URLs    for the model    Opus 5 retry    ledger, style
-     -> validate (CRITICAL blocks) -> trackers -> render.py -> archive -> send_email.py
+532 feeds       Google News     article body     Sonnet 5,       URL gate, dedup,
+(257 non-EN)    -> real URLs    for the model    Opus 5 retry    ledger, style
+     -> validate (CRITICAL blocks) -> podcast.py (live only) -> render.py -> web_page.py archive -> send_email.py
                                                                        -> ledger, last_sent.txt, metrics.jsonl
 ```
 
