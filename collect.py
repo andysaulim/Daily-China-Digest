@@ -1,10 +1,18 @@
 """
-China Daily Brief — Collector
+China Daily Brief: Collector
 
-Scrapes RSS feeds across four tiers + market data + monitored location feeds.
-Mirrors the Daily-Korea-Digest collector architecture with China-specific sources.
+The brief asks one question: how do the media and governments of India,
+Southeast Asia and Taiwan look at what China is doing. So the bulk of
+collection is those three regions, in their own languages, each split into
+government (a ministry's or agency's own site or its own words) and press.
+PRC primary sources stay because "What Beijing Said" quotes them, and a small
+set of international wires stays as context.
 
-Uses threaded fetching for performance (~15s vs ~60s sequential).
+Every collected article carries: region, kind, country, lang, state_linked.
+
+A feed is a list of candidate URLs tried in order: the publisher's own RSS
+first, a Google News search last (pattern from the Korea brief). The first
+candidate that yields at least one recent, China-related item wins.
 """
 
 import feedparser
@@ -12,9 +20,12 @@ import requests
 import json
 import os
 import re
+import threading
 import time
+import unicodedata
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone, timedelta
+from urllib.parse import quote_plus
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -22,463 +33,871 @@ from datetime import datetime, timezone, timedelta
 # ─────────────────────────────────────────────────────────────────────────────
 
 def _gnews(query: str) -> str:
-    """Build a Google News RSS search URL (US English edition)."""
+    """Google News RSS search, US English edition. `query` is already URL-encoded."""
     return f"https://news.google.com/rss/search?q={query}&hl=en-US&gl=US&ceid=US:en"
 
 
 def _gnews_zh(query: str) -> str:
-    """Google News RSS search, Simplified Chinese edition. Used for PRC-language
-    primary sources (人民日报, 新华社, 财新 ...). Titles are translated by the model."""
+    """Google News RSS search, Simplified Chinese edition, for PRC-language
+    primary sources. `query` is already URL-encoded."""
     return f"https://news.google.com/rss/search?q={query}&hl=zh-CN&gl=CN&ceid=CN:zh-Hans"
 
 
-def _gnews_tw(query: str) -> str:
-    """Google News RSS search, Traditional Chinese (Taiwan) edition."""
-    return f"https://news.google.com/rss/search?q={query}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"
+# Google News editions: (hl, gl, ceid). A vernacular search belongs in the
+# edition of its language, which is where those papers are indexed.
+# Editions marked "unconfirmed" could not be checked from the build container.
+# Google answers an unknown edition from its default index rather than with an
+# error, so a wrong guess degrades the search, it does not break the feed; the
+# feed-health ledger will show it.
+_EDITIONS = {
+    "en-US": ("en-US", "US", "US:en"),
+    "en-IN": ("en-IN", "IN", "IN:en"),
+    "en-SG": ("en-SG", "SG", "SG:en"),
+    "en-PH": ("en-PH", "PH", "PH:en"),
+    "en-MY": ("en-MY", "MY", "MY:en"),
+    "zh-TW": ("zh-TW", "TW", "TW:zh-Hant"),
+    "zh-CN": ("zh-CN", "CN", "CN:zh-Hans"),
+    "hi-IN": ("hi", "IN", "IN:hi"),
+    "ta-IN": ("ta", "IN", "IN:ta"),
+    "bn-IN": ("bn", "IN", "IN:bn"),
+    "te-IN": ("te", "IN", "IN:te"),
+    "mr-IN": ("mr", "IN", "IN:mr"),
+    "ml-IN": ("ml", "IN", "IN:ml"),
+    "kn-IN": ("kn", "IN", "IN:kn"),        # unconfirmed edition
+    "gu-IN": ("gu", "IN", "IN:gu"),        # unconfirmed edition
+    "pa-IN": ("pa", "IN", "IN:pa"),        # unconfirmed edition
+    "ur-IN": ("ur", "IN", "IN:ur"),        # unconfirmed edition
+    "or-IN": ("or", "IN", "IN:or"),        # unconfirmed edition
+    "as-IN": ("as", "IN", "IN:as"),        # unconfirmed edition
+    "vi-VN": ("vi", "VN", "VN:vi"),
+    "id-ID": ("id", "ID", "ID:id"),
+    "ms-MY": ("ms", "MY", "MY:ms"),        # unconfirmed edition
+    "th-TH": ("th", "TH", "TH:th"),
+    "fil-PH": ("fil", "PH", "PH:fil"),     # unconfirmed edition
+}
 
 
-def _gnews_hk(query: str) -> str:
-    """Google News RSS search, Traditional Chinese (Hong Kong) edition."""
-    return f"https://news.google.com/rss/search?q={query}&hl=zh-HK&gl=HK&ceid=HK:zh-Hant"
+def _gn(query: str, edition: str = "en-US") -> str:
+    """Google News RSS search from a PLAIN-TEXT query, in a named edition.
+
+    Write a site: limit after a parenthesised OR group, `(中國 OR 兩岸) site:udn.com`.
+    Written flat, `A OR B site:x` binds the site to B alone and results come
+    back from anywhere (the Korea brief's "CRS Korea" delivered PM News Nigeria).
+    """
+    hl, gl, ceid = _EDITIONS[edition]
+    return f"https://news.google.com/rss/search?q={quote_plus(query)}&hl={hl}&gl={gl}&ceid={ceid}"
 
 
-# Cap per Chinese-language feed so 30 ZH feeds cannot crowd the English wires
-# out of the prompt window; relevance ordering in digest.py does the rest.
+def _windowed(query: str, days: int = 2, edition: str = "en-US") -> list:
+    """A Google News search limited to the last `days`, then the same search unlimited.
+
+    An unlimited search is ranked by relevance, not date, and returns at most a
+    hundred items; for a phrase the press uses every week the hundred can be
+    mostly last month's, and a 24-48h window then keeps none of them. `when:Nd`
+    asks for the window itself. The plain search stays behind it in case the
+    operator ever stops being honored.
+    """
+    return [_gn(f"{query} when:{days}d", edition), _gn(query, edition)]
+
+
+def _native(native_url: str, gnews_query: str, edition: str = "en-US",
+            also: tuple | list = ()) -> list:
+    """A feed defined as: try the outlet's own RSS, fall back to Google News.
+
+    The fallback is what makes this safe to write for a URL nobody could
+    verify. If the native path is wrong or the outlet moves it, that candidate
+    returns nothing and the search still answers. Never put a search ahead of
+    a native feed.
+    """
+    return [native_url, *also, *_windowed(gnews_query, 2, edition)]
+
+
+# Cap per non-English feed so 150 vernacular feeds cannot crowd each other or
+# the English press out of the prompt window; relevance ordering in digest.py
+# does the rest. The name predates the vernacular feeds and is kept because
+# the smoke test and SOURCES.md refer to it.
 ZH_PER_SOURCE_CAP = 12
+VERNACULAR_PER_SOURCE_CAP = ZH_PER_SOURCE_CAP
 
 
-# Direct publisher RSS with a Google News fallback (pattern from the Japan brief).
-# Direct feeds carry real permalinks and full summaries, but a feed URL can rot
-# or 403. Registering the fallback means a bad direct-feed guess degrades to the
-# previous Google News behaviour instead of silently dropping the source.
-_FALLBACK: dict[str, str] = {}
+# The word(s) for China used in each language's search query. Parenthesised so
+# a site: limit binds to the whole group.
+_Q = {
+    "EN":    "(China OR Chinese OR Beijing)",
+    "ZH-TW": "(中國 OR 中共 OR 兩岸 OR 大陸)",
+    "ZH":    "(中国 OR 中國 OR 北京)",
+    "HI":    "(चीन OR चीनी OR बीजिंग)",
+    "MR":    "(चीन OR चिनी)",
+    "TA":    "(சீனா OR சீன)",
+    "BN":    "(চীন OR চিন)",
+    "TE":    "(చైనా OR చైనీస్)",
+    "ML":    "(ചൈന OR ചൈനീസ്)",
+    "KN":    "(ಚೀನಾ OR ಚೀನಿ)",
+    "GU":    "(ચીન OR ચીની)",
+    "PA":    "(ਚੀਨ OR ਚੀਨੀ)",
+    "UR":    "(چین OR بیجنگ)",
+    "OR":    "(ଚୀନ OR ଚୀନ୍)",
+    "AS":    "(চীন OR বেইজিং)",
+    "VI":    '("Trung Quốc" OR "Bắc Kinh" OR "Biển Đông")',
+    "ID":    "(Tiongkok OR China OR Cina)",
+    "MS":    '(China OR Beijing OR "Laut China Selatan")',
+    "TH":    "(จีน OR ปักกิ่ง)",
+    "TL":    '(Tsina OR China OR "West Philippine Sea")',
+    "KM":    "(ចិន OR ប៉េកាំង)",
+    "MY":    "(တရုတ် OR ပေကျင်း)",
+    "LO":    "(ຈີນ OR ປັກກິ່ງ)",
+}
+
+# Which edition a language is searched in. Khmer, Burmese and Lao have no
+# Google News edition; their queries run in the US English edition, which
+# still matches a vernacular term against a site: limit.
+_LANG_EDITION = {
+    "ZH-TW": "zh-TW", "ZH": "zh-CN", "HI": "hi-IN", "MR": "mr-IN", "TA": "ta-IN",
+    "BN": "bn-IN", "TE": "te-IN", "ML": "ml-IN", "KN": "kn-IN", "GU": "gu-IN",
+    "PA": "pa-IN", "UR": "ur-IN", "OR": "or-IN", "AS": "as-IN", "VI": "vi-VN",
+    "ID": "id-ID", "MS": "ms-MY", "TH": "th-TH", "TL": "fil-PH",
+    "KM": "en-US", "MY": "en-US", "LO": "en-US",
+}
+_EN_EDITION = {"India": "en-IN", "Philippines": "en-PH", "Singapore": "en-SG",
+               "Malaysia": "en-MY"}
 
 
-def _direct(source: str, direct_url: str, gnews_query: str) -> str:
-    _FALLBACK[source] = _gnews(gnews_query)
-    return direct_url
+def _edition(country: str, lang: str) -> str:
+    if lang == "EN":
+        return _EN_EDITION.get(country, "en-US")
+    return _LANG_EDITION[lang]
 
 
-# ── TIER 1: NEWS (24h window) ─────────────────────────────────────────────────
-TIER1_FEEDS = {
-    # ── Major international — China correspondents ─────────────────────────
-    "WSJ China":          _gnews("China+site:wsj.com"),
-    "NYT China":          _direct("NYT China", "https://rss.nytimes.com/services/xml/rss/nyt/AsiaPacific.xml",
-                              "China+site:nytimes.com"),
-    "WaPo China":         _gnews("China+site:washingtonpost.com"),
-    "FT China":           _direct("FT China", "https://www.ft.com/world/asia-pacific?format=rss",
-                              "China+site:ft.com"),
-    "Reuters China":      _gnews("China+site:reuters.com"),
-    "AP China":           _gnews("China+site:apnews.com"),
-    "AFP China":          _gnews("China+site:afp.com"),
-    "Bloomberg China":    _gnews("China+site:bloomberg.com"),
-    "BBC China":          _direct("BBC China", "https://feeds.bbci.co.uk/news/world/asia/rss.xml",
-                              "China+site:bbc.com"),
-    "BBC Asia (direct)":  _direct("BBC Asia (direct)", "https://feeds.bbci.co.uk/news/world/asia/rss.xml",
-                                  "China+OR+Taiwan+site:bbc.com/news/world/asia"),
-    "NYT Asia (direct)":  _direct("NYT Asia (direct)", "https://rss.nytimes.com/services/xml/rss/nyt/AsiaPacific.xml",
-                                  "China+site:nytimes.com/section/world/asia"),
-    "Guardian China (direct)": _direct("Guardian China (direct)", "https://www.theguardian.com/world/china/rss",
-                                       "site:theguardian.com/world/china"),
-    "CNN China":          _gnews("China+site:cnn.com"),
-    "CNBC China":         _gnews("China+site:cnbc.com"),
-    "Economist China":    _gnews("China+site:economist.com"),
-    "Guardian China":     _direct("Guardian China", "https://www.theguardian.com/world/china/rss",
-                              "China+site:theguardian.com"),
-    "Al Jazeera China":   _gnews("China+site:aljazeera.com"),
-    "Politico China":     _gnews("China+site:politico.com"),
-    "Axios China":        _gnews("China+site:axios.com"),
+# Search URLs that find REPORTING about a government body rather than the
+# body's own pages. An item that arrives through one is kind "government"
+# (it carries the ministry's words) but is flagged relayed, never
+# government_primary.
+_RELAY_URLS: set[str] = set()
 
-    # ── Regional Asia ──────────────────────────────────────────────────────
-    "SCMP":               "https://www.scmp.com/rss/91/feed",
-    "SCMP China":         _direct("SCMP China", "https://www.scmp.com/rss/4/feed", "site:scmp.com/news/china"),
-    "Nikkei Asia China":  _direct("Nikkei Asia China", "https://asia.nikkei.com/rss/feed/nar",
-                              "China+site:asia.nikkei.com"),
-    "Japan Times China":  _gnews("China+site:japantimes.co.jp"),
-    "Kyodo China":        _gnews("China+site:english.kyodonews.net"),
-    "Mainichi China":     _gnews("China+site:mainichi.jp/english"),
-    "Asahi China":        _gnews("China+site:asahi.com/ajw"),
-    "CNA China":          _direct("CNA China", "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml",
-                              "China+site:channelnewsasia.com"),
-    "Straits Times China": _gnews("China+site:straitstimes.com"),
-    "The Diplomat China": _gnews("site:thediplomat.com+China"),
-    "The Diplomat (direct)": _direct("The Diplomat (direct)", "https://thediplomat.com/feed/",
-                                     "site:thediplomat.com+China+OR+Taiwan+OR+PLA"),
 
-    # ── Taiwan press (English) ─────────────────────────────────────────────
-    "Taipei Times":       _direct("Taipei Times", "https://www.taipeitimes.com/xml/index.rss",
-                              "site:taipeitimes.com"),
-    "Taipei Times (direct)": _direct("Taipei Times (direct)", "https://www.taipeitimes.com/xml/index.rss",
-                                     "site:taipeitimes.com/News/front"),
-    "Focus Taiwan":       _direct("Focus Taiwan", "https://focustaiwan.tw/rss/all",
-                              "Taiwan+OR+China+site:focustaiwan.tw"),
-    "Taiwan News":        _gnews("site:taiwannews.com.tw"),
-    # Liberty Times' English site is unindexed and Taipei Times (same group) is
-    # already in twice; this slot now carries Taiwan's OFFICIAL voice instead.
-    "Taiwan Officials (MAC/MOFA/MND)": _gnews("Taiwan+%22Mainland+Affairs+Council%22+OR+%22Presidential+Office%22+OR+%22Defense+Ministry%22+China+OR+PLA"),
+def _press(country: str, lang: str, domain: str, native: str | None = None, *,
+           q: str | None = None, gate: str = "china", state_linked: bool = False,
+           editorial: bool = False) -> dict:
+    """A newspaper, broadcaster or agency.
 
-    # ── PRC English-language press (Tier 4 covers Chinese-language primary) ───
-    "Caixin Global":      _direct("Caixin Global", "https://www.caixinglobal.com/rss/",
-                              "China+site:caixinglobal.com"),
-    "China Daily":        _direct("China Daily", "https://www.chinadaily.com.cn/rss/china_rss.xml",
-                              "site:chinadaily.com.cn"),
-    "China Daily (direct)": _direct("China Daily (direct)", "http://www.chinadaily.com.cn/rss/china-rss.xml",
-                                    "site:chinadaily.com.cn/a"),
-    "Sixth Tone":         _gnews("China+site:sixthtone.com"),
-    "Hong Kong Free Press": "https://hongkongfp.com/feed/",
+    `domain` is the site: limit of the Google News fallback (a path is allowed).
+    `native` is the outlet's own RSS, tried first. `q` replaces the language's
+    default China query. `gate`: "china" filters a general feed down to
+    China-related items in the feed's own language; "none" is for a feed that
+    is about China by construction.
+    """
+    query = f"{q or _Q[lang]} site:{domain}"
+    ed = _edition(country, lang)
+    cands = _native(native, query, ed) if native else _windowed(query, 2, ed)
+    return {"candidates": cands, "country": country, "lang": lang, "gate": gate,
+            "state_linked": state_linked, "editorial": editorial}
 
-    # ── US Government — China-relevant ─────────────────────────────────────
-    "White House China":  _gnews("China+site:whitehouse.gov"),
-    "State Dept China":   _gnews("China+site:state.gov"),
-    "State Dept Press (direct)": _direct("State Dept Press (direct)",
-                                         "https://www.state.gov/rss-feed/press-releases/feed/",
-                                         "China+OR+Taiwan+OR+PRC+site:state.gov/releases"),
-    "Pentagon China":     _gnews("China+site:defense.gov"),
-    "Treasury China":     _gnews("China+site:treasury.gov"),
-    "OFAC China":         _gnews("China+site:ofac.treasury.gov"),
-    "Commerce China":     _gnews("China+site:commerce.gov"),
-    # BIS left bis.doc.gov for bis.gov, so the old site: filter went permanently
-    # empty. Entity List rules are published in the Federal Register, which has
-    # a real feed; the fallback catches wire coverage of every addition.
-    "BIS Entity List":    _direct("BIS Entity List",
-                                  "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=industry-and-security-bureau",
-                                  "%22Entity+List%22+China+OR+Chinese+Commerce+OR+BIS"),
-    "USTR China":         _gnews("China+site:ustr.gov"),
-    "USCC":               _gnews("site:uscc.gov"),
-    "CECC":               _gnews("site:cecc.gov"),
-    "DOJ China":          _gnews("China+espionage+OR+sanctions+site:justice.gov"),
-    "FBI China":          _gnews("China+site:fbi.gov"),
 
-    # ── US Congress — China-relevant ───────────────────────────────────────
-    "House Select CCP":   _gnews("site:selectcommitteeontheccp.house.gov"),
-    "Senate Foreign Rel": _gnews("China+site:foreign.senate.gov"),
-    "House Foreign Affairs": _gnews("China+site:foreignaffairs.house.gov"),
-    "Senate Armed Svc":   _gnews("China+site:armed-services.senate.gov"),
-    "House Armed Svc":    _gnews("China+site:armedservices.house.gov"),
+def _gov(country: str, lang: str, domain: str | None, relay: str | None = None,
+         native: str | None = None, *, gate: str = "china") -> dict:
+    """A ministry, agency, legislature or head-of-government office.
 
-    # ── US Military / Combatant Commands ──────────────────────────────────
-    "INDOPACOM":          _gnews("China+OR+Taiwan+site:pacom.mil"),
-    "AFRICOM China":      _gnews("China+site:africom.mil"),
-    "Stars and Stripes":  _gnews("China+OR+Taiwan+site:stripes.com"),
+    Candidates, in order: its own RSS (if one is known), a site: search of its
+    own domain, then a search for how the press reports it by name (`relay`).
+    Google News indexes government domains unevenly (the Korea brief got 15
+    items a week from twenty .go.kr site: searches), so the relay search is
+    what keeps a ministry covered on a day its own site is not indexed.
+    """
+    ed = _edition(country, lang)
+    cands: list[str] = [native] if native else []
+    if domain:
+        site_q = f"site:{domain}" if gate == "none" else f"{_Q[lang]} site:{domain}"
+        cands += _windowed(site_q, 3, ed)
+    if relay:
+        relay_urls = _windowed(relay, 2, ed)
+        _RELAY_URLS.update(relay_urls)
+        cands += relay_urls
+    return {"candidates": cands, "country": country, "lang": lang, "gate": gate,
+            "state_linked": False, "editorial": False}
 
-    # ── Taiwan Government ──────────────────────────────────────────────────
-    "Taiwan MOFA":        _gnews("site:mofa.gov.tw"),
-    "Taiwan MND":         _gnews("site:mnd.gov.tw"),
-    "Taiwan MAC":         _gnews("site:mac.gov.tw"),
-    "Taiwan Presidential": _gnews("site:president.gov.tw"),
 
-    # ── Frontline-state government ─────────────────────────────────────────
-    "Japan MOFA China":   _gnews("China+site:mofa.go.jp"),
-    "Japan MOD China":    _gnews("China+site:mod.go.jp"),
-    "PH DFA":             _gnews("China+site:dfa.gov.ph"),
-    "PH Coast Guard":     _gnews("site:coastguard.gov.ph"),
-    "AU DFAT China":      _gnews("China+site:dfat.gov.au"),
-    "India MEA China":    _gnews("China+site:mea.gov.in"),
+def _prc(lang: str, candidates, *, state_media: bool = False) -> dict:
+    """A PRC primary source. Never gated: the ministry or the party paper IS the subject."""
+    cands = [candidates] if isinstance(candidates, str) else list(candidates)
+    return {"candidates": cands, "country": "China", "lang": lang, "gate": "none",
+            "state_linked": state_media, "editorial": False}
 
-    # ── International organizations ────────────────────────────────────────
-    "IAEA China":         _gnews("China+site:iaea.org"),
-    "UN China":           _gnews("China+site:un.org"),
-    "UN Human Rights":    _gnews("China+OR+Xinjiang+site:ohchr.org"),
 
-    # ── Reaction layer (Russia) ────────────────────────────────────────────
-    "TASS China":         _gnews("China+site:tass.com"),
-    "RT China":           _gnews("China+site:rt.com"),
+def _wire(candidates) -> dict:
+    cands = [candidates] if isinstance(candidates, str) else list(candidates)
+    return {"candidates": cands, "country": "China", "lang": "EN", "gate": "china",
+            "state_linked": False, "editorial": False}
 
-    # ── Specialist China outlets ───────────────────────────────────────────
-    "Sinocism":           "https://sinocism.com/feed",
-    "ChinaFile":          _gnews("site:chinafile.com"),
-    "China Digital Times": "https://chinadigitaltimes.net/feed/",
-    "What's on Weibo":    "https://www.whatsonweibo.com/feed/",
-    "China Media Project": _direct("China Media Project", "https://chinamediaproject.org/feed/",
-                                   "site:chinamediaproject.org"),
-    "Trivium China":      _gnews("site:triviumchina.com"),
-    "The Wire China":     _direct("The Wire China", "https://www.thewirechina.com/feed/",
-                                  "site:thewirechina.com"),
-    "Pekingnology":       _direct("Pekingnology", "https://www.pekingnology.com/feed",
-                                  "site:pekingnology.com"),
-    "Sinification":       _direct("Sinification", "https://www.sinification.com/feed",
-                                  "site:sinification.com"),
-    "ChinaTalk":          _direct("ChinaTalk", "https://www.chinatalk.media/feed",
-                                  "site:chinatalk.media"),
-    # MacroPolo (Paulson Institute) wound down in 2024; feed removed.
 
-    # ── Chinese-language press (tagged lang=ZH, titles translated by the model) ──
-    # PRC party / state media
-    "人民日报 (People's Daily ZH)": _direct("人民日报 (People's Daily ZH)",
-                                           "http://www.people.com.cn/rss/politics.xml",
-                                           "site:people.com.cn"),
-    "人民日报国际 (People's Daily World ZH)": _gnews_zh("site:world.people.com.cn"),
-    "新华社 (Xinhua ZH)":          _gnews_zh("site:news.cn"),
-    "环球时报 (Global Times ZH)":  _gnews_zh("site:huanqiu.com"),
-    "央视新闻 (CCTV ZH)":          _gnews_zh("site:news.cctv.com"),
-    "中国新闻网 (China News ZH)":  _gnews_zh("site:chinanews.com.cn"),
-    "求是 (Qiushi ZH)":            _gnews_zh("site:qstheory.cn"),
-    "解放军报 (PLA Daily ZH)":     _gnews_zh("site:81.cn"),
-    "澎湃新闻 (The Paper ZH)":     _gnews_zh("site:thepaper.cn"),
-    "观察者网 (Guancha ZH)":       _gnews_zh("site:guancha.cn"),
-    "经济日报 (Economic Daily ZH)": _gnews_zh("site:ce.cn"),
-    # PRC financial press
-    "财新 (Caixin ZH)":            _gnews_zh("site:caixin.com"),
-    "第一财经 (Yicai ZH)":         _gnews_zh("site:yicai.com"),
-    "21世纪经济报道 (21st Century Business Herald ZH)": _gnews_zh("site:21jingji.com"),
-    "经济观察报 (Economic Observer ZH)": _gnews_zh("site:eeo.com.cn"),
-    "界面新闻 (Jiemian ZH)":       _gnews_zh("site:jiemian.com"),
-    "证券时报 (Securities Times ZH)": _gnews_zh("site:stcn.com"),
-    # Hong Kong
-    "明报 (Ming Pao ZH)":          _gnews_hk("site:mingpao.com+%E4%B8%AD%E5%9C%8B"),
-    "香港01 (HK01 ZH)":            _gnews_hk("site:hk01.com+%E4%B8%AD%E5%9C%8B+OR+%E5%85%A7%E5%9C%B0"),
-    "星岛日报 (Sing Tao ZH)":      _gnews_hk("site:stheadline.com+%E4%B8%AD%E5%9C%8B"),
-    "信报 (HKEJ ZH)":              _gnews_hk("site:hkej.com+%E4%B8%AD%E5%9C%8B"),
-    # Taiwan
-    "中央社 (CNA ZH)":             _gnews_tw("site:cna.com.tw+%E4%B8%AD%E5%9C%8B+OR+%E5%85%A9%E5%B2%B8"),
-    "联合报 (UDN ZH)":             _gnews_tw("site:udn.com+%E4%B8%AD%E5%9C%8B+OR+%E5%85%A9%E5%B2%B8"),
-    "自由时报 (Liberty Times ZH)": _gnews_tw("site:ltn.com.tw+%E4%B8%AD%E5%9C%8B+OR+%E5%85%A9%E5%B2%B8"),
-    "中国时报 (China Times ZH)":   _gnews_tw("site:chinatimes.com+%E4%B8%AD%E5%9C%8B+OR+%E5%85%A9%E5%B2%B8"),
-    "上报 (UP Media ZH)":          _gnews_tw("site:upmedia.mg+%E4%B8%AD%E5%9C%8B"),
-    # Singapore / overseas Chinese-language
-    "联合早报 (Lianhe Zaobao ZH)": _gnews_zh("site:zaobao.com.sg+%E4%B8%AD%E5%9B%BD"),
-    "端传媒 (Initium ZH)":         _gnews_hk("site:theinitium.com"),
-    # International outlets' Chinese editions (often carry detail the English
-    # edition does not, and the reverse)
-    "纽约时报中文网 (NYT Chinese ZH)": _gnews_zh("site:cn.nytimes.com"),
-    "FT中文网 (FT Chinese ZH)":    _gnews_zh("site:ftchinese.com"),
-    "华尔街日报中文 (WSJ Chinese ZH)": _gnews_zh("site:cn.wsj.com"),
-    "BBC中文 (BBC Chinese ZH)":    _gnews_zh("site:bbc.com/zhongwen"),
-    "德国之声中文 (DW Chinese ZH)": _gnews_zh("site:dw.com/zh"),
-    "美国之音中文 (VOA Chinese ZH)": _gnews_zh("site:voachinese.com"),
-    "日经中文网 (Nikkei Chinese ZH)": _gnews_zh("site:cn.nikkei.com"),
-    # Reuters shut its Chinese-language service; cn.reuters.com no longer updates.
-    "韩联社中文 (Yonhap Chinese ZH)": _gnews_zh("site:cn.yna.co.kr+%E4%B8%AD%E5%9B%BD"),
-    "法广中文 (RFI Chinese ZH)":     _gnews_zh("site:rfi.fr/cn+%E4%B8%AD%E5%9B%BD"),
+# ═════════════════════════════════════════════════════════════════════════════
+# TAIWAN
+# ═════════════════════════════════════════════════════════════════════════════
+
+# The gov.tw site: searches are the one government block already proven: the
+# old "Taiwan MND", "Taiwan MAC", "Taiwan MOFA" and "Taiwan Presidential" feeds
+# returned 33 to 100 entries a run through 2026-12-03.
+TAIWAN_GOV_FEEDS = {
+    "陸委會 MAC":                  _gov("Taiwan", "ZH-TW", "mac.gov.tw", "陸委會 (中共 OR 中國 OR 大陸 OR 兩岸)", gate="none"),
+    "Taiwan MAC":                  _gov("Taiwan", "EN", "mac.gov.tw", '"Mainland Affairs Council"', gate="none"),
+    "外交部 Taiwan MOFA (ZH)":     _gov("Taiwan", "ZH-TW", "mofa.gov.tw", "外交部 (譴責 OR 回應 OR 抗議 OR 聲明) (中國 OR 中共 OR 北京)"),
+    "Taiwan MOFA":                 _gov("Taiwan", "EN", "mofa.gov.tw", 'Taiwan "Ministry of Foreign Affairs" (China OR Chinese OR Beijing)'),
+    "國防部 Taiwan MND (ZH)":      _gov("Taiwan", "ZH-TW", "mnd.gov.tw", "國防部 (共機 OR 共艦 OR 共軍 OR 解放軍)"),
+    "Taiwan MND":                  _gov("Taiwan", "EN", "mnd.gov.tw", 'Taiwan "Ministry of National Defense" (PLA OR Chinese) (aircraft OR vessels OR drills)'),
+    "總統府 Presidential Office":  _gov("Taiwan", "ZH-TW", "president.gov.tw", "總統府 (中國 OR 中共 OR 兩岸)"),
+    "Taiwan Presidential":         _gov("Taiwan", "EN", "president.gov.tw", 'Taiwan "Presidential Office" (China OR Chinese OR Beijing)'),
+    "海巡署 Coast Guard Administration": _gov("Taiwan", "ZH-TW", "cga.gov.tw", "海巡署 (中國海警 OR 海警船 OR 陸船 OR 中國漁船 OR 金門)"),
+    "Taiwan Coast Guard":          _gov("Taiwan", "EN", None, 'Taiwan "Coast Guard Administration" (China OR Chinese)'),
+    "行政院 Executive Yuan":       _gov("Taiwan", "ZH-TW", "ey.gov.tw", "行政院 (中國 OR 中共 OR 兩岸)"),
+    "國安局 National Security Bureau": _gov("Taiwan", "ZH-TW", "nsb.gov.tw", "國安局 (中共 OR 中國)"),
+    "海基會 SEF":                  _gov("Taiwan", "ZH-TW", "sef.org.tw", "海基會 (中國 OR 大陸 OR 兩岸)", gate="none"),
+    "經濟部 MOEA":                 _gov("Taiwan", "ZH-TW", "moea.gov.tw", "經濟部 (中國 OR 陸資 OR 出口管制)"),
+    "調查局 MJIB":                 _gov("Taiwan", "ZH-TW", "mjib.gov.tw", "調查局 (中共 OR 共諜 OR 中國)"),
+    "立法院 Legislative Yuan":     _gov("Taiwan", "ZH-TW", "ly.gov.tw", "立法院 (中國 OR 兩岸) (質詢 OR 法案 OR 修法)"),
+    "Taiwan Today (MOFA)":         _gov("Taiwan", "EN", "taiwantoday.tw"),
+    # Kept from the old registry: one English search for how the wires report
+    # Taipei's official voice.
+    "Taiwan Officials (MAC/MOFA/MND)": _gov("Taiwan", "EN", None,
+        'Taiwan ("Mainland Affairs Council" OR "Presidential Office" OR "Defense Ministry") (China OR PLA)'),
+}
+
+TAIWAN_PRESS_FEEDS = {
+    # English
+    "Taipei Times":                _press("Taiwan", "EN", "taipeitimes.com",
+                                          "https://www.taipeitimes.com/xml/index.rss"),
+    "Focus Taiwan":                _press("Taiwan", "EN", "focustaiwan.tw",
+                                          "https://feeds.feedburner.com/rsscna/engnews/"),  # unverified
+    "Taiwan News":                 _press("Taiwan", "EN", "taiwannews.com.tw"),
+    "RTI English":                 _press("Taiwan", "EN", "en.rti.org.tw"),
+    "TaiwanPlus":                  _press("Taiwan", "EN", "taiwanplus.com"),
+    "Taipei Times Editorials":     _press("Taiwan", "EN", "taipeitimes.com/News/editorials", editorial=True),
+    # Traditional Chinese
+    "中央社 CNA":                  _press("Taiwan", "ZH-TW", "cna.com.tw",
+                                          "https://feeds.feedburner.com/rsscna/mainland"),  # unverified
+    "中央社 CNA 政治":             _press("Taiwan", "ZH-TW", "cna.com.tw/news/aipl",
+                                          "https://feeds.feedburner.com/rsscna/politics"),  # unverified
+    "自由時報 Liberty Times":      _press("Taiwan", "ZH-TW", "ltn.com.tw",
+                                          "https://news.ltn.com.tw/rss/politics.xml"),  # unverified
+    "自由時報 Liberty Times 國際": _press("Taiwan", "ZH-TW", "news.ltn.com.tw/news/world",
+                                          "https://news.ltn.com.tw/rss/world.xml"),  # unverified
+    "聯合報 United Daily News":    _press("Taiwan", "ZH-TW", "udn.com",
+                                          "https://udn.com/rssfeed/news/2/6640?ch=news"),  # unverified
+    "中國時報 China Times":        _press("Taiwan", "ZH-TW", "chinatimes.com",
+                                          "https://www.chinatimes.com/rss/realtimenews-chinese.xml"),  # unverified
+    "經濟日報 Economic Daily News": _press("Taiwan", "ZH-TW", "money.udn.com"),
+    "工商時報 Commercial Times":   _press("Taiwan", "ZH-TW", "ctee.com.tw"),
+    "ETtoday 新聞雲":              _press("Taiwan", "ZH-TW", "ettoday.net",
+                                          "https://feeds.feedburner.com/ettoday/china"),  # unverified
+    "風傳媒 Storm Media":          _press("Taiwan", "ZH-TW", "storm.mg"),
+    "上報 UP Media":               _press("Taiwan", "ZH-TW", "upmedia.mg"),
+    "新頭殼 Newtalk":              _press("Taiwan", "ZH-TW", "newtalk.tw",
+                                          "https://newtalk.tw/rss/news/all"),  # unverified
+    "鏡週刊 Mirror Media":         _press("Taiwan", "ZH-TW", "mirrormedia.mg"),
+    "公視新聞 PTS":                _press("Taiwan", "ZH-TW", "news.pts.org.tw",
+                                          "https://news.pts.org.tw/xml/newsfeed.xml"),  # unverified
+    "中央廣播電臺 RTI":            _press("Taiwan", "ZH-TW", "rti.org.tw"),
+    "TVBS 新聞":                   _press("Taiwan", "ZH-TW", "news.tvbs.com.tw"),
+    "三立新聞 SETN":               _press("Taiwan", "ZH-TW", "setn.com"),
+    "民視新聞 FTV":                _press("Taiwan", "ZH-TW", "ftvnews.com.tw"),
+    "中天新聞 CTi":                _press("Taiwan", "ZH-TW", "ctinews.com"),
+    "天下雜誌 CommonWealth":       _press("Taiwan", "ZH-TW", "cw.com.tw"),
+    "關鍵評論網 The News Lens":    _press("Taiwan", "ZH-TW", "thenewslens.com"),
+    # Editorials and leaders (feed the `editorials` list)
+    "自由時報 社論":               _press("Taiwan", "ZH-TW", "talk.ltn.com.tw", q="(社論 OR 自由廣場) (中國 OR 中共 OR 兩岸)", editorial=True),
+    "聯合報 社論":                 _press("Taiwan", "ZH-TW", "udn.com", q="(社論 OR 黑白集) (中國 OR 中共 OR 兩岸 OR 大陸)", editorial=True),
+    "中國時報 社論":               _press("Taiwan", "ZH-TW", "chinatimes.com", q="(社論 OR 中時社論 OR 旺報社評) (兩岸 OR 大陸 OR 中共)", editorial=True),
 }
 
 
-# ── TIER 2: ANALYSIS (36h window) ─────────────────────────────────────────────
-TIER2_FEEDS = {
-    # CSIS in-house — highest priority
-    "CSIS China":              (_gnews("China+site:csis.org"), "A"),
-    "CSIS ChinaPower":         (_gnews("site:chinapower.csis.org"), "A"),
-    "CSIS ChinaPower (direct)": (_direct("CSIS ChinaPower (direct)", "https://chinapower.csis.org/feed/",
-                                         "site:chinapower.csis.org"), "A"),
-    "CSIS AMTI":               (_gnews("site:amti.csis.org"), "A"),
-    "CSIS AMTI (direct)":      (_direct("CSIS AMTI (direct)", "https://amti.csis.org/feed/",
-                                        "site:amti.csis.org"), "A"),
-    "CSIS Hidden Reach":       (_gnews("site:features.csis.org+China+OR+Hidden+Reach"), "A"),
-    "CSIS Big Data China":     (_gnews("site:bigdatachina.csis.org"), "A"),
+# ═════════════════════════════════════════════════════════════════════════════
+# INDIA
+# ═════════════════════════════════════════════════════════════════════════════
 
-    # Top-tier think tanks
-    "Brookings China":         (_gnews("China+site:brookings.edu"), "A"),
-    "Carnegie China":          (_gnews("China+site:carnegieendowment.org"), "A"),
-    "Carnegie China Center":   (_gnews("site:carnegieendowment.org/china"), "A"),
-    "RAND China":              (_direct("RAND China", "https://www.rand.org/topics/china.xml",
-                                        "China+site:rand.org"), "A"),
-    "CFR China":               (_gnews("China+site:cfr.org"), "A"),
-    "Atlantic Council China":  (_gnews("China+site:atlanticcouncil.org"), "A"),
-    "Hoover China":            (_gnews("China+site:hoover.org"), "A"),
+INDIA_GOV_FEEDS = {
+    "India MEA":                   _gov("India", "EN", "mea.gov.in",
+                                        '("Ministry of External Affairs" OR "MEA spokesperson" OR Jaishankar) (China OR Chinese OR Beijing)'),
+    "India MEA Briefings":         _gov("India", "EN", None,
+                                        '(MEA OR "external affairs") (briefing OR spokesperson OR statement) (China OR Chinese OR LAC OR Arunachal)'),
+    "विदेश मंत्रालय MEA (Hindi)":  _gov("India", "HI", "mea.gov.in", "विदेश मंत्रालय (चीन OR चीनी OR बीजिंग)"),
+    "India MoD":                   _gov("India", "EN", "mod.gov.in",
+                                        '("Ministry of Defence" OR "Defence Minister" OR "Rajnath Singh") (China OR Chinese OR LAC OR PLA)'),
+    "रक्षा मंत्रालय MoD (Hindi)":  _gov("India", "HI", None, "(रक्षा मंत्रालय OR रक्षा मंत्री) (चीन OR एलएसी OR चीनी सेना)"),
+    "PIB":                         _gov("India", "EN", "pib.gov.in", None,
+                                        "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3"),  # unverified
+    "PIB हिंदी":                   _gov("India", "HI", "pib.gov.in", None,
+                                        "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=2&Regid=3"),  # unverified
+    "Indian Parliament (Lok Sabha / Rajya Sabha)": _gov("India", "EN", "sansad.in",
+                                        '("Lok Sabha" OR "Rajya Sabha") (China OR Chinese) (reply OR question OR statement OR minister)'),
+    "India Commerce Ministry / DGTR": _gov("India", "EN", None,
+                                        '(DGTR OR "Commerce Ministry" OR "anti-dumping duty" OR "Press Note 3") (China OR Chinese)'),
+    "Indian Army / Navy":          _gov("India", "EN", None,
+                                        '("Indian Army" OR "Indian Navy" OR "Army chief" OR "Navy chief" OR "Chief of Defence Staff") (China OR Chinese OR PLA OR LAC)'),
+    "India PMO":                   _gov("India", "EN", "pmindia.gov.in", '("PM Modi" OR "Prime Minister Modi") (China OR Xi OR Chinese)'),
+    "Embassy of India, Beijing":   _gov("India", "EN", "eoibeijing.gov.in", gate="none"),
+    "India border states":         _gov("India", "EN", None,
+                                        '(Arunachal OR Ladakh OR Sikkim) ("Chief Minister" OR "Lieutenant Governor" OR government) (China OR Chinese OR LAC)'),
+}
 
-    # China-focused specialist
-    "MERICS":                  (_gnews("site:merics.org"), "A"),
-    "ASPI China":              (_gnews("China+site:aspi.org.au"), "A"),
-    "ASPI Strategist (direct)": (_direct("ASPI Strategist (direct)", "https://www.aspistrategist.org.au/feed/",
-                                         "China+OR+Taiwan+site:aspistrategist.org.au"), "A"),
-    "Jamestown China":         (_gnews("site:jamestown.org+China+OR+Taiwan"), "A"),
-    "Jamestown (direct)":      (_direct("Jamestown (direct)", "https://jamestown.org/feed/",
-                                        "site:jamestown.org+China"), "A"),
-    "Lowy Interpreter (direct)": (_direct("Lowy Interpreter (direct)",
-                                          "https://www.lowyinstitute.org/the-interpreter/rss.xml",
-                                          "China+site:lowyinstitute.org/the-interpreter"), "B"),
-    "War on the Rocks (direct)": (_direct("War on the Rocks (direct)", "https://warontherocks.com/feed/",
-                                          "China+OR+Taiwan+site:warontherocks.com"), "B"),
-    "China Leadership Monitor": (_gnews("site:prcleader.org"), "A"),
-    "China Strategies Group":  (_gnews("site:chinastrategiesgroup.com"), "B"),
-
-    # Indo-Pacific specialist
-    "USIP China":              (_gnews("China+site:usip.org"), "B"),
-    "Stimson China":           ("https://www.stimson.org/feed/?topic=china", "B"),
-    "IISS China":              (_gnews("China+site:iiss.org"), "B"),
-    "Lowy Institute China":    (_gnews("China+site:lowyinstitute.org"), "B"),
-    "GMF China":               (_gnews("China+site:gmfus.org"), "B"),
-    "Asia Society Policy":     (_gnews("China+site:asiasociety.org/policy-institute"), "B"),
-
-    # Economic / trade focus
-    "PIIE China":              (_gnews("China+site:piie.com"), "A"),
-    "Rhodium Group":           (_gnews("site:rhg.com+China"), "A"),
-    "AEI China":               (_gnews("China+site:aei.org"), "B"),
-    "Hudson China":            (_gnews("China+site:hudson.org"), "B"),
-    "Heritage China":          (_gnews("China+site:heritage.org"), "B"),
-
-    # US university and specialist China centers
-    # site:asiasociety.org/center-china-analysis is a deep path Google News does
-    # not index (0 items in 7 runs). The sibling Asia Society Policy feed works
-    # because it carries a keyword; the Center for China Analysis is a named
-    # shop, so query the name and let the domain filter go.
-    "Asia Society CCA":        (_gnews("%22Center+for+China+Analysis%22+OR+%22Asia+Society%22+China+report"), "A"),
-    "NBR China":               (_gnews("China+site:nbr.org"), "B"),
-    "Wilson Kissinger Inst":   (_gnews("China+site:wilsoncenter.org"), "B"),
-    "Harvard Fairbank":        (_gnews("site:fairbank.fas.harvard.edu+OR+site:belfercenter.org+China"), "B"),
-    "Stanford Hoover China":   (_gnews("site:hoover.org/research/china+OR+%22China+Leadership+Monitor%22"), "B"),
-    "UCSD 21CCC":              (_gnews("site:china.ucsd.edu"), "B"),
-    "Georgetown Initiative":   (_gnews("site:uscnpm.org+OR+site:georgetown.edu+%22U.S.-China%22"), "B"),
-    "CNAS China":              (_gnews("China+site:cnas.org"), "B"),
-    "CSBA China":              (_gnews("China+OR+PLA+site:csbaonline.org"), "B"),
-    "FDD China":               (_gnews("China+site:fdd.org"), "B"),
-    "Cato China":              (_gnews("China+site:cato.org"), "B"),
-    "Quincy China":            (_gnews("China+site:quincyinst.org"), "B"),
-    "Freeman Spogli":          (_gnews("China+site:fsi.stanford.edu"), "B"),
-    "Paulson Institute":       (_gnews("site:paulsoninstitute.org"), "B"),
-    "USCBC":                   (_gnews("site:uschina.org"), "B"),
-    "AmCham China":            (_gnews("site:amchamchina.org"), "B"),
-    "Interpret CSIS":          (_gnews("site:interpret.csis.org"), "A"),
-
-    # European, Asian and other allied China centers
-    "Chatham House China":     (_gnews("China+site:chathamhouse.org"), "B"),
-    "ECFR China":              (_gnews("China+site:ecfr.eu"), "B"),
-    "IFRI China":              (_gnews("China+site:ifri.org"), "B"),
-    "SWP China":               (_gnews("China+site:swp-berlin.org"), "B"),
-    "RUSI China":              (_gnews("China+site:rusi.org"), "B"),
-    "EU Chamber China":        (_gnews("site:europeanchamber.com.cn"), "B"),
-    "ORF China":               (_gnews("China+site:orfonline.org"), "B"),
-    "Takshashila China":       (_gnews("China+site:takshashila.org.in"), "B"),
-    "JIIA China":              (_gnews("China+site:jiia.or.jp"), "B"),
-    "ISDP China":              (_gnews("China+site:isdp.eu"), "B"),
-    "Sinolytics":              (_gnews("site:sinolytics.de"), "B"),
-    "Gavekal":                 (_gnews("site:gavekal.com+China"), "B"),
-
-    # China-based think tanks and university institutes (ZH; the model translates)
-    "中国现代国际关系研究院 CICIR (ZH)": (_gnews_zh("site:cicir.ac.cn"), "A"),
-    "中国国际问题研究院 CIIS (ZH)":     (_gnews_zh("site:ciis.org.cn"), "A"),
-    "上海国际问题研究院 SIIS (ZH)":     (_gnews_zh("site:siis.org.cn"), "A"),
-    "清华战略与安全研究中心 CISS (ZH)": (_gnews_zh("site:ciss.tsinghua.edu.cn"), "A"),
-    "人大重阳 RDCY (ZH)":             (_gnews_zh("site:rdcy.ruc.edu.cn"), "B"),
-    "全球化智库 CCG (ZH)":            (_gnews_zh("site:ccg.org.cn"), "B"),
-    "复旦美国研究中心 (ZH)":          (_gnews_zh("site:cas.fudan.edu.cn+OR+%E5%A4%8D%E6%97%A6%E5%A4%A7%E5%AD%A6%E7%BE%8E%E5%9B%BD%E7%A0%94%E7%A9%B6%E4%B8%AD%E5%BF%83"), "B"),
-    "北大国际战略研究院 IISS-PKU (ZH)": (_gnews_zh("site:iiss.pku.edu.cn"), "B"),
-    "盘古智库 Pangoal (ZH)":          (_gnews_zh("site:pangoal.cn"), "B"),
-    # taiheinstitute.org is not in Google News' zh index (0 items in 7 runs);
-    # CICIR's site: filter works, so this is the domain, not the query form.
-    "太和智库 Taihe (ZH)":            (_gnews_zh("%E5%A4%AA%E5%92%8C%E6%99%BA%E5%BA%93"), "B"),
-    "中国社科院 CASS (ZH)":           (_gnews_zh("site:cass.cn+%E5%9B%BD%E9%99%85"), "B"),
-    "中美聚焦 China-US Focus":        (_gnews("site:chinausfocus.com"), "B"),
-    "CGTN Think Tank":               (_gnews("site:cgtn.com+%22think+tank%22+OR+opinion+China+US"), "B"),
-
-    # CRS / Congressional research
-    # crsreports.congress.gov is a PDF repository Google News never indexes.
-    "CRS China":               (_gnews("%22Congressional+Research+Service%22+China+OR+Taiwan+OR+site:everycrsreport.com+China"), "B"),
-    "GAO China":               (_gnews("China+site:gao.gov"), "B"),
-
-    # Generalist with strong China coverage
-    "Foreign Affairs China":   (_gnews("China+site:foreignaffairs.com"), "A"),
-    "Foreign Policy China":    (_gnews("China+site:foreignpolicy.com"), "B"),
-    "War on the Rocks China":  (_gnews("China+OR+Taiwan+site:warontherocks.com"), "B"),
+INDIA_PRESS_FEEDS = {
+    # English
+    "The Hindu":                   _press("India", "EN", "thehindu.com",
+                                          "https://www.thehindu.com/news/international/feeder/default.rss"),  # unverified
+    "Indian Express":              _press("India", "EN", "indianexpress.com",
+                                          "https://indianexpress.com/section/world/feed/"),  # unverified
+    "Hindustan Times":             _press("India", "EN", "hindustantimes.com",
+                                          "https://www.hindustantimes.com/feeds/rss/world-news/rssfeed.xml"),  # unverified
+    "Times of India":              _press("India", "EN", "timesofindia.indiatimes.com",
+                                          "https://timesofindia.indiatimes.com/rssfeeds/296589292.cms"),  # unverified
+    "The Print":                   _press("India", "EN", "theprint.in",
+                                          "https://theprint.in/feed/"),  # unverified
+    "The Wire":                    _press("India", "EN", "thewire.in",
+                                          "https://thewire.in/rss"),  # unverified
+    "Mint":                        _press("India", "EN", "livemint.com",
+                                          "https://www.livemint.com/rss/news"),  # unverified
+    "Economic Times":              _press("India", "EN", "economictimes.indiatimes.com",
+                                          "https://economictimes.indiatimes.com/rssfeedsdefault.cms"),  # unverified
+    "PTI":                         _press("India", "EN", "ptinews.com"),
+    "ANI":                         _press("India", "EN", "aninews.in"),
+    "NDTV":                        _press("India", "EN", "ndtv.com",
+                                          "https://feeds.feedburner.com/ndtvnews-world-news"),  # unverified
+    "India Today":                 _press("India", "EN", "indiatoday.in",
+                                          "https://www.indiatoday.in/rss/1206577"),  # unverified
+    "Deccan Herald":               _press("India", "EN", "deccanherald.com"),
+    "Business Standard":           _press("India", "EN", "business-standard.com",
+                                          "https://www.business-standard.com/rss/latest.rss"),  # unverified
+    "Hindu BusinessLine":          _press("India", "EN", "thehindubusinessline.com",
+                                          "https://www.thehindubusinessline.com/news/world/feeder/default.rss"),  # unverified
+    "Financial Express":           _press("India", "EN", "financialexpress.com",
+                                          "https://www.financialexpress.com/feed/"),  # unverified
+    "Scroll":                      _press("India", "EN", "scroll.in",
+                                          "https://feeds.feedburner.com/ScrollinArticles.rss"),  # unverified
+    "Firstpost":                   _press("India", "EN", "firstpost.com",
+                                          "https://www.firstpost.com/commonfeeds/v1/mfp/rss/world.xml"),  # unverified
+    "News18":                      _press("India", "EN", "news18.com",
+                                          "https://www.news18.com/rss/world.xml"),  # unverified
+    "WION":                        _press("India", "EN", "wionews.com"),
+    "The Telegraph India":         _press("India", "EN", "telegraphindia.com"),
+    "The Tribune":                 _press("India", "EN", "tribuneindia.com"),
+    "The Week":                    _press("India", "EN", "theweek.in"),
+    "DD News":                     _press("India", "EN", "ddnews.gov.in"),
+    "StratNews Global":            _press("India", "EN", "stratnewsglobal.com",
+                                          "https://stratnewsglobal.com/feed/"),  # unverified
+    "Arunachal Times":             _press("India", "EN", "arunachaltimes.in",
+                                          "https://arunachaltimes.in/index.php/feed/"),  # unverified
+    "EastMojo":                    _press("India", "EN", "eastmojo.com",
+                                          "https://www.eastmojo.com/feed/"),  # unverified
+    "Assam Tribune":               _press("India", "EN", "assamtribune.com"),
+    # Editorials
+    "The Hindu Editorial":         _press("India", "EN", "thehindu.com/opinion/editorial",
+                                          "https://www.thehindu.com/opinion/editorial/feeder/default.rss", editorial=True),  # unverified
+    "Indian Express Editorials":   _press("India", "EN", "indianexpress.com/article/opinion/editorials",
+                                          "https://indianexpress.com/section/opinion/editorials/feed/", editorial=True),  # unverified
+    "Hindustan Times Editorials":  _press("India", "EN", "hindustantimes.com/editorials",
+                                          "https://www.hindustantimes.com/feeds/rss/editorials/rssfeed.xml", editorial=True),  # unverified
+    "Times of India Editorials":   _press("India", "EN", "timesofindia.indiatimes.com/blogs/toi-editorials", editorial=True),
+    "Deccan Herald Editorial":     _press("India", "EN", "deccanherald.com/opinion/editorial", editorial=True),
+    # Hindi
+    "दैनिक जागरण Dainik Jagran":   _press("India", "HI", "jagran.com",
+                                          "https://www.jagran.com/rss/news/world.xml"),  # unverified
+    "दैनिक भास्कर Dainik Bhaskar": _press("India", "HI", "bhaskar.com"),
+    "अमर उजाला Amar Ujala":        _press("India", "HI", "amarujala.com",
+                                          "https://www.amarujala.com/rss/world-news.xml"),  # unverified
+    "BBC हिंदी":                   _press("India", "HI", "bbc.com/hindi",
+                                          "https://feeds.bbci.co.uk/hindi/rss.xml"),  # unverified
+    "हिन्दुस्तान Hindustan":       _press("India", "HI", "livehindustan.com"),
+    "नवभारत टाइम्स Navbharat Times": _press("India", "HI", "navbharattimes.indiatimes.com",
+                                          "https://navbharattimes.indiatimes.com/rssfeedsdefault.cms"),  # unverified
+    "आज तक Aaj Tak":               _press("India", "HI", "aajtak.in"),
+    "NDTV इंडिया":                 _press("India", "HI", "ndtv.in",
+                                          "https://feeds.feedburner.com/ndtvkhabar-latest"),  # unverified
+    "जनसत्ता Jansatta":            _press("India", "HI", "jansatta.com",
+                                          "https://www.jansatta.com/feed/"),  # unverified
+    "पत्रिका Patrika":             _press("India", "HI", "patrika.com"),
+    "DW हिन्दी":                   _press("India", "HI", "dw.com/hi",
+                                          "https://rss.dw.com/rdf/rss-hin-all"),  # unverified
+    "ज़ी न्यूज़ Zee News Hindi":   _press("India", "HI", "zeenews.india.com/hindi"),
+    "ABP न्यूज़":                  _press("India", "HI", "abplive.com"),
+    "पंजाब केसरी Punjab Kesari":   _press("India", "HI", "punjabkesari.in"),
+    "प्रभात खबर Prabhat Khabar":   _press("India", "HI", "prabhatkhabar.com"),
+    # Tamil
+    "தினமலர் Dinamalar":           _press("India", "TA", "dinamalar.com"),
+    "தினமணி Dinamani":             _press("India", "TA", "dinamani.com"),
+    "இந்து தமிழ் திசை Hindu Tamil": _press("India", "TA", "hindutamil.in"),
+    "தினத்தந்தி Daily Thanthi":    _press("India", "TA", "dailythanthi.com"),
+    "விகடன் Vikatan":              _press("India", "TA", "vikatan.com"),
+    "BBC தமிழ்":                   _press("India", "TA", "bbc.com/tamil",
+                                          "https://feeds.bbci.co.uk/tamil/rss.xml"),  # unverified
+    # Bengali
+    "আনন্দবাজার পত্রিকা Anandabazar": _press("India", "BN", "anandabazar.com"),
+    "এই সময় Ei Samay":            _press("India", "BN", "eisamay.com"),
+    "সংবাদ প্রতিদিন Sangbad Pratidin": _press("India", "BN", "sangbadpratidin.in"),
+    "বর্তমান Bartaman":            _press("India", "BN", "bartamanpatrika.com"),
+    "BBC বাংলা":                   _press("India", "BN", "bbc.com/bengali",
+                                          "https://feeds.bbci.co.uk/bengali/rss.xml"),  # unverified
+    # Telugu
+    "ఈనాడు Eenadu":                _press("India", "TE", "eenadu.net"),
+    "సాక్షి Sakshi":               _press("India", "TE", "sakshi.com"),
+    "ఆంధ్రజ్యోతి Andhra Jyothy":   _press("India", "TE", "andhrajyothy.com"),
+    "BBC తెలుగు":                  _press("India", "TE", "bbc.com/telugu",
+                                          "https://feeds.bbci.co.uk/telugu/rss.xml"),  # unverified
+    # Marathi
+    "लोकसत्ता Loksatta":           _press("India", "MR", "loksatta.com",
+                                          "https://www.loksatta.com/feed/"),  # unverified
+    "महाराष्ट्र टाइम्स Maharashtra Times": _press("India", "MR", "maharashtratimes.com"),
+    "सकाळ Sakal":                  _press("India", "MR", "esakal.com"),
+    "BBC मराठी":                   _press("India", "MR", "bbc.com/marathi",
+                                          "https://feeds.bbci.co.uk/marathi/rss.xml"),  # unverified
+    # Malayalam
+    "മാതൃഭൂമി Mathrubhumi":        _press("India", "ML", "mathrubhumi.com"),
+    "മലയാള മനോരമ Manorama":        _press("India", "ML", "manoramaonline.com"),
+    # Kannada
+    "ಪ್ರಜಾವಾಣಿ Prajavani":          _press("India", "KN", "prajavani.net"),
+    "ವಿಜಯ ಕರ್ನಾಟಕ Vijay Karnataka": _press("India", "KN", "vijaykarnataka.com"),
+    # Gujarati
+    "દિવ્ય ભાસ્કર Divya Bhaskar":  _press("India", "GU", "divyabhaskar.co.in"),
+    "ગુજરાત સમાચાર Gujarat Samachar": _press("India", "GU", "gujaratsamachar.com"),
+    "BBC ગુજરાતી":                 _press("India", "GU", "bbc.com/gujarati",
+                                          "https://feeds.bbci.co.uk/gujarati/rss.xml"),  # unverified
+    # Punjabi
+    "ਜਗ ਬਾਣੀ Jag Bani":            _press("India", "PA", "jagbani.punjabkesari.in"),
+    "BBC ਪੰਜਾਬੀ":                  _press("India", "PA", "bbc.com/punjabi",
+                                          "https://feeds.bbci.co.uk/punjabi/rss.xml"),  # unverified
+    # Urdu, Odia, Assamese
+    "سیاست Siasat (Urdu)":         _press("India", "UR", "urdu.siasat.com"),
+    "انقلاب Inquilab (Urdu)":      _press("India", "UR", "inquilab.com"),
+    "ସମ୍ବାଦ Sambad (Odia)":        _press("India", "OR", "sambad.in"),
+    "অসমীয়া প্ৰতিদিন Asomiya Pratidin": _press("India", "AS", "asomiyapratidin.in"),
 }
 
 
-# ── TIER 3: ACADEMIC JOURNALS (72h window) ────────────────────────────────────
-TIER3_FEEDS = {
-    # A+ tier — top IR/security journals
-    "Int'l Security":          (_gnews("%22International+Security%22+%22China%22+OR+%22PRC%22+OR+%22Taiwan%22"), "A+"),
-    "Int'l Organization":      (_gnews("%22International+Organization%22+%22China%22+OR+%22PRC%22"), "A+"),
-    "World Politics":          (_gnews("%22World+Politics%22+%22China%22+OR+%22PRC%22"), "A+"),
-    "Foreign Affairs":         (_gnews("%22Foreign+Affairs%22+%22China%22+OR+%22Taiwan%22+OR+%22PRC%22"), "A+"),
+# ═════════════════════════════════════════════════════════════════════════════
+# SOUTHEAST ASIA
+# ═════════════════════════════════════════════════════════════════════════════
 
-    # A tier — strong IR/area studies
-    "Security Studies":        (_gnews("%22Security+Studies%22+%22China%22+OR+%22PRC%22"), "A"),
-    "J. Conflict Resolution":  (_gnews("%22Journal+of+Conflict+Resolution%22+%22China%22"), "A"),
-    "Int'l Studies Quarterly": (_gnews("%22International+Studies+Quarterly%22+%22China%22"), "A"),
-    "J. Strategic Studies":    (_gnews("%22Journal+of+Strategic+Studies%22+%22China%22+OR+%22PLA%22"), "A"),
-    "Asian Survey":            (_gnews("%22Asian+Survey%22+%22China%22+OR+%22PRC%22+OR+%22Taiwan%22"), "A"),
-    "Pacific Review":          (_gnews("%22Pacific+Review%22+%22China%22"), "A"),
-    "Survival IISS":           (_gnews("%22Survival%22+IISS+%22China%22+OR+%22Taiwan%22"), "A"),
+SEA_GOV_FEEDS = {
+    # Philippines
+    "PH DFA":                      _gov("Philippines", "EN", "dfa.gov.ph",
+                                        '("Department of Foreign Affairs" OR DFA) (China OR Chinese OR "West Philippine Sea")'),
+    "PH Coast Guard":              _gov("Philippines", "EN", "coastguard.gov.ph",
+                                        '("Philippine Coast Guard" OR PCG OR Tarriela) (China OR Chinese OR "West Philippine Sea")'),
+    "PH DND / AFP":                _gov("Philippines", "EN", "dnd.gov.ph",
+                                        '("Department of National Defense" OR Teodoro OR "Armed Forces of the Philippines") (China OR Chinese OR "West Philippine Sea")'),
+    "PH Presidential Communications Office": _gov("Philippines", "EN", "pco.gov.ph",
+                                        '(Malacañang OR "Palace" OR Marcos) (China OR Chinese OR "West Philippine Sea")'),
+    "PH National Maritime Council / NSC": _gov("Philippines", "EN", None,
+                                        '("National Maritime Council" OR "National Security Council" OR "National Security Adviser") Philippines (China OR Chinese)'),
+    "PH Senate / House":           _gov("Philippines", "EN", "senate.gov.ph",
+                                        '(Senate OR senator OR "House of Representatives") Philippines (China OR Chinese OR "West Philippine Sea")'),
+    "Pamahalaan ng Pilipinas (Tagalog)": _gov("Philippines", "TL", None,
+                                        '(DFA OR PCG OR Malacañang OR AFP) (Tsina OR "West Philippine Sea")'),
+    # Vietnam
+    "Bộ Ngoại giao Việt Nam":      _gov("Vietnam", "VI", "mofa.gov.vn",
+                                        '("Bộ Ngoại giao" OR "người phát ngôn") ("Trung Quốc" OR "Biển Đông" OR "Hoàng Sa" OR "Trường Sa")'),
+    "Vietnam MOFA":                _gov("Vietnam", "EN", "mofa.gov.vn",
+                                        'Vietnam ("foreign ministry" OR spokesperson OR "Ministry of Foreign Affairs") (China OR Chinese OR "East Sea")'),
+    "Báo Chính phủ (VGP)":         _gov("Vietnam", "VI", "baochinhphu.vn"),
+    "VGP News":                    _gov("Vietnam", "EN", "en.baochinhphu.vn"),
+    "Bộ Quốc phòng Việt Nam":      _gov("Vietnam", "VI", "mod.gov.vn", '"Bộ Quốc phòng" ("Trung Quốc" OR "Biển Đông")'),
+    # Indonesia
+    "Kemlu RI":                    _gov("Indonesia", "ID", "kemlu.go.id",
+                                        '(Kemlu OR "Kementerian Luar Negeri" OR Menlu) (Tiongkok OR China OR Cina)'),
+    "Indonesia MFA":               _gov("Indonesia", "EN", "kemlu.go.id",
+                                        'Indonesia ("foreign ministry" OR "foreign minister") (China OR Chinese OR Natuna OR "South China Sea")'),
+    "Bakamla RI":                  _gov("Indonesia", "ID", "bakamla.go.id", "Bakamla (Natuna OR Tiongkok OR China)"),
+    "Kemhan / TNI":                _gov("Indonesia", "ID", "kemhan.go.id", "(Kemhan OR Menhan OR TNI) (Tiongkok OR China OR Natuna)"),
+    "Sekretariat Kabinet RI":      _gov("Indonesia", "ID", "setkab.go.id", "(Presiden OR Istana) (Tiongkok OR China OR Beijing)"),
+    # Malaysia
+    "Wisma Putra":                 _gov("Malaysia", "MS", "kln.gov.my",
+                                        '("Wisma Putra" OR "Kementerian Luar Negeri") (China OR "Laut China Selatan")'),
+    "Malaysia MFA":                _gov("Malaysia", "EN", "kln.gov.my",
+                                        '("Wisma Putra" OR Malaysia "foreign ministry") (China OR Chinese OR "South China Sea")'),
+    "Maritim Malaysia (MMEA)":     _gov("Malaysia", "MS", "mmea.gov.my",
+                                        '("Maritim Malaysia" OR APMM) (China OR "Beting Patinggi Ali" OR "Laut China Selatan")'),
+    "Malaysia PMO / MINDEF":       _gov("Malaysia", "EN", None,
+                                        'Malaysia (Anwar OR "Defence Minister" OR MINDEF) (China OR Chinese OR "South China Sea")'),
+    # Singapore
+    "Singapore MFA":               _gov("Singapore", "EN", "mfa.gov.sg",
+                                        'Singapore (MFA OR "Ministry of Foreign Affairs" OR "foreign minister") (China OR Chinese)'),
+    "Singapore MINDEF":            _gov("Singapore", "EN", "mindef.gov.sg",
+                                        'Singapore (MINDEF OR "defence minister") (China OR Chinese OR PLA)'),
+    "Singapore PMO":               _gov("Singapore", "EN", "pmo.gov.sg",
+                                        'Singapore ("Prime Minister" OR "Senior Minister") (China OR Chinese OR Beijing)'),
+    # Thailand
+    "กระทรวงการต่างประเทศ Thai MFA": _gov("Thailand", "TH", "mfa.go.th", "กระทรวงการต่างประเทศ (จีน OR ปักกิ่ง)"),
+    "Thai MFA":                    _gov("Thailand", "EN", "mfa.go.th",
+                                        'Thailand ("foreign ministry" OR "Ministry of Foreign Affairs") (China OR Chinese)'),
+    "รัฐบาลไทย Thai Government":   _gov("Thailand", "TH", "thaigov.go.th", "(รัฐบาล OR นายกรัฐมนตรี) (จีน OR ปักกิ่ง)"),
+    # Cambodia, Myanmar, Laos, Brunei, Timor-Leste
+    "Cambodia MFAIC":              _gov("Cambodia", "EN", "mfaic.gov.kh",
+                                        'Cambodia ("foreign ministry" OR "Ministry of Foreign Affairs" OR "Prime Minister") (China OR Chinese)'),
+    "Agence Kampuchea Presse (AKP)": _gov("Cambodia", "EN", "akp.gov.kh"),
+    "Myanmar MOFA / MOI":          _gov("Myanmar", "EN", "moi.gov.mm",
+                                        'Myanmar ("foreign ministry" OR junta OR "military government") (China OR Chinese)'),
+    "Lao MOFA / KPL":              _gov("Laos", "EN", "kpl.gov.la",
+                                        'Laos (government OR "foreign ministry" OR "Prime Minister") (China OR Chinese)'),
+    "Brunei MFA":                  _gov("Brunei", "EN", "mfa.gov.bn",
+                                        'Brunei (government OR "foreign affairs" OR Sultan) (China OR Chinese)'),
+    "Timor-Leste Government":      _gov("Timor-Leste", "EN", "timor-leste.gov.tl",
+                                        '"Timor-Leste" (government OR "Prime Minister" OR President) (China OR Chinese)'),
+    # ASEAN
+    "ASEAN Secretariat":           _gov("ASEAN", "EN", "asean.org",
+                                        'ASEAN (statement OR communique OR "Code of Conduct" OR "foreign ministers") (China OR "South China Sea")',
+                                        "https://asean.org/feed/"),  # unverified
+}
 
-    # B tier — China-specialist journals
-    "China Quarterly":         (_gnews("%22China+Quarterly%22"), "B"),
-    "J. Contemporary China":   (_gnews("%22Journal+of+Contemporary+China%22"), "B"),
-    "China Journal":           (_gnews("%22The+China+Journal%22"), "B"),
-    "China Information":       (_gnews("%22China+Information%22+journal"), "B"),
-    "Asian Security":          (_gnews("%22Asian+Security%22+%22China%22"), "B"),
-    "Pacific Affairs":         (_gnews("%22Pacific+Affairs%22+%22China%22"), "B"),
-    "Washington Quarterly":    (_gnews("%22Washington+Quarterly%22+%22China%22"), "B"),
+SEA_PRESS_FEEDS = {
+    # ── Philippines ────────────────────────────────────────────────────────
+    "Inquirer":                    _press("Philippines", "EN", "inquirer.net",
+                                          "https://globalnation.inquirer.net/feed"),  # unverified
+    "Inquirer News":               _press("Philippines", "EN", "newsinfo.inquirer.net",
+                                          "https://newsinfo.inquirer.net/feed"),  # unverified
+    "Rappler":                     _press("Philippines", "EN", "rappler.com",
+                                          "https://www.rappler.com/feed/"),  # unverified
+    "PhilStar":                    _press("Philippines", "EN", "philstar.com",
+                                          "https://www.philstar.com/rss/headlines"),  # unverified
+    "Manila Bulletin":             _press("Philippines", "EN", "mb.com.ph"),
+    "Philippine News Agency":      _press("Philippines", "EN", "pna.gov.ph"),
+    "GMA News":                    _press("Philippines", "EN", "gmanetwork.com",
+                                          "https://data.gmanetwork.com/gno/rss/news/feed.xml"),  # unverified
+    "ABS-CBN News":                _press("Philippines", "EN", "abs-cbn.com"),
+    "Manila Times":                _press("Philippines", "EN", "manilatimes.net",
+                                          "https://www.manilatimes.net/news/feed/"),  # unverified
+    "BusinessWorld":               _press("Philippines", "EN", "bworldonline.com",
+                                          "https://www.bworldonline.com/feed/"),  # unverified
+    "Manila Standard":             _press("Philippines", "EN", "manilastandard.net"),
+    "Inquirer Editorial":          _press("Philippines", "EN", "opinion.inquirer.net",
+                                          "https://opinion.inquirer.net/feed", editorial=True),  # unverified
+    "Abante (Tagalog)":            _press("Philippines", "TL", "abante.com.ph",
+                                          "https://www.abante.com.ph/feed/"),  # unverified
+    "Pilipino Star Ngayon":        _press("Philippines", "TL", "philstar.com/pilipino-star-ngayon"),
+    "Bandera (Tagalog)":           _press("Philippines", "TL", "bandera.inquirer.net",
+                                          "https://bandera.inquirer.net/feed"),  # unverified
+    "Balita (Tagalog)":            _press("Philippines", "TL", "balita.mb.com.ph"),
+    "Remate (Tagalog)":            _press("Philippines", "TL", "remate.ph"),
+    # ── Vietnam ────────────────────────────────────────────────────────────
+    "VnExpress":                   _press("Vietnam", "VI", "vnexpress.net",
+                                          "https://vnexpress.net/rss/the-gioi.rss"),  # unverified
+    "VnExpress International":     _press("Vietnam", "EN", "e.vnexpress.net",
+                                          "https://e.vnexpress.net/rss/news.rss"),  # unverified
+    "Tuổi Trẻ":                    _press("Vietnam", "VI", "tuoitre.vn",
+                                          "https://tuoitre.vn/rss/the-gioi.rss"),  # unverified
+    "Tuoi Tre News":               _press("Vietnam", "EN", "tuoitrenews.vn"),
+    "Thanh Niên":                  _press("Vietnam", "VI", "thanhnien.vn",
+                                          "https://thanhnien.vn/rss/the-gioi.rss"),  # unverified
+    "VietnamPlus (Tiếng Việt)":    _press("Vietnam", "VI", "vietnamplus.vn",
+                                          "https://www.vietnamplus.vn/rss/thegioi.rss"),  # unverified
+    "VietnamPlus":                 _press("Vietnam", "EN", "en.vietnamplus.vn"),
+    "Nhân Dân":                    _press("Vietnam", "VI", "nhandan.vn"),
+    "Nhan Dan (English)":          _press("Vietnam", "EN", "en.nhandan.vn"),
+    "Dân Trí":                     _press("Vietnam", "VI", "dantri.com.vn",
+                                          "https://dantri.com.vn/rss/the-gioi.rss"),  # unverified
+    "VietNamNet (Tiếng Việt)":     _press("Vietnam", "VI", "vietnamnet.vn",
+                                          "https://vietnamnet.vn/rss/the-gioi.rss"),  # unverified
+    "VietNamNet":                  _press("Vietnam", "EN", "vietnamnet.vn/en"),
+    "Quân đội Nhân dân":           _press("Vietnam", "VI", "qdnd.vn"),
+    "Lao Động":                    _press("Vietnam", "VI", "laodong.vn"),
+    "Tiền Phong":                  _press("Vietnam", "VI", "tienphong.vn"),
+    "VOV":                         _press("Vietnam", "VI", "vov.vn"),
+    "Việt Nam News":               _press("Vietnam", "EN", "vietnamnews.vn"),
+    "BBC Tiếng Việt":              _press("Vietnam", "VI", "bbc.com/vietnamese",
+                                          "https://feeds.bbci.co.uk/vietnamese/rss.xml"),  # unverified
+    # ── Indonesia ──────────────────────────────────────────────────────────
+    "Kompas":                      _press("Indonesia", "ID", "kompas.com"),
+    "Kompas.id":                   _press("Indonesia", "ID", "kompas.id"),
+    "Tempo":                       _press("Indonesia", "ID", "tempo.co",
+                                          "https://rss.tempo.co/dunia"),  # unverified
+    "Tempo English":               _press("Indonesia", "EN", "en.tempo.co"),
+    "Antara":                      _press("Indonesia", "ID", "antaranews.com",
+                                          "https://www.antaranews.com/rss/dunia.xml"),  # unverified
+    "Antara English":              _press("Indonesia", "EN", "en.antaranews.com",
+                                          "https://en.antaranews.com/rss/news.xml"),  # unverified
+    "Jakarta Post":                _press("Indonesia", "EN", "thejakartapost.com"),
+    "Jakarta Post Editorial":      _press("Indonesia", "EN", "thejakartapost.com/opinion", editorial=True),
+    "Jakarta Globe":               _press("Indonesia", "EN", "jakartaglobe.id"),
+    "Detik":                       _press("Indonesia", "ID", "detik.com",
+                                          "https://news.detik.com/berita/rss"),  # unverified
+    "CNN Indonesia":               _press("Indonesia", "ID", "cnnindonesia.com",
+                                          "https://www.cnnindonesia.com/internasional/rss"),  # unverified
+    "CNBC Indonesia":              _press("Indonesia", "ID", "cnbcindonesia.com",
+                                          "https://www.cnbcindonesia.com/news/rss"),  # unverified
+    "Republika":                   _press("Indonesia", "ID", "republika.co.id",
+                                          "https://www.republika.co.id/rss"),  # unverified
+    "Media Indonesia":             _press("Indonesia", "ID", "mediaindonesia.com"),
+    "Bisnis Indonesia":            _press("Indonesia", "ID", "bisnis.com"),
+    "Sindonews":                   _press("Indonesia", "ID", "sindonews.com",
+                                          "https://international.sindonews.com/rss"),  # unverified
+    # ── Malaysia ───────────────────────────────────────────────────────────
+    "The Star":                    _press("Malaysia", "EN", "thestar.com.my",
+                                          "https://www.thestar.com.my/rss/News/Nation"),  # unverified
+    "The Star AseanPlus":          _press("Malaysia", "EN", "thestar.com.my/aseanplus",
+                                          "https://www.thestar.com.my/rss/aseanplus/aseanplus-news"),  # unverified
+    "Malaysiakini":                _press("Malaysia", "EN", "malaysiakini.com",
+                                          "https://www.malaysiakini.com/rss/en/news.rss"),  # unverified
+    "Malaysiakini (BM)":           _press("Malaysia", "MS", "malaysiakini.com",
+                                          "https://www.malaysiakini.com/rss/my/news.rss"),  # unverified
+    "当今大马 Malaysiakini (中文)": _press("Malaysia", "ZH", "malaysiakini.com",
+                                          "https://www.malaysiakini.com/rss/zh/news.rss"),  # unverified
+    "Bernama":                     _press("Malaysia", "EN", "bernama.com/en",
+                                          "https://www.bernama.com/en/rssfeed.php"),  # unverified
+    "Bernama (BM)":                _press("Malaysia", "MS", "bernama.com/bm",
+                                          "https://www.bernama.com/bm/rssfeed.php"),  # unverified
+    "Berita Harian":               _press("Malaysia", "MS", "bharian.com.my",
+                                          "https://www.bharian.com.my/feed"),  # unverified
+    "New Straits Times":           _press("Malaysia", "EN", "nst.com.my",
+                                          "https://www.nst.com.my/feed"),  # unverified
+    "Malay Mail":                  _press("Malaysia", "EN", "malaymail.com",
+                                          "https://www.malaymail.com/feed/rss/malaysia"),  # unverified
+    "Free Malaysia Today":         _press("Malaysia", "EN", "freemalaysiatoday.com",
+                                          "https://www.freemalaysiatoday.com/feed/"),  # unverified
+    "Utusan Malaysia":             _press("Malaysia", "MS", "utusan.com.my",
+                                          "https://www.utusan.com.my/feed/"),  # unverified
+    "Sinar Harian":                _press("Malaysia", "MS", "sinarharian.com.my"),
+    "Harian Metro":                _press("Malaysia", "MS", "hmetro.com.my"),
+    "星洲日報 Sin Chew Daily":     _press("Malaysia", "ZH", "sinchew.com.my",
+                                          "https://www.sinchew.com.my/feed/"),  # unverified
+    "中國報 China Press":          _press("Malaysia", "ZH", "chinapress.com.my",
+                                          "https://www.chinapress.com.my/feed/"),  # unverified
+    "東方日報 Oriental Daily":     _press("Malaysia", "ZH", "orientaldaily.com.my"),
+    "南洋商報 Nanyang Siang Pau":  _press("Malaysia", "ZH", "enanyang.my"),
+    "The Edge Malaysia":           _press("Malaysia", "EN", "theedgemalaysia.com"),
+    "Borneo Post":                 _press("Malaysia", "EN", "theborneopost.com",
+                                          "https://www.theborneopost.com/feed/"),  # unverified
+    # ── Singapore ──────────────────────────────────────────────────────────
+    "Straits Times":               _press("Singapore", "EN", "straitstimes.com",
+                                          "https://www.straitstimes.com/news/asia/rss.xml"),  # unverified
+    "Straits Times Editorial":     _press("Singapore", "EN", "straitstimes.com/opinion",
+                                          q='("The Straits Times says" OR "ST Editorial") (China OR Chinese OR Beijing)', editorial=True),
+    # Verified: the old "CNA China" feed read this URL with 20 entries on 2026-12-03.
+    "CNA":                         _press("Singapore", "EN", "channelnewsasia.com",
+                                          "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml"),
+    "聯合早報 Lianhe Zaobao":      _press("Singapore", "ZH", "zaobao.com.sg",
+                                          "https://www.zaobao.com.sg/rss/realtime/china"),  # unverified
+    "聯合早報 社论":               _press("Singapore", "ZH", "zaobao.com.sg/forum", q="(社论) (中国 OR 中美 OR 南海)", editorial=True),
+    "8視界 8world":                _press("Singapore", "ZH", "8world.com"),
+    "Business Times":              _press("Singapore", "EN", "businesstimes.com.sg"),
+    "Mothership":                  _press("Singapore", "EN", "mothership.sg",
+                                          "https://mothership.sg/feed/"),  # unverified
+    "Berita Harian Singapura":     _press("Singapore", "MS", "beritaharian.sg"),
+    "தமிழ் முரசு Tamil Murasu":    _press("Singapore", "TA", "tamilmurasu.com.sg"),
+    # ── Thailand ───────────────────────────────────────────────────────────
+    "Bangkok Post":                _press("Thailand", "EN", "bangkokpost.com",
+                                          "https://www.bangkokpost.com/rss/data/topstories.xml"),  # unverified
+    "Bangkok Post Editorial":      _press("Thailand", "EN", "bangkokpost.com/opinion", editorial=True),
+    "The Nation":                  _press("Thailand", "EN", "nationthailand.com"),
+    "Thai PBS World":              _press("Thailand", "EN", "thaipbsworld.com",
+                                          "https://www.thaipbsworld.com/feed/"),  # unverified
+    "Khaosod English":             _press("Thailand", "EN", "khaosodenglish.com",
+                                          "https://www.khaosodenglish.com/feed/"),  # unverified
+    "Prachatai English":           _press("Thailand", "EN", "prachataienglish.com",
+                                          "https://prachataienglish.com/rss.xml"),  # unverified
+    "มติชน Matichon":              _press("Thailand", "TH", "matichon.co.th",
+                                          "https://www.matichon.co.th/feed"),  # unverified
+    "ไทยรัฐ Thairath":             _press("Thailand", "TH", "thairath.co.th",
+                                          "https://www.thairath.co.th/rss/news"),  # unverified
+    "ข่าวสด Khaosod":              _press("Thailand", "TH", "khaosod.co.th",
+                                          "https://www.khaosod.co.th/feed"),  # unverified
+    "ไทยพีบีเอส Thai PBS":         _press("Thailand", "TH", "thaipbs.or.th"),
+    "กรุงเทพธุรกิจ Krungthep Turakij": _press("Thailand", "TH", "bangkokbiznews.com"),
+    "ผู้จัดการ MGR Online":        _press("Thailand", "TH", "mgronline.com"),
+    "เดลินิวส์ Daily News":        _press("Thailand", "TH", "dailynews.co.th"),
+    "โพสต์ทูเดย์ Post Today":      _press("Thailand", "TH", "posttoday.com"),
+    "The Standard (TH)":           _press("Thailand", "TH", "thestandard.co"),
+    "ประชาไท Prachatai":           _press("Thailand", "TH", "prachatai.com",
+                                          "https://prachatai.com/rss.xml"),  # unverified
+    "BBC ไทย":                     _press("Thailand", "TH", "bbc.com/thai",
+                                          "https://feeds.bbci.co.uk/thai/rss.xml"),  # unverified
+    # state_linked basis: Guangdong's party-run Nanfang Media Group took a stake
+    # in and a co-publishing role at Sing Sian Yer Pao in 2013.
+    "星暹日報 Sing Sian Yer Pao":  _press("Thailand", "ZH", "singsianyerpao.com", state_linked=True),
+    # ── Cambodia ───────────────────────────────────────────────────────────
+    "Phnom Penh Post":             _press("Cambodia", "EN", "phnompenhpost.com"),
+    "Khmer Times":                 _press("Cambodia", "EN", "khmertimeskh.com",
+                                          "https://www.khmertimeskh.com/feed/"),  # unverified
+    "CamboJA News":                _press("Cambodia", "EN", "cambojanews.com",
+                                          "https://cambojanews.com/feed/"),  # unverified
+    "Kiripost":                    _press("Cambodia", "EN", "kiripost.com"),
+    "Fresh News":                  _press("Cambodia", "EN", "freshnewsasia.com"),
+    "រស្មីកម្ពុជា Rasmei Kampuchea": _press("Cambodia", "KM", "rasmeinews.com"),
+    "កោះសន្តិភាព Koh Santepheap":  _press("Cambodia", "KM", "kohsantepheapdaily.com.kh"),
+    "ថ្មីៗ Thmey Thmey":           _press("Cambodia", "KM", "thmeythmey.com"),
+    "VOA ខ្មែរ":                   _press("Cambodia", "KM", "khmer.voanews.com"),
+    # ── Myanmar ────────────────────────────────────────────────────────────
+    "The Irrawaddy":               _press("Myanmar", "EN", "irrawaddy.com",
+                                          "https://www.irrawaddy.com/feed"),  # unverified
+    "Frontier Myanmar":            _press("Myanmar", "EN", "frontiermyanmar.net",
+                                          "https://www.frontiermyanmar.net/en/feed/"),  # unverified
+    "Myanmar Now":                 _press("Myanmar", "EN", "myanmar-now.org/en",
+                                          "https://myanmar-now.org/en/feed/"),  # unverified
+    "Mizzima":                     _press("Myanmar", "EN", "eng.mizzima.com",
+                                          "https://eng.mizzima.com/feed"),  # unverified
+    "DVB English":                 _press("Myanmar", "EN", "english.dvb.no",
+                                          "https://english.dvb.no/feed/"),  # unverified
+    "Global New Light of Myanmar": _press("Myanmar", "EN", "gnlm.com.mm",
+                                          "https://www.gnlm.com.mm/feed/"),  # unverified
+    "ဧရာဝတီ Irrawaddy (Burmese)":  _press("Myanmar", "MY", "burma.irrawaddy.com",
+                                          "https://burma.irrawaddy.com/feed"),  # unverified
+    "BBC မြန်မာ":                  _press("Myanmar", "MY", "bbc.com/burmese",
+                                          "https://feeds.bbci.co.uk/burmese/rss.xml"),  # unverified
+    "Myanmar Now (Burmese)":       _press("Myanmar", "MY", "myanmar-now.org/mm"),
+    # ── Laos ───────────────────────────────────────────────────────────────
+    "Vientiane Times":             _press("Laos", "EN", "vientianetimes.org.la"),
+    "Laotian Times":               _press("Laos", "EN", "laotiantimes.com",
+                                          "https://laotiantimes.com/feed/"),  # unverified
+    "ປະຊາຊົນ Pasaxon":             _press("Laos", "LO", "pasaxon.org.la"),
+    # ── Brunei ─────────────────────────────────────────────────────────────
+    "Borneo Bulletin":             _press("Brunei", "EN", "borneobulletin.com.bn",
+                                          "https://borneobulletin.com.bn/feed/"),  # unverified
+    "The Scoop (Brunei)":          _press("Brunei", "EN", "thescoop.co"),
+    "Media Permata":               _press("Brunei", "MS", "mediapermata.com.bn"),
+    # ── Timor-Leste and region-wide ────────────────────────────────────────
+    "Tatoli (Timor-Leste)":        _press("Timor-Leste", "EN", "en.tatoli.tl",
+                                          "https://en.tatoli.tl/feed/"),  # unverified
+    "Asia News Network":           _press("ASEAN", "EN", "asianews.network",
+                                          "https://asianews.network/feed/"),  # unverified
 }
 
 
-# ── TIER 4: PRC PRIMARY / PROPAGANDA (48h window) ─────────────────────────────
-TIER4_FEEDS = {
-    # Direct PRC state media
-    "Xinhua English":      "http://www.xinhuanet.com/english/rss/worldrss.xml",
-    "People's Daily EN":   _direct("People's Daily EN", "http://en.people.cn/rss/China.xml",
-                              "site:en.people.cn"),
-    "Global Times":        "https://www.globaltimes.cn/rss/outbrain.xml",
-    "China Daily Opinion": _direct("China Daily Opinion", "https://www.chinadaily.com.cn/rss/opinion_rss.xml",
-                              "site:chinadaily.com.cn/opinion"),
-    "CGTN":                _gnews("site:cgtn.com"),
+# ═════════════════════════════════════════════════════════════════════════════
+# PRC PRIMARY SOURCES ("What Beijing Said" quotes these)
+# ═════════════════════════════════════════════════════════════════════════════
 
-    # PRC government, Chinese-language primary (what Beijing is saying, in its
-    # own words). Tagged lang=ZH; the model quotes verbatim with the original.
-    "外交部 (MOFA ZH)":            _gnews_zh("site:fmprc.gov.cn"),
-    "外交部发言人 (MOFA presser ZH)": _gnews_zh("%E5%A4%96%E4%BA%A4%E9%83%A8%E5%8F%91%E8%A8%80%E4%BA%BA+%E4%BE%8B%E8%A1%8C%E8%AE%B0%E8%80%85%E4%BC%9A"),
-    "国务院 (State Council ZH)":   _gnews_zh("site:gov.cn+%E5%9B%BD%E5%8A%A1%E9%99%A2"),
-    "国防部 (MND ZH)":             _gnews_zh("site:mod.gov.cn+OR+%E5%9B%BD%E9%98%B2%E9%83%A8%E5%8F%91%E8%A8%80%E4%BA%BA"),
-    "国台办 (TAO ZH)":             _gnews_zh("%E5%9B%BD%E5%8F%B0%E5%8A%9E+%E5%8F%91%E8%A8%80%E4%BA%BA"),
-    "商务部 (MOFCOM ZH)":          _gnews_zh("site:mofcom.gov.cn+OR+%E5%95%86%E5%8A%A1%E9%83%A8%E5%8F%91%E8%A8%80%E4%BA%BA"),
-    "中国人民银行 (PBOC ZH)":      _gnews_zh("%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E9%93%B6%E8%A1%8C+%E5%85%AC%E5%91%8A+OR+%E5%88%A9%E7%8E%87"),
-    "新华社时评 (Xinhua commentary ZH)": _gnews_zh("%E6%96%B0%E5%8D%8E%E6%97%B6%E8%AF%84+OR+%E9%92%9F%E5%A3%B0+OR+%E4%BB%BB%E4%BB%B2%E5%B9%B3"),
+PRC_GOV_FEEDS = {
+    # Chinese-language primary: what Beijing is saying, in its own words. The
+    # model quotes verbatim with the original.
+    "外交部 (MOFA ZH)":            _prc("ZH", _gnews_zh("site:fmprc.gov.cn")),
+    "外交部发言人 (MOFA presser ZH)": _prc("ZH", _gnews_zh("%E5%A4%96%E4%BA%A4%E9%83%A8%E5%8F%91%E8%A8%80%E4%BA%BA+%E4%BE%8B%E8%A1%8C%E8%AE%B0%E8%80%85%E4%BC%9A")),
+    "国防部 (MND ZH)":             _prc("ZH", _gnews_zh("site:mod.gov.cn+OR+%E5%9B%BD%E9%98%B2%E9%83%A8%E5%8F%91%E8%A8%80%E4%BA%BA")),
+    "国台办 (TAO ZH)":             _prc("ZH", _gnews_zh("%E5%9B%BD%E5%8F%B0%E5%8A%9E+%E5%8F%91%E8%A8%80%E4%BA%BA")),
+    "商务部 (MOFCOM ZH)":          _prc("ZH", _gnews_zh("site:mofcom.gov.cn+OR+%E5%95%86%E5%8A%A1%E9%83%A8%E5%8F%91%E8%A8%80%E4%BA%BA")),
+    "中国海警 (China Coast Guard ZH)": _prc("ZH", _windowed("中国海警 (黄岩岛 OR 仁爱礁 OR 仙宾礁 OR 铁线礁 OR 金门 OR 台湾 OR 钓鱼岛)", 2, "zh-CN")),
+    "东部战区 (Eastern Theater Command ZH)": _prc("ZH", _windowed("东部战区 (发言人 OR 演练 OR 台岛 OR 战备警巡)", 2, "zh-CN")),
+    "南部战区 (Southern Theater Command ZH)": _prc("ZH", _windowed("南部战区 (发言人 OR 南海 OR 黄岩岛 OR 例行巡航)", 2, "zh-CN")),
+    # Relayed by the wires in English
+    "MOFA Spokesperson":           _prc("EN", _gnews("%22Mao+Ning%22+OR+%22Lin+Jian%22+OR+%22Guo+Jiakun%22+spokesperson")),
+    "MND Spokesperson":            _prc("EN", _gnews("%22Ministry+of+National+Defense%22+China+spokesperson+OR+%22Zhang+Xiaogang%22+OR+%22Jiang+Bin%22")),
+    "Taiwan Affairs Office":       _prc("EN", _gnews("%22Taiwan+Affairs+Office%22+OR+%22TAO%22+spokesperson+China")),
+    "Xi statements":               _prc("EN", _gnews("%22Xi+Jinping%22+said+OR+statement+OR+remarks+OR+address")),
+    "Wang Yi statements":          _prc("EN", _gnews("%22Wang+Yi%22+China+foreign+minister+OR+%22Politburo%22")),
+    "PRC MFA on the region":       _prc("EN", _windowed('"Chinese foreign ministry" (Taiwan OR India OR Philippines OR Vietnam OR "South China Sea" OR ASEAN)', 2)),
+    "PRC Embassy Manila":          _prc("EN", _windowed('"Chinese Embassy" (Philippines OR Manila) (spokesperson OR statement)', 2, "en-PH")),
+    "PRC Embassy New Delhi":       _prc("EN", _windowed('("Chinese Embassy" OR "Chinese ambassador") (India OR "New Delhi") (spokesperson OR statement OR said)', 2, "en-IN")),
+}
 
-    # PRC primary indirect — relayed by wires
-    "MOFA Spokesperson":   _gnews("%22Mao+Ning%22+OR+%22Lin+Jian%22+OR+%22Guo+Jiakun%22+spokesperson"),
-    "PRC Embassy US":      _gnews("site:us.china-embassy.gov.cn+OR+%22Chinese+Embassy%22+spokesperson+Liu+Pengyu"),
-    "MND Spokesperson":    _gnews("%22Ministry+of+National+Defense%22+China+spokesperson+OR+%22Zhang+Xiaogang%22+OR+%22Jiang+Bin%22"),
-    "Xi statements":       _gnews("%22Xi+Jinping%22+said+OR+statement+OR+remarks+OR+address"),
-    "Wang Yi statements":  _gnews("%22Wang+Yi%22+China+foreign+minister+OR+%22Politburo%22"),
-    "Li Qiang statements": _gnews("%22Li+Qiang%22+premier+OR+%22State+Council%22"),
-    "Taiwan Affairs Office": _gnews("%22Taiwan+Affairs+Office%22+OR+%22TAO%22+spokesperson+China"),
-
-    # Doctrinal language tracking
-    "PD signed commentary": _gnews("%22Zhongsheng%22+OR+%22Renzhongping%22+OR+%22Guojiping%22+People%27s+Daily"),
-    "New productive forces": _gnews("%22new+productive+forces%22+OR+%22new+quality+productive+forces%22"),
-    "Common prosperity":   _gnews("%22common+prosperity%22+China+OR+%22共同富裕%22"),
+PRC_PRESS_FEEDS = {
+    # All three direct URLs returned 20 to 50 entries on 2026-12-03.
+    "Xinhua English":              _prc("EN", "http://www.xinhuanet.com/english/rss/worldrss.xml", state_media=True),
+    "People's Daily EN":           _prc("EN", ["http://en.people.cn/rss/China.xml", _gnews("site:en.people.cn")], state_media=True),
+    "Global Times":                _prc("EN", ["https://www.globaltimes.cn/rss/outbrain.xml", _gnews("site:globaltimes.cn")], state_media=True),
+    "China Daily Opinion":         _prc("EN", ["https://www.chinadaily.com.cn/rss/opinion_rss.xml",
+                                               _gnews("site:chinadaily.com.cn/opinion")], state_media=True),
+    "CGTN":                        _prc("EN", _gnews("site:cgtn.com"), state_media=True),
+    "PD signed commentary":        _prc("EN", _gnews("%22Zhongsheng%22+OR+%22Renzhongping%22+OR+%22Guojiping%22+People%27s+Daily"), state_media=True),
+    "人民日报 (People's Daily ZH)": _prc("ZH", ["http://www.people.com.cn/rss/politics.xml", _gnews_zh("site:people.com.cn")], state_media=True),
+    "新华社 (Xinhua ZH)":          _prc("ZH", _gnews_zh("site:news.cn"), state_media=True),
+    "环球时报 (Global Times ZH)":  _prc("ZH", _gnews_zh("site:huanqiu.com"), state_media=True),
+    "解放军报 (PLA Daily ZH)":     _prc("ZH", _gnews_zh("site:81.cn"), state_media=True),
+    "新华社时评 (Xinhua commentary ZH)": _prc("ZH", _gnews_zh("%E6%96%B0%E5%8D%8E%E6%97%B6%E8%AF%84+OR+%E9%92%9F%E5%A3%B0+OR+%E4%BB%BB%E4%BB%B2%E5%B9%B3"), state_media=True),
+    # China Media Group's services in the regions' own languages: what Beijing
+    # tells these audiences directly. state_linked basis: PRC state-owned.
+    "CRI हिंदी (China Media Group)":   _prc("HI", _windowed("site:hindi.cri.cn", 3, "hi-IN"), state_media=True),
+    "CRI தமிழ் (China Media Group)":   _prc("TA", _windowed("site:tamil.cri.cn", 3, "ta-IN"), state_media=True),
+    "CRI বাংলা (China Media Group)":   _prc("BN", _windowed("site:bengali.cri.cn", 3, "bn-IN"), state_media=True),
+    "CRI Tiếng Việt (China Media Group)": _prc("VI", _windowed("site:vietnamese.cri.cn", 3, "vi-VN"), state_media=True),
+    "CRI Indonesia (China Media Group)": _prc("ID", _windowed("site:indonesian.cri.cn", 3, "id-ID"), state_media=True),
+    "CRI ไทย (China Media Group)":     _prc("TH", _windowed("site:thai.cri.cn", 3, "th-TH"), state_media=True),
+    "CRI Filipino (China Media Group)": _prc("TL", _windowed("site:filipino.cri.cn", 3, "fil-PH"), state_media=True),
 }
 
 
-# ── XI APPEARANCE TRACKER (72h window) ────────────────────────────────────────
-XI_TRACKER_FEEDS = {
-    "Xi Appearance":       _gnews("%22Xi+Jinping%22+appearance+OR+appeared+OR+attended+OR+inspected+OR+observed"),
-    "Xi Activity":         _gnews("%22Xi+Jinping%22+meeting+OR+visit+OR+presided+OR+chaired"),
-    "Xi Speech":           _gnews("%22Xi+Jinping%22+speech+OR+address+OR+remarks+OR+statement"),
-    "Xi Politburo":        _gnews("%22Xi+Jinping%22+%22Politburo%22+OR+%22Standing+Committee%22+meeting"),
-    "Xi (Jamestown)":      _gnews("%22Xi+Jinping%22+site:jamestown.org"),
+# ═════════════════════════════════════════════════════════════════════════════
+# INTERNATIONAL WIRES ON CHINA (context only)
+# ═════════════════════════════════════════════════════════════════════════════
+
+WIRE_FEEDS = {
+    "Reuters China":               _wire(_gnews("China+site:reuters.com")),
+    "AP China":                    _wire(_gnews("China+site:apnews.com")),
+    "AFP China":                   _wire(_gnews("China+site:afp.com")),
+    "Bloomberg China":             _wire(_gnews("China+site:bloomberg.com")),
+    # The three direct URLs below each returned 50 entries on 2026-12-03.
+    "Nikkei Asia China":           _wire(["https://asia.nikkei.com/rss/feed/nar", _gnews("China+site:asia.nikkei.com")]),
+    "SCMP":                        _wire("https://www.scmp.com/rss/91/feed"),
+    "SCMP China":                  _wire(["https://www.scmp.com/rss/4/feed", _gnews("site:scmp.com/news/china")]),
 }
 
 
-# ── HIDDEN REACH IMAGERY FEEDS (72h window) ───────────────────────────────────
-HIDDEN_REACH_FEEDS = {
-    "HR LAC ports":        _gnews("%22Chancay%22+OR+%22COSCO%22+ports+China+Latin+America"),
-    "HR Cuba SIGINT":      _gnews("%22Bejucal%22+OR+%22Wajay%22+China+Cuba+intelligence+OR+SIGINT"),
-    "HR Djibouti":         _gnews("China+%22Djibouti%22+naval+OR+military+OR+base"),
-    "HR Ream Cambodia":    _gnews("China+%22Ream%22+Cambodia+naval+OR+base+OR+pier"),
-    "HR Khalifa UAE":      _gnews("China+%22Khalifa+Port%22+OR+UAE+military"),
-    "HR Bata EG":          _gnews("China+%22Equatorial+Guinea%22+OR+%22Bata%22+naval+OR+base"),
-    "HR Hambantota":       _gnews("China+%22Hambantota%22+OR+%22Sri+Lanka%22+naval+OR+submarine+OR+survey"),
-    "HR Polar Silk Road":  _gnews("China+%22Arctic%22+OR+%22Polar+Silk+Road%22+%22Murmansk%22+OR+%22Sabetta%22"),
-    "HR Shipyards":        _gnews("China+%22Jiangnan%22+OR+%22Hudong-Zhonghua%22+OR+%22Dalian%22+shipyard+naval"),
-    "HR Research Vessels": _gnews("China+%22research+vessel%22+OR+%22survey+ship%22+Indian+Ocean+OR+Pacific"),
-}
+# ─────────────────────────────────────────────────────────────────────────────
+# REGISTRY
+# ─────────────────────────────────────────────────────────────────────────────
+
+# (region, kind, feeds, window in hours). Order is dedup priority: when the
+# same story arrives twice, the earlier group keeps it, so a ministry's own
+# release beats the paper that reported it and a regional paper beats a wire.
+FEED_GROUPS = [
+    ("taiwan", "government", TAIWAN_GOV_FEEDS,   48),
+    ("india",  "government", INDIA_GOV_FEEDS,    48),
+    ("sea",    "government", SEA_GOV_FEEDS,      48),
+    ("taiwan", "press",      TAIWAN_PRESS_FEEDS, 24),
+    ("india",  "press",      INDIA_PRESS_FEEDS,  24),
+    ("sea",    "press",      SEA_PRESS_FEEDS,    24),
+    ("prc",    "government", PRC_GOV_FEEDS,      48),
+    ("prc",    "press",      PRC_PRESS_FEEDS,    48),
+    ("wire",   "press",      WIRE_FEEDS,         24),
+]
+EDITORIAL_WINDOW_HOURS = 36
+
+# name -> full spec, with region / kind / window folded in. This is the one
+# registry everything else reads.
+FEEDS: dict[str, dict] = {}
+for _region, _kind, _group, _hours in FEED_GROUPS:
+    for _name, _spec in _group.items():
+        if _name in FEEDS:
+            raise ValueError(f"feed name registered twice: {_name}")
+        FEEDS[_name] = {**_spec, "region": _region, "kind": _kind,
+                        "hours": EDITORIAL_WINDOW_HOURS if _spec.get("editorial") else _hours}
+
+FEED_META = {n: {k: s[k] for k in ("region", "kind", "country", "lang", "state_linked", "editorial")}
+             for n, s in FEEDS.items()}
 
 
-# ── GRAY-ZONE IMAGERY FEEDS (72h window) ──────────────────────────────────────
-GRAY_ZONE_FEEDS = {
-    "Taiwan Strait":       _gnews("%22Taiwan+Strait%22+%22median+line%22+OR+%22ADIZ%22+PLA+OR+PLAN"),
-    "Scarborough Shoal":   _gnews("%22Scarborough+Shoal%22+OR+%22Bajo+de+Masinloc%22+China+OR+Philippines"),
-    "Second Thomas Shoal": _gnews("%22Second+Thomas+Shoal%22+OR+%22Ayungin%22+OR+%22Sierra+Madre%22"),
-    "Sandy Cay":           _gnews("%22Sandy+Cay%22+OR+%22Tiexian+Reef%22+China+OR+Philippines"),
-    "Spratlys":            _gnews("%22Mischief+Reef%22+OR+%22Fiery+Cross%22+OR+%22Subi+Reef%22+China"),
-    "Senkaku":             _gnews("%22Senkaku%22+OR+%22Diaoyu%22+coast+guard+OR+CCG"),
-    "AMTI":                _gnews("satellite+imagery+site:amti.csis.org"),
-    "ChinaPower imagery":  _gnews("satellite+imagery+site:chinapower.csis.org"),
-    "PLA Tracker":         _gnews("PLA+aircraft+OR+ships+median+line+ADIZ+Taiwan"),
+def feed_candidates(name: str) -> list:
+    """The candidate URLs of a feed, in the order they are tried."""
+    return list(FEEDS[name]["candidates"])
+
+
+def _is_gn(url: str) -> bool:
+    return "news.google.com" in url
+
+
+# Compatibility views. digest.py, run.py, resolve.py, fulltext.py and the smoke
+# test read the payload as tier1..tier4 and the registry as TIERn_FEEDS, so the
+# names stay: tier1 is the regional press and governments plus the wires,
+# tier4 is the PRC primary set. Each view maps name -> first candidate URL.
+# The think-tank tier (2), the academic-journal tier (3) and the Xi tracker,
+# Hidden Reach and Gray Zone groups were retired with the old US-China aim and
+# stay as empty stubs so an import elsewhere does not break.
+TIER1_FEEDS = {n: s["candidates"][0] for n, s in FEEDS.items() if s["region"] != "prc"}
+TIER4_FEEDS = {n: s["candidates"][0] for n, s in FEEDS.items() if s["region"] == "prc"}
+TIER2_FEEDS: dict = {}
+TIER3_FEEDS: dict = {}
+XI_TRACKER_FEEDS: dict = {}
+HIDDEN_REACH_FEEDS: dict = {}
+GRAY_ZONE_FEEDS: dict = {}
+
+# Feeds whose first candidate is a publisher's own RSS and whose last is a
+# Google News search: name -> that search.
+_FALLBACK: dict[str, str] = {
+    n: s["candidates"][-1] for n, s in FEEDS.items()
+    if not _is_gn(s["candidates"][0]) and _is_gn(s["candidates"][-1])
 }
+
+NON_ENGLISH_SOURCES: set[str] = {n for n, s in FEEDS.items() if s["lang"] != "EN"}
+_CHINESE_LANG_SOURCES: set[str] = {n for n, s in FEEDS.items() if s["lang"].startswith("ZH")}
+STATE_LINKED_SOURCES: set[str] = {n for n, s in FEEDS.items() if s["state_linked"]}
 
 
 # ── KEYWORD FILTERS ───────────────────────────────────────────────────────────
+# The broad gate, used for the international wires. It counts a bare "Taiwan"
+# or "Hong Kong" as China-related, which is right for Reuters and wrong for the
+# Taipei Times, where every headline names Taiwan.
 CHINA_KEYWORDS = re.compile(
     r"\bchina\b|\bprc\b|\bchinese\b|\bbeijing\b|\bxi\s*jinping\b|\btaiwan\b"
     r"|\bcross[\s-]?strait\b|\bccp\b|\bpla\b|\bpla[an]\b|\bsouth\s*china\s*sea\b"
@@ -490,6 +909,89 @@ CHINA_KEYWORDS = re.compile(
     re.IGNORECASE,
 )
 
+# The regional gate, for English-language press and government feeds in Taiwan,
+# India and Southeast Asia: the item must be about CHINA, not merely about the
+# country the paper is published in. Company names that carry the word
+# ("China Airlines", "China Steel", "China Times") are excluded.
+REGIONAL_CHINA_KEYWORDS = re.compile(
+    r"\bchina\b(?!\s+(?:airlines|steel|times|post|motor|development\s+financial|life|trust))"
+    r"|\bprc\b|\bchinese\b(?!\s+(?:taipei|new\s+year|cuisine|food))|\bbeijing\b|\bxi\s*jinping\b"
+    r"|\bcross[\s-]?strait\b|\bccp\b|\bpla\b|\bplan\b(?=\s+(?:navy|ship|vessel|warship))"
+    r"|\bmainland\b|\bunited\s+front\b|\btaiwan\s+strait\b|\bmedian\s+line\b|\badiz\b"
+    r"|\btaiwan\s+affairs\s+office\b|\bgr[ae]y[\s-]?zone\b"
+    r"|\bsouth\s*china\s*sea\b|\bwest\s+philippine\s+sea\b|\beast\s+sea\b|\bnine[\s-]dash\b|\bten[\s-]dash\b"
+    r"|\bscarborough\b|\bbajo\s+de\s+masinloc\b|\bsecond\s+thomas\b|\bayungin\b|\bsabina\b|\bescoda\b"
+    r"|\bspratly|\bparacel|\bnatuna\b|\bluconia\b"
+    r"|\bline\s+of\s+actual\s+control\b|(?-i:\bLAC\b)|\bgalwan\b|\bdoklam\b|\bdepsang\b|\bdemchok\b"
+    r"|\bmcmahon\s+line\b|\btibet|\bdalai\s+lama\b|\bbrahmaputra\b|\byarlung\b|\bcpec\b"
+    r"|\bbelt\s+and\s+road\b|(?-i:\bBRI\b)|\bhambantota\b|\bream\b(?=\s+naval)|\bkyaukphyu\b"
+    r"|\bhong\s*kong\b|\bxinjiang\b|\buyghur|\bhuawei\b|\bbyd\b|\bbytedance\b"
+    r"|\bxinhua\b|\bglobal\s+times\b|\brare\s+earth",
+    re.IGNORECASE,
+)
+
+# A ministry's briefing transcript does not name China in its headline even on
+# the day it is all about China, so a government feed keeps these regardless.
+_GOV_ALWAYS = re.compile(
+    r"\b(media|press|weekly|regular)\s+(briefing|conference)\b|\bspokesperson\b|\btranscript\b"
+    r"|例行記者會|記者會|發言人|họp\s+báo|người\s+phát\s+ngôn|juru\s+bicara|jurubicara"
+    r"|แถลงข่าว|โฆษก|प्रेस\s+वार्ता|प्रवक्ता",
+    re.IGNORECASE,
+)
+
+
+def _script(lo: str, hi: str, words: str, tail: str = "") -> str:
+    """A term group that must START a word in a script where Python's \\b is
+    unreliable (combining vowel signs are not word characters). Without the
+    look-behind, Hindi प्राचीन ("ancient") matches चीन and Bengali প্রাচীন matches চীন."""
+    return f"(?<![{lo}-{hi}])(?:{words}){tail}"
+
+
+# The word(s) for China in each language, for filtering a general-news feed in
+# that language down to its China items. Each entry also accepts the Latin
+# "China" forms, because vernacular sites carry English names and headlines.
+_LANG_CHINA_TERMS: dict[str, re.Pattern] = {
+    # 中國時報, 中國信託, 中國石油 (CPC), 中國醫藥大學 and 中國鋼鐵 are Taiwanese
+    # institutions; 新大陸 and 歐洲大陸 are not the mainland.
+    "ZH-TW": re.compile(
+        r"中[國国](?!時報|信託|信托|石油|醫藥|鋼鐵|航空|人壽|文化大學|國民黨|電視公司|廣播公司)"
+        r"|中共|(?<![新洲亞歐非美])大陸(?!性|棚|架)|[兩两]岸|北京|習近平|共軍|共機|共艦|解放軍"
+        r"|國台辦|陸委會|海基會|海協會|台海|臺海|對岸|陸方|中方|陸資|中資|統戰|共諜|海警|南海|反滲透|九二共識"),
+    "ZH": re.compile(
+        r"中[国國]|中共|北京|习近平|習近平|解放军|解放軍|[两兩]岸|大陆|中方|中资|南海|台海|海警|一带一路|中美|华为"),
+    # चीनी is also "sugar"; the sugar-trade collocations are excluded.
+    "HI": re.compile(_script(r"\u0900", r"\u097F",
+        "चीन(?!ी\\s*(?:मिल|के\\s+दाम|की\\s+कीमत|का\\s+उत्पादन|उद्योग))"
+        "|बीजिंग|बीज़िंग|शी\\s*जिनपिंग|जिनपिंग|ड्रैगन|एलएसी|गलवान|तिब्बत|ताइवान|अरुणाचल")),
+    "MR": re.compile(_script(r"\u0900", r"\u097F", "चीन|चिनी|चिनच्या|बीजिंग|जिनपिंग|तैवान|तिबेट")),
+    # சீனி is "sugar".
+    "TA": re.compile(_script(r"\u0B80", r"\u0BFF", "சீன(?!ி)|பெய்ஜிங்|ஜின்பிங்|தைவான்|திபெத்")),
+    # চিনি is "sugar", চিন্তা "thought", চিনতে "to recognize": the West Bengal
+    # spelling চিন is accepted only with a case ending or at a word end.
+    "BN": re.compile(_script(r"\u0980", r"\u09FF", "চীন|চিন(?:ের|কে|া)?(?![\u0980-\u09FF])|বেইজিং|বেজিং|জিনপিং|তাইওয়ান|তিব্বত")),
+    "AS": re.compile(_script(r"\u0980", r"\u09FF", "চীন|বেইজিং|জিনপিং|তাইৱান|তিব্বত")),
+    "TE": re.compile(_script(r"\u0C00", r"\u0C7F", "చైనా|చైనీస్|డ్రాగన్|బీజింగ్|జిన్‌పింగ్|జిన్పింగ్|తైవాన్|టిబెట్")),
+    "ML": re.compile(_script(r"\u0D00", r"\u0D7F", "ചൈന|ചൈനീസ്|ബെയ്ജിങ്|ബെയ്ജിംഗ്|ഷി\\s*ജിൻപിങ്|തായ്‌വാൻ|തായ്വാൻ|ടിബറ്റ്")),
+    "KN": re.compile(_script(r"\u0C80", r"\u0CFF", "ಚೀನಾ|ಚೀನಿ|ಚೀನ|ಬೀಜಿಂಗ್|ಜಿನ್‌ಪಿಂಗ್|ತೈವಾನ್|ಟಿಬೆಟ್")),
+    "GU": re.compile(_script(r"\u0A80", r"\u0AFF", "ચીન|ચીની|બેઇજિંગ|બેઈજિંગ|જિનપિંગ|તાઇવાન|તિબેટ")),
+    "PA": re.compile(_script(r"\u0A00", r"\u0A7F", "ਚੀਨ|ਚੀਨੀ|ਬੀਜਿੰਗ|ਜਿਨਪਿੰਗ|ਤਾਈਵਾਨ|ਤਿੱਬਤ")),
+    "OR": re.compile(_script(r"\u0B00", r"\u0B7F", "ଚୀନ|ଚୀନ୍|ବେଜିଂ|ଜିନପିଙ୍ଗ|ତାଇୱାନ|ତିବ୍ବତ")),
+    "UR": re.compile(r"(?<![\u0600-\u06FF])(?:چین|چینی|بیجنگ|شی\s*جن\s*پنگ|تائیوان|تبت)(?![\u0600-\u06FF])"),
+    "VI": re.compile(r"\bTrung\s+Quốc\b|\bBắc\s+Kinh\b|\bTập\s+Cận\s+Bình\b|\bBiển\s+Đông\b|\bHoàng\s+Sa\b"
+                     r"|\bTrường\s+Sa\b|\bĐài\s+Loan\b|\bTân\s+Hoa\s+[Xx]ã\b|\bHồng\s+K[ôo]ng\b", re.IGNORECASE),
+    "ID": re.compile(r"\bTiongkok\b|\bTionghoa\b|\bCina\b|\bChina\b|\bRRT\b|\bBeijing\b|\bXi\s+Jinping\b"
+                     r"|\bLaut\s+China\s+Selatan\b|\bLaut\s+Natuna\b|\bNatuna\b|\bTaiwan\b|\bHong\s*Kong\b", re.IGNORECASE),
+    "MS": re.compile(r"\bChina\b|\bCina\b|\bTiongkok\b|\bBeijing\b|\bXi\s+Jinping\b|\bLaut\s+China\s+Selatan\b"
+                     r"|\bBeting\s+Patinggi\s+Ali\b|\bTaiwan\b|\bHong\s*Kong\b", re.IGNORECASE),
+    "TL": re.compile(r"\bTsina\b|\bChina\b|\bTsino\b|\bIntsik\b|\bChinese\b|\bBeijing\b|\bXi\s+Jinping\b"
+                     r"|\bWest\s+Philippine\s+Sea\b|\bWPS\b|\bScarborough\b|\bBajo\s+de\s+Masinloc\b|\bPanatag\b"
+                     r"|\bAyungin\b|\bEscoda\b|\bPag-?asa\b|\bTaiwan\b", re.IGNORECASE),
+    "TH": re.compile(r"จีน|ปักกิ่ง|สี\s*จิ้นผิง|ไต้หวัน|ฮ่องกง|ทะเลจีนใต้|แม่น้ำโขง"),
+    "KM": re.compile(r"ចិន|ប៉េកាំង|តៃវ៉ាន់|ស៊ី\s*ជីនពីង"),
+    "MY": re.compile(r"တရုတ်|ပေကျင်း|ထိုင်ဝမ်|ရှီကျင့်ဖျင်"),
+    "LO": re.compile(r"ຈີນ|ປັກກິ່ງ|ໄຕ້ຫວັນ"),
+}
+
 # Filter out lifestyle/celebrity content (parallel to Korea's K-pop block)
 _LIFESTYLE_FILTER = re.compile(
     r"\b(celebrity|gossip|lifestyle|fashion\s*week|movie\s*review|album\s*review"
@@ -499,10 +1001,9 @@ _LIFESTYLE_FILTER = re.compile(
     # athlete sanctions) still gets through on the policy keywords.
     r"|world\s*cup|nba|wnba|basketball|soccer|football\s*match|tennis|golf"
     r"|marathon|swimming|gymnastics|badminton|table\s*tennis|esports|premier\s*league"
-    r"|combat\s*sport|mma|ufc|boxing|box\s*office|k-?pop|concert)\b",
+    r"|combat\s*sport|mma|ufc|boxing|box\s*office|k-?pop|concert|cricket|kabaddi|sepak\s*takraw)\b",
     re.IGNORECASE,
 )
-
 
 # ── PRESTIGE JOURNALIST FLAGGING ──────────────────────────────────────────────
 # China / Taiwan / Hong Kong correspondents and beat reporters whose bylines
@@ -565,61 +1066,11 @@ PRESTIGE_JOURNALISTS = {
 
 
 # ── PRESTIGE OUTLETS (item-level flag; the prompt's mandatory-inclusion rule
-# keys on this flag, and the validator names any flagged story that was
-# collected but never used) ───────────────────────────────────────────────────
+# keys on this flag, and the post-send report names any flagged story that was
+# collected but never used). Only the context wires carry it now: the regional
+# press is the body of the brief and is placed by section, not by this rule.
 PRESTIGE_OUTLET_SOURCES = {
-    "WSJ China", "NYT China", "NYT Asia (direct)", "WaPo China", "FT China",
-    "Reuters China", "AP China", "AFP China", "Bloomberg China", "Economist China",
-    "CNN China", "CNBC China", "Sinocism",
-}
-
-
-# ── EXPERT WATCH-LIST ─────────────────────────────────────────────────────────
-# Analysts whose bylines or quotes the digest should surface by name: the
-# people the readership already reads. An article that quotes or is written by
-# one of them is tagged expert_flag and ranked up; the prompt names them in
-# Expert Analysts and Social Statements. Matched by name only; a mismatch is
-# harmless. Review twice a year.
-EXPERT_WATCHLIST = {
-    # CSIS
-    "Scott Kennedy", "Bonny Lin", "Jude Blanchette", "Victor Cha", "Gregory Poling",
-    "Matthew Funaiole", "Brian Hart", "Ilaria Mazzocco", "Henrietta Levin", "Bonnie Glaser",
-    # US think tanks and government alumni
-    "Ryan Hass", "Patricia Kim", "Jonathan Czin", "Cheng Li", "Rush Doshi", "Evan Medeiros",
-    "Susan Shirk", "Elizabeth Economy", "Oriana Skylar Mastro", "M. Taylor Fravel",
-    "Jessica Chen Weiss", "Yun Sun", "Andrew Nathan", "Minxin Pei", "David Shambaugh",
-    "Thomas Christensen", "Ely Ratner", "Matt Pottinger", "Kurt Campbell", "Daniel Rosen",
-    "Adam Segal", "Ian Johnson", "Zack Cooper", "Dan Wang", "Kevin Rudd", "Graham Allison",
-    "Michael Beckley", "Hal Brands", "Elbridge Colby", "Rick Waters", "Zongyuan Zoe Liu",
-    "Yasheng Huang", "Barry Naughton", "Nicholas Lardy", "Arthur Kroeber", "Logan Wright",
-    "Michael Pettis", "Victor Shih", "Yuen Yuen Ang", "Joseph Torigian", "Lyle Goldstein",
-    "Isaac Kardon", "Thomas Shugart", "Lonnie Henley", "Joel Wuthnow", "Phillip Saunders",
-    "Oriana Mastro", "Sheena Chestnut Greitens", "Jacob Stokes", "Lisa Curtis", "Emily Kilcrease",
-    "Gregory Allen", "Chris Miller", "Paul Triolo", "Kevin Xu", "Jordan Schneider",
-    "Emily Weinstein", "Matt Sheehan", "Kaiser Kuo", "Bill Bishop", "Dexter Roberts",
-    "Andrew Polk", "Trey McArver", "Chris Johnson", "Danny Russel", "Wendy Cutler",
-    "Craig Singleton", "Jonathan Ward", "Michael Sobolik", "Derek Scissors", "Zack Cooper",
-    "Mira Rapp-Hooper", "Ryan Fedasiuk", "Elsa Kania", "Lingling Wei", "Jeremy Wallace",
-    "Neil Thomas", "Lizzi Lee", "Kevin Slaten", "Brad Setser", "Gerard DiPippo",
-    "Jeffrey Ding", "Julian Gewirtz", "Melanie Hart", "Andrew Erickson", "Toshi Yoshihara",
-    "Michael Swaine", "Amy Celico", "Ali Wyne", "Thomas Wright", "Charles Edel", "Zack Cooper",
-    # Taiwan, Japan, Australia, Europe, India
-    "Lai I-chung", "Wen-Ti Sung", "Lev Nachman", "Kharis Templeman", "Chong-Pin Lin",
-    "Su Tzu-yun", "Ryo Sahashi", "Akio Takahara", "Bethany Allen", "Michael Shoebridge",
-    "Peter Jennings", "Rory Medcalf", "Richard McGregor", "Mikko Huotari", "Helena Legarda",
-    "Nis Grünberg", "Jacob Gunter", "Noah Barkin", "Alicia Garcia-Herrero", "Andrew Small",
-    "Reinhard Bütikofer", "Steve Tsang", "Kerry Brown", "George Magnus", "Charles Parton",
-    "Tanvi Madan", "C. Raja Mohan", "Manoj Kewalramani", "Harsh Pant",
-    # Chinese scholars and former officials frequently quoted in English and ZH press
-    "Wang Jisi", "Jia Qingguo", "Yan Xuetong", "Shi Yinhong", "Zhu Feng", "Wu Xinbo",
-    "Da Wei", "Cui Tiankai", "Fu Ying", "Ruan Zongze", "Zhao Minghao", "Wang Wen",
-    "Hu Xijin", "Jin Canrong", "Zheng Yongnian", "Wang Huiyao", "Henry Huiyao Wang",
-    "Zhou Bo", "Shen Dingli", "Xie Tao", "Liu Yawei", "Tao Wenzhao", "Wang Yiwei",
-    "Huang Jing", "Yu Jie", "Sun Yun", "Zhang Weiwei", "Li Cheng", "Wang Dong",
-    "Shi Yuzhi", "Ni Feng", "Yuan Zheng", "Lu Xiang", "Diao Daming", "Teng Jianqun",
-    "王缉思", "贾庆国", "阎学通", "时殷弘", "朱锋", "吴心伯", "达巍", "崔天凯", "傅莹",
-    "阮宗泽", "赵明昊", "王文", "胡锡进", "金灿荣", "郑永年", "王辉耀", "周波", "沈丁立",
-    "王义桅", "张维为", "刁大明", "倪峰", "袁征", "吕祥", "滕建群",
+    "Reuters China", "AP China", "AFP China", "Bloomberg China",
 }
 
 
@@ -631,8 +1082,10 @@ FEED_HEALTH_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fee
 DEAD_FEED_RUNS = 5          # consecutive empty runs before a feed is reported dead
 
 _source_health: dict[str, dict] = {}
-MAJOR_FEEDS = {"Reuters China", "AP China", "WSJ China", "FT China",
-               "Bloomberg China", "SCMP", "NYT China", "Xinhua English"}
+# One or two anchors per region: if these are empty the issue is thin.
+MAJOR_FEEDS = {"Taipei Times", "中央社 CNA", "陸委會 MAC", "The Hindu", "Indian Express",
+               "India MEA", "Straits Times", "Inquirer", "VnExpress", "PH DFA",
+               "Reuters China", "SCMP", "Xinhua English", "外交部 (MOFA ZH)"}
 
 
 # Google News occasionally returns the outlet's homepage meta description as the
@@ -662,11 +1115,24 @@ def _clean_summary(summary: str, title: str = "") -> str:
 # HELPERS
 # ─────────────────────────────────────────────────────────────────────────────
 
-_GNEWS_WORKERS = 6            # Google News is fetched through its own small pool
-_GNEWS_PAUSE = 0.25           # seconds between Google News requests per worker
+_GNEWS_WORKERS = 6            # Google News requests in flight at once, across all feeds
+_GNEWS_PAUSE = 0.25           # seconds a Google News slot is held after its request
+_GNEWS_SLOTS = threading.BoundedSemaphore(_GNEWS_WORKERS)
 _BROWSER_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
                "(KHTML, like Gecko) Chrome/120.0 Safari/537.36")
 _throttled_gnews = 0
+
+
+def _http_get(url: str, ua: str, is_gn: bool):
+    """One request. Google News goes through a narrow gate: a feed is now a
+    list of candidates, so a single worker may hit a publisher and then Google,
+    and the old two-pool split could no longer keep the Google side narrow."""
+    if not is_gn:
+        return requests.get(url, timeout=REQUEST_TIMEOUT, headers={**HEADERS, "User-Agent": ua})
+    with _GNEWS_SLOTS:
+        resp = requests.get(url, timeout=REQUEST_TIMEOUT, headers={**HEADERS, "User-Agent": ua})
+        time.sleep(_GNEWS_PAUSE)
+        return resp
 
 
 def _parse_feed(url: str) -> list:
@@ -675,18 +1141,18 @@ def _parse_feed(url: str) -> list:
     On the first relaunch run 83 of 154 English Google News queries came back
     empty (HTTP 200, no entries) while 28 of 29 direct feeds worked: Google
     throttles a burst of 200+ queries from one runner and answers with an
-    empty channel or an "unusual traffic" page rather than a 429. The old
-    runs' "88 articles from 10 sources" was the same thing. So: a small
-    dedicated pool, a pause between requests, and one retry with a browser
-    User-Agent after a back-off when a Google News feed returns nothing.
+    empty channel or an "unusual traffic" page rather than a 429. So: a narrow
+    gate, a pause between requests, and one retry with a browser User-Agent
+    after a back-off, but only when the empty answer LOOKS like throttling. A
+    well-formed empty channel is a search with no results (a vernacular paper
+    with no China story in two days), and retrying it only burns the quota.
     """
     global _throttled_gnews
-    is_gn = "news.google.com" in url
+    is_gn = _is_gn(url)
     for attempt in range(3):
         try:
             ua = _BROWSER_UA if (is_gn and attempt > 0) else HEADERS["User-Agent"]
-            resp = requests.get(url, timeout=REQUEST_TIMEOUT,
-                                headers={**HEADERS, "User-Agent": ua})
+            resp = _http_get(url, ua, is_gn)
             if resp.status_code == 429 or (is_gn and resp.status_code in (503,)):
                 _throttled_gnews += 1
                 if attempt < 2:
@@ -703,10 +1169,8 @@ def _parse_feed(url: str) -> list:
                 body = resp.text[:2000].lower()
                 if "unusual traffic" in body or "<rss" not in body:
                     _throttled_gnews += 1
-                time.sleep(3 + attempt * 3)
-                continue
-            if is_gn:
-                time.sleep(_GNEWS_PAUSE)
+                    time.sleep(3)
+                    continue
             return entries
         except (requests.ConnectionError, requests.Timeout) as e:
             if attempt < 2:
@@ -728,19 +1192,17 @@ def _real_url_from_gnews_entry(entry, gnews_link: str, raw_summary: str) -> str:
     2. First non-Google href in summary HTML (handles both quote styles + &amp;)
     3. Falls back to the original Google News redirect URL
     """
-    # Method 1 — feedparser alternate links
     for lk in (getattr(entry, "links", None) or []):
         href = lk.get("href", "")
         if href and href.startswith("http") and "news.google.com" not in href:
             return href
 
-    # Method 2 — first non-Google href in summary HTML
     if raw_summary:
         m = re.search(r"""href=["'](https?://(?!news\.google\.com)[^"'<>\s]+)""", raw_summary)
         if m:
             return m.group(1).replace("&amp;", "&").replace("&#38;", "&")
 
-    return gnews_link  # fallback — Google News URL (better than empty)
+    return gnews_link  # fallback: the Google News URL (better than empty)
 
 
 def _entry_to_article(entry, source: str, lang: str = "EN",
@@ -794,10 +1256,9 @@ def _entry_to_article(entry, source: str, lang: str = "EN",
 def _is_recent(entry, hours: int = 48, strict: bool = False) -> bool:
     """True if the entry was published inside the window.
 
-    strict=True rejects entries with no parseable date. Used for the analysis
-    and academic tiers, where the Korea brief found that undated think-tank
-    pages (an old AEI essay, a 2021 THAAD paper) were surfacing as today's
-    commentary: a missing date fools a date filter but not a reader.
+    strict=True rejects entries with no parseable date. Used for editorials,
+    where an undated opinion page from last year would otherwise surface as
+    today's leader: a missing date fools a date filter but not a reader.
     """
     cutoff = datetime.now(timezone.utc) - timedelta(hours=hours)
     for attr in ("published_parsed", "updated_parsed"):
@@ -808,36 +1269,109 @@ def _is_recent(entry, hours: int = 48, strict: bool = False) -> bool:
 
 
 # Feeds that are China-related by construction and so must NOT be put through
-# CHINA_KEYWORDS. That filter exists to strip world news out of general wires;
-# applied to a ministry feed it does the opposite of its job. Every one of
-# these was being discarded before the model saw it:
+# a keyword gate: the PRC primary set, Taiwan's Mainland Affairs Council, the
+# Straits Exchange Foundation, India's embassy in Beijing. A gate exists to
+# strip unrelated news out of a general feed; applied to a ministry whose whole
+# remit is China it deletes real items, because the publisher has no reason to
+# name China in its own headline. Every one of these was once discarded before
+# the model saw it:
 #
 #   "Ministry of Commerce Announces Final Ruling on EU Pork Anti-Dumping
-#    Investigation", "Foreign Ministry Spokesperson Regular Press Conference",
-#   "National Bureau of Statistics releases August industrial output",
-#   "Loan Prime Rate Announcement", "Executive Meeting Deploys Measures on
-#    Domestic Demand"
+#    Investigation", "Foreign Ministry Spokesperson Regular Press Conference"
 #
-# None of them names China, because the publisher has no reason to: the
-# ministry IS the subject. Chinese-language feeds already bypass the filter
-# through the lang check; their English counterparts had no such route.
-CHINA_NATIVE_FEEDS = {
-    "Xinhua English", "People's Daily EN", "MOFA Spokesperson", "PRC Embassy US",
-    "State Dept Press (direct)", "BIS Entity List", "Taiwan MOFA",
-    "Taiwan Officials (MAC/MOFA/MND)", "White House China", "State Dept China",
-    "Pentagon China", "Treasury China", "Commerce China", "USTR China",
-    "Japan MOFA China",
-}
+# Derived from the registry (gate="none"), so it cannot drift from the feeds.
+CHINA_NATIVE_FEEDS: set[str] = {n for n, s in FEEDS.items() if s["gate"] == "none"}
 
 
-def _is_china_related(entry) -> bool:
+def _entry_text(entry) -> str:
     text = f"{entry.get('title', '')} {entry.get('summary', entry.get('description', ''))}"
-    return bool(CHINA_KEYWORDS.search(text))
+    # Vietnamese arrives in both composed and decomposed forms; the term
+    # patterns are written composed.
+    return unicodedata.normalize("NFC", re.sub(r"<[^>]+>", " ", text))
+
+
+def _is_china_related(entry, lang: str = "EN", regional: bool = False,
+                      government: bool = False) -> bool:
+    """Is this entry about China, judged in the feed's own language.
+
+    lang="EN", regional=False is the broad wire gate (CHINA_KEYWORDS).
+    regional=True is the stricter gate for Taiwanese, Indian and Southeast
+    Asian sources. A non-English feed is tested against its language's own
+    words for China AND the English regional terms, so a Hindi headline is
+    never judged by English keywords alone.
+    """
+    text = _entry_text(entry)
+    if government and _GOV_ALWAYS.search(text):
+        return True
+    if lang == "EN" and not regional:
+        return bool(CHINA_KEYWORDS.search(text))
+    if REGIONAL_CHINA_KEYWORDS.search(text):
+        return True
+    pattern = _LANG_CHINA_TERMS.get(lang)
+    return bool(pattern and pattern.search(text))
 
 
 def _is_lifestyle(entry) -> bool:
     text = f"{entry.get('title', '')} {entry.get('summary', entry.get('description', ''))}"
     return bool(_LIFESTYLE_FILTER.search(text))
+
+
+def _keep(entry, spec: dict, url: str) -> bool:
+    """The one place an entry is admitted or dropped.
+
+    - outside the feed's window: dropped (editorials need a parseable date).
+    - a feed that is about China by construction (CHINA_NATIVE_FEEDS): kept.
+    - a vernacular Google News search: kept, because the query itself carried
+      that language's word for China and the English gate must never delete a
+      vernacular item.
+    - anything else (a publisher's general RSS in any language, every English
+      search): must pass the relevance test in the feed's own language.
+    """
+    if not _is_recent(entry, hours=spec["hours"], strict=spec["editorial"]):
+        return False
+    if spec["gate"] == "none":
+        return True
+    if _is_lifestyle(entry):
+        return False
+    if spec["lang"] != "EN" and _is_gn(url):
+        return True
+    return _is_china_related(entry, lang=spec["lang"],
+                             regional=spec["region"] != "wire",
+                             government=spec["kind"] == "government")
+
+
+# A feed's language is what the outlet publishes in, but a site: search can
+# return the outlet's other edition (mac.gov.tw in Chinese through the English
+# search, a Hindi paper's English page). The article's own tag follows its
+# headline's script, so `lang` is never wrong about what the reader would open.
+_SCRIPT_LANG = [
+    ("\u0900", "\u097F", "HI"), ("\u0980", "\u09FF", "BN"), ("\u0A00", "\u0A7F", "PA"), ("\u0A80", "\u0AFF", "GU"),
+    ("\u0B00", "\u0B7F", "OR"), ("\u0B80", "\u0BFF", "TA"), ("\u0C00", "\u0C7F", "TE"), ("\u0C80", "\u0CFF", "KN"),
+    ("\u0D00", "\u0D7F", "ML"), ("\u0E00", "\u0E7F", "TH"), ("\u0E80", "\u0EFF", "LO"), ("\u1000", "\u109F", "MY"),
+    ("\u1780", "\u17FF", "KM"), ("\u0600", "\u06FF", "UR"), ("\u4E00", "\u9FFF", "ZH"),
+]
+_NON_LATIN_LANGS = {"HI", "MR", "BN", "AS", "PA", "GU", "OR", "TA", "TE", "KN", "ML",
+                    "TH", "LO", "MY", "KM", "UR", "ZH", "ZH-TW"}
+
+
+def _title_lang(title: str, feed_lang: str, country: str) -> str:
+    found = None
+    for lo, hi, tag in _SCRIPT_LANG:
+        if any(lo <= ch <= hi for ch in title):
+            found = tag
+            break
+    if found is None:
+        # A pure-Latin headline from a non-Latin-script feed is its English page.
+        return "EN" if feed_lang in _NON_LATIN_LANGS else feed_lang
+    if found == "ZH":
+        if feed_lang.startswith("ZH"):
+            return feed_lang
+        return "ZH-TW" if country == "Taiwan" else "ZH"
+    # Devanagari is Hindi or Marathi, Bengali script is Bengali or Assamese:
+    # trust the feed when it is one of the pair.
+    if (found, feed_lang) in (("HI", "MR"), ("BN", "AS")):
+        return feed_lang
+    return found
 
 
 def _flag_journalist(article: dict) -> dict:
@@ -849,33 +1383,12 @@ def _flag_journalist(article: dict) -> dict:
     return article
 
 
-def _flag_expert(article: dict) -> dict:
-    """Tag articles written by or quoting a watch-list expert (see EXPERT_WATCHLIST)."""
-    text = f"{article.get('title', '')} {article.get('summary', '')}"
-    low = text.lower()
-    hits = []
-    for name in EXPERT_WATCHLIST:
-        needle = name if not name.isascii() else name.lower()
-        hay = text if not name.isascii() else low
-        if needle in hay:
-            hits.append(name)
-            if len(hits) >= 3:
-                break
-    if hits:
-        article["expert_flag"] = hits
-    return article
-
-
-def flag_experts(articles: list) -> list:
-    for a in articles:
-        _flag_expert(a)
-    return articles
-
-
 def _title_key(title: str) -> str:
-    """Normalised headline for cross-feed dedup (the same wire story arrives via
-    several Google News queries under different source labels)."""
-    t = re.sub(r"[^a-z0-9一-鿿 ]+", " ", (title or "").lower())
+    """Normalized headline for cross-feed dedup (the same wire story arrives via
+    several Google News queries under different source labels). Unicode-aware:
+    the old Latin-and-CJK-only version reduced every Hindi or Thai headline to
+    an empty key."""
+    t = re.sub(r"[^\w ]+|_", " ", (title or "").lower())
     return re.sub(r"\s+", " ", t).strip()[:120]
 
 
@@ -901,230 +1414,145 @@ def _dedup(articles: list) -> list:
 # PARALLEL FEED FETCHER
 # ─────────────────────────────────────────────────────────────────────────────
 
-def _fetch_feeds_parallel(feed_dict: dict, is_tiered: bool = False) -> dict:
-    """Fetch all feeds in parallel. Returns {source: (entries, extra_info)}.
+def _fetch_one(name: str, spec: dict) -> tuple:
+    """Try a feed's candidates in order; the first that yields a kept item wins.
+
+    "Returned entries" is not enough to stop on. A publisher's general RSS
+    answers every day with thirty headlines and, most days, none about China;
+    stopping there would hide the China story the search behind it would have
+    found. Feed health still counts the feed as alive whenever any candidate
+    answered, so a quiet day is never reported as a dead feed.
+    """
+    raw_best, raw_route = 0, None
+    for idx, url in enumerate(spec["candidates"]):
+        entries = _parse_feed(url)
+        if not entries:
+            continue
+        if len(entries) > raw_best:
+            raw_best, raw_route = len(entries), idx
+        kept = [e for e in entries if _keep(e, spec, url)]
+        if kept:
+            return name, kept, {"raw": len(entries), "idx": idx, "url": url}
+    return name, [], {"raw": raw_best, "idx": raw_route, "url": None}
+
+
+def _fetch_feeds_parallel(feeds: dict) -> dict:
+    """Fetch every feed in `feeds` (name -> spec). Returns {name: (kept entries, info)}.
     Records per-source health in module-level _source_health."""
     results = {}
-
-    def _fetch_one(source, url_or_tuple):
-        if is_tiered:
-            url, tier_val = url_or_tuple
-        else:
-            url = url_or_tuple
-            tier_val = None
-        entries = _parse_feed(url)
-        used_fallback = False
-        if not entries and source in _FALLBACK:
-            fb_entries = _parse_feed(_FALLBACK[source])
-            if fb_entries:
-                entries, used_fallback = fb_entries, True
-        return source, entries, tier_val, used_fallback
-
-    def _url_of(val):
-        return val[0] if is_tiered else val
-
-    items = list(feed_dict.items())
-    gn_items = [(s, v) for s, v in items if "news.google.com" in _url_of(v)]
-    direct_items = [(s, v) for s, v in items if "news.google.com" not in _url_of(v)]
-
-    # Two pools: direct feeds wide open, Google News deliberately narrow.
-    futures = {}
-    direct_pool = ThreadPoolExecutor(max_workers=MAX_WORKERS)
-    gn_pool = ThreadPoolExecutor(max_workers=_GNEWS_WORKERS)
-    try:
-        for src, val in direct_items:
-            futures[direct_pool.submit(_fetch_one, src, val)] = src
-        for src, val in gn_items:
-            futures[gn_pool.submit(_fetch_one, src, val)] = src
+    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
+        futures = {pool.submit(_fetch_one, name, spec): name for name, spec in feeds.items()}
         for future in as_completed(futures):
             src = futures[future]
             try:
-                source, entries, tier_val, used_fallback = future.result()
-                results[source] = (entries, tier_val)
-                _source_health[source] = {
-                    "articles": len(entries),
-                    "success": len(entries) > 0,
-                    "used_fallback": used_fallback,
-                    "error_msg": None,
-                }
+                name, kept, info = future.result()
             except Exception as e:
                 print(f"  ⚠ Thread error: {e}")
-                _source_health[src] = {
-                    "articles": 0,
-                    "success": False,
-                    "error_msg": str(e),
-                }
-    finally:
-        direct_pool.shutdown(wait=True)
-        gn_pool.shutdown(wait=True)
-
+                _source_health[src] = {"articles": 0, "kept": 0, "success": False,
+                                       "used_fallback": False, "error_msg": str(e)}
+                continue
+            results[name] = (kept, info)
+            cands = feeds[name]["candidates"]
+            idx = info["idx"]
+            _source_health[name] = {
+                "articles": info["raw"],
+                "kept": len(kept),
+                "success": info["raw"] > 0,
+                # True when a publisher's own RSS was passed over for a search.
+                "used_fallback": bool(idx and not _is_gn(cands[0]) and _is_gn(cands[idx])),
+                "route": (None if idx is None else "gnews" if _is_gn(cands[idx]) else "native"),
+                "error_msg": None,
+            }
     return results
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# TIER COLLECTORS
+# COLLECTORS
 # ─────────────────────────────────────────────────────────────────────────────
 
-# Chinese-language sources are tagged lang="ZH"; the model translates titles.
-_CHINESE_LANG_SOURCES: set[str] = {s for s in list(TIER1_FEEDS) + list(TIER4_FEEDS) + list(TIER2_FEEDS)
-                                   if "ZH)" in s}
-
-
 def _cap_zh(articles: list) -> list:
-    """Keep at most ZH_PER_SOURCE_CAP newest items per Chinese-language feed."""
+    """Keep at most ZH_PER_SOURCE_CAP newest items per non-English feed.
+
+    Written for the Chinese-language feeds and named for them; it now applies
+    to every language but English, which is what keeps one prolific Hindi or
+    Vietnamese site from filling the prompt.
+    """
     counts: dict[str, int] = {}
     out = []
     for a in sorted(articles, key=lambda x: x.get("pub_date") or "", reverse=True):
-        if a.get("lang") == "ZH":
+        if (a.get("lang") or "EN") != "EN":
             src = a.get("source", "")
             counts[src] = counts.get(src, 0) + 1
-            if counts[src] > ZH_PER_SOURCE_CAP:
+            if counts[src] > VERNACULAR_PER_SOURCE_CAP:
                 continue
         out.append(a)
     return out
 
 
+_cap_vernacular = _cap_zh
+
+
+def _collect_feeds(feeds: dict) -> list:
+    """Fetch a set of feeds and turn the kept entries into tagged articles."""
+    articles = []
+    results = _fetch_feeds_parallel(feeds)
+    # Registry order, not completion order, so dedup priority is deterministic.
+    for name, spec in feeds.items():
+        kept, info = results.get(name, ([], {}))
+        via_gn = bool(info.get("url") and _is_gn(info["url"]))
+        relayed = info.get("url") in _RELAY_URLS
+        for entry in kept:
+            lang = _title_lang(entry.get("title", ""), spec["lang"], spec["country"])
+            extra = {
+                "region": spec["region"],
+                "kind": spec["kind"],
+                "country": spec["country"],
+                "state_linked": spec["state_linked"],
+            }
+            if spec["editorial"]:
+                extra["editorial"] = True
+            if spec["kind"] == "government":
+                if relayed:
+                    # A press report of what the ministry said, not its own page.
+                    extra["relayed"] = True
+                else:
+                    extra["government_primary"] = True
+            # Google News names the publisher of each result; for a relay or a
+            # multi-site search that is the outlet that actually ran the story.
+            if via_gn:
+                publisher = (entry.get("source") or {}).get("title", "")
+                if publisher:
+                    extra["publisher"] = publisher.strip()
+            article = _entry_to_article(entry, name, lang=lang, extra=extra)
+            if spec["region"] == "wire":
+                article = _flag_journalist(article)
+            articles.append(article)
+    return articles
+
+
+def _feeds_where(pred) -> dict:
+    return {n: s for n, s in FEEDS.items() if pred(s)}
+
+
 def _collect_tier1() -> list:
-    articles = []
-    results = _fetch_feeds_parallel(TIER1_FEEDS)
-    for source, (entries, _) in results.items():
-        lang = "ZH" if source in _CHINESE_LANG_SOURCES else "EN"
-        for entry in entries:
-            if not _is_recent(entry, hours=24):
-                continue
-            # PRC-language state media is China-related by construction; the
-            # English keyword gate would drop most of it.
-            if (lang != "ZH" and source not in CHINA_NATIVE_FEEDS
-                    and not _is_china_related(entry)):
-                continue
-            if _is_lifestyle(entry):
-                continue
-            article = _entry_to_article(entry, source, lang=lang)
-            article = _flag_journalist(article)
-            article = _flag_expert(article)
-            articles.append(article)
+    """Taiwan, India and Southeast Asia (government, then press), then the wires."""
+    articles = _collect_feeds(_feeds_where(lambda s: s["region"] != "prc"))
     return _cap_zh(_dedup(articles))
-
-
-def _collect_tier2() -> list:
-    articles = []
-    results = _fetch_feeds_parallel(TIER2_FEEDS, is_tiered=True)
-    for source, (entries, prestige) in results.items():
-        for entry in entries:
-            if not _is_recent(entry, hours=36, strict=True):
-                continue
-            if source not in CHINA_NATIVE_FEEDS and not _is_china_related(entry):
-                continue
-            lang = "ZH" if "(ZH)" in source else "EN"
-            article = _entry_to_article(entry, source, lang=lang, extra={
-                "prestige_tier": prestige,
-                "china_primary": prestige == "A",
-                "china_based": "(ZH)" in source or source in ("中美聚焦 China-US Focus", "CGTN Think Tank"),
-            })
-            article = _flag_expert(article)
-            articles.append(article)
-    return _cap_zh(_dedup(articles))
-
-
-def _collect_tier3() -> list:
-    # News outlet domains that can bleed into Google News journal keyword searches
-    _NEWS_DOMAINS = {
-        "reuters.com", "apnews.com", "bbc.com", "bbc.co.uk", "theguardian.com",
-        "nytimes.com", "wsj.com", "ft.com", "bloomberg.com", "economist.com",
-        "washingtonpost.com", "politico.com", "axios.com", "thehill.com",
-        "scmp.com", "straitstimes.com", "nikkei.com", "afp.com", "aljazeera.com",
-        "cnn.com", "nbcnews.com", "abcnews.go.com", "cbsnews.com", "npr.org",
-        "voanews.com", "rfa.org", "radiofreeasia.org", "kyodonews.net",
-        "hindustantimes.com", "theprint.in", "ndtv.com", "dawn.com",
-        "ratopati.com", "thehindu.com", "timesofindia.com", "deccanherald.com",
-        "news.com.au", "smh.com.au", "theaustralian.com.au", "abc.net.au",
-        "globalnews.ca", "cbc.ca", "lemonde.fr", "spiegel.de",
-        "xinhuanet.com", "globaltimes.cn", "chinadaily.com.cn", "cgtn.com",
-        "en.people.cn", "state.gov", "defense.gov", "congress.gov",
-    }
-    articles = []
-    results = _fetch_feeds_parallel(TIER3_FEEDS, is_tiered=True)
-    for source, (entries, tier) in results.items():
-        for entry in entries:
-            if not _is_recent(entry, hours=72, strict=True):
-                continue
-            if source not in CHINA_NATIVE_FEEDS and not _is_china_related(entry):
-                continue
-            # Reject articles from known news domains — they bled in via keyword match
-            url = entry.get("link", "")
-            try:
-                from urllib.parse import urlparse as _up
-                domain = _up(url).hostname or ""
-                if domain.startswith("www."):
-                    domain = domain[4:]
-                if any(domain == nd or domain.endswith("." + nd) for nd in _NEWS_DOMAINS):
-                    continue
-            except Exception:
-                pass
-            text = f"{entry.get('title', '')} {entry.get('summary', entry.get('description', ''))}".lower()
-            academic_signals = ("journal", "paper", "study", "research", "analysis",
-                                "findings", "abstract", "doi", "vol.", "issue",
-                                source.lower())
-            if not any(s in text for s in academic_signals):
-                continue
-            article = _entry_to_article(entry, source, extra={"journal_tier": tier})
-            articles.append(article)
-    return _dedup(articles)
 
 
 def _collect_tier4() -> list:
-    """PRC primary / propaganda — Xinhua, People's Daily, MOFA presser, Xi/Wang statements."""
-    articles = []
-    results = _fetch_feeds_parallel(TIER4_FEEDS)
-    for source, (entries, _) in results.items():
-        lang = "ZH" if source in _CHINESE_LANG_SOURCES else "EN"
-        for entry in entries:
-            if not _is_recent(entry, hours=48):
-                continue
-            article = _entry_to_article(entry, source, lang=lang)
-            if lang == "ZH":
-                article["government_primary"] = True
-            articles.append(article)
+    """PRC primary: ministries, spokespersons, party and state media."""
+    articles = _collect_feeds(_feeds_where(lambda s: s["region"] == "prc"))
     return _cap_zh(_dedup(articles))
 
 
-def _collect_xi_tracker() -> list:
-    """Collect recent Xi Jinping appearance/activity reports."""
-    articles = []
-    results = _fetch_feeds_parallel(XI_TRACKER_FEEDS)
-    for source, (entries, _) in results.items():
-        for entry in entries:
-            if not _is_recent(entry, hours=72):
-                continue
-            article = _entry_to_article(entry, source, lang="EN")
-            articles.append(article)
-    return _dedup(articles)
-
-
-def _collect_hidden_reach() -> list:
-    """Collect Hidden Reach-relevant articles (overseas ports, dual-use facilities)."""
-    articles = []
-    results = _fetch_feeds_parallel(HIDDEN_REACH_FEEDS)
-    for source, (entries, _) in results.items():
-        for entry in entries:
-            if not _is_recent(entry, hours=72):
-                continue
-            article = _entry_to_article(entry, source, lang="EN")
-            articles.append(article)
-    return _dedup(articles)
-
-
-def _collect_gray_zone() -> list:
-    """Collect Gray-Zone imagery / incursion articles (Taiwan Strait, SCS, Senkaku)."""
-    articles = []
-    results = _fetch_feeds_parallel(GRAY_ZONE_FEEDS)
-    for source, (entries, _) in results.items():
-        for entry in entries:
-            if not _is_recent(entry, hours=72):
-                continue
-            article = _entry_to_article(entry, source, lang="EN")
-            articles.append(article)
-    return _dedup(articles)
+def _region_counts(articles: list) -> dict:
+    out: dict = {}
+    for a in articles:
+        cell = out.setdefault(a.get("region", "?"), {}).setdefault(a.get("kind", "?"), {})
+        lang = a.get("lang", "EN")
+        cell[lang] = cell.get(lang, 0) + 1
+    return out
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -1132,7 +1560,7 @@ def _collect_gray_zone() -> list:
 # ─────────────────────────────────────────────────────────────────────────────
 
 _DIRECT_PROP_SOURCES = {"Xinhua English", "People's Daily EN", "Global Times",
-                        "China Daily", "China Daily Opinion", "CGTN"}
+                        "China Daily Opinion", "CGTN"}
 
 _PROP_TITLE_PATTERNS = re.compile(
     r"Xinhua|People's Daily|Global Times|Foreign Ministry spokesperson|"
@@ -1557,44 +1985,31 @@ def _fetch_china_macro() -> dict | None:
     return indicators if indicators else None
 
 
+
 # ─────────────────────────────────────────────────────────────────────────────
 # MAIN
 # ─────────────────────────────────────────────────────────────────────────────
 
 def collect_all() -> dict:
     """Run the full collection. Returns the payload dict for digest.py."""
-    print("\n📡 China Daily Brief — Collector")
+    print("\n📡 China Daily Brief: Collector")
     print("=" * 60)
 
     t0 = time.time()
 
-    print("\n🔍 Tier 1: News (24h window)...")
+    print("\n🔍 Taiwan, India, Southeast Asia and the wires (press 24h, government 48h)...")
     tier1 = _collect_tier1()
     print(f"  ✔ {len(tier1)} articles from {len({a['source'] for a in tier1})} sources")
+    counts = _region_counts(tier1)
+    for region in ("taiwan", "india", "sea", "wire"):
+        for kind, langs in sorted((counts.get(region) or {}).items()):
+            by_lang = ", ".join(f"{k} {v}" for k, v in sorted(langs.items(), key=lambda kv: -kv[1]))
+            print(f"    {region:<7}{kind:<11}{sum(langs.values()):>4}  ({by_lang})")
 
-    print("\n🔍 Tier 2: Analysis (36h window)...")
-    tier2 = _collect_tier2()
-    print(f"  ✔ {len(tier2)} articles from {len({a['source'] for a in tier2})} sources")
-
-    print("\n🔍 Tier 3: Academic (72h window)...")
-    tier3 = _collect_tier3()
-    print(f"  ✔ {len(tier3)} articles from {len({a['source'] for a in tier3})} sources")
-
-    print("\n🔍 Tier 4: PRC Primary (48h window)...")
+    print("\n🔍 PRC primary (48h window)...")
     tier4 = _collect_tier4()
     print(f"  ✔ {len(tier4)} articles from {len({a['source'] for a in tier4})} sources")
-
-    print("\n🔍 Xi appearance tracker (72h window)...")
-    xi_articles = _collect_xi_tracker()
-    print(f"  ✔ {len(xi_articles)} Xi-related articles")
-
-    print("\n🔍 Hidden Reach feeds (72h window)...")
-    hr_articles = _collect_hidden_reach()
-    print(f"  ✔ {len(hr_articles)} overseas-footprint articles")
-
-    print("\n🔍 Gray-Zone feeds (72h window)...")
-    gz_articles = _collect_gray_zone()
-    print(f"  ✔ {len(gz_articles)} gray-zone articles")
+    counts.update(_region_counts(tier4))
 
     print("\n💹 Market data...")
     markets = _collect_markets()
@@ -1611,13 +2026,20 @@ def collect_all() -> dict:
     feed_report = _update_feed_health(_source_health)
 
     payload = {
+        # tier1: every regional article (region taiwan / india / sea, kind
+        # government / press) plus the context wires (region wire).
+        # tier4: PRC primary (region prc). Read `region` and `kind` on each
+        # article rather than the tier it sits in.
         "tier1": tier1,
-        "tier2": tier2,
-        "tier3": tier3,
         "tier4": tier4,
-        "xi_tracker_articles": xi_articles,
-        "hidden_reach_articles": hr_articles,
-        "gray_zone_articles": gz_articles,
+        # Retired with the US-China aim; kept as empty lists because resolve.py,
+        # fulltext.py and run.py iterate these keys.
+        "tier2": [],
+        "tier3": [],
+        "xi_tracker_articles": [],
+        "hidden_reach_articles": [],
+        "gray_zone_articles": [],
+        "region_counts": counts,
         "market_indicators": markets,
         "xinhua_summary": prop_summary,
         "source_health": _source_health,

@@ -28,7 +28,10 @@ KNOWN_MODEL_IDS = {
     "claude-sonnet-4-6", "claude-haiku-4-5",
 }
 
-TIER_FLOORS = {"tier1": 40, "tier2": 2, "tier4": 8}
+# tier1 is the regional press and governments plus the wires, tier4 the PRC
+# primary set. The think-tank tier (tier2) was retired with the old aim; a
+# floor on it would warn on every run.
+TIER_FLOORS = {"tier1": 40, "tier4": 8}
 RESOLVE_ALERT_BELOW = 0.5        # share of Google News URLs canonicalised
 FULLTEXT_WARN_BELOW = 20         # enriched items per run
 BASELINE_WARN_DAYS = 60

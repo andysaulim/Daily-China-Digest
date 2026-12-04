@@ -55,52 +55,63 @@ ET = ZoneInfo("America/New_York")
 # SECTION MAPS
 # ─────────────────────────────────────────────────────────────────────────────
 
+# The schema (section list, caps, word band) is defined once, in wordcount.py.
+# These names are kept here because the rest of this module, the smoke test
+# and metrics.jsonl all refer to them as run.X.
+REGION_SECTIONS = wordcount.REGION_SECTIONS
+GOVERNMENT_SECTIONS = wordcount.GOVERNMENT_SECTIONS
+PRESS_SECTIONS = wordcount.PRESS_SECTIONS
+_SECTION_REGION = wordcount.SECTION_REGION
+
 # Every list section whose items carry a url. Placement priority order: an item
-# that appears twice is kept in the earlier section.
+# whose URL appears twice is kept in the earlier section. A ministry's own
+# statement outranks a press report of it, so the government lists come first.
 _DEDUPE_ORDER = (
-    "top_stories", "us_china", "china_world", "business_economy",
-    "overnight_items", "also_today", "official_line",
-    "social_statements", "prc_government", "npc_politburo",
-    "personnel_changes",
+    "top_stories",
+    "taiwan_government", "india_government", "sea_government",
+    "taiwan_press", "india_press", "sea_press",
+    "editorials", "also_today", "official_line",
 )
 _ALL_ITEM_SECTIONS = _DEDUPE_ORDER
 
-# Sections where an item is an article and therefore MUST carry a URL from the
-# corpus. The remaining sections (statements, personnel, committee activity)
-# may legitimately summarise something reported inside another article.
+# Sections where an item IS an article and therefore MUST carry a URL from the
+# corpus: everything except official_line, which may quote a PRC statement
+# reported inside an article that is used elsewhere. An editorial is an
+# article: a quoted line with no collected source behind it is deleted.
 _ARTICLE_SECTIONS = (
-    "top_stories", "us_china", "china_world", "business_economy",
-    "overnight_items", "also_today",
+    "top_stories",
+    "taiwan_government", "india_government", "sea_government",
+    "taiwan_press", "india_press", "sea_press",
+    "editorials", "also_today",
 )
 
-# A topline of the day's major news: the caps buy ITEMS. The words freed by
-# dropping the Bottom Line, Voices and the Propaganda Delta (451 words on Sep 7,
-# 16 percent of the brief) went back into coverage, not into longer bodies.
-SECTION_CAPS = {
-    "top_stories":       (4, 6),
-    "us_china":          (3, 8),
-    "china_world":       (4, 9),
-    "business_economy":  (3, 7),
-    "overnight_items":   (5, 10),
-    "morning_memo":      (3, 3),
-    "also_today":        (0, 12),
-    "official_line":     (3, 5),
-    "social_statements": (0, 4),
-    "prc_government":    (0, 5),
-    "personnel_changes": (0, 4),
-    "calendar_watch":    (0, 5),
-}
+# Statements ABOUT a story are not duplicates of it. These two sections are
+# deduplicated only against themselves, on the quotation.
+_QUOTE_SECTIONS = ("official_line", "editorials")
+_QUOTE_FIELD = {"official_line": "statement", "editorials": "quote"}
+_ORIGINAL_FIELD = {"official_line": "original_zh", "editorials": "original_quote"}
 
-# 1,600 hard floor, 2,000-2,500 target, 2,700 ceiling: an eight to ten minute
-# read. Run 118 landed 1,898 words only because the trim deleted 17 items to
-# get there, and the casualties included Xi's expected New Delhi visit and
-# Japan's record defence budget. Cutting real stories to protect a number is
-# the wrong trade for the flagship brief, so the band moved up to fit the
-# reporting rather than the reporting down to fit the band. What did not
-# change: the extra words buy MORE ITEMS, never longer bodies. Section caps
-# rose with the band; per-item body limits did not.
-WORD_FLOOR_CRITICAL = 1600
-WORD_TARGET_LOW = 2000
+# (min, max) per section. Minimums are the only thing that forces a
+# regeneration, so they are low on purpose: top_stories 3, taiwan_press 1,
+# sea_press 1, official_line 1, morning_memo 3, everything else 0.
+SECTION_CAPS = wordcount.SECTION_CAPS
+
+# also_today categories, and the collector region each one stands for.
+WIRE_CATEGORIES = ("Taiwan", "India", "Southeast Asia", "Beijing")
+_REGION_CATEGORY = {"taiwan": "Taiwan", "india": "India", "sea": "Southeast Asia",
+                    "prc": "Beijing"}
+
+SEA_COUNTRIES = ("Philippines", "Vietnam", "Indonesia", "Malaysia", "Singapore", "Thailand",
+                 "Cambodia", "Myanmar", "Laos", "Brunei", "Timor-Leste", "ASEAN")
+
+# 2,000-3,000 is the band the prompt states. The blocking floor is 1,200
+# (wordcount.WORD_FLOOR_CRITICAL), down from 1,600, until the new regional
+# feeds have a week of history: a floor calibrated on the old US-China corpus
+# would block a send for a thin feed day rather than for a bad brief. Raise it
+# once metrics.jsonl shows what a normal day yields.
+# What did not change: the words buy MORE ITEMS, never longer bodies.
+WORD_FLOOR_CRITICAL = wordcount.WORD_FLOOR_CRITICAL
+WORD_TARGET_LOW = wordcount.WORD_TARGET_LOW
 # The prompt asks for 2,000-3,000. The trim does not start at the top of that
 # band: a brief that lands at 3,050 is inside its intended shape, and cutting
 # a sourced item to save fifty words costs more than it saves. 3,250 is the
@@ -108,27 +119,30 @@ WORD_TARGET_LOW = 2000
 WORD_TARGET_HIGH = 3250
 WORD_CEILING = 3250
 
-# Sections the length trim may cut from, in the order the editorial rule says
-# to cut: the wire first, the relationship sections last, never the top
-# stories or Beijing's own words. Each entry is (section, floor) — the trim
-# stops at the floor even if still long. Within a section the trim drops the
-# LOWEST-RANKED item (by the collector's relevance score for its URL), not the
-# last one: run 118 cut Xi's New Delhi visit because it happened to be listed
-# after a Volvo sales story.
-# Cut the EXPENSIVE items first. also_today one-liners run ~22 words and buy a
-# whole story each; a china_world item costs ~45. Cutting the wire first, as the
-# order did until Sep 7, spent the most coverage per word saved and emptied the
-# wire completely on a heavy day. For a topline brief breadth is the product, so
-# the wire is nearly the last thing to go and keeps a floor of four.
+# Sections the length trim may cut from, in order, each with a floor: the trim
+# stops at the floor even if the digest is still long. Editorial quotes go
+# first (they are the one thing here that is a paper's opinion rather than its
+# reporting), then the one-line wire down to four, then the press lists, and
+# the governments' own words last. top_stories and official_line are never
+# trimmed. Within a section the trim drops the LOWEST-RANKED item (by the
+# collector's relevance score for its URL), not the last one: run 118 cut Xi's
+# New Delhi visit because it happened to be listed after a Volvo sales story.
+# Southeast Asia is cut before India before Taiwan only in the sense that it
+# has the most items to give (cap 8); each press list keeps a floor.
 _TRIM_ORDER = (
-    ("social_statements", 0),
-    ("personnel_changes", 0),
-    ("business_economy", 3),
-    ("overnight_items", 5),
+    ("editorials", 0),
     ("also_today", 4),
-    ("china_world", 5),
-    ("us_china", 4),
+    ("sea_press", 2),
+    ("india_press", 1),
+    ("taiwan_press", 2),
+    ("sea_government", 0),
+    ("india_government", 0),
+    ("taiwan_government", 0),
 )
+
+# No outlet more than this many times in one press list. The lists exist to
+# show the spread of outlets; three items from one paper is that paper's feed.
+PRESS_SOURCE_CAP = 2
 
 # Gmail truncates a message body over 102 KB and shows "[Message clipped] View
 # entire message", which on this brief would cut the tail sections off mid-item
@@ -153,9 +167,11 @@ def check_email_size(html: str) -> list[str]:
         return [f"EMAIL SIZE: {n:,} bytes ({pct:.0f}% of Gmail's clipping limit)"]
     return []
 
-_TEXT_FIELDS = ("body", "body_text", "summary", "detail", "quote_text", "statement",
-                "context", "so_what", "pattern_note", "central_argument", "analyst_note",
-                "headline", "action", "policy_so_what", "policy_implication", "topic")
+# The English prose fields, from the one definition. The original_* fields are
+# deliberately absent: they are another outlet's words in its own script, and
+# the style pass (emoji, em-dash) must not touch a verbatim original.
+_TEXT_FIELDS = wordcount.TEXT_FIELDS
+_VERBATIM_ORIGINALS = ("original_headline", "original_quote", "original_zh")
 
 _STOP_WORDS = frozenset({
     "the", "a", "an", "in", "on", "of", "to", "for", "and", "is", "at", "by", "as",
@@ -195,7 +211,7 @@ def _item_url(item: dict) -> str:
 def _primary_title(item: dict) -> str:
     if not isinstance(item, dict):
         return ""
-    for f in ("headline", "title", "topic", "action", "quote_text", "statement"):
+    for f in ("headline", "topic", "quote", "statement"):
         v = item.get(f)
         if v and isinstance(v, str):
             return v.strip()
@@ -203,7 +219,14 @@ def _primary_title(item: dict) -> str:
 
 
 def _norm_title(text: str) -> str:
-    t = re.sub(r"[^a-z0-9一-鿿 ]+", " ", (text or "").lower())
+    """Lower-cased letters and digits of ANY script, single-spaced.
+
+    This used to keep only a-z, 0-9 and CJK, which normalised a Hindi, Thai,
+    Vietnamese, Khmer, Burmese, Tamil or Bengali headline to the empty string:
+    no vernacular item could ever be matched to its article by title, so a
+    one-character URL slip deleted it.
+    """
+    t = re.sub(r"[^\w ]+", " ", (text or "").lower()).replace("_", " ")
     return re.sub(r"\s+", " ", t).strip()
 
 
@@ -229,11 +252,34 @@ def _all_text(digest: dict):
 
 
 def _corpus(payload: dict) -> list:
-    out = []
-    for key in ("tier1", "tier2", "tier3", "tier4",
-                "xi_tracker_articles", "hidden_reach_articles", "gray_zone_articles"):
-        out.extend(a for a in (payload.get(key) or []) if isinstance(a, dict))
-    return out
+    """Every collected article. One definition, shared with the prompt builder
+    (digest.corpus_articles), so the URL allowlist below is exactly the set of
+    articles that could have been shown to the model, under whatever payload
+    keys the collector files them."""
+    from digest import corpus_articles
+    return corpus_articles(payload or {})
+
+
+def _article_index(payload: dict) -> dict:
+    """url -> collected article."""
+    return {a["url"]: a for a in _corpus(payload) if a.get("url")}
+
+
+def _region_of(a: dict) -> str:
+    from digest import region_of
+    return region_of(a)
+
+
+def _kind_of(a: dict) -> str:
+    from digest import kind_of
+    return kind_of(a)
+
+
+def _has_tags(payload: dict) -> bool:
+    """True once the collector is emitting region tags. A cached payload from
+    before the restructure has none, and nothing may be moved or dropped on
+    the strength of a tag that was never set."""
+    return any(a.get("region") for a in _corpus(payload))
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -300,11 +346,14 @@ def _repair_and_gate_urls(digest: dict, payload: dict) -> list[str]:
 
     def _match(item: dict):
         title = _primary_title(item)
-        nt = _norm_title(title)
-        if nt:
-            for cand_url, _, cand_nt in index:
-                if cand_nt and cand_nt == nt:
-                    return cand_url, 1.0
+        # A vernacular item's `headline` is a translation; the collected title
+        # is the original. Try the original first: it is the exact string.
+        for cand_title in (item.get("original_headline"), title):
+            nt = _norm_title(cand_title if isinstance(cand_title, str) else "")
+            if nt:
+                for cand_url, _, cand_nt in index:
+                    if cand_nt and cand_nt == nt:
+                        return cand_url, 1.0
         tokens = _headline_tokens(title)
         if len(tokens) < 3:
             return None, 0.0
@@ -358,6 +407,209 @@ def _repair_and_gate_urls(digest: dict, payload: dict) -> list[str]:
     return log
 
 
+def _enforce_tags(digest: dict, payload: dict) -> list[str]:
+    """Make the item agree with the article it cites. Runs after the URL gate,
+    so every article item here has a URL that is in the corpus.
+
+    The prompt states these rules; this is what makes them true when the model
+    gets one wrong, without a regeneration:
+
+      * lang / original_headline come from the ARTICLE. A vernacular article's
+        item carries its lang tag and its title verbatim; an English article's
+        item carries neither. The model may not invent an "original".
+      * state_linked articles say so in the source line.
+      * sea_* items carry the article's country.
+      * an item sits in the list its article's region and kind name. A
+        misfiled item is moved when the right list has room, else dropped. A
+        PRC article in a regional list moves to the wire as "Beijing". A wire
+        article in a regional PRESS list is allowed by the prompt's one
+        exception, so it is left in place and counted for the report.
+    """
+    log: list[str] = []
+    arts = _article_index(payload)
+    tagged = _has_tags(payload)
+    stats = {"lang_fixed": 0, "state_linked_labelled": 0, "moved": 0,
+             "misfiled_dropped": 0, "wire_in_press": 0, "country_filled": 0}
+
+    def _label_state_linked(item: dict):
+        changed = False
+        for f in ("source", "src_line"):
+            v = item.get(f)
+            if isinstance(v, str) and v.strip() and "state-linked" not in v.lower():
+                item[f] = f"{v.strip()} (state-linked)"
+                changed = True
+        if not item.get("source"):
+            item["source"] = "(state-linked)"
+            changed = True
+        item["state_linked"] = True
+        return changed
+
+    def _fix_item(section: str, item: dict):
+        art = arts.get(_item_url(item))
+        if not art:
+            return
+        if art.get("state_linked") and _label_state_linked(item):
+            stats["state_linked_labelled"] += 1
+        if section == "official_line":
+            return
+        art_lang = str(art.get("lang") or "EN").strip().upper()
+        title = (art.get("title") or "").strip()
+        if section == "editorials":
+            # An editorial's original is its quoted sentence, not its title;
+            # only the lang tag can be checked against the article.
+            if art_lang in ("", "EN"):
+                if item.get("lang"):
+                    item.pop("lang", None)
+                    stats["lang_fixed"] += 1
+            elif str(item.get("lang") or "").upper() != art_lang:
+                item["lang"] = art_lang
+                stats["lang_fixed"] += 1
+            return
+        if art_lang in ("", "EN"):
+            if item.get("lang") or item.get("original_headline"):
+                item.pop("lang", None)
+                item.pop("original_headline", None)
+                stats["lang_fixed"] += 1
+                log.append(f"    - {section}: removed lang/original_headline from "
+                           f"'{_primary_title(item)[:40]}' (the article is in English)")
+        elif title:
+            had = str(item.get("original_headline") or "")
+            # Verbatim means the collected title, character for character. A
+            # feed title can carry a trailing " - Outlet"; a model original
+            # that is a prefix of the title is the same headline.
+            ok = had and (_norm_title(had) == _norm_title(title)
+                          or (len(_norm_title(had)) >= 6
+                              and _norm_title(title).startswith(_norm_title(had))))
+            if not ok or str(item.get("lang") or "").upper() != art_lang:
+                item["lang"] = art_lang
+                if not ok:
+                    item["original_headline"] = title
+                stats["lang_fixed"] += 1
+                log.append(f"    - {section}: lang/original_headline set from the article "
+                           f"for '{_primary_title(item)[:40]}'")
+        if section in ("sea_government", "sea_press") and not item.get("country") \
+                and art.get("country"):
+            item["country"] = art["country"]
+            stats["country_filled"] += 1
+
+    for section in _ALL_ITEM_SECTIONS:
+        for item in (digest.get(section) or []):
+            if isinstance(item, dict):
+                _fix_item(section, item)
+
+    def _to_wire(item: dict, category: str) -> bool:
+        also = digest.setdefault("also_today", [])
+        if not isinstance(also, list) or len(also) >= SECTION_CAPS["also_today"][1]:
+            return False
+        moved = {"headline": item.get("headline", ""),
+                 "body_text": item.get("body_text") or item.get("body") or "",
+                 "source": item.get("source", ""), "url": item.get("url", ""),
+                 "category": category}
+        for f in ("lang", "original_headline", "state_linked"):
+            if item.get(f):
+                moved[f] = item[f]
+        also.append(moved)
+        return True
+
+    if tagged:
+        for section in REGION_SECTIONS:
+            items = digest.get(section)
+            if not isinstance(items, list):
+                continue
+            want_region = _SECTION_REGION[section]
+            is_gov = section in GOVERNMENT_SECTIONS
+            kept = []
+            for item in items:
+                art = arts.get(_item_url(item)) if isinstance(item, dict) else None
+                if not art:
+                    kept.append(item)
+                    continue
+                region, kind = _region_of(art), _kind_of(art)
+                name = _primary_title(item)[:45]
+                if region == "wire":
+                    if is_gov:
+                        stats["misfiled_dropped"] += 1
+                        log.append(f"    - {section}: dropped '{name}' (a wire article is "
+                                   f"not a government source)")
+                        continue
+                    stats["wire_in_press"] += 1
+                    kept.append(item)
+                    continue
+                if region == "prc":
+                    if _to_wire(item, "Beijing"):
+                        stats["moved"] += 1
+                        log.append(f"    - {section}: moved '{name}' to also_today "
+                                   f"(PRC source, not a regional one)")
+                    else:
+                        stats["misfiled_dropped"] += 1
+                        log.append(f"    - {section}: dropped '{name}' (PRC source in a "
+                                   f"regional list; the wire is full)")
+                    continue
+                # A press article in a government list is allowed only when it
+                # reports a named ministry's statement, which the item shows by
+                # naming that ministry in its kicker.
+                gov_ok = (kind == "government") or bool(str(item.get("kicker") or "").strip())
+                right_kind = "government" if (is_gov and gov_ok) or \
+                    (not is_gov and kind == "government") else "press"
+                target = f"{region}_{right_kind}"
+                if target == section:
+                    kept.append(item)
+                    continue
+                dest = digest.setdefault(target, [])
+                if isinstance(dest, list) and len(dest) < SECTION_CAPS[target][1]:
+                    dest.append(item)
+                    stats["moved"] += 1
+                    log.append(f"    - {section}: moved '{name}' to {target} "
+                               f"(article is {region}/{kind})")
+                elif _to_wire(item, _REGION_CATEGORY.get(region, "Beijing")):
+                    stats["moved"] += 1
+                    log.append(f"    - {section}: moved '{name}' to also_today "
+                               f"({target} is full)")
+                else:
+                    stats["misfiled_dropped"] += 1
+                    log.append(f"    - {section}: dropped '{name}' (belongs in {target}, "
+                               f"which is full)")
+            digest[section] = kept
+
+        # An editorial is a REGIONAL paper's own leader. A wire, a PRC outlet
+        # or a ministry page cannot be one, whatever the item claims.
+        eds = digest.get("editorials")
+        if isinstance(eds, list):
+            kept = []
+            for item in eds:
+                art = arts.get(_item_url(item)) if isinstance(item, dict) else None
+                if art and (_region_of(art) not in ("taiwan", "india", "sea")
+                            or _kind_of(art) != "press"):
+                    stats["misfiled_dropped"] += 1
+                    log.append(f"    - editorials: dropped '{_primary_title(item)[:45]}' "
+                               f"(source is {_region_of(art)}/{_kind_of(art)}, not regional press)")
+                    continue
+                kept.append(item)
+            digest["editorials"] = kept
+
+    # Southeast Asia items say which country. Checked again after the moves,
+    # so an item that has just arrived in a sea list is covered too.
+    for section in ("sea_government", "sea_press"):
+        for item in (digest.get(section) or []):
+            art = arts.get(_item_url(item)) if isinstance(item, dict) else None
+            if art and art.get("country") and not item.get("country"):
+                item["country"] = art["country"]
+                stats["country_filled"] += 1
+
+    # The wire's category is one of four; take it from the article when the
+    # model wrote something else.
+    for item in (digest.get("also_today") or []):
+        if not isinstance(item, dict) or item.get("category") in WIRE_CATEGORIES:
+            continue
+        art = arts.get(_item_url(item))
+        cat = _REGION_CATEGORY.get(_region_of(art)) if (art and tagged) else None
+        if cat:
+            item["category"] = cat
+
+    _PP_STATS["tag_enforcement"] = stats
+    return log
+
+
 def _enforce_section_caps(digest: dict) -> list[str]:
     """Truncate any section over its maximum.
 
@@ -385,23 +637,21 @@ def _rank_by_url(payload: dict | None) -> dict:
     except Exception:                                        # noqa: BLE001
         return {}
     out = {}
-    for tier in ("tier1", "tier2", "tier3", "tier4"):
-        for a in payload.get(tier) or []:
-            u = (a.get("url") or "").strip()
-            if u:
-                out[u] = _relevance_score(a)
+    for a in _corpus(payload):
+        u = (a.get("url") or "").strip()
+        if u:
+            out[u] = _relevance_score(a)
     return out
 
 
 def _trim_to_length(digest: dict, rank: dict | None = None) -> list[str]:
     """Cut tail items until the digest is inside the length target.
 
-    The prompt asks for 2,000-2,500 words and the model reliably overshoots
-    (run 116: 2,322 after a regeneration that was itself meant to fix length).
-    Being over the ceiling was only an advisory, so nothing ever brought it
-    down. Trimming here is deterministic, free, and follows the same rule the
-    prompt states: cut from also_today and overnight first, never from
-    top_stories or official_line.
+    The prompt asks for 2,000-3,000 words and the model reliably overshoots
+    (run 116: 2,322 against a 1,900 target, after a regeneration that was
+    itself meant to fix length). Trimming here is deterministic, free, and
+    follows _TRIM_ORDER: editorial quotes, then the wire, then the press
+    lists, then the government lists, never top_stories or official_line.
     """
     log = []
     start = _count_words(digest)
@@ -447,16 +697,27 @@ def _trim_to_length(digest: dict, rank: dict | None = None) -> list[str]:
 
 
 def _dedupe_within(digest: dict) -> list[str]:
-    """One topic = one entry. Same URL or a near-identical headline across sections."""
+    """One article = one entry; one event once per list.
+
+    This brief is ABOUT several outlets and ministries covering the same PRC
+    action, so the old "one topic, one entry across the whole digest" rule
+    would delete the product: a Taipei paper and a Manila paper on the same
+    drill are two items, by design. What is still a duplicate:
+
+      * the same URL anywhere (kept in the earliest section of _DEDUPE_ORDER);
+      * the same headline, exactly, anywhere (a syndicated copy);
+      * a near-identical headline (60 percent of tokens) INSIDE one list;
+      * a near-identical headline between the wire (also_today) and anything
+        already placed, because the wire is the residual tier and must not
+        repeat a story the reader has just read.
+
+    Quote sections are deduplicated only against themselves, on the quotation.
+    """
     log = []
     seen_urls: dict[str, str] = {}
     seen_sigs: list[tuple[str, set, str]] = []
+    seen_quotes: dict[str, set] = {}
     removed = 0
-
-    # Statements ABOUT a story are not duplicates of it: official_line and
-    # social_statements quote the same articles the top stories cite, on
-    # purpose. They are deduplicated only against themselves.
-    _QUOTE_SECTIONS = ("official_line", "social_statements")
 
     for section in _DEDUPE_ORDER:
         items = digest.get(section)
@@ -468,30 +729,37 @@ def _dedupe_within(digest: dict) -> list[str]:
                 continue
             url = _item_url(item)
             title = _primary_title(item)
-            toks = _headline_tokens(title)
-            dup_reason = None
             if section in _QUOTE_SECTIONS:
-                q = _norm_title(item.get("statement") or item.get("quote_text") or "")
-                for prev_sec, prev_toks, prev_title in seen_sigs:
-                    if prev_sec == section and q and q == _norm_title(prev_title):
-                        dup_reason = f"same quote already in {section}"
-                        break
-                if not dup_reason:
-                    kept.append(item)
-                    seen_sigs.append((section, set(),
-                                      item.get("statement") or item.get("quote_text") or title))
-                else:
+                q = _norm_title(item.get(_QUOTE_FIELD[section]) or "")
+                bucket = seen_quotes.setdefault(section, set())
+                # An editorial is also an article: no URL twice.
+                if (q and q in bucket) or (section == "editorials" and url
+                                           and url in seen_urls):
                     removed += 1
-                    log.append(f"    - {section}: removed '{title[:50]}' ({dup_reason})")
+                    log.append(f"    - {section}: removed '{title[:50]}' (already quoted)")
+                    continue
+                if q:
+                    bucket.add(q)
+                if section == "editorials" and url:
+                    seen_urls.setdefault(url, section)
+                kept.append(item)
                 continue
+            toks = _headline_tokens(title)
+            nt = _norm_title(title)
+            dup_reason = None
             if url and url in seen_urls:
                 dup_reason = f"same URL as {seen_urls[url]}"
-            elif len(toks) >= 4:
+            else:
                 for prev_sec, prev_toks, prev_title in seen_sigs:
-                    if not prev_toks or prev_sec in _QUOTE_SECTIONS:
+                    if nt and nt == _norm_title(prev_title):
+                        dup_reason = f"same headline as {prev_sec}"
+                        break
+                    if len(toks) < 4 or not prev_toks:
+                        continue
+                    if prev_sec != section and section != "also_today":
                         continue
                     overlap = len(toks & prev_toks) / min(len(toks), len(prev_toks))
-                    if overlap >= 0.6 and (section != prev_sec or section in _ARTICLE_SECTIONS):
+                    if overlap >= 0.6:
                         dup_reason = f"near-duplicate of {prev_sec}: '{prev_title[:40]}'"
                         break
             if dup_reason:
@@ -510,8 +778,7 @@ def _dedupe_within(digest: dict) -> list[str]:
 def _drop_hollow_items(digest: dict) -> list[str]:
     log = []
     n = 0
-    for section in ("overnight_items", "also_today", "prc_government", "official_line",
-                    "business_economy", "us_china", "china_world"):
+    for section in REGION_SECTIONS + ("also_today", "official_line"):
         items = digest.get(section)
         if not isinstance(items, list):
             continue
@@ -569,7 +836,7 @@ def _drop_stale_calendar(digest: dict, today) -> list[str]:
 _OTD_RE = re.compile(r"([A-Za-z]+)\s+(\d{1,2}),?\s+(\d{4})")
 
 
-_SOURCE_SUFFIX_RE = re.compile(r"\s*(\(direct\)|China|Asia|ZH\)|EN)\s*$", re.IGNORECASE)
+_SOURCE_SUFFIX_RE = re.compile(r"(\s*\(direct\)|\s+China|\s+Asia|\s*ZH\)|\s+EN)\s*$", re.IGNORECASE)
 
 
 def _normalize_source(src: str) -> str:
@@ -579,29 +846,40 @@ def _normalize_source(src: str) -> str:
     return s or (src or "").lower()
 
 
-def _enforce_source_diversity(digest: dict, cap: int = 3) -> list[str]:
-    """No outlet more than `cap` times across top_stories + overnight_items.
-    Excess overnight items move to also_today when there is room."""
+def _enforce_source_diversity(digest: dict, cap: int = PRESS_SOURCE_CAP) -> list[str]:
+    """No outlet more than `cap` times in one press list.
+
+    A press list is there to show which outlets carried a story and how. The
+    third item from one paper moves to the wire when there is room, and is
+    dropped otherwise. Government lists are not capped: one ministry can
+    properly make three statements in a day.
+    """
     log = []
-    counts: dict[str, int] = {}
-    for section in ("top_stories", "overnight_items"):
+    for section in PRESS_SECTIONS:
         items = digest.get(section)
         if not isinstance(items, list):
             continue
+        counts: dict[str, int] = {}
         kept = []
         for item in items:
             key = _normalize_source(item.get("source", "") if isinstance(item, dict) else "")
             counts[key] = counts.get(key, 0) + 1
-            if key and counts[key] > cap and section == "overnight_items":
+            if key and counts[key] > cap:
                 also = digest.setdefault("also_today", [])
                 if isinstance(also, list) and len(also) < SECTION_CAPS["also_today"][1]:
-                    also.append({**item, "body_text": item.get("body_text") or item.get("body", ""),
-                                 "category": item.get("category", "")})
+                    moved = {"headline": item.get("headline", ""),
+                             "body_text": item.get("body_text", ""),
+                             "source": item.get("source", ""), "url": item.get("url", ""),
+                             "category": _REGION_CATEGORY[_SECTION_REGION[section]]}
+                    for f in ("lang", "original_headline", "state_linked"):
+                        if item.get(f):
+                            moved[f] = item[f]
+                    also.append(moved)
                     log.append(f"    - source cap: moved '{_primary_title(item)[:40]}' "
-                               f"({item.get('source')}) to also_today")
+                               f"({item.get('source')}) from {section} to also_today")
                 else:
                     log.append(f"    - source cap: dropped '{_primary_title(item)[:40]}' "
-                               f"({item.get('source')})")
+                               f"({item.get('source')}) from {section}")
                 continue
             kept.append(item)
         digest[section] = kept
@@ -693,8 +971,7 @@ _MIN_QUOTE_WORDS = 8
 def _drop_stub_quotes(digest: dict) -> list[str]:
     """Remove quote items whose quotation is too short to carry a claim."""
     log, dropped = [], 0
-    for section, field in (("official_line", "statement"),
-                           ("social_statements", "quote_text")):
+    for section, field in _QUOTE_FIELD.items():
         items = digest.get(section)
         if not isinstance(items, list):
             continue
@@ -723,6 +1000,10 @@ def _postprocess_digest(digest: dict, payload: dict, prev_urls: set, prev_titles
         digest["market_indicators"] = payload["market_indicators"]
     log += _strip_style(digest)
     log += _repair_and_gate_urls(digest, payload)
+    # Tags next: the gate has just made every article item's URL trustworthy,
+    # and everything after this (dedup, caps, trim) should see each item in
+    # the list it belongs to.
+    log += _enforce_tags(digest, payload)
     log += _dedupe_cross_day(digest, prev_urls, prev_titles)
     log += _dedupe_within(digest)
     log += _drop_hollow_items(digest)
@@ -776,8 +1057,40 @@ def _validate_urls(urls: list[str], limit: int = 40) -> list[tuple[str, str]]:
 # VALIDATION GATE
 # ─────────────────────────────────────────────────────────────────────────────
 
-PRESTIGE_NAMES = ("WSJ", "NYT", "WaPo", "Bloomberg", "FT", "Economist", "CNN", "Reuters",
-                  "CNBC", "AP ", "AFP")
+def _is_must_place(a: dict) -> bool:
+    """The "every important story makes it" set. In this brief the important
+    stories are the regional governments' own statements; a flagged
+    correspondent or prestige tag, where the collector still sets one, counts
+    too. Defined on tags, never on outlet names."""
+    if a.get("prestige_outlet") or a.get("flagged_journalist"):
+        return True
+    return _region_of(a) in ("taiwan", "india", "sea") and _kind_of(a) == "government"
+
+
+def _banned_phrases(digest: dict) -> list[str]:
+    """Interpretation words and national-mood generalisations the prompt
+    forbids. Advisory: a quoted source may legitimately use one of them."""
+    hits = []
+    for loc, text in _all_text(digest):
+        field = loc.rsplit(".", 1)[-1]
+        if field in ("quote", "statement", "headline", "topic"):
+            continue                       # the source's own words
+        for rx in (_ANALYSIS_RE, _GENERALISE_RE):
+            m = rx.search(text)
+            if m:
+                hits.append(f"{loc}: '{m.group(0)}'")
+    return hits
+
+
+_ANALYSIS_RE = re.compile(
+    r"\b(signals?|signall?ing|suggests?|suggesting|underscor(?:es|ed|ing)|"
+    r"comes amid|came amid|marks a shift|sets the stage)\b", re.IGNORECASE)
+_GENERALISE_RE = re.compile(
+    r"\b(?:taiwan(?:ese)?|indian?|philippine|filipino|vietnam(?:ese)?|indonesian?|"
+    r"malaysian?|singapore(?:an)?|thai|southeast asian|regional|local)\s+"
+    r"(?:media|press|newspapers|outlets|commentators|public|opinion)\s+"
+    r"(?:think|thinks|see|sees|view|views|fear|fears|believe|believes|feel|feels|"
+    r"worry|worries|reacted|react|reacts|responded|welcomed|condemned)\b", re.IGNORECASE)
 
 
 def validate_digest(digest: dict, payload: dict | None = None, today=None,
@@ -811,7 +1124,7 @@ def validate_digest(digest: dict, payload: dict | None = None, today=None,
         w.append(f"WORD COUNT: ~{word_count} words (target {WORD_TARGET_LOW}-{WORD_TARGET_HIGH})")
     elif word_count > WORD_CEILING:
         w.append(f"WORD COUNT: ~{word_count} words, over the {WORD_CEILING} ceiling; "
-                 f"cut also_today and overnight_items")
+                 f"the trimmable lists are at their floors")
 
     dropped = _PP_STATS.get("items_dropped_unsourced", 0)
     if dropped >= 4:
@@ -844,10 +1157,10 @@ def validate_digest(digest: dict, payload: dict | None = None, today=None,
             if url.startswith("http"):
                 seen_urls.setdefault(url, section)
             body = (item.get("body") or item.get("body_text") or item.get("statement")
-                    or item.get("detail") or item.get("summary") or "").strip()
+                    or item.get("quote") or item.get("detail") or "").strip()
             if section in _ARTICLE_SECTIONS and len(body) < 20:
                 thin += 1
-            if section in ("top_stories", "overnight_items", "also_today"):
+            if section in ("top_stories", "also_today") + PRESS_SECTIONS:
                 key = _normalize_source(item.get("source", ""))
                 if key:
                     source_counts[key] = source_counts.get(key, 0) + 1
@@ -857,45 +1170,102 @@ def validate_digest(digest: dict, payload: dict | None = None, today=None,
         w.append(f"THIN BODIES: {thin} article item(s) with under 20 characters")
     for src, n in source_counts.items():
         if n > 7:
-            w.append(f"SOURCE DIVERSITY: '{src}' appears {n} times across top sections")
+            w.append(f"SOURCE DIVERSITY: '{src}' appears {n} times across top stories, "
+                     f"the press lists and the wire")
 
-    # Verbatim-quote check: a quote must appear in some collected summary.
+    # Verbatim-quote check: a quote must appear in some collected text, in
+    # English or (for a translated quote) in its kept original.
     if payload:
         haystack = " ".join((a.get("summary") or "") + " " + (a.get("title") or "")
                             for a in _corpus(payload)).lower()
         haystack = re.sub(r"\s+", " ", haystack)
         unverifiable = 0
-        for section, field in (("social_statements", "quote_text"), ("official_line", "statement")):
+        for section, field in _QUOTE_FIELD.items():
             for item in (digest.get(section) or []):
-                q = str(item.get(field, "") if isinstance(item, dict) else "").strip().strip('"“”')
+                if not isinstance(item, dict):
+                    continue
+                q = str(item.get(field, "")).strip().strip('"“”')
                 if len(q) < 25:
                     continue
                 probe = re.sub(r"\s+", " ", q.lower())[:60]
-                if probe not in haystack and not (item.get("original_zh") and
-                                                  str(item.get("original_zh"))[:20] in haystack):
+                orig = str(item.get(_ORIGINAL_FIELD[section]) or "").strip().lower()
+                if probe not in haystack and not (orig and orig[:20] in haystack):
                     unverifiable += 1
         if unverifiable:
             w.append(f"QUOTES: {unverifiable} quote(s) not found verbatim in collected text "
                      f"(translation or paraphrase); flagged for review")
 
-    cw = [it for it in (digest.get("china_world") or []) if isinstance(it, dict)]
-    regions = {str(it.get("region") or "") for it in cw}
-    if cw and "Cross-Strait" not in regions:
-        w.append("CHINA & WORLD: no Cross-Strait item (the prompt requires one)")
-    if cw and len(regions) < 2:
-        w.append(f"CHINA & WORLD: single region ({', '.join(sorted(regions))}); "
-                 f"the section should span more than one")
+    long_q = sum(1 for it in (digest.get("editorials") or [])
+                 if isinstance(it, dict) and len(str(it.get("quote") or "").split()) > 40)
+    if long_q:
+        w.append(f"EDITORIALS: {long_q} quote(s) over 40 words; the section is one line each")
 
-    # Prestige coverage: name the dropped stories, not just the outlets.
+    # Regional shape. None of this blocks: a quiet day in one capital is not a
+    # reason to withhold the brief. It is here so a brief that is all Taiwan
+    # says so in the run log and in metrics.jsonl.
+    per_region = {r: sum(len(digest.get(sec) or []) for sec in REGION_SECTIONS
+                         if _SECTION_REGION[sec] == r) for r in ("taiwan", "india", "sea")}
+    for r, label in (("india", "INDIA"), ("sea", "SOUTHEAST ASIA"), ("taiwan", "TAIWAN")):
+        if per_region[r] == 0:
+            w.append(f"REGIONAL BALANCE: no {label} items in the government or press lists")
+    total_regional = sum(per_region.values())
+    if total_regional >= 8 and per_region["taiwan"] > 0.6 * total_regional:
+        w.append(f"REGIONAL BALANCE: Taiwan is {per_region['taiwan']} of {total_regional} "
+                 f"regional items")
+    sea_items = [it for sec in ("sea_government", "sea_press")
+                 for it in (digest.get(sec) or []) if isinstance(it, dict)]
+    no_country = sum(1 for it in sea_items if not str(it.get("country") or "").strip())
+    if no_country:
+        w.append(f"SEA COUNTRY: {no_country} Southeast Asia item(s) with no country")
+    sea_countries = {str(it.get("country")).strip() for it in sea_items if it.get("country")}
+    if len(sea_items) >= 4 and len(sea_countries) == 1:
+        w.append(f"REGIONAL BALANCE: every Southeast Asia item is from "
+                 f"{next(iter(sea_countries))}")
+    bad_cat = sum(1 for it in (digest.get("also_today") or [])
+                  if isinstance(it, dict) and it.get("category") not in WIRE_CATEGORIES)
+    if bad_cat:
+        w.append(f"WIRE CATEGORY: {bad_cat} also_today item(s) outside "
+                 f"{', '.join(WIRE_CATEGORIES)}")
+    no_orig = sum(1 for sec in REGION_SECTIONS for it in (digest.get(sec) or [])
+                  if isinstance(it, dict) and it.get("lang")
+                  and not str(it.get("original_headline") or "").strip())
+    if no_orig:
+        w.append(f"VERNACULAR: {no_orig} item(s) with a lang tag and no original_headline")
+
+    te = _PP_STATS.get("tag_enforcement") or {}
+    if te.get("wire_in_press"):
+        w.append(f"WIRES: {te['wire_in_press']} wire article(s) in a regional press list "
+                 f"(allowed only when no regional outlet carried the story)")
+    if te.get("misfiled_dropped"):
+        w.append(f"MISFILED: {te['misfiled_dropped']} item(s) dropped for sitting in a list "
+                 f"their article's region/kind tags do not name")
+
+    banned = _banned_phrases(digest)
+    if banned:
+        w.append(f"ANALYSIS LANGUAGE: {len(banned)} instance(s) of interpretation or "
+                 f"generalization the prompt forbids: {'; '.join(banned[:4])}")
+
+    # Every important story makes it: name the regional government statements
+    # (and any flagged or prestige item) that were shown to the model and not
+    # placed anywhere. Named, not counted, so the reader of the run log can
+    # judge whether the omission was right. Advisory: a ministry feed also
+    # carries statements that are not about China.
     if payload:
         used = set(seen_urls)
-        dropped_p = [a for a in (payload.get("tier1") or [])
-                     if a.get("prestige_outlet") and a.get("url") and a["url"] not in used]
-        if dropped_p:
-            shown = "; ".join(f"{a.get('source', '?')}: {(a.get('title') or '')[:60]}"
-                              for a in dropped_p[:5])
-            more = f" (+{len(dropped_p) - 5} more)" if len(dropped_p) > 5 else ""
-            w.append(f"PRESTIGE: {len(dropped_p)} collected but unused: {shown}{more}")
+        try:
+            from digest import prompt_urls
+            shown = prompt_urls(payload)
+        except Exception:                                    # noqa: BLE001
+            shown = None
+        left_out = [a for a in _corpus(payload)
+                    if _is_must_place(a) and a.get("url") and a["url"] not in used
+                    and (shown is None or a["url"] in shown) and not a.get("seen_before")]
+        if left_out:
+            shown_txt = "; ".join(f"{a.get('source', '?')}: {(a.get('title') or '')[:60]}"
+                                  for a in left_out[:5])
+            more = f" (+{len(left_out) - 5} more)" if len(left_out) > 5 else ""
+            w.append(f"UNPLACED: {len(left_out)} regional government / flagged item(s) shown "
+                     f"to the model and not used: {shown_txt}{more}")
 
     if check_links and seen_urls:
         for url, reason in _validate_urls(list(seen_urls))[:5]:
@@ -920,14 +1290,31 @@ def _build_archive_index(archive: list) -> str:
     which every edition shares, so the four cannot drift apart again."""
     import archive_page
     return archive_page.build(archive, title="China Daily Brief",
-                              chair="CSIS China Programs", accent="#EF4027",
+                              chair="CSIS Freeman Chair", accent="#EF4027",
                               latest_href="index.html")
+
+
+def _web_page_html(digest: dict, email_html: str, date_str: str) -> str:
+    """The published page for an issue: web_page.build(digest, email_html,
+    date_slug). The email HTML is the fallback, never nothing: a missing or
+    broken web_page module must not cost the archive its issue."""
+    try:
+        import web_page
+        page = web_page.build(digest, email_html, date_str)
+        if isinstance(page, str) and page.strip():
+            return page
+        print("   ⚠ web_page.build returned nothing; archiving the email HTML")
+    except Exception as e:                                   # noqa: BLE001
+        print(f"   ⚠ web_page unavailable ({type(e).__name__}: {e}); "
+              f"archiving the email HTML")
+    return email_html
 
 
 def _archive_html(html: str, digest: dict, date_str: str) -> None:
     PUBLIC_DIR.mkdir(exist_ok=True)
-    (PUBLIC_DIR / f"{date_str}.html").write_text(html, encoding="utf-8")
-    (PUBLIC_DIR / "index.html").write_text(html, encoding="utf-8")
+    page = _web_page_html(digest, html, date_str)
+    (PUBLIC_DIR / f"{date_str}.html").write_text(page, encoding="utf-8")
+    (PUBLIC_DIR / "index.html").write_text(page, encoding="utf-8")
     archive_index = PUBLIC_DIR / "archive.json"
     archive = []
     if archive_index.exists():
@@ -948,7 +1335,7 @@ def _archive_html(html: str, digest: dict, date_str: str) -> None:
         "filename": f"{date_str}.html",
         "re_line": digest.get("re_line", ""),
         "top_stories": len(digest.get("top_stories") or []),
-        "overnight_items": len(digest.get("overnight_items") or []),
+        "regional_items": sum(len(digest.get(k) or []) for k in REGION_SECTIONS),
         "word_count": _count_words(digest),
         "sources": digest.get("source_count"),
         "pdf": pdf_ok,
@@ -1185,6 +1572,15 @@ def run_pipeline(args: argparse.Namespace) -> int:
         if sent and not test_mode:
             _record_ledger(digest, today_iso)
             LAST_SENT_TXT.write_text(today_iso + "\n", encoding="utf-8")
+            if archived:
+                # AUDIO HOOK ──────────────────────────────────────────────────
+                # The email is out, the issue is archived, and the ledger and
+                # the send marker are written. An audio edition of this issue
+                # would be produced HERE, from `digest` (final, post-validation)
+                # and `today_iso`, writing into PUBLIC_DIR. Not implemented.
+                # Whatever goes here must be wrapped so a failure cannot change
+                # exit_code or undo the state above: the brief has been sent.
+                pass
         elif not sent:
             print("   ❌ Send failed; the run is marked failed so the alert and the next "
                   "catch-up cron can act.")
