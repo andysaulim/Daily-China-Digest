@@ -32,6 +32,7 @@ KNOWN_MODEL_IDS = {
 # primary set. The think-tank tier (tier2) was retired with the old aim; a
 # floor on it would warn on every run.
 TIER_FLOORS = {"tier1": 40, "tier4": 8}
+REGIONAL_REGIONS = ("taiwan", "india", "sea")
 RESOLVE_ALERT_BELOW = 0.5        # share of Google News URLs canonicalised
 FULLTEXT_WARN_BELOW = 20         # enriched items per run
 BASELINE_WARN_DAYS = 60
@@ -55,7 +56,7 @@ def check(payload: dict | None = None, digest: dict | None = None) -> dict:
         age = _d.baseline_age_days()
         if age >= BASELINE_ALERT_DAYS:
             alerts.append(f"BASELINES: hand-verified {age} days ago "
-                          f"({_d.BASELINES_VERIFIED_AS_OF}); re-verify leaders, trade stack, "
+                          f"({_d.BASELINES_VERIFIED_AS_OF}); re-verify leaders, key dates and "
                           f"upcoming dates and bump BASELINES_VERIFIED_AS_OF")
         elif age >= BASELINE_WARN_DAYS:
             warnings.append(f"BASELINES: hand-verified {age} days ago "
@@ -76,6 +77,33 @@ def check(payload: dict | None = None, digest: dict | None = None) -> dict:
             alerts.append(f"CORPUS: only {len(srcs)} unique sources collected; "
                           f"the June issues shipped on ~10 (SCMP plus direct feeds) "
                           f"after every Google News link failed to resolve")
+
+        # Regional coverage. The brief is three regions by two kinds; a group
+        # that collected nothing is a list the model cannot fill, and it will
+        # not announce itself: the brief just arrives without it.
+        try:
+            import digest as _dg
+            arts = _dg.corpus_articles(payload)
+            if arts and not any(a.get("region") for a in arts):
+                warnings.append("COVERAGE: no collected article carries a region tag; "
+                                "every regional list will be empty (stale cache or collector fault)")
+            elif arts:
+                for region in REGIONAL_REGIONS:
+                    mine = [a for a in arts if _dg.region_of(a) == region]
+                    if not mine:
+                        alerts.append(f"COVERAGE: no {region} articles collected at all")
+                        continue
+                    for kind in ("government", "press"):
+                        if not any(_dg.kind_of(a) == kind for a in mine):
+                            warnings.append(f"COVERAGE: no {region}/{kind} articles collected")
+                    if not any(str(a.get("lang") or "EN").upper() != "EN" for a in mine):
+                        warnings.append(f"COVERAGE: no vernacular {region} articles collected")
+                if not any(_dg.region_of(a) == "prc" and _dg.kind_of(a) == "government"
+                           for a in arts):
+                    warnings.append("COVERAGE: no PRC government statements collected; "
+                                    "official_line cannot be filled from a primary source")
+        except Exception as e:                               # noqa: BLE001
+            warnings.append(f"HEALTH: coverage check failed ({e})")
 
         rs = payload.get("resolve_stats") or {}
         total = rs.get("gnews_total", 0)
@@ -109,10 +137,15 @@ def check(payload: dict | None = None, digest: dict | None = None) -> dict:
 
     # ── Digest ──────────────────────────────────────────────────────────
     if digest:
-        xd = digest.get("xinhua_delta") or {}
-        if xd.get("silence_today") and "scraper" in str(xd.get("bottom_line", "")).lower():
-            warnings.append("XINHUA: tier-4 collection returned nothing; check Xinhua / "
-                            "Global Times feeds")
+        try:
+            import wordcount as _wc
+            for region in REGIONAL_REGIONS:
+                n = sum(len(digest.get(sec) or []) for sec in _wc.REGION_SECTIONS
+                        if _wc.SECTION_REGION[sec] == region)
+                if n == 0:
+                    warnings.append(f"DIGEST: no {region} items in today's brief")
+        except Exception:                                    # noqa: BLE001
+            pass
 
     # ── Send cadence ────────────────────────────────────────────────────
     try:

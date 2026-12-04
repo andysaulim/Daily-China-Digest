@@ -1996,7 +1996,7 @@ def render(digest: dict) -> str:
     if _eds:
         _ehtml = ""
         for e in _eds:
-            _q = _esc(_str(e.get("quote")))
+            _q = _emphasis(_esc(_str(e.get("quote"))))
             _quote = (f'<div style="font-size:14px;line-height:1.5;color:#2A2E35;margin-top:4px;">&ldquo;{_q}&rdquo;</div>'
                       if _q else "")
             _ehtml += _item_block(cat=_esc(_str(e.get("country"))), src=_esc(_str(e.get("source"))),
@@ -2019,14 +2019,14 @@ def render(digest: dict) -> str:
             _src = _esc(_str(s.get("source")))
             _link = (f'<a href="{_esc(_url)}" style="color:#111418;text-decoration:underline;">{_src or "Source"}</a>'
                      if _url.startswith("http") else _src)
-            _ctx = " ".join(x for x in (_esc(_str(s.get("context"))), _link) if x)
+            _ctx = " ".join(x for x in (_emphasis(_esc(_str(s.get("context")))), _link) if x)
             _ohtml += (f'<div class="v2-it" style="padding:11px 0 12px;border-top:1px solid #E3E6EA;">'
                        f'<div style="font-size:12px;font-weight:700;line-height:1.35;color:{TAEGUK_BLUE};margin-bottom:2px;">'
                        f'{_esc(_who)}</div>'
                        + (f'<div style="font-family:Georgia, serif;font-size:15px;font-weight:700;line-height:1.3;color:#111418;">'
-                          f'{_esc(_str(s.get("topic")))}</div>' if _str(s.get("topic")) else "")
+                          f'{_emphasis(_esc(_str(s.get("topic"))))}</div>' if _str(s.get("topic")) else "")
                        + f'<div style="font-size:14px;line-height:1.5;color:#2A2E35;margin-top:4px;">'
-                         f'&ldquo;{_esc(_str(s.get("statement")))}&rdquo;</div>'
+                         f'&ldquo;{_emphasis(_esc(_str(s.get("statement"))))}&rdquo;</div>'
                        + _cn_orig(s.get("original_zh"))
                        + (f'<div style="font-size:13px;line-height:1.5;color:#5F6670;margin-top:4px;">{_ctx}</div>' if _ctx else "")
                        + '</div>')

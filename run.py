@@ -172,6 +172,9 @@ def check_email_size(html: str) -> list[str]:
 # the style pass (emoji, em-dash) must not touch a verbatim original.
 _TEXT_FIELDS = wordcount.TEXT_FIELDS
 _VERBATIM_ORIGINALS = ("original_headline", "original_quote", "original_zh")
+# The only item fields in which **name** / *figure* emphasis is allowed.
+_EMPHASIS_FIELDS = ("body", "body_text")
+_EMPHASIS_RE = re.compile(r"\*{1,2}([^*\n]+?)\*{1,2}")
 
 _STOP_WORDS = frozenset({
     "the", "a", "an", "in", "on", "of", "to", "for", "and", "is", "at", "by", "as",
@@ -308,18 +311,40 @@ def _strip_style(digest: dict) -> list[str]:
             s = re.sub(r"\s*—\s*", ", ", s)
         return s
 
+    # The prompt allows **name** and *figure* in body text and the memo only,
+    # and the renderer converts them there. Anywhere else (a headline, a
+    # quote, a context line) the asterisks would be printed literally, so they
+    # are removed here rather than trusted to every render path.
+    star_n = 0
+
+    def _unstar(s: str):
+        nonlocal star_n
+        out = _EMPHASIS_RE.sub(lambda m: m.group(1), s)
+        if out != s:
+            star_n += 1
+        return out
+
     for i, m in enumerate(digest.get("morning_memo") or []):
         if isinstance(m, str):
             digest["morning_memo"][i] = _fix(m)
     for key in ("re_line",):
         if isinstance(digest.get(key), str):
-            digest[key] = _fix(digest[key])
-    for section in _ALL_ITEM_SECTIONS:
+            digest[key] = _unstar(_fix(digest[key]))
+    for section in _ALL_ITEM_SECTIONS + ("calendar_watch",):
         for item in (digest.get(section) or []):
             if isinstance(item, dict):
                 for f in _TEXT_FIELDS:
                     if isinstance(item.get(f), str):
                         item[f] = _fix(item[f])
+                        if f not in _EMPHASIS_FIELDS:
+                            item[f] = _unstar(item[f])
+    ks = digest.get("key_stat")
+    if isinstance(ks, dict):
+        for f in ("label", "context", "number", "source"):
+            if isinstance(ks.get(f), str):
+                ks[f] = _unstar(_fix(ks[f]))
+    if star_n:
+        log.append(f"    - style: removed emphasis markup from {star_n} non-body field(s)")
     if emoji_n:
         log.append(f"    - style: stripped {emoji_n} emoji(s)")
     if dash_n:

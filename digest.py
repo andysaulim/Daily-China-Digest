@@ -150,7 +150,7 @@ VOICE: FACTS FIRST, NO INTERPRETATION.
 - Prefer active voice. Lead with the actor and the verb.
 - so_what exists ONLY on top_stories, and only when it can name a specific decision, meeting, vote or deadline that appears in today's articles. One sentence. If today's articles name no such decision or date for that story, set so_what to null. No other section carries a forward-looking line.
 
-EMPHASIS: the only markup you may use, and only inside body text and morning_memo, never in a headline, original_headline, quote, statement, src_line, or any other field:
+EMPHASIS: the only markup you may use, and only inside body, body_text and morning_memo, never in a headline, original_headline, quote, statement, context, kicker, src_line, so_what or any other field (post-processing strips it there):
 - A person's name in **double asterisks** the FIRST time it appears in an item. Not on later mentions in the same item, not for institutions, countries or ministries.
 - A quantity in *single asterisks* when the figure is the point of the sentence. At most one per item.
 Do not use asterisks for anything else, and never nest them. Anything that is not one of these two exact shapes will be printed literally, asterisks and all, in front of the reader.

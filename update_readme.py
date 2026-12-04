@@ -24,9 +24,9 @@ def _count_words(digest: dict) -> int:
 
 def _sections() -> tuple[str, ...]:
     """The section list, from the one place that defines it. A hand-copied list
-    here drifted: it still named indo_pacific, removed months earlier, and never
-    gained us_china, china_world or official_line, so "sources cited" counted a
-    fraction of the issue. Same failure as the four word counters."""
+    here drifted: it kept naming a section removed months earlier and never
+    gained the ones added since, so "sources cited" counted a fraction of the
+    issue. Same failure as the four word counters."""
     import wordcount
     return wordcount.ITEM_SECTIONS
 
@@ -67,14 +67,16 @@ def update_readme(metrics: dict | None = None) -> bool:
 
     unique_sources = _unique_sources(digest)
     top_count = len(digest.get("top_stories") or [])
-    overnight_count = len(digest.get("overnight_items") or [])
+    import wordcount
+    regional = {r: sum(len(digest.get(sec) or []) for sec in wordcount.REGION_SECTIONS
+                       if wordcount.SECTION_REGION[sec] == r) for r in ("taiwan", "india", "sea")}
+    vernacular = sum(1 for sec in wordcount.REGION_SECTIONS for it in (digest.get(sec) or [])
+                     if isinstance(it, dict) and it.get("lang"))
     # Prefer the count the validator gated on and the archive recorded. Reading
     # digest.json back and recounting is a second path to the same number, and a
     # second path is how they diverge: the Sep 7 2026 issue was gated and
     # archived at 2,420 words and published in this table as ~1,312.
     word_count = (metrics or {}).get("word_count") or _count_words(digest)
-
-    xi_appeared = "Yes" if (digest.get("xinhua_delta") or {}).get("xi_appearance_today") else "No"
 
     m = metrics or {}
     collected = m.get("articles") or article_count
@@ -100,12 +102,13 @@ def update_readme(metrics: dict | None = None) -> bool:
         f"| Sources cited in digest | {unique_sources} |\n"
         f"| Google News URLs canonicalised | {resolved} |\n"
         f"| Items enriched with article text | {fulltext} |\n"
-        f"| Top stories / overnight / official line | {top_count} / {overnight_count} / {official} |\n"
+        f"| Top stories / official line / editorials | {top_count} / {official} / {len(digest.get('editorials') or [])} |\n"
+        f"| Taiwan / India / Southeast Asia items | {regional['taiwan']} / {regional['india']} / {regional['sea']} |\n"
+        f"| Vernacular-source items | {vernacular} |\n"
         f"| Word count | ~{word_count:,} |\n"
         f"| Validation attempts | {attempts} |\n"
         f"| Health alerts | {alerts} |\n"
         f"| Estimated model cost | {cost} |\n"
-        f"| Xi appeared | {xi_appeared} |\n"
     )
 
     content = README.read_text(encoding="utf-8")

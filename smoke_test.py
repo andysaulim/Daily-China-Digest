@@ -98,10 +98,12 @@ def make_payload():
             _art("MND reports 41 PLA aircraft and 9 vessels around Taiwan", U["tw_gov"],
                  "The Ministry of National Defense said 41 PLA aircraft and nine PLAN vessels were "
                  "detected around Taiwan in the 24 hours to 6 a.m. Friday; 28 aircraft crossed the "
-                 "median line.", "Taiwan MND", "taiwan", "government", "Taiwan", fulltext=True),
+                 "median line.", "Taiwan MND", "taiwan", "government", "Taiwan", fulltext=True,
+                 government_primary=True),
             _art(ZH_TW_GOV_HEAD, U["tw_gov_zh"],
                  "陸委會表示，中共片面啟用航路，破壞台海現狀，政府表達嚴正抗議。",
-                 "陸委會", "taiwan", "government", "Taiwan", "ZH-TW"),
+                 "陸委會 MAC", "taiwan", "government", "Taiwan", "ZH-TW",
+                 relayed=True, publisher="中央社"),
             _art("PLA sends 41 aircraft across Taiwan Strait median line", U["tw_press"],
                  "Taiwan's defense ministry said 41 PLA aircraft and nine vessels were detected, "
                  "28 of which crossed the median line.", "Taipei Times", "taiwan", "press", "Taiwan"),
@@ -169,8 +171,8 @@ def make_payload():
                  "Malaysia"),
             _art("Editorial: Water cannons are not diplomacy", U["ph_editorial"],
                  f"In its editorial, the paper said: \"{EDITORIAL_LINE}\" It called on the "
-                 f"government to publish the footage.", "Philippine Daily Inquirer", "sea", "press",
-                 "Philippines"),
+                 f"government to publish the footage.", "Inquirer Editorial", "sea", "press",
+                 "Philippines", editorial=True, publisher="Philippine Daily Inquirer"),
         ],
         "market_indicators": {
             "sse_composite": {"value": "3,450.12", "change_pct": 0.4, "as_of": "Sep 3"},
@@ -327,6 +329,12 @@ def make_digest():
             {"source": "Philippine Daily Inquirer", "country": "Philippines",
              "headline": "Editorial: Water cannons are not diplomacy",
              "quote": EDITORIAL_LINE, "original_quote": None, "url": U["ph_editorial"]},
+            # A news story offered as an editorial (no editorial tag): dropped.
+            {"source": "Philippine Daily Inquirer", "country": "Philippines",
+             "headline": "Beijing warns Manila after Scarborough Shoal collision",
+             "quote": "China's coast guard said a Philippine vessel dangerously approached one "
+                      "of its ships near Scarborough Shoal.", "original_quote": None,
+             "url": "https://www.inquirer.net/450001/scarborough-shoal-collision#ed"},
             # A wire report offered as an editorial: dropped.
             {"source": "Reuters", "country": "Philippines",
              "headline": "China coast guard fires water cannon at Philippine vessel",
@@ -411,131 +419,98 @@ def test_fulltext():
 
 
 # ── feed registry (owned by collect.py) ──────────────────────────────────────
-# Nothing here is pinned to a feed name or a feed count. Names and counts are
-# the feeds owner's to change; what the rest of the pipeline depends on is the
-# SHAPE: every feed has a URL, and between them the feeds cover every region
-# and kind the digest has a list for, in more than English.
+# The registry is collect.FEEDS: name -> {candidates, region, kind, country,
+# lang, gate, state_linked, editorial, hours}. Exact feed counts are not pinned
+# here (SOURCES.md, checked for freshness below, is the count of record, and a
+# pinned number fails on every feed added). What the rest of the pipeline
+# depends on is asserted instead: every spec is fully tagged, every region x
+# kind the digest has a list for can be filled, in more than English, with
+# floors well under today's counts (taiwan 18/30, india 13/80, sea 34/125,
+# prc 16/18, wire 7).
 
-def _feed_registries(collect):
-    """{registry name: {source: value}} for every *_FEEDS dict in collect.py."""
-    return {n: v for n, v in vars(collect).items()
-            if n.endswith("_FEEDS") and isinstance(v, dict) and v}
-
-
-def _feed_url(val):
-    if isinstance(val, str):
-        return val
-    if isinstance(val, (tuple, list)) and val:
-        return _feed_url(val[0])
-    if isinstance(val, dict):
-        for k in ("url", "native", "rss", "feed"):
-            if val.get(k):
-                return _feed_url(val[k])
-        for k in ("urls", "candidates"):
-            if val.get(k):
-                return _feed_url(val[k])
-    return ""
+_FEED_FLOORS = {("taiwan", "government"): 8, ("taiwan", "press"): 15,
+                ("india", "government"): 6, ("india", "press"): 30,
+                ("sea", "government"): 15, ("sea", "press"): 50,
+                ("prc", "government"): 8, ("prc", "press"): 6, ("wire", "press"): 4}
 
 
-def _feed_tag_map(collect):
-    """source -> {region, kind, lang, ...}, found by shape rather than by name:
-    any module-level dict in collect.py whose values are dicts carrying a
-    "region". A feed registry whose own values carry the tags qualifies."""
-    best = {}
-    for name, val in vars(collect).items():
-        if not isinstance(val, dict) or not val:
-            continue
-        rows = {k: v for k, v in val.items() if isinstance(v, dict) and v.get("region")}
-        if len(rows) > len(best):
-            best = rows
-    # Or a function that tags one source at a time.
-    if not best:
-        for fname in ("feed_tags", "source_tags", "tags_for", "_source_tags", "_tags_for"):
-            fn = getattr(collect, fname, None)
-            if callable(fn):
-                for reg in _feed_registries(collect).values():
-                    for src in reg:
-                        try:
-                            t = fn(src)
-                        except Exception:                    # noqa: BLE001
-                            t = None
-                        if isinstance(t, dict) and t.get("region"):
-                            best[src] = t
-                break
-    return best
+class _Entry(dict):
+    def get(self, k, d=""):
+        return dict.get(self, k, d)
 
 
 def test_collect_registry():
     section("collect.py registry (feeds)")
     import collect
-    regs = _feed_registries(collect)
-    check("feeds: at least one *_FEEDS registry", bool(regs))
-    all_feeds = {}
-    for reg_name, reg in regs.items():
-        for src, val in reg.items():
-            url = _feed_url(val)
-            check(f"feeds: feed url {src}", isinstance(url, str) and url.startswith("http"), str(url)[:60])
-            all_feeds.setdefault(src, []).append(reg_name)
-    dupes = [s for s, where in all_feeds.items() if len(where) > 1]
-    check("feeds: no source name in two registries", not dupes, str(dupes[:5]))
+    feeds = collect.FEEDS
+    check("feeds: registry is populated", len(feeds) >= 250, str(len(feeds)))
+    groups = {}
+    for name, spec in feeds.items():
+        missing = [k for k in ("candidates", "region", "kind", "country", "lang",
+                               "state_linked", "editorial", "gate", "hours") if k not in spec]
+        check(f"feeds: spec complete {name}", not missing, str(missing))
+        cands = spec.get("candidates") or []
+        check(f"feeds: feed url {name}",
+              bool(cands) and all(isinstance(u, str) and u.startswith("http") for u in cands))
+        groups.setdefault((spec.get("region"), spec.get("kind")), []).append(spec)
+    check("feeds: only the contract's regions and kinds",
+          set(groups) <= set(_FEED_FLOORS), str(sorted(set(groups) - set(_FEED_FLOORS))))
+    for key, floor in _FEED_FLOORS.items():
+        check(f"feeds: {key[0]} x {key[1]} has at least {floor} feeds",
+              len(groups.get(key, [])) >= floor, str(len(groups.get(key, []))))
+    check("feeds: the groups add up to the registry",
+          sum(len(g) for _r, _k, g, _h in collect.FEED_GROUPS) == len(feeds))
+    for region in ("taiwan", "india", "sea"):
+        vern = [sp for (r, _k), sps in groups.items() if r == region for sp in sps
+                if sp["lang"] != "EN"]
+        check(f"feeds: {region} has vernacular feeds", len(vern) >= 5, str(len(vern)))
+        eds = [sp for sp in groups.get((region, "press"), []) if sp["editorial"]]
+        check(f"feeds: {region} has editorial feeds", bool(eds))
+    sea_countries = {sp["country"] for (r, _k), sps in groups.items() if r == "sea" for sp in sps}
+    check("feeds: Southeast Asia spans the ASEAN states", len(sea_countries) >= 8,
+          str(sorted(sea_countries)))
+    check("feeds: state-linked outlets are tagged, not dropped",
+          any(sp["state_linked"] for sp in feeds.values()))
+    check("feeds: non-English and Chinese-language source sets exist",
+          len(collect.NON_ENGLISH_SOURCES) >= 100 and len(collect._CHINESE_LANG_SOURCES) >= 30,
+          f"{len(collect.NON_ENGLISH_SOURCES)} / {len(collect._CHINESE_LANG_SOURCES)}")
+    check("feeds: prestige set is wires only",
+          collect.PRESTIGE_OUTLET_SOURCES
+          and all(feeds.get(s, {}).get("region") == "wire" for s in collect.PRESTIGE_OUTLET_SOURCES),
+          str(collect.PRESTIGE_OUTLET_SOURCES))
+    check("feeds: fallbacks registered", len(collect._FALLBACK) >= 15, str(len(collect._FALLBACK)))
 
-    tags = _feed_tag_map(collect)
-    check("feeds: collect.py exposes a source -> region/kind tag map", bool(tags),
-          "no module-level dict of {source: {'region': ...}} and no tagging function found")
-    if tags:
-        groups = {}
-        for src, t in tags.items():
-            groups.setdefault((str(t.get("region")).lower(),
-                               str(t.get("kind") or "press").lower()), []).append(t)
-        for region in ("taiwan", "india", "sea"):
-            for kind in ("government", "press"):
-                check(f"feeds: {region} x {kind} has feeds", bool(groups.get((region, kind))),
-                      "the digest has a list that no feed can fill")
-            vern = [t for (r, _k), ts in groups.items() if r == region for t in ts
-                    if str(t.get("lang") or "EN").upper() != "EN"]
-            check(f"feeds: {region} has vernacular feeds", bool(vern))
-        check("feeds: PRC government statements are collected",
-              bool(groups.get(("prc", "government"))))
-        check("feeds: wires are collected (context for top stories)",
-              any(r == "wire" for r, _k in groups))
-        sea_countries = {str(t.get("country")) for (r, _k), ts in groups.items() if r == "sea"
-                         for t in ts if t.get("country")}
-        check("feeds: Southeast Asia spans several countries", len(sea_countries) >= 4,
-              str(sorted(sea_countries)))
-        regions = {r for r, _k in groups}
-        check("feeds: only the five contract regions",
-              regions <= {"taiwan", "india", "sea", "prc", "wire"}, str(regions))
+    # A ministry feed must not be strained through the China keyword gate: the
+    # publisher has no reason to name China in its own headline. There is one
+    # gate, collect._keep, and a spec with gate "none" passes it.
+    ungated = [n for n, sp in feeds.items() if sp["gate"] == "none"]
+    check("feeds: some primary feeds bypass the keyword gate", bool(ungated))
+    src = open("collect.py", encoding="utf-8").read()
+    check("feeds: the bypass is applied in the one gate", 'spec["gate"] == "none"' in src)
+    check("feeds: world news is still rejected from a general feed",
+          not collect._is_china_related(_Entry(title="Brazil harvest outlook improves after rainfall")))
+    check("feeds: a vernacular headline without China is rejected",
+          collect._is_china_related(_Entry(title="प्राचीन मंदिर"), "HI", True) is False)
+    check("feeds: a vernacular headline naming China is kept",
+          collect._is_china_related(_Entry(title="चीन ने दावा किया"), "HI", True) is True)
 
-    # Ledger hygiene: stale keys age out of the merged feed-health ledger.
+    # Ledger hygiene. feed_health.json still holds names from before the feeds
+    # were rebuilt; the merge ages them out fourteen days after they were last
+    # seen, so they are tolerated here until then rather than deleted by hand
+    # (deleting would also discard the empty-run history of feeds that survive).
     import merge_state
     aged = merge_state.merge_feed_health(
         {"Live": {"last_seen": "2026-09-05"}},
         {"Old": {"last_seen": "2026-06-01"}, "Live": {"last_seen": "2026-09-04"}})
     check("stale ledger keys age out of the merge", "Old" not in aged and "Live" in aged)
 
-    # Collector helpers the pipeline relies on, checked only where they exist.
-    if hasattr(collect, "_clean_summary"):
-        check("feeds: boilerplate scrub",
-              collect._clean_summary("The latest news and analysis from Reuters", "t") == "")
-    if hasattr(collect, "_dedup"):
-        arts = [{"url": "https://a/1", "title": "Same headline here for dedup test", "lang": "EN"},
-                {"url": "https://a/2", "title": "Same headline here for dedup test", "lang": "EN"},
-                {"url": "https://a/3", "title": "Different headline entirely, unrelated", "lang": "EN"}]
-        check("feeds: cross-feed title dedup", len(collect._dedup(arts)) == 2)
-    if hasattr(collect, "_UNAVAILABLE"):
-        check("feeds: market unavailable shape", collect._UNAVAILABLE.get("unavailable") is True)
-
-    # A ministry feed must not be strained through the China keyword gate: the
-    # publisher has no reason to name China in its own headline.
-    if hasattr(collect, "_is_china_related"):
-        class _E(dict):
-            def get(self, k, d=""):
-                return dict.get(self, k, d)
-        check("feeds: world news is still rejected from a general feed",
-              not collect._is_china_related(_E(title="Brazil harvest outlook improves after rainfall")))
-    exempt = [n for n, v in vars(collect).items()
-              if isinstance(v, (set, frozenset)) and "NATIVE" in n.upper() and v]
-    check("feeds: primary and vernacular feeds have a keyword-gate exemption set", bool(exempt))
+    check("feeds: boilerplate scrub",
+          collect._clean_summary("The latest news and analysis from Reuters", "t") == "")
+    arts = [{"url": "https://a/1", "title": "Same headline here for dedup test", "lang": "EN"},
+            {"url": "https://a/2", "title": "Same headline here for dedup test", "lang": "EN"},
+            {"url": "https://a/3", "title": "Different headline entirely, unrelated", "lang": "EN"}]
+    check("feeds: cross-feed title dedup", len(collect._dedup(arts)) == 2)
+    check("feeds: market unavailable shape", collect._UNAVAILABLE.get("unavailable") is True)
 
 
 def test_digest_module():
@@ -800,7 +775,10 @@ def test_run_postprocess_and_validate():
           not any(it["url"] == U["prc_press"] for it in d["sea_press"])
           and any(it["url"] == U["prc_press"] and it["category"] == "Beijing"
                   for it in d["also_today"]), joined)
-    check("wire report dropped from editorials; the paper's editorial kept",
+    check("relayed government item attributed to the outlet that reported it",
+          mac.get("source") == "中央社" and mac.get("relayed") is True
+          and mac.get("kicker") == "Mainland Affairs Council", str(mac))
+    check("news story and wire report dropped from editorials; the tagged editorial kept",
           [e["url"] for e in d["editorials"]] == [U["ph_editorial"]], joined)
     check("wire category corrected from the article's region",
           next(it for it in d["also_today"] if it["url"] == U["tw_press3"])["category"] == "Taiwan")
@@ -1370,13 +1348,6 @@ def test_archive_and_pdf():
                 sys.modules.pop("web_page", None)
 
     src = open("run.py", encoding="utf-8").read()
-    hook = src.find("# AUDIO HOOK")
-    check("audio hook is marked", hook > 0)
-    check("audio hook sits after the send, the ledger and the send marker",
-          hook > src.find("sent = send_digest(") > 0
-          and hook > src.find("_record_ledger(digest, today_iso)\n            LAST_SENT_TXT") > 0)
-    check("audio hook runs only for a sent and archived live issue",
-          "if sent and not test_mode:" in src[:hook] and "if archived:" in src[hook - 200:hook])
     check("state is written only on success",
           src.count("_record_ledger(digest, today_iso)") == 1
           and "if validation_passed and not args.no_archive and not test_mode:" in src
