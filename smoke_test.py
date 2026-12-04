@@ -3039,11 +3039,11 @@ def test_round3_generation():
         kws = [k for _, k in c.calls]
         check("split: every request runs on the fast model",
               all(k["model"] == dg.FAST_MODEL for k in kws))
-        check("split: small output ceilings (16k at most)",
-              all(k["max_tokens"] <= 16000 for k in kws), str([k["max_tokens"] for k in kws]))
+        check("split: small output ceilings (20k at most)",
+              all(k["max_tokens"] <= 20000 for k in kws), str([k["max_tokens"] for k in kws]))
         eff = {p: k["output_config"]["effort"] for p, k in c.calls}
-        check("split: the frame at medium effort, the regions at low",
-              eff["frame"] == dg.FAST_EFFORT == "medium"
+        check("split: the frame and the regions at low effort (test 3: medium ran out thinking)",
+              eff["frame"] == dg.FRAME_EFFORT == "low"
               and all(eff[r] == dg.REGION_EFFORT == "low" for r in dg.REGIONAL_REGIONS), str(eff))
         check("split: adaptive thinking, no assistant prefill",
               all(k["thinking"] == {"type": "adaptive"}
@@ -3756,6 +3756,80 @@ def test_round3_gates():
           and "has_china_term" in inspect.getsource(dg.about_china))
 
 
+def test_round3b_after_test3():
+    section("round 3b: English repair, visit scope, coverage labels (test 3)")
+    import run, digest as dg
+    check("not_english: Chinese body text", dg.not_english("行政院發言人李慧芝表示，行政團隊與國安單位注意到"))
+    check("not_english: an English line with one Chinese name passes",
+          not dg.not_english("CTi (中天) reported the ministry's tally of 19 sorties with 15 crossing the line."))
+    d = {"taiwan_press": [{"url": "u1", "headline": "PLA Daily on loyalty",
+                           "body_text": "中央社報導，中共中央軍委印發若干措施，解放軍報評論員文章稱此舉具有重要意義。"},
+                          {"url": "u2", "headline": "MAC on the forum", "body_text": "The MAC said it would review the list."}],
+         "top_stories": [{"url": "t", "headline": "H", "body": "B",
+                          "coverage": [{"url": "c", "line": "外交部發言人蕭光偉表示，中國無權在台灣專屬經濟海域內採取違法行動。"}]}]}
+
+    class _C:
+        def __init__(self, reply):
+            self.reply, self.calls, self.messages = reply, 0, self
+
+        def stream(self, **kw):
+            self.calls += 1
+            return _FakeStream(json.dumps(self.reply), "end_turn",
+                               {"input_tokens": 1000, "output_tokens": 200,
+                                "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0})
+    dg.TOKEN_LEDGER.clear()
+    slots = dg._english_slots(d)
+    ids = {id(c_): i for i, (c_, f) in enumerate(slots)}
+    i_body = ids[id(d["taiwan_press"][0])]
+    i_line = ids[id(d["top_stories"][0]["coverage"][0])]
+    c = _C({"items": [{"id": i_body, "en": "CNA reported the Central Military Commission issued measures."},
+                      {"id": i_line, "en": "still 中文中文中文中文中文中文中文"}]})
+    n = dg.repair_english(c, d)
+    check("repair: one small request translates what slipped through",
+          len(slots) == 2 and c.calls == 1 and n == 1
+          and d["taiwan_press"][0]["body_text"].startswith("CNA reported"))
+    check("repair: the call is in the ledger", any(e.get("call") == "english" for e in dg.TOKEN_LEDGER))
+    check("repair: nothing to fix, no call", dg.repair_english(c, {"taiwan_press": [d["taiwan_press"][1]]}) == 0
+          and c.calls == 1)
+    dg.TOKEN_LEDGER.clear()
+    run._PP_STATS.clear()
+    run._gate_english(d)
+    check("gate: an untranslated coverage line is dropped, the story stays",
+          d["top_stories"] and d["top_stories"][0]["coverage"] == [])
+    check("gate: translated items stay", len(d["taiwan_press"]) == 2)
+    d2 = {"india_press": [{"url": "x", "headline": "x", "body_text": "भारत ने लद्दाख में चीन सीमा के पास नई चौकी बनाई है"}]}
+    run._gate_english(d2)
+    check("gate: an item still not in English is dropped", d2["india_press"] == [])
+
+    import datetime as _dt
+    today = _dt.date(2026, 12, 4)
+
+    def v(**kw):
+        base = {"official": "X", "destination": "Beijing", "detail": "d", "status": "announced",
+                "url": "https://example.com/v", "dates": "Dec 7"}
+        base.update(kw)
+        return base
+    dd = {"prc_visits": [
+        v(direction="to_china", official="Donald Tusk", **{"from": "Poland"}, title="Prime Minister of Poland"),
+        v(direction="to_china", official="Zhao Long", destination="Xiamen", dates="Dec 3",
+          **{"from": "Thailand"}, status="concluded", url="https://example.com/a"),
+        v(direction="to_china", official="Sihasak Phuangketkeow", destination="Xiamen", dates="Dec 3",
+          **{"from": "Thailand"}, status="concluded", url="https://example.com/b"),
+        v(direction="to_region", official="Wang Yi", destination="New Delhi", url="https://example.com/c"),
+        v(direction="to_region", official="Wang Yi", destination="Berlin", url="https://example.com/d")]}
+    run._PP_STATS.clear()
+    run._gate_visits(dd, {"tier1": []}, [], today)
+    who = [x["official"] for x in dd["prc_visits"]]
+    check("visits: Poland's prime minister in Beijing is out of scope", "Donald Tusk" not in who, str(who))
+    check("visits: two officials at one Xiamen meeting are one visit",
+          who.count("Zhao Long") + who.count("Sihasak Phuangketkeow") == 1, str(who))
+    check("visits: Wang Yi to New Delhi stays, to Berlin goes",
+          who.count("Wang Yi") == 1 and any(x["destination"] == "New Delhi" for x in dd["prc_visits"]))
+    src = inspect_source(run._enforce_tags)
+    check("coverage: a relayed ministry is printed as the ministry, via the paper",
+          '", via "' in src or "via {paper}" in src)
+
+
 if __name__ == "__main__":
     for t in (test_resolve, test_fulltext, test_collect_registry, test_digest_module, test_ranker,
               test_run_postprocess_and_validate, test_ledger_roundtrip, test_render,
@@ -3766,7 +3840,7 @@ if __name__ == "__main__":
               test_audit_gate_rules, test_story_groups_and_aim, test_dead_feeds_count_days,
               test_same_story_on_dec4_issue, test_visits_tracker, test_publisher_region_gate,
               test_round3_generation, test_round3_fulltext, test_round3_gates,
-              test_round3_feeds):
+              test_round3_feeds, test_round3b_after_test3):
         try:
             t()
         except Exception as e:                               # noqa: BLE001

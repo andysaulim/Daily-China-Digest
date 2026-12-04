@@ -769,7 +769,12 @@ def _enforce_tags(digest: dict, payload: dict) -> list[str]:
                 if _kind_of(art) == "government":
                     entry["kind"] = "government"
                     if art.get("relayed") and art.get("publisher"):
-                        entry["source"] = str(art["publisher"]).strip()
+                        # A paper's report of a ministry: name the ministry and the
+                        # paper, so the paper is never printed as the government
+                        # (test 3: "Philippines Inquirer.net, Government").
+                        ministry = _feed_label(str(art.get("source") or ""))
+                        paper = str(art["publisher"]).strip()
+                        entry["source"] = f"{ministry}, via {paper}" if ministry else paper
                 elif art.get("editorial"):
                     entry["kind"] = "editorial"
                 else:
@@ -783,6 +788,12 @@ def _enforce_tags(digest: dict, payload: dict) -> list[str]:
             if str(entry.get("kind") or "").strip().lower() not in wordcount.COVERAGE_KINDS:
                 entry["kind"] = "press"
             entry["line"] = line
+            who = _coverage_who(entry)
+            if who and any(_coverage_who(k) == who for k in kept):
+                stats["coverage_dropped"] += 1
+                log.append(f"    - coverage: dropped '{line[:45]}' (the same outlet twice under one story)")
+                _note_drop("coverage", entry, "the same outlet twice under one story")
+                continue
             kept.append(entry)
         ts["coverage"] = kept
 
@@ -1884,6 +1895,51 @@ def _visit_key(v: dict) -> str:
                      _norm_title(str(v.get("destination") or ""))))
 
 
+# The places this brief covers, for the visits scope test. Test 3 printed
+# Poland's prime minister and Germany's foreign minister in Beijing.
+_VISIT_PLACES = (
+    "taiwan", "kinmen", "matsu", "penghu", "taipei", "india", "new delhi", "philippines",
+    "manila", "vietnam", "viet nam", "hanoi", "indonesia", "jakarta", "bali", "malaysia",
+    "kuala lumpur", "singapore", "thailand", "bangkok", "cambodia", "phnom penh",
+    "myanmar", "naypyitaw", "yangon", "laos", "lao", "vientiane", "brunei",
+    "timor-leste", "timor leste", "east timor", "dili", "asean")
+
+
+def _mentions_visit_place(text: str) -> bool:
+    low = " " + _norm_title(text) + " "
+    return any(f" {_norm_title(p)} " in low for p in _VISIT_PLACES)
+
+
+def _visit_in_scope(v: dict, direction: str) -> bool:
+    """A visit to China by someone from Taiwan, India or Southeast Asia, or a
+    Chinese official's visit to one of them."""
+    if direction == "to_china":
+        return _mentions_visit_place(f"{v.get('from') or ''} {v.get('title') or ''}")
+    return _mentions_visit_place(str(v.get("destination") or ""))
+
+
+def _visit_event(v: dict) -> str:
+    """direction + destination + dates + visitor's country: two officials at
+    one meeting are one visit (test 3 printed the Fujian party secretary and
+    the Thai foreign minister as two visits to the same Xiamen meeting). ""
+    when the dates are unknown, so undated entries are never merged."""
+    dates = _norm_title(_normalize_visit_dates(str(v.get("dates") or "")))
+    if not dates:
+        return ""
+    return "event|" + "|".join((str(v.get("direction") or ""),
+                                _norm_title(str(v.get("destination") or "")), dates,
+                                _norm_title(str(v.get("from") or ""))))
+
+
+def _coverage_who(entry: dict) -> str:
+    """The outlet or ministry of a coverage entry, compared in its Latin
+    letters when it has any: "國防部 Taiwan MND (ZH)" and "Taiwan MND" are one
+    speaker (test 3 printed both under one story)."""
+    src = re.sub(r"\s*\(.*?\)", "", str(entry.get("source") or ""))
+    latin = " ".join(re.findall(r"[A-Za-z][A-Za-z&./'\-]*", src)).lower()
+    return latin or _normalize_source(src)
+
+
 def _visit_end_date(dates: str, ref):
     """The last day named in a visit's `dates` text ("Dec 8-10", "Dec 30 to
     Jan 2", "8-10 December"), or None when no date can be read. The year is
@@ -1971,14 +2027,21 @@ def _gate_visits(digest: dict, payload: dict, stored: list | None, today) -> lis
             reason = "a visit to China needs the visitor's country in `from`"
         elif art and tagged and _region_of(art) == "wire":
             reason = "a wire article is not a source for the visits tracker"
+        elif not _visit_in_scope(v, direction):
+            reason = ("not Taiwan, India or Southeast Asia: the visitor's country"
+                      if direction == "to_china" else
+                      "not Taiwan, India or Southeast Asia: the destination")
         key = _visit_key({**v, "direction": direction})
-        if not reason and key in seen:
+        event = _visit_event({**v, "direction": direction})
+        if not reason and (key in seen or (event and event in seen)):
             reason = "the same visit twice"
         if reason:
             log.append(f"    - prc_visits: dropped '{_primary_title(v)[:40]}' ({reason})")
             _note_drop(VISITS_SECTION, v, reason)
             continue
         seen.add(key)
+        if event:
+            seen.add(event)
         v["direction"], v["status"] = direction, status
         had_dates = str(v.get("dates") or "").strip()
         v["dates"] = _normalize_visit_dates(had_dates)
@@ -2557,6 +2620,45 @@ def _analysis_source(art: dict) -> str:
     return name
 
 
+def _gate_english(digest: dict) -> list[str]:
+    """What the English repair could not fix: an item whose reader-facing text
+    is still not English is dropped, a coverage line is dropped from its
+    story. A top story is never dropped for it; its text is left for the
+    validator to flag."""
+    import digest as _d
+    log: list[str] = []
+    sections = dict(_d.ENGLISH_FIELDS)
+    for region in _d.REGIONAL_REGIONS:
+        for kind in ("government", "press"):
+            sections[f"{region}_{kind}"] = _d._REGIONAL_ENGLISH
+    for sec, fields in sections.items():
+        items = digest.get(sec)
+        if not isinstance(items, list):
+            continue
+        if sec == "top_stories":
+            for ts in items:
+                cov = ts.get("coverage") if isinstance(ts, dict) else None
+                if isinstance(cov, list):
+                    keep = []
+                    for c in cov:
+                        if isinstance(c, dict) and _d.not_english(c.get("line")):
+                            log.append(f"    - coverage: dropped '{str(c.get('line'))[:40]}' (not in English)")
+                            _note_drop("coverage", c, "not in English")
+                            continue
+                        keep.append(c)
+                    ts["coverage"] = keep
+            continue
+        keep = []
+        for it in items:
+            if isinstance(it, dict) and any(_d.not_english(it.get(f)) for f in fields):
+                log.append(f"    - {sec}: dropped '{_primary_title(it)[:40]}' (not in English)")
+                _note_drop(sec, it, "not in English")
+                continue
+            keep.append(it)
+        digest[sec] = keep
+    return log
+
+
 def _gate_local_analysis(digest: dict, payload: dict) -> list[str]:
     """Local Analysis is a sentence the piece actually says.
 
@@ -2707,6 +2809,7 @@ def _postprocess_digest(digest: dict, payload: dict, prev_urls: set, prev_titles
     # Round 3: coverage first (it can hand an entry to a regional list), then
     # who spoke in the government lists (it can hand an item to a press
     # list), then relevance over everything that is now in place.
+    log += _gate_english(digest)
     log += _gate_coverage_story(digest, payload)
     log += _gate_government_voice(digest, payload)
     log += _gate_relevance(digest, payload)

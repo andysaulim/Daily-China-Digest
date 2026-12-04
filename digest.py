@@ -112,6 +112,7 @@ VERNACULAR SOURCES (items whose "lang" is not "EN"):
 - Output "original_headline": the article's title, VERBATIM, in its own language and script, character for character. Do not transliterate, shorten, correct or re-punctuate it.
 - Output "headline": a FAITHFUL English translation of that headline. Translate what it says; do not improve it, soften it, sharpen it or swap in a wire-style headline. If the original headline is a question, the translation is a question. If it uses a term for a place or a party that an English-language outlet would phrase differently, keep the source's term in translation.
 - For English-language items omit lang and original_headline entirely, and use the outlet's own headline as the headline (trim only a trailing outlet name).
+- EVERYTHING THE READER READS IS IN ENGLISH: headline, body, body_text, line, quote, detail, statement. A Chinese, Hindi, Thai or any other non-English article is TRANSLATED into English in those fields, never copied. Its own words go ONLY in original_headline, original_quote or original_zh.
 - TRANSLATE MEANING, NOT WORD BY WORD. This matters most for Burmese, Khmer, Lao, Thai, Vietnamese, Tetum and Hindi, where a compound, an idiom or a loanword read one syllable at a time gives nonsense (a Burmese headline about online scam operations must not come out as a phrase about tigers). Read the article text to settle what the headline means, and write the English a careful translator would. If, after reading the text you were given, you are not confident what a headline means, SKIP THE ITEM: a missing item costs nothing, a mistranslated headline is an error in print.
 
 LOCAL ANALYSIS (the editorials list):
@@ -1214,17 +1215,20 @@ _SHOWN: dict = {"urls": None, "payload": None}
 # What a request is shown, per group. "frame" is per region for government
 # and press. An unused allowance is not handed to another group.
 SPLIT_CAPS = {
+    # Dec 4 2026, test 3: 145 articles made the frame a 110,000-token request
+    # that cost $0.30 to $0.41 a try. The frame picks 3-5 stories and one-line
+    # coverage; the regional requests carry the depth.
     "frame": {
-        "government": {"taiwan": 10, "india": 10, "sea": 16},
-        "press": {"taiwan": 16, "india": 16, "sea": 24},
-        "beijing_statements": 12, "beijing_media": 6, "wire": 10, "visits": 30,
+        "government": {"taiwan": 6, "india": 6, "sea": 10},
+        "press": {"taiwan": 10, "india": 10, "sea": 14},
+        "beijing_statements": 10, "beijing_media": 4, "wire": 6, "visits": 24,
     },
     "taiwan": {"government": 18, "press": 44, "editorial": 12},
     "india": {"government": 18, "press": 56, "editorial": 12},
     "sea": {"government": 28, "press": 66, "editorial": 16},
 }
 # Summary lengths in the split prompts: (head of the group, lower-ranked half).
-_FRAME_CHARS = (1100, 700)       # the frame writes 2-3 sentences and one-line coverage
+_FRAME_CHARS = (800, 450)        # the frame writes 2-3 sentences and one-line coverage
 _REGION_CHARS = (1500, 900)
 _ANALYSIS_CHARS = 1800           # a Local Analysis quote must be found in this text
 _VISIT_CHARS = 700
@@ -2055,6 +2059,7 @@ FINAL CHECKS before you return:
 6. Every vernacular item carries lang and a verbatim original_headline; its English headline says what the original means. If you are not sure what a headline means, the item is not there.
 7. Every editorials quote is a 12 to 40 word sentence from the body of a BLOCK B2 article, not its headline; a translated quote carries the verbatim original_quote.
 8. Zero emojis and zero em-dashes; no "signals", "suggests", "underscores" or "comes amid".
+9. Every headline and body_text is written in English, translated from the article; non-English text appears only in original_headline and original_quote.
 
 Return ONLY valid JSON. Begin your response with {{ and end it with }}. No code fences, no preamble, no commentary before or after the JSON."""
 
@@ -2211,7 +2216,11 @@ MAX_OUTPUT_TOKENS = 96000     # thinking tokens count against this; 128k is the 
 FAST_MAX_OUTPUT_TOKENS = 40000
 # The split path's ceilings, each sized to its request. They bound what one
 # failed request can cost: 16,000 output tokens on the fast model is $0.16.
-FRAME_MAX_TOKENS = 16000
+# Test 3: the frame at "medium" ran into 16,000 output tokens of thinking and
+# returned nothing; the retry at "low" answered in 4,985. The frame now starts
+# at "low" with room to spare.
+FRAME_MAX_TOKENS = 20000
+FRAME_EFFORT = "low"
 REGION_MAX_TOKENS = {"taiwan": 12000, "india": 12000, "sea": 14000}
 STRONG_PART_MAX_TOKENS = 24000
 
@@ -2477,6 +2486,96 @@ def _run_part(client, label: str, shared: str, specific: str, max_tokens: int,
     return {}
 
 
+# ─────────────────────────────────────────────────────────────────────────────
+# ENGLISH REPAIR
+# ─────────────────────────────────────────────────────────────────────────────
+#
+# Test 3 (Dec 4 2026): at low effort the Taiwan request wrote three bodies and a
+# coverage line in Chinese, copying the article instead of translating it. The
+# reader-facing fields must be English; the original-language fields
+# (original_headline, original_quote, original_zh) are where vernacular text
+# belongs. One small request translates whatever slipped through. Whatever it
+# cannot fix is dropped by run._gate_english.
+
+_NON_LATIN_RE = re.compile(
+    r"[\u0900-\u0dff\u0e00-\u0eff\u1000-\u109f\u1780-\u17ff\u3040-\u30ff"
+    r"\u3400-\u9fff\uac00-\ud7af\uf900-\ufaff]")
+# Reader-facing fields that must be in English, by section.
+ENGLISH_FIELDS = {
+    "top_stories": ("headline", "body"),
+    "editorials": ("headline", "quote"),
+    "official_line": ("topic", "statement"),
+    "prc_visits": ("detail",),
+}
+_REGIONAL_ENGLISH = ("headline", "body_text")
+REPAIR_MAX_TOKENS = 8000
+
+
+def not_english(text) -> bool:
+    """True when a fifth or more of the letters are in a non-Latin script."""
+    t = re.sub(r"\s+", "", str(text or ""))
+    if len(t) < 6:
+        return False
+    return len(_NON_LATIN_RE.findall(t)) / len(t) >= 0.2
+
+
+def _english_slots(digest: dict) -> list:
+    """(container, field) pairs whose text is not English."""
+    slots = []
+    sections = dict(ENGLISH_FIELDS)
+    for region in REGIONAL_REGIONS:
+        for kind in ("government", "press"):
+            sections[f"{region}_{kind}"] = _REGIONAL_ENGLISH
+    for sec, fields in sections.items():
+        for item in digest.get(sec) or []:
+            if not isinstance(item, dict):
+                continue
+            for f in fields:
+                if not_english(item.get(f)):
+                    slots.append((item, f))
+            if sec == "top_stories":
+                for c in item.get("coverage") or []:
+                    if isinstance(c, dict) and not_english(c.get("line")):
+                        slots.append((c, "line"))
+    return slots
+
+
+def repair_english(client, digest: dict) -> int:
+    """Translate reader-facing fields that came back in another language.
+    Returns how many were fixed. Never raises: run._gate_english drops what
+    is left."""
+    slots = _english_slots(digest)
+    if not slots or client is None:
+        return 0
+    req = [{"id": i, "text": str(c[f])} for i, (c, f) in enumerate(slots)]
+    prompt = ("THIS REQUEST: TRANSLATION ONLY. Each entry below is a field of today's brief "
+              "that must be in English and was written in another language. Translate each "
+              "faithfully into plain English, meaning for meaning, keeping every name, number "
+              "and date, adding nothing. Keep quotation marks where the text has them. "
+              'Return ONE JSON object: {"items": [{"id": <id>, "en": "<English>"}]}.\n\n'
+              + json.dumps(req, ensure_ascii=False, indent=1))
+    try:
+        out = _stream_claude(client, [{"role": "user", "content": prompt}],
+                             max_tokens=REPAIR_MAX_TOKENS, retries=1, model=FAST_MODEL,
+                             effort="low", label="english")
+    except Exception as e:                                   # noqa: BLE001
+        print(f"   ⚠ English repair failed ({type(e).__name__}); untranslated items will be dropped")
+        return 0
+    fixed = 0
+    for row in (out or {}).get("items") or []:
+        try:
+            i = int(row.get("id"))
+        except (TypeError, ValueError, AttributeError):
+            continue
+        en = str(row.get("en") or "").strip()
+        if 0 <= i < len(slots) and en and not not_english(en):
+            c, f = slots[i]
+            c[f] = en
+            fixed += 1
+    print(f"   ✓ English repair: {fixed} of {len(slots)} field(s) translated")
+    return fixed
+
+
 def _generate_split(client, payload: dict, date_str: str, db_context: str = "",
                     feedback=None, previous: dict | None = None) -> dict:
     """Frame first, then the three regions at the same time, then the merge."""
@@ -2494,7 +2593,7 @@ def _generate_split(client, payload: dict, date_str: str, db_context: str = "",
     frame = _run_part(
         client, "frame", shared,
         build_frame_prompt(payload, date_str, sel, db_context, feedback, previous),
-        FRAME_MAX_TOKENS, FAST_EFFORT, ("top_stories",), essential=True)
+        FRAME_MAX_TOKENS, FRAME_EFFORT, ("top_stories",), essential=True)
     taken = frame_taken(frame)
 
     def _region(region: str) -> dict:
@@ -2516,6 +2615,7 @@ def _generate_split(client, payload: dict, date_str: str, db_context: str = "",
     if not any(regions.values()):
         raise RuntimeError("no regional request returned a usable reply")
     digest = merge_parts(frame, regions, payload, date_str)
+    repair_english(client, digest)
     digest["story_count"] = len(_SHOWN["urls"])
     print(f"   ✓ ~{_count_digest_words(digest)} words before the gates ({_shape(digest)}, "
           f"{len(digest.get('editorials') or [])} editorials, "
