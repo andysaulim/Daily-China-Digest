@@ -3995,6 +3995,24 @@ def test_round3b_after_test3():
           and ld["top_stories"][0]["coverage"][0]["source"] == "UDN (pan-blue)")
     check("A: the prompt asks for the source's own words and keeps headline tone",
           "THEIR OWN WORDS" in dg.SYSTEM_PROMPT and "KEEPS ITS TONE" in dg.SYSTEM_PROMPT)
+
+    # Coverage judged by the entry's own headline (test 7: a Thai Fujian line under Indonesia's SCS story)
+    IND, THF = "https://republika.co.id/r7/scs", "https://www.mfa.go.th/r7/fujian"
+    c7 = [_art("China backs joint South China Sea development with Indonesia", IND,
+               "Prabowo said he proposed joint development to Xi Jinping; China's foreign ministry welcomed it.",
+               "Republika", "sea", "press", "Indonesia", fulltext=True),
+          _art("Deputy PM and FM joins PM in strengthening Thailand-Fujian cooperation", THF,
+               "Sihasak joined talks with Fujian's party secretary on trade, investment and joint development "
+               "of clean energy, as China and its neighbors pursue cooperation.", "Thai MFA", "sea",
+               "government", "Thailand", fulltext=True)]
+    d7 = {"top_stories": [{"url": IND, "source": "Republika", "headline": c7[0]["title"],
+                           "body": "Prabowo said Indonesia and China agreed on joint development.",
+                           "coverage": [{"url": THF, "line": "Thailand's foreign ministry agreed to expand cooperation with Fujian.",
+                                         "source": "Thai MFA"}]}], "sea_government": []}
+    run._PP_STATS.clear()
+    run._gate_coverage_story(d7, {"tier1": c7})
+    check("coverage: a line on another story is moved out, judged by its own headline",
+          d7["top_stories"][0]["coverage"] == [], str(d7["top_stories"][0]["coverage"]))
     src = inspect_source(run._enforce_tags)
     check("coverage: a relayed ministry is printed as the ministry, via the paper",
           '", via "' in src or "via {paper}" in src)

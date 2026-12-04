@@ -2699,6 +2699,10 @@ def _generate_split(client, payload: dict, date_str: str, db_context: str = "",
           + f" ({len(_SHOWN['urls'])} different articles"
           + ("" if sel["enriched"] else "; NO article has fetched text, nothing is filtered")
           + ")")
+    mc = sel.get("multi_capital") or []
+    print(f"   Stories carried in two or more places (BLOCK M): {len(mc)}"
+          + "".join(f"\n     - {g['id']}: {', '.join(g['places'])}: "
+                    f"{str(g['articles'][0].get('title'))[:70]}" for g in mc))
     shared = shared_reference(date_str)
     frame = _run_part(
         client, "frame", shared,

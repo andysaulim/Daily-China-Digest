@@ -2361,7 +2361,11 @@ def _gate_coverage_story(digest: dict, payload: dict) -> list[str]:
                 continue
             vern = _is_vernacular(art)
             head = str(entry.get("line") or "") if vern else _clean_title(art)
-            if _same_story(ts_sig, _story_sig({"headline": head}, art)):
+            # The entry is judged by its own headline (or, for a vernacular
+            # article, its line), not by the whole article text: test 7 kept a
+            # Thai line on Fujian cooperation under Indonesia's South China Sea
+            # story because the Thai article's summary shared enough words.
+            if _same_story(ts_sig, _story_sig({"headline": head})):
                 kept.append(entry)
                 continue
             line = str(entry.get("line") or "").strip()

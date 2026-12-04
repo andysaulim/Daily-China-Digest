@@ -5,8 +5,8 @@ goes stale. Told to produce events from an exhausted list a model invents
 them; told not to invent, it produces none. Korea shipped both failures before
 this module existed there.
 
-Recurring dates do not need a model at all. National Day is 1 October every
-year. The party's founding is 1 July. These are arithmetic, so they are
+Recurring dates do not need a model at all. Taiwan's National Day is 10
+October every year; the South China Sea award came on 12 July 2016. These are arithmetic, so they are
 computed here and merged with whatever dated events the model found in today's
 articles. A date from this file cannot be wrong about the year, because it is
 derived from today's date rather than recalled.
@@ -26,30 +26,28 @@ from datetime import date, timedelta
 # rescheduled. Keep this list short and certain; it is the floor, not the
 # whole calendar.
 RECURRING: list[tuple[int, int, str, str]] = [
-    (1, 1, "New Year's Day", "PRC public holiday."),
-    (4, 15, "National Security Education Day",
-     "Marks the 2015 national security law. Ministry of State Security "
-     "messaging clusters here."),
-    (5, 1, "Labour Day", "PRC public holiday."),
-    (5, 4, "Youth Day", "1919 May Fourth Movement anniversary."),
+    # Dec 4 2026: the brief became regional (how Taiwan, India and Southeast
+    # Asia read China), so the floor is the region's fixed China dates, not
+    # PRC holidays. Test 7 still printed Nanjing Massacre Day from this list.
+    (1, 18, "Vietnam-China diplomatic relations anniversary",
+     "Established 1950. Both foreign ministries mark it."),
+    (1, 19, "Paracels battle anniversary",
+     "1974. Vietnamese commemorations of the naval battle with China."),
+    (1, 26, "India's Republic Day", "Republic Day parade, New Delhi."),
+    (2, 28, "Taiwan's 228 Peace Memorial Day", "1947 incident; a national holiday."),
+    (3, 14, "Johnson South Reef clash anniversary",
+     "1988 Spratly clash; Vietnamese commemorations."),
+    (5, 20, "Taiwan presidential inauguration anniversary",
+     "Lai Ching-te took office in 2024; Beijing's Taiwan Affairs Office responds."),
     (6, 4, "Tiananmen anniversary",
-     "1989. Censorship tightens and Hong Kong and overseas commemorations draw "
-     "official reaction."),
-    (7, 1, "CCP founding anniversary",
-     "Party founded 1921. Set-piece speeches fall here."),
-    (7, 1, "Hong Kong handover anniversary",
-     "1997. National Security Law enforcement statements often land on it."),
-    (8, 1, "PLA founding anniversary (Army Day)",
-     "1927 Nanchang uprising. Capability displays and promotions cluster here."),
-    (9, 3, "Victory over Japan anniversary",
-     "1945. Parades have been held on round anniversaries."),
-    (9, 18, "Mukden Incident anniversary",
-     "1931. Anti-Japan commemoration; air-raid sirens in northeastern cities."),
-    (10, 1, "National Day",
-     "PRC founded 1949, opening the Golden Week holiday. Parades on round "
-     "anniversaries."),
-    (12, 13, "Nanjing Massacre national memorial day",
-     "1937. State ceremony; Japan policy commentary clusters here."),
+     "1989. Taiwan's president and Mainland Affairs Council issue statements."),
+    (6, 15, "Galwan Valley clash anniversary",
+     "2020 India-China border clash in eastern Ladakh."),
+    (7, 12, "South China Sea arbitration award anniversary",
+     "2016 ruling for the Philippines; Manila and Beijing restate positions."),
+    (8, 8, "ASEAN Day", "ASEAN founded 1967."),
+    (10, 10, "Taiwan National Day (Double Ten)",
+     "The president's address; Beijing's Taiwan Affairs Office responds."),
 ]
 
 _MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun",
