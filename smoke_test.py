@@ -3907,6 +3907,25 @@ def test_round3b_after_test3():
     places = [c.get("place") for c in dd["top_stories"][0]["coverage"]]
     check("coverage: at most two lines from the story's own place, Manila kept",
           places.count("Taiwan") == 2 and "Philippines" in places, str(places))
+
+    import datetime as _dt2
+    dk = {"top_stories": [{"url": "a", "headline": "Four China Coast Guard ships enter Kinmen restricted waters",
+                           "body": "x"}],
+          "key_stat": {"number": "4", "label": "China Coast Guard ships that entered Kinmen restricted waters",
+                       "url": "b"},
+          "calendar_watch": [{"month": "Dec", "day": 13, "headline": "Nanjing Massacre national memorial day",
+                              "detail": "1937."},
+                             {"month": "Jan", "day": 1, "headline": "Singapore takes ASEAN chair", "detail": ""}]}
+    run._PP_STATS.clear()
+    run._drop_stale_calendar(dk, _dt2.date(2026, 12, 4))
+    run._gate_key_stat(dk)
+    check("calendar: a PRC commemoration is not the region's calendar",
+          [c["headline"] for c in dk["calendar_watch"]] == ["Singapore takes ASEAN chair"])
+    check("stat: the lead story's own count is not the stat of the day", dk["key_stat"] is None)
+    dk2 = {"top_stories": dk["top_stories"], "key_stat": {"number": "$1.12 trillion",
+           "label": "Taiwan's 2027 defense budget in NT dollars", "url": "c"}}
+    run._gate_key_stat(dk2)
+    check("stat: a new figure stays", dk2["key_stat"] is not None)
     src = inspect_source(run._enforce_tags)
     check("coverage: a relayed ministry is printed as the ministry, via the paper",
           '", via "' in src or "via {paper}" in src)

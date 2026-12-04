@@ -1740,9 +1740,56 @@ def _drop_stale_calendar(digest: dict, today) -> list[str]:
                     continue
         except (ValueError, TypeError):
             pass
+        text = f"{it.get('headline') or ''} {it.get('detail') or ''}"
+        if not (_mentions_visit_place(text) or _CALENDAR_ALLOWED_RE.search(text)):
+            # Test 5 printed Nanjing Massacre Day again although the prompt
+            # forbids PRC commemorations: the calendar is the region's.
+            log.append(f"    - calendar_watch: dropped '{(it.get('headline') or '')[:50]}' "
+                       "(not Taiwan, India, Southeast Asia or ASEAN)")
+            _note_drop("calendar_watch", it, "not Taiwan, India, Southeast Asia or ASEAN")
+            continue
         kept.append(it)
     digest["calendar_watch"] = kept
     return log
+
+
+# China's own calendar events that bear on the whole region.
+_CALENDAR_ALLOWED_RE = re.compile(
+    r"lunar new year|south china sea|\bnpc\b|two sessions|national people's congress|"
+    r"party congress|plenum", re.IGNORECASE)
+
+_NUM_WORDS = {str(i): w for i, w in enumerate(
+    "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen "
+    "fifteen sixteen seventeen eighteen nineteen twenty".split())}
+
+
+def _gate_key_stat(digest: dict) -> list[str]:
+    """The stat of the day adds a fact: a number that a top story already
+    carries, about the same thing, is dropped (tests 3 to 5 printed the
+    lead story's own count). The renderer leaves the slot out when it is
+    null."""
+    ks = digest.get("key_stat")
+    if not isinstance(ks, dict):
+        return []
+    num = re.sub(r"[^\d.]", "", str(ks.get("number") or ""))
+    if not num:
+        return []
+    label = _headline_tokens(f"{ks.get('label') or ''}")
+    pats = [rf"(?<![\d.]){re.escape(num)}(?![\d.])"]
+    if num in _NUM_WORDS:
+        pats.append(rf"\b{_NUM_WORDS[num]}\b")
+    for ts in digest.get("top_stories") or []:
+        if not isinstance(ts, dict):
+            continue
+        text = f"{ts.get('headline') or ''} {ts.get('body') or ''}"
+        same_url = _item_url(ts) and _item_url(ts) == _item_url(ks)
+        if same_url or (any(re.search(p, text, re.IGNORECASE) for p in pats)
+                        and len(label & _headline_tokens(str(ts.get("headline") or ""))) >= 2):
+            digest["key_stat"] = None
+            _note_drop("key_stat", ks, "repeats a top story's figure")
+            return [f"    - key_stat: dropped '{ks.get('number')} {str(ks.get('label'))[:40]}' "
+                    "(repeats a top story's figure)"]
+    return []
 
 
 _OTD_RE = re.compile(r"([A-Za-z]+)\s+(\d{1,2}),?\s+(\d{4})")
@@ -2922,6 +2969,7 @@ def _postprocess_digest(digest: dict, payload: dict, prev_urls: set, prev_titles
     log += _drop_hollow_items(digest)
     log += _drop_stub_quotes(digest)
     log += _drop_stale_calendar(digest, today)
+    log += _gate_key_stat(digest)
     log += _enforce_source_diversity(digest)
     log += _gate_visits(digest, payload, visits, today)
     # Caps first (a slice), then the Southeast Asia lists into country order,
