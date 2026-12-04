@@ -704,13 +704,20 @@ CUE_TAIWAN_GOV = "From Taiwan's government."
 CUE_TAIWAN_PRESS = "From Taiwan's press."
 CUE_INDIA_GOV = "From India's government."
 CUE_INDIA_PRESS = "From India's press."
-CUE_SEA_GOV = "From governments in Southeast Asia."
-CUE_SEA_PRESS = "From the press in Southeast Asia."
-CUE_EDITORIALS = "From the editorial pages."
+CUE_VISITS = "Visits."
+VISITS_TO_REGION = "Chinese officials in the region:"
+VISITS_TO_CHINA = "Regional officials in China:"
+# Southeast Asia is read country by country, each country's government
+# first and then its press, as the page prints it: one segment, one cue.
+CUE_SEA = "From Southeast Asia."
+CUE_SEA_GOV = CUE_SEA_PRESS = CUE_SEA
+CUE_ANALYSIS = "Local analysis."
+CUE_EDITORIALS = CUE_ANALYSIS       # the list is still `editorials` in the digest
 CUE_BEIJING = "What Beijing said."
-CUE_ROUNDUP = "The rest of the news, quickly."
 CUE_AHEAD = "Coming up."
-CUE_MARKETS = "Finally, the markets."
+# Southeast Asia's countries in the order the page lists them.
+SEA_ORDER = ("philippines", "vietnam", "indonesia", "malaysia", "singapore", "thailand", "cambodia",
+             "myanmar", "laos", "brunei", "timor-leste", "asean")
 CLOSE_LEAD = f"That's the {SHOW}"
 # (section key, digest list, cue, is a government list, speaks the country)
 REGION_SECTIONS = (("taiwan_gov", "taiwan_government", CUE_TAIWAN_GOV, True, False),
@@ -727,25 +734,30 @@ REGION_SECTIONS = (("taiwan_gov", "taiwan_government", CUE_TAIWAN_GOV, True, Fal
 # little longer, or a full issue would be five leads and one item a region.
 # Every other item is cut to its opening sentences; then whole items are
 # dropped, one at a time, in ROUNDUP_TRIM order until the script fits
-# AUDIO_WORDS. The order follows the print trim (editorials and the wire
-# first, the press lists next, the government lists last), in passes so no
-# section is emptied while another is still full. The memo, the lead stories
-# and What Beijing Said are never trimmed, as in print.
+# AUDIO_WORDS. The order follows the print trim (the press lists first, the
+# government lists and local analysis last), in passes so no section is
+# emptied while another is still full; Southeast Asia loses an item from
+# whichever country has the most left, so no country is dropped while
+# another still has two. The memo, the lead stories and What Beijing Said
+# are never trimmed, as in print; a lead keeps at least one line of how it
+# was reported. There is no wire and no market read-out: neither is printed.
 AUDIO_WORDS = 1700
 LEAD_WORDS = 120
 ITEM_WORDS = 50
 QUOTE_WORDS = 45
+COVERAGE_LINES = 2          # how a lead was reported: at most this many lines a story
+COVERAGE_WORDS = 32
+VISIT_LINES = 4
 # (section, keep at least): trimmed in this order, one item at a time.
 ROUNDUP_TRIM = (
-    ("ahead", 3), ("editorials", 3), ("also", 6), ("sea_press", 5), ("india_press", 4),
-    ("taiwan_press", 4), ("sea_gov", 3), ("india_gov", 3), ("taiwan_gov", 3),
-    ("editorials", 2), ("also", 4), ("sea_press", 4), ("india_press", 3), ("taiwan_press", 3),
-    ("ahead", 2),
-    ("editorials", 1), ("also", 3), ("sea_press", 3), ("india_press", 2), ("taiwan_press", 2),
-    ("sea_gov", 2), ("india_gov", 2), ("taiwan_gov", 2),
-    ("editorials", 0), ("also", 2), ("sea_press", 2), ("india_press", 1), ("sea_gov", 1),
-    ("india_gov", 1), ("taiwan_gov", 1), ("also", 0), ("ahead", 1), ("sea_press", 1),
-    ("taiwan_press", 1))
+    ("ahead", 3), ("sea_press", 8), ("india_press", 4), ("taiwan_press", 4), ("editorials", 4),
+    ("sea_gov", 4), ("india_gov", 3), ("taiwan_gov", 3), ("visits", 3),
+    ("sea_press", 6), ("india_press", 3), ("taiwan_press", 3), ("editorials", 3), ("ahead", 2),
+    ("sea_press", 4), ("india_press", 2), ("taiwan_press", 2), ("sea_gov", 3), ("india_gov", 2),
+    ("taiwan_gov", 2), ("visits", 2), ("coverage", 1), ("editorials", 2),
+    ("sea_press", 3), ("india_press", 1), ("sea_gov", 2), ("india_gov", 1), ("taiwan_gov", 1),
+    ("ahead", 1), ("sea_press", 2), ("taiwan_press", 1), ("editorials", 1), ("visits", 1),
+    ("sea_press", 1), ("sea_gov", 1))
 _LOWER_FIRST = {"The", "A", "An", "This", "That", "These", "Those", "Its", "Their", "Any",
                 "Each", "Both", "Despite", "While", "Without", "With", "Amid", "As", "After"}
 
@@ -808,43 +820,71 @@ def _bare_quote(text: str, words: int) -> str:
     return q.replace('"', "'").replace("“", "'").replace("”", "'")
 
 
-def _resolved(v) -> bool:
-    """A market figure that was actually fetched: the renderer's own test."""
-    return (isinstance(v, dict) and not v.get("unavailable")
-            and v.get("value") not in (None, "", "—", "-", "–"))
+def _place_cue(place: str) -> str:
+    """"In Taiwan,", "In the Philippines,", "At ASEAN,": where a line of coverage comes from."""
+    c = _country_cue(place)
+    return c[:-1] + "," if c else ""
 
 
-# (key, sentence, decimal places said). Rounded as a presenter says them:
-# four figures to four decimals in fifteen seconds is noise to a listener.
-MARKET_LINES = (("sse_composite", "The Shanghai Composite is at {v}", 0),
-                ("hang_seng", "Hong Kong's Hang Seng is at {v}", 0),
-                ("usd_cny", "The dollar is at {v} yuan", 2),
-                ("brent", "Brent crude is at {v} dollars a barrel", 1))
+def _coverage_lines(item: dict) -> list[str]:
+    """How a lead story was reported, as spoken: at most COVERAGE_LINES, from different places first.
 
-
-def market_lines(digest: dict) -> list[str]:
-    """The market strip, spoken: only indicators that resolved, never a stand-in.
-
-    usd_cny is yuan per dollar, so a fall means the yuan strengthened. The
-    sentence says what the number is ("the dollar is at 6.65 yuan") rather
-    than "the yuan is down", which would reverse the direction.
+    Each is the printed line with its place said before it, and the outlet or
+    ministry when the line does not already name it. Nothing else is added.
     """
-    mk = digest.get("market_indicators") or {}
+    rows = [c for c in (item.get("coverage") or []) if isinstance(c, dict) and str(c.get("line") or "").strip()]
+    picked, places = [], set()
+    for c in rows:                              # one from each place first
+        p = str(c.get("place") or "").strip().lower()
+        if p not in places and len(picked) < COVERAGE_LINES:
+            picked.append(c)
+            places.add(p)
+    for c in rows:
+        if c not in picked and len(picked) < COVERAGE_LINES:
+            picked.append(c)
     out = []
-    for key, fmt, places in MARKET_LINES:
-        v = mk.get(key) if isinstance(mk, dict) else None
-        if not _resolved(v):
+    for c in picked:
+        line = _clip(speakable(c["line"]), COVERAGE_WORDS)
+        if not line:
             continue
-        val = str(v["value"])
-        try:
-            val = f"{float(val.replace(',', '').rstrip('%')):,.{places}f}"
-        except ValueError:
-            continue                    # not a number: nothing to say
-        phrase = fmt.format(v=val)
-        chg = v.get("change_pct")
-        if isinstance(chg, (int, float)) and abs(chg) >= 0.05:
-            phrase += f", {'up' if chg > 0 else 'down'} about {abs(round(chg, 1)):g} percent"
-        out.append(phrase + ".")
+        who = _label(c.get("source"))
+        ww = _words(who)
+        if who and ww and len(ww & _words(line)) / len(ww) < 0.5:
+            line = f"{who}: {line}" if not _place_cue(c.get("place") or "") else f"{who}: {line}"
+        else:
+            line = _lower_first(line)
+        cue = _place_cue(str(c.get("place") or ""))
+        out.append(f"{cue} {line}" if cue else line[0].upper() + line[1:])
+    return out
+
+
+_VISIT_STATUS = {"under way": 0, "underway": 0, "announced": 1, "concluded": 2}
+
+
+def _visit_lines(digest: dict) -> list[str]:
+    """The visits card, spoken: each group under its lead-in, one sentence a visit, at most VISIT_LINES.
+
+    The sentence is the printed detail. A visit printed without one is said
+    from its fields: who, where, when.
+    """
+    rows = sorted(_items(digest, "prc_visits"),
+                  key=lambda v: _VISIT_STATUS.get(str(v.get("status") or "").lower(), 1))[:VISIT_LINES]
+    out = []
+    for lead, to_china in ((VISITS_TO_REGION, False), (VISITS_TO_CHINA, True)):
+        first = True
+        for v in rows:
+            if (str(v.get("direction") or "").lower() == "to_china") != to_china:
+                continue
+            line = _clip(speakable(v.get("detail") or ""), ITEM_WORDS)
+            if not line:
+                who = ", ".join(x for x in (_label(v.get("official")), _label(v.get("title"))) if x)
+                where = _label(v.get("destination"))
+                when = speakable(str(v.get("dates") or "")).rstrip(".")
+                line = ", ".join(x for x in (who, where, when) if x)
+                line = line + "." if line else ""
+            if line:
+                out.append(f"{lead} {line}" if first else line)
+                first = False
     return out
 
 
@@ -852,10 +892,10 @@ def build_script(digest: dict) -> str:
     """The brief as a spoken script, about ten minutes, in the brief's own order.
 
     The open and the menu, the morning memo, what China did (the lead stories,
-    by number), the number of the day, then how the region reported it:
-    Taiwan's government and press, India's, Southeast Asia's with each country
-    said, the editorial pages, what Beijing said, the rest of the wire, what
-    is coming, the markets and the close.
+    by number, each with up to two lines of how the region reported it), the
+    number of the day, visits in both directions, then Taiwan's government and
+    press, India's, Southeast Asia country by country, local analysis, what
+    Beijing said, what is coming and the close.
 
     Connective cues and attributions built from printed fields are the only
     words added, and none carries a fact. Long items lose their later
@@ -902,6 +942,7 @@ def build_script(digest: dict) -> str:
     if memo:
         segs.append([f"{CUE_MEMO} {memo[0]}", *memo[1:]])
 
+    coverage: list[list[str]] = []
     # ── What China did: the lead stories, by number. The body is told alone
     # when it stands on its own; a print headline read straight before it is
     # the same story twice. so_what, where the brief printed one, closes it.
@@ -916,6 +957,10 @@ def build_script(digest: dict) -> str:
             told_text += " " + _clip(speakable(item["so_what"]), 45)
         cue = f"{CUE_CHINA} {LEAD_CUES[n]}" if n == 0 else LEAD_CUES[n]
         segs.append([f"{cue} {_lower_first(told_text)}"])
+        cov = _coverage_lines(item)
+        if cov:
+            coverage.append(cov)
+            segs.append(cov)            # the same list: the trim below shortens it in place
 
     # ── The number of the day, unless it is a lead story's figure again.
     ks = digest.get("key_stat") or {}
@@ -930,37 +975,52 @@ def build_script(digest: dict) -> str:
     # trimmable ones are cut to the budget below.
     sections: list[tuple[str, str, list[str]]] = []
 
+    visits = _visit_lines(digest)
+    if visits:
+        sections.append(("visits", CUE_VISITS, visits))
+
+    sea: dict[str, list] = {"sea_gov": [], "sea_press": []}     # (country, spoken item)
     for key, name, cue, government, by_country in REGION_SECTIONS:
-        kept, last = [], None
+        kept = []
         for it in _items(digest, name):
             story = _story(it, "body_text", ITEM_WORDS)
             if not story or not fresh(story):
                 continue
             lead = _attribution(it, story, government)
-            country = str(it.get("country") or "").strip() if by_country else ""
-            if country and country != last:
-                lead = f"{_country_cue(country)} {lead}"
-                last = country
-            kept.append(lead + story)
+            if by_country:
+                sea[key].append((str(it.get("country") or "").strip(), lead + story))
+            else:
+                kept.append(lead + story)
         if kept:
             sections.append((key, cue, kept))
+    # Southeast Asia's two lists are trimmed apart and read together, by country.
+    for key in ("sea_gov", "sea_press"):
+        sections.append((key, "", sea[key]))
 
-    # Editorials: one printed line each, in English. original_quote is the
-    # paper's own language and is not read.
+    # Local analysis: one printed line each, in English, with who wrote it and
+    # where it ran. original_quote is the paper's own language and is not read.
     eds = []
     for e in _items(digest, "editorials"):
         quote = _bare_quote(e.get("quote"), QUOTE_WORDS)
         src = _label(e.get("source"))
         if not quote or not src:
             continue
+        kind = str(e.get("kind") or "editorial").strip().lower()
+        author = _label(e.get("author"))
         country = speakable(e.get("country") or "").rstrip(".")
         where = (("the " if country in ("Philippines", "Maldives") else "") + country) if country else ""
-        if where and country.lower() not in src.lower():
-            eds.append(f'In {where}, {src} writes: "{quote}"')
+        if author:
+            who = f"{author} of {src} writes" if kind == "think tank" else f"{author} writes in {src}"
+        elif kind == "editorial":
+            who = f"{src} writes in an editorial"
         else:
-            eds.append(f'{src[0].upper() + src[1:]} writes: "{quote}"')
+            who = f"{src} writes"
+        if where and country.lower() not in src.lower():
+            eds.append(f'In {where}, {who}: "{quote}"')
+        else:
+            eds.append(f'{who[0].upper() + who[1:]}: "{quote}"')
     if eds:
-        sections.append(("editorials", CUE_EDITORIALS, eds))
+        sections.append(("editorials", CUE_ANALYSIS, eds))
 
     # What Beijing said: the English statement only. original_zh, the Chinese
     # the brief prints beside it, is never read. A primary source, so it is
@@ -984,11 +1044,6 @@ def build_script(digest: dict) -> str:
     if said:
         sections.append(("beijing", CUE_BEIJING, said))
 
-    wire = [s for s in (_story(i, "body_text", ITEM_WORDS) for i in _items(digest, "also_today"))
-            if s and fresh(s)]
-    if wire:
-        sections.append(("also", CUE_ROUNDUP, wire))
-
     day = _issue_date(digest)
     ahead = []
     for c in digest.get("calendar_watch") or []:
@@ -1003,24 +1058,63 @@ def build_script(digest: dict) -> str:
     if ahead:
         sections.append(("ahead", CUE_AHEAD, ahead[:5]))
 
-    spoken_mk = market_lines(digest)
     close = [f"{CLOSE_LEAD} for {when}. The full text, with a "
              f"link to every source, is in today's email."]
 
     # ── Fit the budget: drop whole items, in ROUNDUP_TRIM order.
     def total() -> int:
-        n = sum(len(" ".join(s).split()) for s in segs) + len(" ".join(spoken_mk).split()) + 25
-        return n + sum(len(c.split()) + len(" ".join(i).split()) for _, c, i in sections)
+        n = sum(len(" ".join(s).split()) for s in segs) + 25
+        return n + sum(len(c.split()) + len(" ".join(x if isinstance(x, str) else x[1] for x in i).split())
+                       for _, c, i in sections) + 4
+
+    def drop(key: str, items: list) -> None:
+        if key in sea:
+            # From the country with the most left, its last item.
+            count: dict[str, int] = {}
+            for c, _ in sea["sea_gov"] + sea["sea_press"]:
+                count[c] = count.get(c, 0) + 1
+            worst = max((c for c, _ in items), key=lambda c: count[c])
+            idx = max(i for i, (c, _) in enumerate(items) if c == worst)
+            items.pop(idx)
+        else:
+            items.pop()
 
     for key, floor in ROUNDUP_TRIM:
+        if key == "coverage":
+            for cov in reversed(coverage):
+                while len(cov) > floor and total() > AUDIO_WORDS:
+                    cov.pop()
+            continue
         for k, _, items in sections:
             while k == key and len(items) > floor and total() > AUDIO_WORDS:
-                items.pop()
-    for _, cue, items in sections:
+                drop(k, items)
+
+    def sea_segment() -> list[str]:
+        both = [(c, t, 0) for c, t in sea["sea_gov"]] + [(c, t, 1) for c, t in sea["sea_press"]]
+        names = []
+        for c, _, _ in both:
+            if c not in names:
+                names.append(c)
+        names.sort(key=lambda c: SEA_ORDER.index(c.lower()) if c.lower() in SEA_ORDER else len(SEA_ORDER) + (not c))
+        out = []
+        for c in names:
+            mine = [t for cc, t, _ in sorted((x for x in both if x[0] == c), key=lambda x: x[2])]
+            cue = _country_cue(c)
+            out.append(f"{cue} {mine[0]}" if cue else mine[0])
+            out.extend(mine[1:])
+        return out
+
+    done_sea = False
+    for key, cue, items in sections:
+        if key in sea:
+            if not done_sea:
+                done_sea = True
+                spoken = sea_segment()
+                if spoken:
+                    segs.append([f"{CUE_SEA} {spoken[0]}", *spoken[1:]])
+            continue
         if items:
             segs.append([f"{cue} {items[0]}", *items[1:]])
-    if spoken_mk:
-        segs.append([f"{CUE_MARKETS} " + " ".join(spoken_mk)])
     segs.append(close)
     # A pause between segments; paragraphs within a segment run on.
     script = f"\n\n{SEGMENT}\n\n".join("\n\n".join(x.strip() for x in s if x and x.strip())

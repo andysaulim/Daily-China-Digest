@@ -953,6 +953,12 @@ def render(digest: dict) -> str:
         if DESIGN == "v2":
             sections[-1] = _v2_stat(key_stat, _v2_more.get("key-stat", ""))
 
+    # ── 6b. Visits: Chinese officials in the region and the region's in China.
+    if DESIGN == "v2":
+        _vis = _v2_visits(digest.get("prc_visits"))
+        if _vis:
+            sections.append(_vis)
+
     # ── 9. Calendar ──────────────────────────────────────────────────────
     # Fixed observances are arithmetic, not recall, so they are computed and
     # merged with whatever dated events the model found today. Upcoming shipped
@@ -1093,8 +1099,7 @@ def render(digest: dict) -> str:
             _place = _place_name(e.get("country"))
             _ehtml += (f'<div class="v2-it" style="padding:11px 0 12px;border-top:1px solid {_V2_HAIR};">'
                        f'<div style="{_V2_KICK}">{_v2_place(_place) if _place else ""}{_k}</div>'
-                       f'<div style="{_V2_HEAD}">'
-                       f'{_link_or_text(_emphasis(_esc(e.get("headline", ""))), e.get("url", ""), style=_V2_LINK)}</div>'
+                       + _v2_headline(_emphasis(_esc(e.get("headline", ""))), e.get("url", ""))
                        + _quote + _cn_orig(e.get("original_quote"), e.get("quote")) + '</div>')
         sections.append(f"""
         <div {_SEC}>
@@ -1164,32 +1169,8 @@ def render(digest: dict) -> str:
         if _up:
             sections.append(_up)
 
-    # ── 13. The Wire (Also Today — secondary news) ────────────────────
-    combined_also = digest.get("also_today") or []
-    if combined_also:
-        _groups = {}
-        for item in combined_also:
-            key = _str(item.get("category", "")).strip() or "Other"
-            _groups.setdefault(_wire_label(key), []).append(item)
-        wire_html = ""
-        # One group heading beats a category badge repeated on every row.
-        _multi = len(_groups) > 1
-        for _cat, _items in _groups.items():
-            rows = "".join(
-                _compact_row(cat="" if _multi else _esc(_cat),
-                             headline=_emphasis(_esc(i.get("headline", ""))),
-                             url=i.get("url", ""),
-                             src=_esc(_clean_src(i.get("source", ""))),
-                             body=_emphasis(_esc(i.get("body_text", ""))))
-                for i in _items)
-            wire_html += ((_subhead(_esc(_cat)) if _multi else "")
-                          + rows)
-        sections.append(f"""
-        <div {_SEC}>
-          <a name="wire" id="wire"></a>{_sec_label("The Wire")}
-          {wire_html}
-        </div>
-        """)
+    # ── 13. The Wire is not rendered: the owner dropped the section on
+    # Dec 4 2026. A digest that still carries also_today prints nothing for it.
 
     # ── 14. Statements & Analysis (merged: Statements + Op-Eds + Academic) ─
     social = digest.get("social_statements") or []
@@ -1739,9 +1720,9 @@ _V2_ON_BLACK = "#CC9FA3"      # 9.7:1 on the black card
 _V2_DARK_EXEMPT |= {_V2_NUM, _V2_STAT_BG, _V2_BLACK, _V2_ON_BLACK}
 
 # Reading order. A policymaker at 6 a.m. wants what happened, then each
-# region, then what Beijing said; the wire and the forward look close. The
+# region, then what Beijing said; the forward look closes. The
 # stat of the day follows the top stories, on the first screens.
-_V2_ORDER = ("top-stories", "key-stat", "taiwan", "india", "sea", "editorials", "beijing", "wire", "upcoming",
+_V2_ORDER = ("top-stories", "key-stat", "visits", "taiwan", "india", "sea", "editorials", "beijing", "upcoming",
              "overnight", "business", "analysis")
 
 # Bar labels in sentence case; the bar sets them in capitals, the contents line as written.
@@ -1750,7 +1731,7 @@ _V2_LABELS = {
     "what beijing said": "What Beijing said", "local analysis": "Local analysis",
     "today at a glance": "Today at a glance", "top stories": "Top stories",
     "business & economy": "Business &amp; economy",
-    "the wire": "The wire", "stat of the day": "Stat of the day",
+    "stat of the day": "Stat of the day",
 }
 # Contents entries, by anchor: a word or two each, so the line of links
 # wraps to three or four lines on a phone where a grid of bar labels took
@@ -1760,7 +1741,7 @@ _V2_TOC_SHORT = {
     "beijing": "Beijing",
     "top-stories": "Top stories", "overnight": "Overnight",
     "business": "Business", "upcoming": "Upcoming",
-    "analysis": "Analysis", "wire": "Wire", "key-stat": "Stat of the day",
+    "analysis": "Analysis", "key-stat": "Stat of the day", "visits": "Visits",
 }
 
 
@@ -2000,8 +1981,14 @@ def _v2_coverage(entries, story_url: str = "") -> str:
                    f'text-decoration-color:#D9A9AD;text-underline-offset:2px;">{src}</a>')
         kind = _V2_COV_KINDS.get(_str(e.get("kind")).lower(), "")
         place = _place_name(e.get("place"))
-        kick = (_v2_place(place) if place else "") + ", ".join(x for x in (src, kind) if x)
+        if kind:
+            kind = f'<span style="font-weight:400;color:{_V2_META};">{", " if src else ""}{kind}</span>'
+        kick = (_v2_place(place) if place else "") + src + kind
         orig = _str(e.get("original_headline"))
+        # An English outlet's own headline is not an original-language line.
+        lang = _str(e.get("lang")).upper()
+        if not ((lang and not lang.startswith("EN")) or _re.search(r"[^\x00-\u024F\u2000-\u206F]", orig)):
+            orig = ""
         out += (f'<div style="padding-top:{7 if n else 5}px;">'
                 f'<div style="{_V2_KICK}">{kick}</div>'
                 f'<div style="font-size:13px;line-height:1.5;color:{_V2_BODY};">{_emphasis(_esc(_str(e.get("line"))))}</div>'
@@ -2013,11 +2000,20 @@ def _v2_coverage(entries, story_url: str = "") -> str:
             f'How it was reported</div>{out}</div>')
 
 
+def _v2_headline(headline: str, url: str, size: int = 15) -> str:
+    """An item's headline. Where it is a link the link is the block: one element
+    and one style where a div round a link took two, about 50 bytes an item."""
+    style = _V2_HEAD if size == 15 else _V2_HEAD.replace("15px", f"{size}px")
+    if url and url != "#" and url.startswith("http"):
+        return f'<a href="{_esc(url)}" style="display:block;{style}text-decoration:none;">{headline}</a>'
+    return f'<div style="{style}">{headline}</div>'
+
+
 def _v2_item(cat, src, headline, body, url, bar_color, extra_html) -> str:
     """The house item: kicker, serif headline, body. A hairline between items, no box."""
     return (f'<div class="v2-it" style="padding:11px 0 12px;border-top:1px solid {_V2_HAIR};">'
             + _v2_kicker(src, cat, color=ALERT_RED if _v2_alert(cat, bar_color) else _V2_TEAL)
-            + f'<div style="{_V2_HEAD}">{_link_or_text(headline, url, style=_V2_LINK)}</div>'
+            + _v2_headline(headline, url)
             + (f'<div style="font-size:14px;line-height:1.5;color:{_V2_BODY};margin-top:4px;">{body}</div>'
                if body else "")
             + extra_html + '</div>')
@@ -2026,8 +2022,7 @@ def _v2_item(cat, src, headline, body, url, bar_color, extra_html) -> str:
 def _v2_row(kicker: str, headline: str, url: str, body: str = "") -> str:
     """A scan-list item (Overnight, The Wire): the house item one size down."""
     return (f'<div class="v2-it" style="padding:9px 0 10px;border-top:1px solid {_V2_HAIR};">{kicker}'
-            f'<div style="{_V2_HEAD.replace("15px", "14px")}">'
-            f'{_link_or_text(headline, url, style=_V2_LINK)}</div>'
+            + _v2_headline(headline, url, 14)
             + (f'<div style="font-size:13px;line-height:1.5;color:{_V2_BODY};margin-top:2px;">{body}</div>'
                if body else "")
             + '</div>')
@@ -2316,6 +2311,92 @@ def _v2_stat(key_stat: dict, href: str = "") -> str:
             f'<tr><td style="padding:0;">{_v2_bar("Stat of the day")}</td></tr>'
             f'<tr><td class="v2-in v2-stat" style="padding:14px 20px 16px;background:{_V2_STAT_BG};font-family:{_V2_SANS};">'
             f'{inner}</td></tr></table></div>')
+
+
+# ── Visits ──────────────────────────────────────────────────────────────────
+# The one card that is not white, as Pyongyang Watch is in the Korea brief:
+# the same red bar over a warm charcoal body with light type. Contrast on
+# #2D2829: ink 13.2:1, body 10.3:1, meta 6.8:1, the light red 7.6:1. In dark
+# mode the ground lifts above the other cards and takes a hairline border,
+# so it still stands apart. On paper a dark block is a lot of ink: the PDF
+# sets it on a light warm grey with the brief's usual dark type.
+_V2_VIS_BG = "#2D2829"
+_V2_VIS = {"ink": "#F4F1F1", "body": "#DCD6D6", "meta": "#B5ADAE", "accent": "#F2A3A9", "hair": "#4B4445"}
+_V2_VIS_PRINT_BG = "#EEEAEA"
+_V2_VIS_PRINT = {"ink": _V2_INK, "body": _V2_BODY, "meta": _V2_META, "accent": _V2_TEAL, "hair": "#D3CACB"}
+_V2_DARK_BG[_V2_VIS_BG] = "#3A3435"
+_V2_DARK_EXEMPT |= {_V2_VIS_PRINT_BG} | set(_V2_VIS.values()) | set(_V2_VIS_PRINT.values())
+_V2_VIS_STATUS = {"under way": 0, "underway": 0, "announced": 1, "concluded": 2}
+
+
+def _v2_visit_day(v: dict):
+    """The first date a visit names, for ordering announced visits; far future when none."""
+    for field in ("dates", "first_reported"):
+        t = _str(v.get(field))
+        m = _re.search(r"(\d{4})-(\d{2})-(\d{2})", t)
+        if m:
+            return (int(m.group(2)), int(m.group(3)))
+        m = _re.search(r"\b(%s)[a-z]*\.? (\d{1,2})\b" % "|".join(x.title() for x in _MON), t)
+        if m:
+            return (_MON[m.group(1).lower()], int(m.group(2)))
+    return (99, 99)
+
+
+def _v2_visits(visits) -> str:
+    """Visits in both directions, on the brief's one dark card.
+
+    Two groups, each shown only when it has a visit: Chinese officials in
+    the region, then officials from the region in China. A row leads with
+    where and when (for a visit to China, whose official it is, then the
+    city), then who, the status as a small label, one sentence, the source.
+    Under way first, then announced by date, then concluded. No visits, no card.
+    """
+    rows = [v for v in (visits or []) if isinstance(v, dict) and (_str(v.get("official")) or _str(v.get("detail")))][:8]
+    if not rows:
+        return ""
+    c = _V2_VIS_PRINT if PRINT else _V2_VIS
+    bg = _V2_VIS_PRINT_BG if PRINT else _V2_VIS_BG
+    rows = sorted(rows, key=lambda v: (_V2_VIS_STATUS.get(_str(v.get("status")).lower(), 1), _v2_visit_day(v)))
+    out = ""
+    for label, want in (("Chinese officials in the region", False), ("Regional officials in China", True)):
+        group = [v for v in rows if (_str(v.get("direction")).lower() == "to_china") == want]
+        if not group:
+            continue
+        out += (f'<div class="v2-sub" style="font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;'
+                f'color:{c["accent"]};margin:14px 0 0;padding-bottom:5px;border-bottom:2px solid {c["accent"]};">{label}</div>')
+        for n, v in enumerate(group):
+            dest, dates = _place_name(v.get("destination")), _str(v.get("dates"))
+            if want:
+                lead, rest = _place_name(v.get("from")) or dest, ", ".join(x for x in (dest if _str(v.get("from")) else "", dates) if x)
+            else:
+                lead, rest = dest, dates
+            status = _str(v.get("status")).lower()
+            tag = (f'<span style="font-family:{_V2_SANS};font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;'
+                   f'color:{c["accent"] if status.startswith("under") else c["meta"]};white-space:nowrap;">{_esc(status)}</span>'
+                   if status else "")
+            where = "&ensp; ".join(x for x in (
+                f'<span style="{_V2_HEAD.replace(_V2_INK, c["ink"])}">{_esc(lead)}</span>' if lead else "",
+                f'<span style="font-size:13px;color:{c["body"]};">{_esc(rest)}</span>' if rest else "", tag) if x)
+            who, title = _esc(_str(v.get("official"))), _esc(_str(v.get("title")))
+            src, url = _esc(_v2_outlet(_str(v.get("source")))), _str(v.get("url"))
+            if src and url.startswith("http"):
+                src = f'<a href="{_esc(url)}" style="color:{c["meta"]};text-decoration:underline;">{src}</a>'
+            detail = _emphasis(_esc(_str(v.get("detail"))))
+            out += (f'<div class="v2-it" style="padding:10px 0 11px;{"" if n == 0 else "border-top:1px solid " + c["hair"] + ";"}">'
+                    + (f'<div style="line-height:1.4;">{where}</div>' if where else "")
+                    + (f'<div style="font-size:14px;font-weight:700;line-height:1.4;color:{c["ink"]};margin-top:2px;">{who}'
+                       + (f'<span style="font-weight:400;color:{c["meta"]};">, {title}</span>' if title else "") + '</div>'
+                       if who else "")
+                    + (f'<div style="font-size:14px;line-height:1.5;color:{c["body"]};margin-top:2px;">{detail}</div>' if detail else "")
+                    + (f'<div style="font-size:12px;line-height:1.4;color:{c["meta"]};margin-top:3px;">{src}</div>' if src else "")
+                    + '</div>')
+    if not out:
+        return ""
+    return ('<!--v2--><div class="v2-gap" style="padding:0 16px 12px;"><a name="visits" id="visits"></a>'
+            '<table width="100%" cellpadding="0" cellspacing="0" border="0" class="v2-card" style="background:#FFFFFF;">'
+            f'<tr><td style="padding:0;">{_v2_bar("Visits")}</td></tr>'
+            f'<tr><td class="v2-in v2-pw" style="padding:0 20px 8px;background:{bg};font-family:{_V2_SANS};">'
+            f'{out}</td></tr></table></div>')
 
 
 # ── Brand assets ────────────────────────────────────────────────────────────
@@ -3010,6 +3091,7 @@ _V2_CSS = """
       .wrapper .listen-bar .listen-btn { color:#E88F97 !important; border-color:#E88F97 !important; }
       .wrapper .v2-cell { border-color:#3A4048 !important; }
       .wrapper .v2-signoff { border:1px solid #3A4048 !important; }
+      .wrapper .v2-pw { border:1px solid #5A5253 !important; }
       .v2-pre { color:#E8E6E1 !important; }
 """ + _v2_dark_css() + """
     }
@@ -3317,6 +3399,9 @@ def _v2_page(html: str, preheader: str = "", base: str = "") -> str:
     head, sep, rest = html.partition("</head>")
     head = _re.sub(r"/\*.*?\*/", "", head, flags=_re.S)
     rest = _v2_lean_fonts(rest)
+    # A quotation mark in running text needs no entity; in an attribute it
+    # does. Six bytes for one, on every quoted line in the brief.
+    rest = _re.sub(r">[^<]+", lambda m: m.group(0).replace("&quot;", '"').replace("&#x27;", "'"), rest)
     # The first stylesheet only: the Outlook one in conditional comments is left alone.
     sm = _re.search(r"(<style[^>]*>)(.*?)(</style>)", head, _re.S)
     if sm:

@@ -349,43 +349,23 @@ DIGEST = {
                     "scrambled fighters on detecting a Chinese H-6 bomber and two Y-9 aircraft over the "
                     "East China Sea.",
          "source": "凤凰网", "url": "https://www.ifeng.com/"}],
-    "also_today": [
-        {"category": "Taiwan", "source": "Taiwan News",
-         "headline": "China's BladeAI simulates Chinese assault on Taiwan",
-         "body_text": "Taiwan News reported on BladeAI, a Chinese system it said simulates an assault on "
-                      "Taiwan.",
-         "url": "https://www.taiwannews.com.tw/"},
-        {"category": "Taiwan", "source": "Focus Taiwan",
-         "headline": "Taiwan to review Shanghai delegation's visit for Twin-City Forum",
-         "body_text": "The Mainland Affairs Council said a joint review meeting next week will assess entry "
-                      "applications for Shanghai delegates attending the Taipei-Shanghai Twin-City Forum.",
-         "url": "https://focustaiwan.tw/"},
-        {"category": "Taiwan", "source": "三立新聞 SETN", "lang": _ZH,
-         "headline": "China's export controls feed Taiwanese makers; 15 robotics stocks in focus",
-         "body_text": "SETN reported China will impose export controls on legged robots from December 29, "
-                      "with institutions naming 15 Taiwanese robotics-related stocks to watch.",
-         "original_headline": "中國出口管制餵養台廠 15檔機器人概念股受矚",
-         "url": "https://www.setn.com/"},
-        {"category": "Taiwan", "source": "民視新聞 FTV",
-         "headline": "Taiwanese-language hit labelled 'Taiwan, China'; lyricist slams 'despicable conduct'",
-         "body_text": "FTV reported a lyricist condemning the labelling of a Taiwanese-language song as from "
-                      "\"Taiwan, China\".",
-         "url": "https://www.ftvnews.com.tw/"},
-        {"category": "India", "source": "The Tribune",
-         "headline": "Tibetan activist warns of impunity after UK police close probe into Chinese embassy "
-                     "misconduct",
-         "body_text": "The Tribune reported a Tibetan activist warning of impunity after UK police ended "
-                      "their investigation into alleged threats by Chinese embassy personnel.",
-         "url": "https://www.tribuneindia.com/"},
-        {"category": "India", "source": "Reuters",
-         "headline": "India's JSW launches own-brand car leveraging Chinese technology",
-         "body_text": "Reuters reported India's JSW launching an own-brand car built on Chinese technology.",
-         "url": "https://www.reuters.com/"},
-        {"category": "Beijing", "source": "中华人民共和国商务部 MOFCOM",
-         "headline": "Version 3.0 takes effect: China and ASEAN press the 'accelerator' on cooperation",
-         "body_text": "China's Ministry of Commerce posted that the ACFTA 3.0 upgrade protocol has entered "
-                      "into force.",
-         "url": "https://www.mofcom.gov.cn/"}],
+    "prc_visits": [
+        {"direction": "to_region", "official": "Xi Jinping", "title": "President of China",
+         "destination": "India", "dates": "", "status": "announced",
+         "detail": "India welcomed Xi for the BRICS Summit and said it looked forward to constructive "
+                   "discussions.",
+         "source": "DD News", "url": "https://ddnews.gov.in/en/", "first_reported": "2026-12-04"},
+        {"direction": "to_china", "from": "Taiwan", "official": "Chen Yu-chen",
+         "title": "Kinmen county magistrate-elect (KMT)", "destination": "Beijing", "dates": "November 30",
+         "status": "concluded",
+         "detail": "Chen travelled to Beijing two days after the election to meet Taiwan Affairs Office "
+                   "director Song Tao.",
+         "source": "公視新聞 PTS", "url": "https://news.pts.org.tw/category/1", "first_reported": "2026-12-04"},
+        {"direction": "to_china", "from": "Singapore", "official": "Lawrence Wong", "title": "Prime Minister",
+         "destination": "Shenzhen", "dates": "", "status": "concluded",
+         "detail": "Wong and Xi Jinping reaffirmed Singapore-China ties at their meeting during APEC.",
+         "source": "The Straits Times", "url": "https://www.straitstimes.com/asia",
+         "first_reported": "2026-12-04"}],
     "calendar_watch": [
         {"month": "Dec", "day": 13, "date": "2026-12-13",
          "headline": "Nanjing Massacre National Memorial Day",
