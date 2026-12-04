@@ -656,10 +656,13 @@ def test_digest_module():
     check("max tokens >= 32k", digest.MAX_OUTPUT_TOKENS >= 32000)
 
     # Baseline machinery: past dates filtered, age computed, staleness stated.
-    up = digest._filter_upcoming(digest._VERIFIED_UPCOMING, TODAY)
-    check("past upcoming dates removed", "Sep 9 2026" not in digest._filter_upcoming(
-        digest._VERIFIED_UPCOMING, date(2026, 9, 10)))
+    block = "Sep 9 2026: past.\nOct 1 2026: future.\nRecurring monthly: kept."
+    up = digest._filter_upcoming(block, date(2026, 9, 10))
+    check("past upcoming dates removed", "Sep 9 2026" not in up)
     check("future upcoming dates kept", "Oct 1 2026" in up and "Recurring" in up)
+    real = digest._filter_upcoming(digest._VERIFIED_UPCOMING, date(2026, 12, 4))
+    check("the verified calendar is regional (no G20, no Polish visit)",
+          "ASEAN" in real and "G20" not in real and "Tusk" not in real)
     from datetime import timedelta as _td
     check("baseline age computed", isinstance(digest.baseline_age_days(TODAY), int)
           and digest.baseline_age_days(TODAY) < 9999)
@@ -3845,6 +3848,65 @@ def test_round3b_after_test3():
           == "Ba lợi thế chiến lược trong hợp tác Việt Nam - Trung Quốc")
     check("calendar: the prompt keeps European visits and the G20 out",
           "G20" in dg._spec_calendar() if hasattr(dg, "_spec_calendar") else "a G20" in inspect_source(dg))
+
+    # Local analysis: an opinion feed's news story, a column whose region is buried
+    S = ("Beijing's research ships off Ilocos Norte show the Philippines must keep publishing "
+         "what the coast guard sees at sea, day after day.")
+    NEWS = "https://www.channelnewsasia.com/asia/threads-accounts-taiwan-polls-123"
+    OPED = "https://www.manilatimes.net/2026/12/04/opinion/columns/weaponizing-space/1"
+    OK = "https://www.inquirer.net/opinion/columns/ilocos-ships"
+    arts = [
+        _art("Suspected China-linked Threads accounts targeted Taiwan polls", NEWS,
+             "A Taiwan-based research group found 243 accounts with more than 2,000 posts. "
+             "Singapore researchers said the network was linked to China.",
+             "CNA Commentary", "sea", "press", "Singapore", editorial=True,
+             analysis_kind="column", fulltext=True),
+        _art("Weaponizing space", OPED,
+             "Space is now a warfighting domain. " * 10 + "China is developing weapons that "
+             "threaten US national security interests. " + "Washington must respond. " * 20
+             + "The Philippines should watch.", "Manila Times Opinion", "sea", "press",
+             "Philippines", editorial=True, analysis_kind="column", fulltext=True),
+        _art("Ships off Ilocos Norte", OK, "Opening line. " + S, "Inquirer Opinion", "sea",
+             "press", "Philippines", editorial=True, analysis_kind="column", fulltext=True),
+    ]
+    pl = {"tier1": arts}
+
+    def ed(url, quote, head):
+        return {"url": url, "source": "x", "kind": "column", "headline": head, "quote": quote,
+                "country": "Philippines"}
+    dd = {"editorials": [
+        ed(NEWS, "The Taiwan-based research group found 243 accounts active between May 2025 "
+                 "and November 2026, with more than 2,000 posts.", arts[0]["title"]),
+        ed(OPED, "China is developing weapons that threaten US national security interests.",
+           "Weaponizing space"),
+        ed(OK, S, "Ships off Ilocos Norte")]}
+    run._PP_STATS.clear()
+    run._gate_local_analysis(dd, pl)
+    urls = [e["url"] for e in dd["editorials"]]
+    check("analysis: a news story from an opinion feed is not a column", NEWS not in urls, str(urls))
+    check("analysis: a column whose region is buried past the opening is out", OPED not in urls, str(urls))
+    check("analysis: a regional column on China stays", OK in urls, str(urls))
+
+    # Coverage: at most two lines from the story's own place
+    T = "https://focustaiwan.tw/r3b/pla"
+    cov_urls = [f"https://www.taipeitimes.com/r3b/{i}" for i in range(3)] + ["https://www.inquirer.net/r3b/pla"]
+    arts = [_art("PLA sends 19 aircraft across median line", T, "Taiwan's defense ministry said.",
+                 "Focus Taiwan", "taiwan", "press", "Taiwan", fulltext=True)]
+    pubs = ["Taipei Times", "Liberty Times", "UDN"]
+    for i, u in enumerate(cov_urls[:3]):
+        arts.append(_art(f"PLA aircraft story {i}", u, "Taiwan reported PLA aircraft.", pubs[i],
+                         "taiwan", "press", "Taiwan", publisher=pubs[i], fulltext=True))
+    arts.append(_art("Manila notes PLA drills near Taiwan", cov_urls[3], "The Philippines said.",
+                     "Inquirer News", "sea", "press", "Philippines", fulltext=True))
+    dd = {"top_stories": [{"url": T, "source": "Focus Taiwan", "headline": "PLA sends 19 aircraft",
+                           "body": "b", "category_tag": "Taiwan",
+                           "coverage": [{"url": u, "line": f"Line {i} on the PLA aircraft.", "source": "s"}
+                                        for i, u in enumerate(cov_urls)]}]}
+    run._PP_STATS.clear()
+    run._enforce_tags(dd, {"tier1": arts})
+    places = [c.get("place") for c in dd["top_stories"][0]["coverage"]]
+    check("coverage: at most two lines from the story's own place, Manila kept",
+          places.count("Taiwan") == 2 and "Philippines" in places, str(places))
     src = inspect_source(run._enforce_tags)
     check("coverage: a relayed ministry is printed as the ministry, via the paper",
           '", via "' in src or "via {paper}" in src)

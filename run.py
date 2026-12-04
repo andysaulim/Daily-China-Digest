@@ -819,6 +819,26 @@ def _enforce_tags(digest: dict, payload: dict) -> list[str]:
             kept.append(entry)
         for k in kept:
             k.pop("_who", None)
+        # Coverage is how OTHER capitals carried the story: at most two lines
+        # from the story's own place (test 4 ran three Taiwan lines under a
+        # Taiwan story and nothing from Manila or New Delhi).
+        ts_art = arts.get(ts_url)
+        home = (_article_place(ts_art) if ts_art and tagged else "") \
+            or str(ts.get("category_tag") or "").strip()
+        if home:
+            same = 0
+            capped = []
+            for k in kept:
+                if str(k.get("place") or "").strip().lower() == home.lower():
+                    same += 1
+                    if same > COVERAGE_HOME_CAP:
+                        stats["coverage_dropped"] += 1
+                        reason = f"a third line from {home} under a {home} story"
+                        log.append(f"    - coverage: dropped '{str(k.get('line'))[:45]}' ({reason})")
+                        _note_drop("coverage", k, reason)
+                        continue
+                capped.append(k)
+            kept = capped
         ts["coverage"] = kept
 
     # Southeast Asia items say which country, and it is the ARTICLE's country
@@ -1077,8 +1097,6 @@ def _gate_headline_only(digest: dict, payload: dict) -> list[str]:
                 _note_drop("coverage", entry, "headline only")
                 continue
             kept.append(entry)
-        for k in kept:
-            k.pop("_who", None)
         ts["coverage"] = kept
     _PP_STATS["headline_only"] = {"dropped": dropped}
     return log
@@ -1608,8 +1626,6 @@ def _dedupe_within(digest: dict) -> list[str]:
                 continue
             seen_urls[url] = "coverage"
             kept.append(entry)
-        for k in kept:
-            k.pop("_who", None)
         ts["coverage"] = kept
 
     for section in _DEDUPE_ORDER:
@@ -1827,8 +1843,6 @@ def _dedupe_cross_day(digest: dict, prev_urls: set, prev_titles: set) -> list[st
                 log.append(f"    - coverage: already published '{_primary_title(entry)[:50]}'")
                 continue
             kept.append(entry)
-        for k in kept:
-            k.pop("_who", None)
         ts["coverage"] = kept
     _PP_STATS["cross_day_removed"] = removed
     return log
@@ -1959,6 +1973,9 @@ def _visit_event(v: dict) -> str:
     return "event|" + "|".join((str(v.get("direction") or ""),
                                 _norm_title(str(v.get("destination") or "")), dates,
                                 _norm_title(str(v.get("from") or ""))))
+
+
+COVERAGE_HOME_CAP = 2
 
 
 def _coverage_who(entry: dict) -> str:
@@ -2521,6 +2538,14 @@ _GOV_ACTS_RE = re.compile(
     re.IGNORECASE)
 
 
+def _looks_like_opinion(title: str, url: str) -> bool:
+    try:
+        import collect
+        return bool(collect.looks_like_opinion(title, url))
+    except Exception:                                        # noqa: BLE001
+        return True
+
+
 def _china_in(text: str, lang: str = "EN") -> bool:
     import digest as _d
     if _d.has_terms(_d.norm_text(text), _d.CHINA_TERMS):
@@ -2766,7 +2791,7 @@ def _gate_local_analysis(digest: dict, payload: dict) -> list[str]:
         reason = None
         if enriched and not _d.article_has_text(art):
             reason = "the article has no body text to quote"
-        elif any(nq == h or nq in h or h in nq for h in heads) or reworded:
+        elif any(nq == h or nq in h or (h in nq and len(h) >= 0.6 * len(nq)) for h in heads) or reworded:
             reason = "the quote is the article's headline"
         elif len(quote.split()) < MIN_ANALYSIS_QUOTE_WORDS:
             reason = f"the quote is under {MIN_ANALYSIS_QUOTE_WORDS} words"
@@ -2774,8 +2799,24 @@ def _gate_local_analysis(digest: dict, payload: dict) -> list[str]:
             reason = "a statement or press release is not analysis"
         elif tagged and not _d.about_china(art):
             reason = "the piece is not about China"
-        elif tagged and not _d.has_terms(_d.article_text(art), _d.any_region_terms()):
+        elif tagged and not _d.has_terms(
+                _d.norm_text(f"{title} {item.get('headline') or ''} {quote} "
+                             f"{item.get('original_quote') or ''} {body[:800]}"),
+                _d.any_region_terms()):
+            # Test 4 ran a Manila Times column on US space security twice: the
+            # region was in its tenth paragraph. It must be in the headline,
+            # the quote or the opening.
             reason = "the piece is not about Taiwan, India or Southeast Asia"
+        elif tagged and not _china_in(f"{title} {item.get('headline') or ''} {quote} "
+                                      f"{item.get('original_quote') or ''} {body[:800]}",
+                                      str(art.get("lang") or "EN")):
+            reason = "China is not in the headline, the quote or the opening"
+        elif (tagged and _analysis_kind(art) in ("editorial", "column")
+              and "news.google.com" not in _item_url(item)
+              and not _looks_like_opinion(title, _item_url(item))):
+            # Test 4 filed a CNA news story as a "column": the commentary feed
+            # also carried news. An opinion page says so in its URL or title.
+            reason = "not on an opinion page (a news story from an opinion feed)"
         elif enriched and vern:
             orig = str(item.get("original_quote") or "").strip().strip('"“”「」')
             if not orig:

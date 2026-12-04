@@ -112,6 +112,8 @@ VERNACULAR SOURCES (items whose "lang" is not "EN"):
 - Output "original_headline": the article's title, VERBATIM, in its own language and script, character for character. Do not transliterate, shorten, correct or re-punctuate it.
 - Output "headline": a FAITHFUL English translation of that headline. Translate what it says; do not improve it, soften it, sharpen it or swap in a wire-style headline. If the original headline is a question, the translation is a question. If it uses a term for a place or a party that an English-language outlet would phrase differently, keep the source's term in translation.
 - For English-language items omit lang and original_headline entirely, and use the outlet's own headline as the headline (trim only a trailing outlet name).
+- NO FILLER: never a sentence that says what an article does not contain ("The report gives no further detail", "No further information was given"). End the item instead.
+- A US company, a US court or the US Congress is not the story of this brief: an item about Nvidia, a congressional hearing or US export rules belongs only when a government or company IN the region acts on it, and then that action is the item.
 - EVERYTHING THE READER READS IS IN ENGLISH: headline, body, body_text, line, quote, detail, statement. A Chinese, Hindi, Thai or any other non-English article is TRANSLATED into English in those fields, never copied. Its own words go ONLY in original_headline, original_quote or original_zh.
 - TRANSLATE MEANING, NOT WORD BY WORD. This matters most for Burmese, Khmer, Lao, Thai, Vietnamese, Tetum and Hindi, where a compound, an idiom or a loanword read one syllable at a time gives nonsense (a Burmese headline about online scam operations must not come out as a phrase about tigers). Read the article text to settle what the headline means, and write the English a careful translator would. If, after reading the text you were given, you are not confident what a headline means, SKIP THE ITEM: a missing item costs nothing, a mistranslated headline is an error in print.
 
@@ -156,7 +158,7 @@ SELECTION RULES (post-processing enforces rules 1, 4 and 5 in code; an item that
 
 COVERAGE (on each top story): how the region carried that story.
 - coverage is a list of 0 to 4 entries on a top story. Each entry is ONE other input article on the SAME story, from a regional government or a regional outlet: what that government said, or how that outlet reported it, in one sentence of at most 30 words, attributed, in its own words where the text allows. No analysis and no comparison between entries.
-- Prefer entries from at least two different places (Taiwan, India, a Southeast Asian country, ASEAN) when the input has them; a second outlet from the top story's own place is still worth an entry.
+- Coverage is how OTHER capitals carried the story: an entry from a place other than the top story's own (Manila or New Delhi on a PLA move around Taiwan) is worth more than a third outlet from the same place. At most two entries from the top story's own place; prefer entries from at least two different places when the input has them.
 - An entry's url is never the top story's own url, and an article used in coverage is not used again in a regional list or in editorials.
 - A wire-tagged or PRC-tagged article is never a coverage entry. A headline-only article is never a coverage entry.
 - kind is "government" for a ministry's or agency's article, "editorial" for an article from the LOCAL ANALYSIS pool, "press" otherwise.
@@ -423,19 +425,13 @@ Dec 13 1937: Nanjing Massacre begins"""
 _VERIFIED_UPCOMING = """\
 VERIFIED UPCOMING DATES (use these + any dated events from today's articles):
 
-Sep 9 2026: Mao Zedong death anniversary (50th).
-Sep 18 2026: Mukden Incident 95th anniversary.
-Sep 22 2026: UN General Assembly high-level week opens, New York.
-Oct 1 2026: PRC National Day, 77th anniversary.
-Oct 2026: Fifth Plenum of the 20th Central Committee, Beijing, announced by the Jul 30 2026 Politburo.
-Oct 25 2026: UN Resolution 2758, 55th anniversary.
-Nov 18-19 2026: APEC Economic Leaders' Meeting, Shenzhen; China hosts.
-Nov 28 2026: Taiwan nine-in-one local elections: 22 mayors and magistrates, ~11,000 offices.
-Dec 13 2026: Nanjing Massacre National Memorial Day (国家公祭日).
-Dec 14-15 2026: G20 Leaders' Summit, Doral (Miami); US hosts; Xi attendance to be confirmed.
-Mar 5 2027: (approximate) NPC annual session opens (Two Sessions).
-Recurring monthly: Politburo meetings (usually late month).
-Recurring bi-monthly: NPC Standing Committee sessions."""
+Jan 1 2027: Singapore takes the ASEAN chair from the Philippines for ASEAN's 60th anniversary year; it will host the ASEAN-China meetings and the South China Sea Code of Conduct talks in 2027 (Manila Times, Nov 17 2026).
+Jan 26 2027: India's Republic Day.
+Jan 2027 (dates not announced): ASEAN Foreign Ministers' Retreat, Singapore.
+Feb 6 2027: Lunar New Year (Hong Kong Observatory calendar).
+Feb 28 2027: Taiwan's 228 Peace Memorial Day.
+Mar 2027 (approximate, early in the month; date not announced): China's NPC and CPPCC annual sessions (Two Sessions).
+2027 (no date): 26th India-China Special Representatives talks, in India; the 25th round was Aug 25 2026 in Beijing."""
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -1225,11 +1221,11 @@ SPLIT_CAPS = {
     },
     "taiwan": {"government": 18, "press": 44, "editorial": 12},
     "india": {"government": 18, "press": 56, "editorial": 12},
-    "sea": {"government": 28, "press": 66, "editorial": 16},
+    "sea": {"government": 26, "press": 56, "editorial": 14},
 }
 # Summary lengths in the split prompts: (head of the group, lower-ranked half).
 _FRAME_CHARS = (800, 450)        # the frame writes 2-3 sentences and one-line coverage
-_REGION_CHARS = (1500, 900)
+_REGION_CHARS = (1200, 700)
 _ANALYSIS_CHARS = 1800           # a Local Analysis quote must be found in this text
 _VISIT_CHARS = 700
 
@@ -1450,7 +1446,7 @@ def _spec_memo() -> str:
 
 
 def _spec_key_stat() -> str:
-    return f"""- key_stat: a single statistic from TODAY's articles. Object: number (e.g. "41", "$2.3B", "53%"), label (under 60 chars), context (1 sentence, taken from the same article, that says what the figure counts and over what period; never a sentence copied from an item you placed), source (the outlet or ministry it came from), url (that article's url, copied verbatim). If no article carries a clean figure, set key_stat to null."""
+    return f"""- key_stat: a single statistic from TODAY's articles. Object: number (e.g. "41", "$2.3B", "53%"), label (under 60 chars), context (1 sentence, taken from the same article, that says what the figure counts and over what period; never a sentence copied from an item you placed), source (the outlet or ministry it came from), url (that article's url, copied verbatim). Never a number already in a top story's headline or body: the stat adds a fact the reader has not seen. If no article carries a clean figure, set key_stat to null."""
 
 
 def _spec_top_stories() -> str:
@@ -2221,7 +2217,7 @@ FAST_MAX_OUTPUT_TOKENS = 40000
 # at "low" with room to spare.
 FRAME_MAX_TOKENS = 20000
 FRAME_EFFORT = "low"
-REGION_MAX_TOKENS = {"taiwan": 12000, "india": 12000, "sea": 14000}
+REGION_MAX_TOKENS = {"taiwan": 12000, "india": 12000, "sea": 16000}
 STRONG_PART_MAX_TOKENS = 24000
 
 # The run's spending limit for ESCALATION. Once the calls made so far, failed

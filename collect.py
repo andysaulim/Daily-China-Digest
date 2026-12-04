@@ -420,8 +420,7 @@ TAIWAN_PRESS_FEEDS = {
     # government subsidies, and the Financial Times reported in 2019 that China
     # Times and CTi editors took daily calls from the Taiwan Affairs Office. The
     # state in question is the PRC, not Taiwan. Tagged on Andy's decision, Dec 4 2026.
-    "中國時報 China Times":        _press("Taiwan", "ZH-TW", "chinatimes.com",
-                                          "https://www.chinatimes.com/rss/realtimenews-chinese.xml",  # unverified: 404 on Dec 4 2026, wrong path
+    "中國時報 China Times":        _press("Taiwan", "ZH-TW", "chinatimes.com",  # native RSS dropped: realtimenews-chinese.xml 404 on Dec 4 2026, no replacement found; Google News search only
                                           state_linked=True),
     "經濟日報 Economic Daily News": _press("Taiwan", "ZH-TW", "money.udn.com"),
     "工商時報 Commercial Times":   _press("Taiwan", "ZH-TW", "ctee.com.tw", state_linked=True),
@@ -429,8 +428,7 @@ TAIWAN_PRESS_FEEDS = {
                                           "https://feeds.feedburner.com/ettoday/china"),  # unverified
     "風傳媒 Storm Media":          _press("Taiwan", "ZH-TW", "storm.mg"),
     "上報 UP Media":               _press("Taiwan", "ZH-TW", "upmedia.mg"),
-    "新頭殼 Newtalk":              _press("Taiwan", "ZH-TW", "newtalk.tw",
-                                          "https://newtalk.tw/rss/news/all"),  # unverified: 404 on Dec 4 2026, wrong path
+    "新頭殼 Newtalk":              _press("Taiwan", "ZH-TW", "newtalk.tw"),  # native RSS dropped: /rss/news/all 404 on Dec 4 2026, no replacement found; Google News search only
     "鏡週刊 Mirror Media":         _press("Taiwan", "ZH-TW", "mirrormedia.mg"),
     "公視新聞 PTS":                _press("Taiwan", "ZH-TW", "news.pts.org.tw",
                                           "https://news.pts.org.tw/xml/newsfeed.xml"),  # unverified
@@ -566,7 +564,7 @@ INDIA_PRESS_FEEDS = {
     "The Sentinel (Assam)":        _press("India", "EN", "sentinelassam.com"),
     # Hindi
     "दैनिक जागरण Dainik Jagran":   _press("India", "HI", "jagran.com",
-                                          "https://www.jagran.com/rss/news/world.xml"),  # unverified: 404 on Dec 4 2026, wrong path
+                                          "http://rss.jagran.com/rss/news/national.xml"),  # unverified: from IPTC metawatch listing for Dainik Jagran (old world.xml 404 on Dec 4 2026), Dec 4 2026
     "दैनिक भास्कर Dainik Bhaskar": _press("India", "HI", "bhaskar.com"),
     "अमर उजाला Amar Ujala":        _press("India", "HI", "amarujala.com",
                                           "https://www.amarujala.com/rss/world-news.xml"),  # unverified
@@ -901,10 +899,8 @@ SEA_PRESS_FEEDS = {
     "Sindonews":                   _press("Indonesia", "ID", "sindonews.com",
                                           "https://international.sindonews.com/rss"),  # unverified
     # ── Malaysia ───────────────────────────────────────────────────────────
-    "The Star":                    _press("Malaysia", "EN", "thestar.com.my",
-                                          "https://www.thestar.com.my/rss/News/Nation"),  # unverified: 404 on Dec 4 2026, wrong path
-    "The Star AseanPlus":          _press("Malaysia", "EN", "thestar.com.my/aseanplus",
-                                          "https://www.thestar.com.my/rss/aseanplus/aseanplus-news"),  # unverified: 404 on Dec 4 2026, wrong path
+    "The Star":                    _press("Malaysia", "EN", "thestar.com.my"),  # native RSS dropped: /rss/News/Nation 404 on Dec 4 2026, no replacement found; Google News search only
+    "The Star AseanPlus":          _press("Malaysia", "EN", "thestar.com.my/aseanplus"),  # native RSS dropped: aseanplus-news 404 on Dec 4 2026, no replacement found; Google News search only
     "Malaysiakini":                _press("Malaysia", "EN", "malaysiakini.com",
                                           "https://www.malaysiakini.com/rss/en/news.rss"),  # unverified
     "Malaysiakini (BM)":           _press("Malaysia", "MS", "malaysiakini.com",
@@ -917,8 +913,7 @@ SEA_PRESS_FEEDS = {
                                           "https://www.bernama.com/en/rssfeed.php",  # unverified
                                           state_linked=True),
     # The BM feed URL answered 500 on Dec 4 2026; the search behind it collects.
-    "Bernama (BM)":                _press("Malaysia", "MS", "bernama.com/bm",
-                                          "https://www.bernama.com/bm/rssfeed.php",  # unverified
+    "Bernama (BM)":                _press("Malaysia", "MS", "bernama.com/bm",  # native RSS dropped: /bm/rssfeed.php 500 on Dec 4 2026; Google News search only
                                           state_linked=True),
     "Berita Harian":               _press("Malaysia", "MS", "bharian.com.my",
                                           "https://www.bharian.com.my/feed"),  # unverified
@@ -947,8 +942,7 @@ SEA_PRESS_FEEDS = {
     # Verified: the old "CNA China" feed read this URL with 20 entries on 2026-12-03.
     "CNA":                         _press("Singapore", "EN", "channelnewsasia.com",
                                           "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml"),
-    "聯合早報 Lianhe Zaobao":      _press("Singapore", "ZH", "zaobao.com.sg",
-                                          "https://www.zaobao.com.sg/rss/realtime/china"),  # unverified: 404 on Dec 4 2026, wrong path
+    "聯合早報 Lianhe Zaobao":      _press("Singapore", "ZH", "zaobao.com.sg"),  # native RSS dropped: /rss/realtime/china 404 on Dec 4 2026, only third-party RSSHub feeds found; Google News search only
     "8視界 8world":                _press("Singapore", "ZH", "8world.com"),
     "Business Times":              _press("Singapore", "EN", "businesstimes.com.sg"),
     "Mothership":                  _press("Singapore", "EN", "mothership.sg",
@@ -1251,7 +1245,7 @@ SEA_ANALYSIS_FEEDS = {
     "NST Leader":                  _analysis("Malaysia", "EN", "nst.com.my/opinion/leaders", kind="editorial"),
     "NST Columnists":              _analysis("Malaysia", "EN", "nst.com.my/opinion/columnists", kind="column"),
     "The Star Opinion":            _analysis("Malaysia", "EN", "thestar.com.my/opinion",
-                                             "https://www.thestar.com.my/rss/Opinion/Columnists", kind="column"),  # unverified: 404 on Dec 4 2026, wrong path
+                                             kind="column"),  # native RSS dropped: /rss/Opinion/Columnists 404 on Dec 4 2026; Google News search only
     "Malay Mail Opinion":          _analysis("Malaysia", "EN", "malaymail.com/news/opinion", kind="column"),
     "Malaysiakini Columns":        _analysis("Malaysia", "EN", "malaysiakini.com/columns", kind="column"),
     "Free Malaysia Today Opinion": _analysis("Malaysia", "EN", "freemalaysiatoday.com/category/opinion", kind="column"),
@@ -1334,8 +1328,8 @@ PRC_PRESS_FEEDS = {
     "Xinhua English":              _prc("EN", "http://www.xinhuanet.com/english/rss/worldrss.xml", state_media=True),
     "People's Daily EN":           _prc("EN", ["http://en.people.cn/rss/China.xml", _gnews("site:en.people.cn")], state_media=True),
     "Global Times":                _prc("EN", ["https://www.globaltimes.cn/rss/outbrain.xml", _gnews("site:globaltimes.cn")], state_media=True),
-    "China Daily Opinion":         _prc("EN", ["https://www.chinadaily.com.cn/rss/opinion_rss.xml",  # unverified: 404 on Dec 4 2026
-                                               _gnews("site:chinadaily.com.cn/opinion")], state_media=True),
+    "China Daily Opinion":         _prc("EN", [_gnews("site:chinadaily.com.cn/opinion")]  # native opinion_rss.xml 404 on Dec 4 2026, dropped; no official replacement found
+                                               , state_media=True),
     "CGTN":                        _prc("EN", _gnews("site:cgtn.com"), state_media=True),
     "PD signed commentary":        _prc("EN", _gnews("%22Zhongsheng%22+OR+%22Renzhongping%22+OR+%22Guojiping%22+People%27s+Daily"), state_media=True),
     "人民日报 (People's Daily ZH)": _prc("ZH", ["http://www.people.com.cn/rss/politics.xml", _gnews_zh("site:people.com.cn")], state_media=True),

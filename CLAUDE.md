@@ -60,12 +60,14 @@ government statements and words. The brief quotes local analysis; it writes none
 - **Cost.** Generation is SPLIT (Dec 4 2026, round 3): a frame request (top stories with
   coverage, visits, Beijing, calendar) and three regional requests (Taiwan, India,
   Southeast Asia, each with its own Local analysis candidates) run on the fast model at
-  medium and low effort with 12,000 to 16,000-token ceilings; the regional three run
+  low effort with 12,000 to 20,000-token ceilings; the regional three run
   concurrently and share a cached system prompt and reference block. An unparseable part
   gets one cheap retry, then the strong model for that part only, unless the run has
   passed `RUN_BUDGET_USD` ($1.50). Every call is in `TOKEN_LEDGER`, failed ones included:
   test 2 reported $0.86 while its two failed calls cost about as much again. The single
-  call path remains as the fallback.
+  call path remains as the fallback. A small fourth-model request (`repair_english`)
+  translates any reader-facing field that came back in another language; `_gate_english`
+  drops what is still not English. Test 4 (Dec 4): $0.80, no failed calls, 6.4 minutes.
 - **Design is a port of the Korea brief, in red** (ground `#7A0A12`). `render.py` and
   `web_page.py` were generated once from the Korea repo and are edited here directly;
   Korea-only code was pruned. `DESIGN = "v2"`. The archive page is `web_page.build(...)`
@@ -80,7 +82,10 @@ government statements and words. The brief quotes local analysis; it writes none
   no `ELEVENLABS_API_KEY` means a brief without audio. Speech synthesis has not been run.
 - **Baselines.** `_POLITICAL_LEADERS` covers the PRC, Taiwan, India, the Southeast Asian
   states and ASEAN, re-verified Dec 4 2026 by web search read from result summaries. No
-  person has reviewed it. `_KEY_DATES` and `_VERIFIED_UPCOMING` were not rechecked.
+  person has reviewed it. `_VERIFIED_UPCOMING` was rebuilt Dec 4 2026 around regional
+  events (ASEAN chair, Lunar New Year, India-China talks); only three dates were
+  confirmed to the day, so recheck it in late December (NPC date) and January (Singapore's
+  ASEAN calendar). `_KEY_DATES` was not rechecked.
 - **State-linked tags** include the Want Want titles (China Times, Commercial Times, CTi;
   the state is the PRC), Khmer Times and Kampuchea Thmey (the state is Cambodia). The
   basis for each is beside the feed in `collect.py`.
@@ -92,7 +97,7 @@ government statements and words. The brief quotes local analysis; it writes none
 ```
 collect.py  ->  resolve.py  ->  fulltext.py  ->  digest.py  ->  run.py post-process
 532 feeds       Google News     article body     Sonnet 5,       URL gate, dedup,
-(247 non-EN)    -> real URLs    for the model    Opus 5 retry    ledger, style
+(257 non-EN)    -> real URLs    for the model    Opus 5 retry    ledger, style
      -> validate (CRITICAL blocks) -> podcast.py (live only) -> render.py -> web_page.py archive -> send_email.py
                                                                        -> ledger, last_sent.txt, metrics.jsonl
 ```
