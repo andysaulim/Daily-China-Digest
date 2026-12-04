@@ -2083,6 +2083,7 @@ FINAL CHECKS before you return:
 7. Every editorials quote is a 12 to 40 word sentence from the body of a BLOCK B2 article, not its headline; a translated quote carries the verbatim original_quote.
 8. Zero emojis and zero em-dashes; no "signals", "suggests", "underscores" or "comes amid".
 9. Every headline and body_text is written in English, translated from the article; non-English text appears only in original_headline and original_quote.
+10. Every Chinese official (vice-minister or above) reported in this place, and every official of this place reported in China, is ALSO in prc_visits, even when you used the same article in a list: a Chinese minister co-chairing a meeting here is a visit.
 
 Return ONLY valid JSON. Begin your response with {{ and end it with }}. No code fences, no preamble, no commentary before or after the JSON."""
 
