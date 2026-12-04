@@ -2141,6 +2141,24 @@ def _coverage_who(entry: dict) -> str:
 _GENERIC_OUTLET_WORDS = {"news", "online", "the", "net", "network", "tv", "daily", "com"}
 
 
+def _same_meeting(v: dict, earlier: list) -> bool:
+    """Whether a visit on the same day to the same place by people of the same
+    country is one of the earlier ones: one names the other. Test 7 merged the
+    KMT vice chairman's Beijing meeting with Kinmen's magistrate-elect's,
+    two trips that happened to share a date."""
+    def _names(x):
+        return {w for w in _norm_title(str(x.get("official") or "")).split() if len(w) > 2}
+    def _text(x):
+        return " " + _norm_title(f"{x.get('detail') or ''} {x.get('title') or ''}") + " "
+    mine = _names(v)
+    for e in earlier:
+        theirs = _names(e)
+        if (mine and any(f" {n} " in _text(e) for n in mine)) or \
+           (theirs and any(f" {n} " in _text(v) for n in theirs)):
+            return True
+    return False
+
+
 def _visit_end_date(dates: str, ref):
     """The last day named in a visit's `dates` text ("Dec 8-10", "Dec 30 to
     Jan 2", "8-10 December"), or None when no date can be read. The year is
@@ -2207,7 +2225,7 @@ def _gate_visits(digest: dict, payload: dict, stored: list | None, today) -> lis
     stored = [v for v in (stored or []) if isinstance(v, dict)]
     by_key = {_visit_key(v): v for v in stored}
     today_iso = today.isoformat()
-    kept, seen = [], set()
+    kept, seen, events = [], set(), {}
     for v in (digest.get(VISITS_SECTION) or []):
         if not isinstance(v, dict):
             continue
@@ -2234,7 +2252,9 @@ def _gate_visits(digest: dict, payload: dict, stored: list | None, today) -> lis
                       "not Taiwan, India or Southeast Asia: the destination")
         key = _visit_key({**v, "direction": direction})
         event = _visit_event({**v, "direction": direction})
-        if not reason and (key in seen or (event and event in seen)):
+        if not reason and key in seen:
+            reason = "the same visit twice"
+        elif not reason and event and event in events and _same_meeting(v, events[event]):
             reason = "the same visit twice"
         if reason:
             log.append(f"    - prc_visits: dropped '{_primary_title(v)[:40]}' ({reason})")
@@ -2242,7 +2262,7 @@ def _gate_visits(digest: dict, payload: dict, stored: list | None, today) -> lis
             continue
         seen.add(key)
         if event:
-            seen.add(event)
+            events.setdefault(event, []).append(v)
         v["direction"], v["status"] = direction, status
         had_dates = str(v.get("dates") or "").strip()
         v["dates"] = _normalize_visit_dates(had_dates)

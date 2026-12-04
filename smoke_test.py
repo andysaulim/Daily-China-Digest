@@ -3822,9 +3822,17 @@ def test_round3b_after_test3():
     dd = {"prc_visits": [
         v(direction="to_china", official="Donald Tusk", **{"from": "Poland"}, title="Prime Minister of Poland"),
         v(direction="to_china", official="Zhao Long", destination="Xiamen", dates="Dec 3",
-          **{"from": "Thailand"}, status="concluded", url="https://example.com/a"),
+          **{"from": "Thailand"}, status="concluded", url="https://example.com/a",
+          detail="Zhao Long met Thai Prime Minister Anutin in Xiamen."),
         v(direction="to_china", official="Sihasak Phuangketkeow", destination="Xiamen", dates="Dec 3",
-          **{"from": "Thailand"}, status="concluded", url="https://example.com/b"),
+          **{"from": "Thailand"}, status="concluded", url="https://example.com/b",
+          detail="Sihasak joined Anutin at a meeting with Fujian party secretary Zhao Long."),
+        v(direction="to_china", official="Chang Jung-kung", destination="Beijing", dates="Nov 30",
+          **{"from": "Taiwan"}, status="concluded", url="https://example.com/e",
+          detail="The KMT vice chairman met Song Tao."),
+        v(direction="to_china", official="Chen Yu-jen", destination="Beijing", dates="Nov 30",
+          **{"from": "Taiwan"}, status="concluded", url="https://example.com/f",
+          detail="Kinmen's magistrate-elect met Song Tao on tourism and duty-free sales."),
         v(direction="to_region", official="Wang Yi", destination="New Delhi", url="https://example.com/c"),
         v(direction="to_region", official="Wang Yi", destination="Berlin", url="https://example.com/d")]}
     run._PP_STATS.clear()
@@ -3833,6 +3841,8 @@ def test_round3b_after_test3():
     check("visits: Poland's prime minister in Beijing is out of scope", "Donald Tusk" not in who, str(who))
     check("visits: two officials at one Xiamen meeting are one visit",
           who.count("Zhao Long") + who.count("Sihasak Phuangketkeow") == 1, str(who))
+    check("visits: two trips that share a date and a city stay two visits",
+          "Chang Jung-kung" in who and "Chen Yu-jen" in who, str(who))
     check("visits: Wang Yi to New Delhi stays, to Berlin goes",
           who.count("Wang Yi") == 1 and any(x["destination"] == "New Delhi" for x in dd["prc_visits"]))
 
