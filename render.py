@@ -8,7 +8,7 @@ Takes structured digest JSON from Claude and renders a styled HTML email.
 Uses table-based layout for maximum email client compatibility.
 """
 import re as _re
-from datetime import datetime, timezone
+from datetime import datetime
 from urllib.parse import urlparse as _urlparse
 
 import linkutil as _linkq
@@ -1512,15 +1512,6 @@ def render(digest: dict) -> str:
          short lines and fits any screen. */
       .lockup td {{ display:block !important; border-left:0 !important;
         text-align:center !important; padding:3px 0 !important; }}
-      /* Public Sentiment put the approval hero and three party tiles in one
-         row. On a phone that left each tile 72px, so "RULING PARTY" and
-         "OPPOSITION" ran into each other. Hero above, tiles below, each tile
-         then has about 114px and the labels sit clear. */
-      .sentiment-table > tbody > tr > td {{ display:block !important;
-        width:100% !important; border-right:0 !important;
-        padding:0 0 12px 0 !important; }}
-      .sentiment-table > tbody > tr > td + td {{ padding:12px 0 0 0 !important;
-        border-top:1px solid #E4E7EB !important; }}
       /* 9px labels are too small to read on a phone. */
       /* The two label cells only. ".lockup td" also caught the CSIS
          wordmark and set it at 10px, smaller than the labels beside it. */
@@ -1535,42 +1526,13 @@ def render(digest: dict) -> str:
       .mkt-table td {{ padding:8px 4px 10px !important; }}
       .mkt-table div[style*="font-size:16px"] {{ font-size:14px !important; }}
       .mkt-table div[style*="font-size:14px"] {{ font-size:13px !important; }}
-      /* (A11) Grids stack - declared once each */
-      /* Child selectors only. A descendant selector also reached the td
-         inside each card, zeroed its padding, and the text sat flush against
-         the card's fill on every phone. */
-      .loc-grid > tbody > tr > td, .gov-grid > tbody > tr > td {{ display:block !important; width:100% !important; padding:5px 0 !important; }}
-      .loc-grid > tbody > tr, .gov-grid > tbody > tr {{ display:block !important; }}
-      .loc-grid div[style*="font-size:10px"] {{ font-size:11px !important; }}
       /* Calendar watch */
       .cal-table td[width="50"] {{ width:40px !important; padding:8px 6px 8px 0 !important; }}
       .cal-date {{ font-size:16px !important; }}
-      /* Deal / business cards */
-      .deal-card {{ padding:10px 0 !important; }}
-      .deal-breakdown td {{ display:block !important; width:100% !important; padding:2px 8px !important; font-size:11px !important; white-space:normal !important; }}
-      .deal-breakdown tr {{ display:block !important; border-bottom:1px solid #F3E8E9 !important; padding:4px 0 !important; }}
-      /* Party tiles, three across under the approval hero. This rule dates
-         from the old four-equal-column layout and still said 47%, which put
-         two tiles on one line and orphaned the third. The outer cells are
-         handled by the stacking rule above, whose selector is more specific. */
-      .sentiment-table table td {{ display:inline-block !important; width:32% !important;
-        box-sizing:border-box !important; padding:8px 2px !important; text-align:center !important; }}
-      /* Trade dashboard strip - stays 3-across like the market strip */
-      .trade-dash td {{ padding:9px 4px 10px !important; }}
-      .trade-dash span[style*="font-size:22px"] {{ font-size:18px !important; }}
-      .trade-dash span[style*="font-size:13px"] {{ font-size:11px !important; }}
-      /* Tariff sector + trade policy tables - stack */
-      .tariff-sector td, .trade-policy td {{ display:block !important; width:100% !important; padding:3px 8px !important; white-space:normal !important; }}
-      .tariff-sector tr {{ display:block !important; border-bottom:1px solid #F0E0E0 !important; padding:4px 0 !important; }}
-      .trade-policy tr {{ display:block !important; border-bottom:1px solid #E8E8E8 !important; padding:6px 0 !important; }}
       /* Story cards */
       .story-card {{ padding:12px 10px !important; }}
       /* (A3) Overflow safety */
       p, div, td {{ word-wrap:break-word !important; overflow-wrap:break-word !important; }}
-      /* KCNA dark panel */
-      .kcna-dark td {{ padding-left:16px !important; padding-right:16px !important; }}
-      .kcna-dark > div {{ padding:16px 16px !important; }}
-      .kcna-dark table td {{ white-space:normal !important; word-break:break-word !important; }}
       /* (A2) Legibility floor - real declarations only */
       body, td, div, p, span {{ -webkit-text-size-adjust:100%; }}
       div[style*="font-size:10px"], span[style*="font-size:10px"] {{ font-size:11px !important; }}
@@ -1584,7 +1546,6 @@ def render(digest: dict) -> str:
       .wrapper {{ width:100% !important; max-width:680px !important; }}
       .sec, .footer {{ padding:16px 22px !important; }}
       h1 {{ font-size:22px !important; }}
-      .deal-card {{ padding:12px 0 !important; }}
       /* (A5) Market strip numbers don't collide at 621px */
       .mkt-table td {{ padding:10px 10px 12px !important; }}
     }}
@@ -2194,58 +2155,12 @@ def _v2_analysis(social: list, opeds: list, academic: list, x_posts: list) -> st
 
 
 def _v2_lists(section: str) -> str:
-    """ROK Government, the location watch and the stat as items on the card, not boxes inside it.
+    """The stat as an item on the card, not a box inside it.
 
     The reference has one box per section and none inside it: items are
     divided by hairlines. Each pattern is classic's own markup; a section
     whose markup has moved is left as it was.
     """
-    # The ministry and location cards: the cell loses its padding, the card
-    # its fill, frame and coloured top rule, and gains the item hairline.
-    item = f'<td class="v2-it" style="border-top:1px solid {_V2_HAIR};padding:11px 0 12px;vertical-align:top;">'
-    section = section.replace('<td style="width:50%;padding:8px;vertical-align:top;" height="100%">',
-                              '<td style="padding:0;vertical-align:top;">')
-    section = section.replace('<td style="width:50%;padding:4px;vertical-align:top;" height="100%">',
-                              '<td style="padding:0;vertical-align:top;">')
-    section = section.replace('<td style="background:#FAF5F5;border-radius:3px;padding:14px;vertical-align:top;">', item)
-    section = _re.sub(r'<td style="background:#FFFFFF;border:1px solid #E4E7EB;border-top:2px solid #[0-9A-Fa-f]{6};'
-                      r'padding:13px 15px;vertical-align:top;">', item, section)
-    # Personnel and Assembly entries: the hairline, not a coloured rule down the side.
-    section = _re.sub(r'<div style="margin-bottom:1[01]px;padding-left:12px;border-left:3px solid #[0-9A-Fa-f]{6};">',
-                      f'<div class="v2-it" style="padding:10px 0 11px;border-top:1px solid {_V2_HAIR};">', section)
-    section = _re.sub(r'<div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1px;[^"]*'
-                      r'padding-bottom:4px;border-bottom:1px solid #E8E8E8;">([^<]*)</div>',
-                      lambda m: _v2_subhead(m.group(1)), section)
-    # The location watch's "other monitored sites" line: the house hairline,
-    # which dark mode darkens (its #EAEAEA rule showed as a white line there).
-    section = section.replace('margin-top:10px;padding-top:9px;border-top:1px solid #EAEAEA;">',
-                              f'margin-top:10px;padding-top:9px;border-top:1px solid {_V2_HAIR};" class="v2-rule">')
-    # A ministry card's source line: no second rule inside the item.
-    section = section.replace('<div style="margin-top:8px;padding-top:7px;border-top:1px solid #E1E6ED;',
-                              '<div style="margin-top:6px;')
-    # The Gallup spotlight: a ruled note under the figures, not a tinted panel.
-    # Teal on the tint measured 4.2:1.
-    section = section.replace(f"padding:8px 12px;background:#FBF0F1;border-radius:3px;border-left:3px solid {ACCENT};",
-                              f"padding:8px 0 0;border-top:1px solid {_V2_HAIR};")
-    # The party tiles' labels: letterspaced capitals set a 250px floor under
-    # three nowrap cells, wider than a 320px phone once the stylesheet goes.
-    section = section.replace('<div style="font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#6B7280;'
-                              'font-family:Arial,sans-serif;white-space:nowrap;">',
-                              '<div style="font-size:11px;font-weight:700;color:#6B7280;font-family:Arial,sans-serif;'
-                              'white-space:nowrap;">')
-    # Ministry name and site status as the reference's category label.
-    section = section.replace('<span style="font-size:10px;color:#6B7280;text-transform:uppercase;letter-spacing:0.5px;">',
-                              f'<span style="font-size:12px;font-weight:700;color:{_V2_TEAL};">')
-    section = _re.sub(r'font-size:10px;(font-weight:700;color:#[0-9A-Fa-f]{6};)letter-spacing:1.5px;'
-                      r'(text-transform:uppercase;)margin-bottom:5px;',
-                      r'font-size:12px;\1letter-spacing:0.5px;\2margin-bottom:2px;', section)
-    # The imagery report: no rule down its side, the kicker in the house form.
-    section = section.replace(f'<div style="margin-bottom:20px;padding:16px;border-left:3px solid {ACCENT};">',
-                              '<div style="margin:10px 0 12px;">')
-    section = section.replace(f'font-size:11px;text-transform:uppercase;letter-spacing:0.5px;color:{ACCENT};'
-                              'font-weight:600;margin-bottom:6px;',
-                              f'font-size:12px;color:{_V2_TEAL};font-weight:700;margin-bottom:2px;')
-    section = section.replace("font-size:17px;font-weight:700;", "font-size:15px;font-weight:700;")
     # Stat of the day: the figure on the card, without a tinted panel round it.
     section = _re.sub(r'<table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#FBEDEE;'
                       r'border-top:2px solid #A0000E;[^"]*">\s*<tr><td style="padding:14px 16px;">',
@@ -2343,12 +2258,8 @@ def _v2_stat(key_stat: dict, href: str = "") -> str:
             f'{inner}</td></tr></table></div>')
 
 
-# ── US-Korea trade tracker ──────────────────────────────────────────────────
-
 # ── Brand assets ────────────────────────────────────────────────────────────
-# The official Korea Chair lockup (CSIS | Geopolitics and Foreign Policy
-# Department | Korea Chair, white, for the navy footer), the CSIS wordmark
-# (the masthead) and the CSIS brand
+# The CSIS wordmark (the masthead) and the CSIS brand
 # typeface, Synthèse, live in assets/ and run.publish_assets copies them to
 # public/assets/ each run. That is a static copy of checked-in files, never
 # an index built from history, so it is safe under the archive rule.
@@ -2356,13 +2267,8 @@ def _v2_stat(key_stat: dict, href: str = "") -> str:
 # The email names them by absolute URL (WEB_URL + "/assets/..."): a mail
 # client resolves nothing relative. The PDF embeds them as data URIs, so the
 # runner needs no network for them. Without a web URL (a local render, the
-# tests) the lockup is the HTML text it used to be.
-#
-# The PNG is the lockup at twice the size it is shown (680 by 80 for 340 by
-# 40), cut to 32 colours: 6KB. Images do not count toward Gmail's clip.
+# tests) the wordmark is Georgia text. Images do not count toward Gmail's clip.
 _V2_ASSET_DIR = __import__("pathlib").Path(__file__).resolve().parent / "assets"
-_V2_LOGO = "korea_chair_lockup_white.png"
-_V2_LOGO_RATIO = 80 / 680
 _V2_FONTS = ("synthese-400.woff2", "synthese-700.woff2")
 _V2_BRAND_ALT = "CSIS Freeman Chair"
 
@@ -2402,26 +2308,7 @@ def _v2_asset(digest: dict, name: str, mime: str = "image/png") -> str:
     return f"{base}assets/{name}"
 
 
-def _v2_logo(digest: dict, width: int) -> str:
-    """The official lockup as an image, or '' when there is nowhere to load it from.
-
-    Explicit width and height, so the layout holds while it loads and in
-    Outlook, which reads the attributes. Fluid below that width, so a 320px
-    phone never scrolls. When images are blocked the alt text stands in its
-    place, set in white bold on the navy band, so the band still reads
-    "CSIS Korea Chair".
-    """
-    src = _v2_asset(digest, _V2_LOGO)
-    if not src:
-        return ""
-    h = round(width * _V2_LOGO_RATIO)
-    return (f'<img src="{_esc(src)}" width="{width}" height="{h}" alt="{_V2_BRAND_ALT}" class="v2-logo" '
-            f'style="display:block;margin:0 auto;width:100%;max-width:{width}px;height:auto;border:0;outline:none;'
-            f'text-decoration:none;font-family:{_V2_SANS};font-size:18px;font-weight:700;line-height:{h}px;'
-            f'letter-spacing:1px;color:#FFFFFF;text-align:center;">')
-
-
-# The official CSIS wordmark, cropped from the Korea Chair logo and set in
+# The official CSIS wordmark, cropped from the CSIS logo and set in
 # white: 259 by 97, shown at 80 by 30 (over 3x for a crisp 1x), 2KB. Sized
 # to sit level with the name beside it: at 50px tall it outweighed it.
 _V2_WORDMARK = "csis_wordmark_white.png"
@@ -2927,15 +2814,10 @@ def _v2_style(style: str) -> str:
         return style
     if style.startswith("color:#4A1B1F;text-decoration:underline;text-decoration-color:#AEBBD0"):
         return _V2_LINK
-    if "display:inline-block;margin-bottom:12px" in style and "border-bottom:2px solid" in style:
-        # A trade pillar's heading: the house group label.
-        return (f"font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:{_V2_NAVY};"
-                f"padding-bottom:5px;border-bottom:2px solid {_V2_NAVY};margin:6px 0 10px;")
     new = {}
     if fam:
         new["font-family"] = _V2_SANS
-    # A headline in classic's markup (a ministry's action, an imagery report,
-    # a site name): bold, ink, 14 to 17px. It keeps the serif, at 15px at most.
+    # A headline in classic's markup: bold, ink, 14 to 17px. It keeps the serif, at 15px at most.
     size = _re.match(r"(\d+)px$", decl.get("font-size", ""))
     if (size and 14 <= int(size.group(1)) <= 17 and decl.get("font-weight") in ("600", "700")
             and decl.get("color", "").upper() in ("#1A222E", "#4A1B1F", "#14181F")
@@ -2968,9 +2850,6 @@ def _v2_style(style: str) -> str:
 def _v2_restyle(section: str, more: dict | None = None) -> str:
     """Apply v2's type and palette to a classic section, then make any section with a bar a card."""
     if not section.lstrip().startswith("<!--v2-->"):
-        # Classic's stale-imagery flag opens with a space before its comma
-        # ("2026-03 , no recent reporting"); classic keeps its bytes.
-        section = section.replace(' <span style="color:#9A5B00;">, ', '<span style="color:#9A5B00;">, ')
         section = _v2_lists(section)
         section = _re.sub(r'style="([^"]*)"', lambda m: f'style="{_v2_style(m.group(1))}"', section)
         section = _re.sub(r"style='([^']*)'", lambda m: f"style='{_v2_style(m.group(1))}'", section)
@@ -3115,22 +2994,6 @@ _V2_CSS = """
       .wrapper .v2-nbt { padding:6px 9px 6px 8px !important; }
       .wrapper .v2-mk { padding:6px 8px 6px 9px !important; }
     }
-    /* Where the stylesheet survives, the ROK cards pair up at equal heights. */
-    .v2-rg { display:flex !important; flex-wrap:wrap; justify-content:space-between; }
-    .v2-rg > .v2-rc { display:flex !important; width:49% !important; max-width:none !important; padding:0 0 10px !important; }
-    /* An odd last ministry card takes the full row rather than leaving a gap. */
-    .v2-rg > .v2-rc:last-child:nth-child(odd) { width:100% !important; }
-    /* Public Sentiment, where the stylesheet survives: the party boxes at
-       their own height, centred beside the approval block. Stretched to its
-       height they left an empty band under each figure. */
-    .v2-psr { display:flex !important; flex-wrap:wrap; justify-content:space-between; align-items:center; }
-    .v2-ps, .v2-pp { display:flex !important; }
-    .v2-pst { flex:1; }
-    .v2-pp > div { display:flex !important; width:100%; }
-    .v2-psc { display:flex !important; }
-    .v2-psb { flex:1; display:flex; flex-direction:column; justify-content:center; }
-    .v2-rct { height:100%; }
-    .v2-rcb { height:100%; }
     @media only screen and (min-width: 621px) and (max-width: 768px) {
       .wrapper { max-width:640px !important; }
     }
@@ -3139,7 +3002,7 @@ _V2_CSS = """
       .wrapper .sec-bar, .wrapper .mast-band, .wrapper .v2-foot { background:#7A0A12 !important; }
       .wrapper .v2-it, .wrapper .v2-rule, .wrapper .v2-rule td { border-color:#3A4048 !important; }
       .wrapper .v2-sub, .wrapper .v2-btn, .wrapper [style*="border-bottom:2px solid #7A0A12"] { border-color:#E88F97 !important; }
-      .wrapper .v2-bl, .wrapper .v2-tint, .wrapper .v2-pst { border-left-color:#D65C67 !important; }
+      .wrapper .v2-bl, .wrapper .v2-tint { border-left-color:#D65C67 !important; }
       .wrapper .v2-pst .v2-rule { border-color:#34465F !important; }
       .wrapper .v2-glance td.v2-rule { border-color:#34465F !important; }
       .wrapper .listen-bar, .wrapper .listen-bar td { background:#262A30 !important; }
