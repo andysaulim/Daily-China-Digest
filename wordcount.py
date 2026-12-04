@@ -20,6 +20,11 @@ section cannot exist in one and be missing from another.
 
 SCHEMA (the regional brief, December 2026): "how do the media and governments
 of Taiwan, India and Southeast Asia look at what China is doing".
+
+The three strands, all local (restated Dec 4 2026): REPORTING (the press
+lists), ANALYSIS (`editorials`, rendered as "Local analysis") and GOVERNMENT
+WORDS (the government lists). A top story also carries `coverage`: up to four
+one-line entries showing how a government or outlet in the region reported it.
 """
 
 # The six regional lists. Every item in them has the same shape:
@@ -45,7 +50,7 @@ ITEM_SECTIONS = (
     "taiwan_government", "taiwan_press",
     "india_government", "india_press",
     "sea_government", "sea_press",
-    "editorials", "official_line", "also_today", "calendar_watch",
+    "editorials", "official_line", "prc_visits", "calendar_watch",
 )
 
 # (minimum, maximum) items. The minimums are the only thing that forces a
@@ -58,23 +63,40 @@ SECTION_CAPS = {
     "taiwan_press":      (1, 6),
     "india_government":  (0, 4),
     "india_press":       (0, 6),
-    "sea_government":    (0, 5),
-    "sea_press":         (1, 8),
-    "editorials":        (0, 5),
+    # Southeast Asia is ten-plus countries, so its lists are the longest.
+    "sea_government":    (0, 8),
+    "sea_press":         (2, 14),
+    # `editorials` is the Local Analysis section: a paper's editorial, a signed
+    # column or a regional think tank's paper. The key name did not change.
+    "editorials":        (0, 6),
     "official_line":     (1, 5),
-    "also_today":        (0, 12),
+    # PRC officials travelling to India or Southeast Asia: a tracker, carried
+    # forward by run.py from visits_tracker.json until the visit ends. Only
+    # `detail` is counted as words. There is no wire section (`also_today`
+    # was dropped on Dec 4 2026).
+    "prc_visits":        (0, 6),
     "calendar_watch":    (0, 5),
 }
 
-# The word band. 2,000 to 3,000 is the target the prompt states. The blocking
+# top_stories[i].coverage: (minimum, maximum) entries per story. Not a section
+# of its own, so it is not in SECTION_CAPS (nothing may regenerate over it).
+COVERAGE_CAP = (0, 4)
+COVERAGE_PLACES_SEA = ("Philippines", "Vietnam", "Indonesia", "Malaysia", "Singapore",
+                       "Thailand", "Cambodia", "Myanmar", "Laos", "Brunei", "Timor-Leste",
+                       "ASEAN")
+COVERAGE_KINDS = ("government", "press", "editorial")
+ANALYSIS_KINDS = ("editorial", "column", "think tank")
+
+# The word band. 2,200 to 3,400 is the target the prompt states (raised from
+# 2,000 to 3,000 on Dec 4 2026 when the Southeast Asia lists grew to 8 and 14). The blocking
 # floor is 1,200, down from 1,600, until the new regional feeds have a week of
 # history: nobody yet knows what a normal day of Taiwanese, Indian and
 # Southeast Asian coverage of China yields, and a floor set from the old
 # US-China corpus would block sends for a thin feed day rather than a bad
 # brief. Raise it once a week of metrics.jsonl shows the real distribution.
 WORD_FLOOR_CRITICAL = 1200
-WORD_TARGET_LOW = 2000
-WORD_PROMPT_HIGH = 3000
+WORD_TARGET_LOW = 2200
+WORD_PROMPT_HIGH = 3400
 
 # Item-level fields that carry English prose the reader reads.
 #
@@ -89,6 +111,10 @@ TEXT_FIELDS = (
     "headline", "body", "body_text", "so_what", "src_line", "kicker",
     "quote", "statement", "context", "topic", "speaker", "role", "detail",
 )
+
+# A coverage entry's one prose field. Its original_headline is not counted,
+# for the reason given above.
+COVERAGE_TEXT_FIELDS = ("line",)
 
 # Top-level prose.
 SCALAR_FIELDS = ("re_line",)
@@ -125,6 +151,11 @@ def count_words(digest: dict) -> int:
                     words += sum(_w(v) for v in val)
                 else:
                     words += _w(val)
+            if section == "top_stories":
+                for entry in (item.get("coverage") or []):
+                    if isinstance(entry, dict):
+                        for field in COVERAGE_TEXT_FIELDS:
+                            words += _w(entry.get(field))
 
     ks = digest.get("key_stat")
     if isinstance(ks, dict):
@@ -150,6 +181,11 @@ if __name__ == "__main__":
     assert count_words(None) == 0
     # A list-valued field must be counted item by item, not stringified.
     assert count_words({"editorials": [{"headline": ["a b", "c"], "quote": "d"}]}) == 4
+    # A coverage line counts; its original headline and its source do not.
+    assert count_words({"top_stories": [{"headline": "a", "coverage": [
+        {"line": "b c d", "original_headline": "không tính", "source": "x y"}]}]}) == 4
+    # coverage is counted on top stories only.
+    assert count_words({"sea_press": [{"headline": "a", "coverage": [{"line": "b c"}]}]}) == 1
     assert set(REGION_SECTIONS) == set(GOVERNMENT_SECTIONS) | set(PRESS_SECTIONS)
     assert all(s in SECTION_CAPS for s in ITEM_SECTIONS)
     print("wordcount.py self-test passed")

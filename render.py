@@ -298,22 +298,6 @@ def _social_badge(badge_class: str) -> str:
     return colors.get(badge_class, ACCENT)
 
 
-def _arrow(val) -> str:
-    """Market strip delta — rendered on the navy data ground."""
-    try:
-        val = float(val)
-    except (TypeError, ValueError):
-        return '<span style="color:#CC9FA3;">—</span>'
-    if val > 0:
-        return f'<span style="color:#69C88E;">+{val:.1f}%</span>'
-    elif val < 0:
-        return f'<span style="color:#E8697A;">&minus;{abs(val):.1f}%</span>'
-    return '<span style="color:#CC9FA3;">flat</span>'
-
-
-
-
-
 def _link_or_text(text: str, url: str,
                   style: str = "color:#4A1B1F;text-decoration:underline;"
                                "text-decoration-color:#AEBBD0;text-decoration-thickness:1px;"
@@ -346,13 +330,16 @@ def _emphasis(text: str) -> str:
     literal text, which is what keeps the escaping meaningful.
     """
     import re as _re
+    # Emphasis is a 2px rule under the words, never a heavier weight: bold in
+    # running copy read as a second headline in every paragraph.
     text = _re.sub(r"\*\*(?!\s)([^*]{1,80}?)(?<!\s)\*\*",
-                   r'<strong style="font-weight:700;">\1</strong>', text)
+                   r'<u style="' + EMPH + r'">\1</u>', text)
     text = _re.sub(r"(?<![*\w])\*(?!\s)([^*]{1,60}?)(?<!\s)\*(?![*\w])",
                    r"<em>\1</em>", text)
     return text
 
 # ── Section padding helper (responsive via class) ────────────────────────
+EMPH = "text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:#D9A9AD;text-underline-offset:3px;"
 _SEC = 'style="padding:17px 32px;border-bottom:1px solid #EBEBEB;" class="sec"'
 
 
@@ -821,44 +808,6 @@ def render(digest: dict) -> str:
 
     # ── 1b. Forward CTA — removed (placeholder for future subscribe link) ──
 
-    # ── 2. Market Indicators ───────────────────────────────────────────────
-    markets = digest.get("market_indicators") or {}
-    if markets:
-        shanghai = markets.get("sse_composite") or {}
-        brent = markets.get("brent") or {}
-        cny_rate = markets.get("usd_cny") or {}
-        hang_seng_idx = markets.get("hang_seng") or {}
-        # One row: Shanghai, USD/CNY, Brent, Hang Seng
-        sections.append(f"""
-        <a name="markets" id="markets"></a>
-        <table class="mkt-table" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:{NAVY_DATA};color:#fff;border-bottom:1px solid rgba(255,255,255,0.10);">
-          <tr>
-            <td width="25%" align="center" style="padding:11px 6px 13px;">
-              <div style="font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#8FA0B5;">Shanghai</div>
-              <div style="font-family:{MONO};font-size:16px;font-weight:700;margin-top:3px;">{_esc(str(shanghai.get("value", "—")))}</div>
-              <div style="font-family:{MONO};font-size:11px;margin-top:2px;">{_arrow(shanghai.get("change_pct", 0))}</div>
-            </td>
-            <td width="25%" align="center" style="padding:11px 6px 13px;border-left:1px solid rgba(255,255,255,0.10);">
-              <div style="font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#8FA0B5;">USD/CNY</div>
-              <div style="font-family:{MONO};font-size:16px;font-weight:700;margin-top:3px;">{_esc(str(cny_rate.get("value", "—")))}</div>
-              <div style="font-family:{MONO};font-size:11px;margin-top:2px;">{_arrow(cny_rate.get("change_pct", 0))}</div>
-            </td>
-            <td width="25%" align="center" style="padding:11px 6px 13px;border-left:1px solid rgba(255,255,255,0.10);">
-              <div style="font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#8FA0B5;">Brent</div>
-              <div style="font-family:{MONO};font-size:16px;font-weight:700;margin-top:3px;">${_esc(str(brent.get("value", "—")))}</div>
-              <div style="font-family:{MONO};font-size:11px;margin-top:2px;">{_arrow(brent.get("change_pct", 0))}</div>
-            </td>
-            <td width="25%" align="center" style="padding:11px 6px 13px;border-left:1px solid rgba(255,255,255,0.10);">
-              <div style="font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#8FA0B5;">Hang Seng</div>
-              <div style="font-family:{MONO};font-size:16px;font-weight:700;margin-top:3px;">{_esc(str(hang_seng_idx.get("value", "—")))}</div>
-              <div style="font-family:Arial,sans-serif;font-size:11px;margin-top:2px;">{_arrow(hang_seng_idx.get("change_pct", 0))}</div>
-            </td>
-          </tr>
-        </table>
-        """)
-    if DESIGN == "v2" and markets:
-        sections.pop()          # v2 shows its number strip under the glance
-
     # ── 2c. Section navigation. Emitted as a placeholder here and resolved
     #      after every section is built, so links are only offered for
     #      sections that actually rendered. ─────────────────────────────────
@@ -898,10 +847,6 @@ def render(digest: dict) -> str:
         """)
         if DESIGN == "v2":
             sections[-1] = _v2_glance(digest, memo_items)
-    if DESIGN == "v2":
-        # The memo first, so it is on a phone's first screen; then the hard
-        # numbers. The contents line sits in the date card above both.
-        sections.append(_v2_numbers(digest))
 
     # ── 4. Top Stories ────────────────────────────────────────────────────
     top_stories = digest.get("top_stories") or []
@@ -1058,50 +1003,102 @@ def render(digest: dict) -> str:
     # Three regions, each split into what the government said and what the
     # press reported; then regional editorials and Beijing's own statements.
     # Every list is optional: a region with nothing collected has no card.
-    def _cn_orig(text) -> str:
-        """An outlet's own words in its own language, under the English."""
-        t = _str(text)
-        return (f'<div style="font-size:13px;line-height:1.5;color:#5F6670;margin-top:3px;">{_esc(t)}</div>'
-                if t else "")
+    def _cn_orig(text, english="") -> str:
+        """An outlet's own words in its own language, under the English.
 
-    for _rname, _ranchor, _rkey in (("Taiwan", "taiwan", "taiwan"), ("India", "india", "india"),
-                                    ("Southeast Asia", "sea", "sea")):
+        Nothing when it is the English over again (an English-language
+        outlet's own headline, with or without a "WATCH:" in front).
+        """
+        t = _str(text)
+        if not t or _same_text(t, english):
+            return ""
+        return f'<div style="{_V2_ORIG}">{_esc(t)}</div>'
+
+    def _cn_items(key):
+        return [i for i in (digest.get(key) or []) if isinstance(i, dict)]
+
+    # Taiwan and India: what the government said, then what the press reported.
+    for _rname, _rkey in (("Taiwan", "taiwan"), ("India", "india")):
         _rhtml = ""
         for _sub, _suffix in (("Government", "_government"), ("Press", "_press")):
-            _its = [i for i in (digest.get(_rkey + _suffix) or []) if isinstance(i, dict)]
+            _its = _cn_items(_rkey + _suffix)
             if not _its:
                 continue
             _rhtml += _subhead(_sub)
             for item in _its:
-                _country = _str(item.get("country")) if _rkey == "sea" else ""
-                _kick = ", ".join(x for x in (_country, _str(item.get("kicker"))) if x)
-                _rhtml += _item_block(cat=_esc(_kick), src=_esc(_str(item.get("source"))),
+                _rhtml += _item_block(cat=_esc(_str(item.get("kicker"))), src=_esc(_str(item.get("source"))),
                                       headline=_emphasis(_esc(item.get("headline", ""))),
                                       body=_emphasis(_esc(item.get("body_text", ""))),
                                       url=item.get("url", ""),
-                                      extra_html=_cn_orig(item.get("original_headline")))
+                                      extra_html=_cn_orig(item.get("original_headline"), item.get("headline")))
         if _rhtml:
             sections.append(f"""
         <div {_SEC}>
-          <a name="{_ranchor}" id="{_ranchor}"></a>{_sec_label(_rname)}
+          <a name="{_rkey}" id="{_rkey}"></a>{_sec_label(_rname)}
           {_rhtml}
         </div>
         """)
 
+    # Southeast Asia: by country first. One block per country in a fixed
+    # order; inside it the government's words, marked, then the press. The
+    # country is said once, in the heading, never again inside an item.
+    _sea = {}
+    for _suffix, _gov in (("_government", True), ("_press", False)):
+        for item in _cn_items("sea" + _suffix):
+            _sea.setdefault(_place_name(item.get("country")) or "Region", []).append((_gov, item))
+    if _sea:
+        _names = sorted(_sea, key=_place_rank)
+        _shtml = ""
+        if FULL_TEXT and len(_names) > 2:
+            # The web page only: jump links barely work in a mail app.
+            _shtml += (f'<div class="v2-jump no-print" style="font-size:12px;line-height:1.7;color:{_V2_NAVY};padding:8px 0 0;">'
+                       + "&ensp; ".join(f'<a href="#sea-{_place_slug(n)}" style="color:{_V2_NAVY};text-decoration:none;'
+                                        f'white-space:nowrap;">{_esc(n)}</a>' for n in _names) + '</div>')
+        for _n in _names:
+            _shtml += f'<a name="sea-{_place_slug(_n)}" id="sea-{_place_slug(_n)}"></a>' + _subhead(_esc(_n))
+            for _gov, item in _sea[_n]:
+                _src, _kick = _str(item.get("source")), _str(item.get("kicker"))
+                if _gov:
+                    # The ministry, then the paper that carried it when one did.
+                    _parts = ["Government", _kick] + ([_v2_outlet(_src)] if _src and not _same_text(_src, _kick) else [])
+                else:
+                    _parts = [_v2_outlet(_src), _kick]
+                _k = ", ".join(_esc(x) for x in _parts if x)
+                _shtml += _v2_row(f'<div style="{_V2_KICK}">{_k}</div>',
+                                  _emphasis(_esc(item.get("headline", ""))), item.get("url", ""),
+                                  _emphasis(_esc(item.get("body_text", "")))
+                                  + _cn_orig(item.get("original_headline"), item.get("headline")))
+        sections.append(f"""
+        <div {_SEC}>
+          <a name="sea" id="sea"></a>{_sec_label("Southeast Asia")}
+          {_shtml}
+        </div>
+        """)
+
+    # Local analysis: the region's own editorials, columns and think tanks,
+    # one quoted line each. The country leads; then the outlet, what kind of
+    # piece it is and who signed it.
     _eds = [e for e in (digest.get("editorials") or []) if isinstance(e, dict)]
     if _eds:
         _ehtml = ""
         for e in _eds:
             _q = _emphasis(_esc(_str(e.get("quote"))))
-            _quote = (f'<div style="font-size:14px;line-height:1.5;color:#2A2E35;margin-top:4px;">&ldquo;{_q}&rdquo;</div>'
-                      if _q else "")
-            _ehtml += _item_block(cat=_esc(_str(e.get("country"))), src=_esc(_str(e.get("source"))),
-                                  headline=_emphasis(_esc(e.get("headline", ""))), body="",
-                                  url=e.get("url", ""),
-                                  extra_html=_quote + _cn_orig(e.get("original_quote")))
+            _quote = (f'<div style="{_V2_QUOTE_STYLE}">&ldquo;{_q}&rdquo;</div>' if _q else "")
+            _kind = _str(e.get("kind")).lower() or "editorial"
+            _author = _str(e.get("author"))
+            _what = {"editorial": "Editorial", "column": "Column", "think tank": "Think tank"}.get(_kind, _kind.capitalize())
+            if _author:
+                _what += (", " if _kind == "think tank" else " by ") + _author
+            _k = ", ".join(_esc(x) for x in (_v2_outlet(_str(e.get("source"))), _what) if x)
+            _place = _place_name(e.get("country"))
+            _ehtml += (f'<div class="v2-it" style="padding:11px 0 12px;border-top:1px solid {_V2_HAIR};">'
+                       f'<div style="{_V2_KICK}">{_v2_place(_place) if _place else ""}{_k}</div>'
+                       f'<div style="{_V2_HEAD}">'
+                       f'{_link_or_text(_emphasis(_esc(e.get("headline", ""))), e.get("url", ""), style=_V2_LINK)}</div>'
+                       + _quote + _cn_orig(e.get("original_quote"), e.get("quote")) + '</div>')
         sections.append(f"""
         <div {_SEC}>
-          <a name="editorials" id="editorials"></a>{_sec_label("Editorials")}
+          <a name="editorials" id="editorials"></a>{_sec_label("Local analysis")}
           {_ehtml}
         </div>
         """)
@@ -1116,14 +1113,11 @@ def render(digest: dict) -> str:
             _link = (f'<a href="{_esc(_url)}" style="color:#111418;text-decoration:underline;">{_src or "Source"}</a>'
                      if _url.startswith("http") else _src)
             _ctx = " ".join(x for x in (_emphasis(_esc(_str(s.get("context")))), _link) if x)
-            _ohtml += (f'<div class="v2-it" style="padding:11px 0 12px;border-top:1px solid #E3E6EA;">'
-                       f'<div style="font-size:12px;font-weight:700;line-height:1.35;color:{ACCENT};margin-bottom:2px;">'
-                       f'{_esc(_who)}</div>'
-                       + (f'<div style="font-family:Georgia, serif;font-size:15px;font-weight:700;line-height:1.3;color:#111418;">'
-                          f'{_emphasis(_esc(_str(s.get("topic"))))}</div>' if _str(s.get("topic")) else "")
-                       + f'<div style="font-size:14px;line-height:1.5;color:#2A2E35;margin-top:4px;">'
-                         f'&ldquo;{_emphasis(_esc(_str(s.get("statement"))))}&rdquo;</div>'
-                       + _cn_orig(s.get("original_zh"))
+            _ohtml += (f'<div class="v2-it" style="padding:11px 0 12px;border-top:1px solid {_V2_HAIR};">'
+                       f'<div style="{_V2_KICK}">{_esc(_who)}</div>'
+                       + (f'<div style="{_V2_HEAD}">{_emphasis(_esc(_str(s.get("topic"))))}</div>' if _str(s.get("topic")) else "")
+                       + f'<div style="{_V2_QUOTE_STYLE}">&ldquo;{_emphasis(_esc(_str(s.get("statement"))))}&rdquo;</div>'
+                       + _cn_orig(s.get("original_zh"), s.get("statement"))
                        + (f'<div style="font-size:13px;line-height:1.5;color:#5F6670;margin-top:4px;">{_ctx}</div>' if _ctx else "")
                        + '</div>')
         sections.append(f"""
@@ -1753,7 +1747,7 @@ _V2_ORDER = ("top-stories", "key-stat", "taiwan", "india", "sea", "editorials", 
 # Bar labels in sentence case; the bar sets them in capitals, the contents line as written.
 _V2_LABELS = {
     "what china did": "What China did", "southeast asia": "Southeast Asia",
-    "what beijing said": "What Beijing said",
+    "what beijing said": "What Beijing said", "local analysis": "Local analysis",
     "today at a glance": "Today at a glance", "top stories": "Top stories",
     "business & economy": "Business &amp; economy",
     "the wire": "The wire", "stat of the day": "Stat of the day",
@@ -1762,7 +1756,7 @@ _V2_LABELS = {
 # wraps to three or four lines on a phone where a grid of bar labels took
 # eight rows.
 _V2_TOC_SHORT = {
-    "taiwan": "Taiwan", "india": "India", "sea": "Southeast Asia", "editorials": "Editorials",
+    "taiwan": "Taiwan", "india": "India", "sea": "Southeast Asia", "editorials": "Local analysis",
     "beijing": "Beijing",
     "top-stories": "Top stories", "overnight": "Overnight",
     "business": "Business", "upcoming": "Upcoming",
@@ -1920,14 +1914,103 @@ def _v2_kicker(src: str, cat: str = "", date: str = "", color: str = _V2_TEAL, o
         parts.append(date)
     if not parts:
         return ""
-    return (f'<div style="font-size:12px;font-weight:700;line-height:1.35;color:{color};'
-            f'margin-bottom:2px;">{", ".join(parts)}</div>')
+    return f'<div style="{_V2_KICK.replace(_V2_TEAL, color)}">{", ".join(parts)}</div>'
 
 
 def _v2_alert(cat: str, bar_color: str) -> bool:
     """An item classic marks red for what it reports (coercion, a military move), not for its sector."""
     slugs = set(_re.findall(r"[a-z]+(?:-[a-z]+)+", _re.sub(r"<[^>]+>", "", cat or "")))
     return bar_color == ALERT_RED and bool(slugs & _V2_ALERT_CATS)
+
+
+# The kicker above a headline, a quoted line, and an outlet's own words in
+# its own language under the English: one definition each.
+_V2_KICK = f"font-size:12px;font-weight:700;line-height:1.35;color:{_V2_TEAL};margin-bottom:2px;"
+_V2_QUOTE_STYLE = f"font-size:14px;line-height:1.5;color:{_V2_BODY};margin-top:4px;"
+_V2_ORIG = f"font-size:13px;line-height:1.5;color:{_V2_META};margin-top:3px;"
+
+# Places, in the order the brief lists them: Taiwan, India, then Southeast
+# Asia from the countries with the most contact with China at sea outward,
+# the regional body, and anything else last.
+_V2_PLACES = ("Taiwan", "India", "Philippines", "Vietnam", "Indonesia", "Malaysia", "Singapore", "Thailand",
+              "Cambodia", "Myanmar", "Laos", "Brunei", "Timor-Leste", "ASEAN")
+
+
+def _place_name(text) -> str:
+    """A country as the brief names it: "philippines" and "The Philippines" as "Philippines"."""
+    t = _re.sub(r"^the\s+", "", _str(text).strip(), flags=_re.I)
+    for p in _V2_PLACES:
+        if t.lower() == p.lower():
+            return p
+    return {"east timor": "Timor-Leste", "timor leste": "Timor-Leste", "burma": "Myanmar",
+            "viet nam": "Vietnam"}.get(t.lower(), t)
+
+
+def _place_rank(name: str) -> int:
+    n = _place_name(name)
+    if n in _V2_PLACES:
+        return _V2_PLACES.index(n)
+    return len(_V2_PLACES) + (1 if n == "Region" else 0)
+
+
+def _place_slug(name: str) -> str:
+    return _re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-") or "region"
+
+
+def _same_text(a, b) -> bool:
+    """Two strings that are one text: equal, or one inside the other, ignoring
+    case, punctuation, spacing and quote style. Nothing is the same as nothing."""
+    def norm(t):
+        return _re.sub(r"[\W_]+", "", _str(t).casefold())
+    x, y = norm(a), norm(b)
+    if not x or not y:
+        return False
+    return x == y or (min(len(x), len(y)) >= 12 and (x in y or y in x))
+
+
+def _v2_place(name: str) -> str:
+    """A place leading a kicker: small navy capitals, so the country is read first."""
+    return (f'<span style="font-size:11px;letter-spacing:1px;text-transform:uppercase;color:{_V2_NAVY};">'
+            f'{_esc(name)}</span>&ensp;')
+
+
+_V2_COV_KINDS = {"government": "Government", "press": "Press", "editorial": "Analysis",
+                 "column": "Analysis", "think tank": "Analysis", "analysis": "Analysis"}
+
+
+def _v2_coverage(entries, story_url: str = "") -> str:
+    """How one story was reported across the region, under the story it belongs to.
+
+    One row per entry, at most four, in place order so a country's rows sit
+    together: the place in small capitals, the outlet or ministry as the
+    link, what kind of voice it is, then its one sentence, and its own
+    headline in its own language when it is not English. A hairline down the
+    left sets the block inside the story; nothing else is drawn.
+    """
+    rows = [e for e in (entries or []) if isinstance(e, dict) and _str(e.get("line")).strip()]
+    rows = sorted(rows, key=lambda e: _place_rank(_str(e.get("place"))))[:4]
+    if not rows:
+        return ""
+    out = ""
+    for n, e in enumerate(rows):
+        src = _esc(_v2_outlet(_str(e.get("source"))))
+        url = _str(e.get("url"))
+        if src and url.startswith("http") and url != story_url:
+            src = (f'<a href="{_esc(url)}" style="color:{_V2_TEAL};text-decoration:underline;'
+                   f'text-decoration-color:#D9A9AD;text-underline-offset:2px;">{src}</a>')
+        kind = _V2_COV_KINDS.get(_str(e.get("kind")).lower(), "")
+        place = _place_name(e.get("place"))
+        kick = (_v2_place(place) if place else "") + ", ".join(x for x in (src, kind) if x)
+        orig = _str(e.get("original_headline"))
+        out += (f'<div style="padding-top:{7 if n else 5}px;">'
+                f'<div style="{_V2_KICK}">{kick}</div>'
+                f'<div style="font-size:13px;line-height:1.5;color:{_V2_BODY};">{_emphasis(_esc(_str(e.get("line"))))}</div>'
+                + (f'<div style="font-size:12px;line-height:1.45;color:{_V2_META};margin-top:1px;">{_esc(orig)}</div>'
+                   if orig and not _same_text(orig, e.get("line")) else "")
+                + '</div>')
+    return (f'<div class="v2-cov" style="margin-top:11px;padding:1px 0 2px 12px;border-left:1px solid {_V2_TINT_RULE};">'
+            f'<div style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:{_V2_META};">'
+            f'How it was reported</div>{out}</div>')
 
 
 def _v2_item(cat, src, headline, body, url, bar_color, extra_html) -> str:
@@ -2400,71 +2483,6 @@ def _v2_masthead(digest: dict, now, listen_bar: str) -> str:
     return f'<!--v2--><a name="top" id="top"></a>{strip}{band}{listen}{date_card}'
 
 
-def _v2_numbers(digest: dict) -> str:
-    """The market figures on a white card: navy figures, signed changes in green and red.
-
-    Fixed-width blocks that wrap by themselves: one row of six on a desktop,
-    two rows of three on a phone, with or without the stylesheet. Outlook,
-    which cannot wrap blocks, gets a table of its own in conditional comments.
-    A figure the data lacks shows as a muted "No data" rather than dropping
-    its box, so the strip has the same six boxes every day.
-    """
-    m = digest.get("market_indicators") or {}
-    cells = []
-    missing = []
-
-    def delta(pct, unit="%"):
-        try:
-            v = float(pct)
-        except (TypeError, ValueError):
-            return ""
-        if v > 0:
-            return f'<span style="color:{UP_GREEN};">+{v:.1f}{unit}</span>'
-        if v < 0:
-            return f'<span style="color:{DOWN_RED};">&minus;{abs(v):.1f}{unit}</span>'
-        return f'<span style="color:{_V2_META};">flat</span>'
-
-    def cell(label, value, sub):
-        if value in (None, "", "None", "—", "$—", "$"):
-            missing.append(label)
-            value = f'<span style="font-size:13px;font-weight:400;color:{_V2_META};">No data</span>'
-            sub = ""
-        # A hairline between cells, on the left of every cell but the first.
-        # On a phone the six wrap three to a row and the fourth cell opens the
-        # second row, so the stylesheet takes its hairline off (v2-c4).
-        n = len(cells)
-        rule = "border-left:1px solid #E2E6EC;" if n else ""
-        cls = "v2-cell v2-c4" if n == 3 else "v2-cell"
-        cells.append(
-            '<!--[if mso]><td width="94" valign="top"><![endif]-->'
-            f'<div class="{cls}" style="display:inline-block;vertical-align:top;width:94px;box-sizing:border-box;'
-            f'padding:10px 0 9px;{rule}text-align:center;font-family:{_V2_SANS};">'
-            f'<div style="font-size:11px;font-weight:700;'
-            f'text-transform:uppercase;color:{_V2_META};white-space:nowrap;">{label}</div>'
-            f'<div style="font-size:16px;font-weight:700;color:{_V2_NAVY};'
-            f'margin-top:3px;line-height:1.15;white-space:nowrap;">{value}</div>'
-            f'<div style="font-size:11px;line-height:1.35;color:{_V2_META};'
-            f'margin-top:2px;">{sub or "&nbsp;"}</div></div>'
-            '<!--[if mso]></td><![endif]-->')
-
-    k, w, b, r = (m.get(x) or {} for x in ("sse_composite", "usd_cny", "brent", "hang_seng"))
-    cell("Shanghai", _esc(str(k.get("value", ""))), delta(k.get("change_pct")))
-    cell("USD/CNY", _esc(str(w.get("value", ""))), delta(w.get("change_pct")))
-    cell("Brent", "$" + _esc(str(b.get("value"))) if b.get("value") else "", delta(b.get("change_pct")))
-    cell("Hang Seng", _esc(str(r.get("value", ""))), delta(r.get("change_pct")))
-    if len(missing) == len(cells):
-        return ""
-    return ('<!--v2--><!--c--><a name="markets" id="markets"></a>'
-            + _v2_gap('<table width="100%" cellpadding="0" cellspacing="0" border="0" class="v2-card v2-hn" '
-                      'style="background:#FFFFFF;"><tr><td align="center" style="padding:4px 8px;text-align:center;font-size:12px;">'
-                      '<!--[if mso]><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><![endif]-->'
-                      # A space between blocks is the line-break opportunity;
-                      # without one the six never wrap.
-                      + " ".join(cells)
-                      + '<!--[if mso]></tr></table><![endif]--></td></tr></table>')
-            + '<!--/c-->')
-
-
 def _v2_glance(digest: dict, memo_items: list) -> str:
     """Today at a glance as classic sets it: a pale blue ground, a rule down the left, the
     three items numbered in navy circles. _v2_card paints the tint (the class marks it)."""
@@ -2557,7 +2575,8 @@ def _v2_top_stories(stories: list) -> str:
         out += (f'<div class="v2-it" style="padding:12px 0 13px;border-top:1px solid {_V2_HAIR};">'
                 f'{_v2_kicker(src, cat)}'
                 f'<h3 style="margin:0;{_V2_HEAD.replace("15px", "16px")}">'
-                f'{_link_or_text(headline, url, style=_V2_LINK)}</h3>{body}</div>')
+                f'{_link_or_text(headline, url, style=_V2_LINK)}</h3>{body}'
+                f'{_v2_coverage(st.get("coverage"), url)}</div>')
     return (f'<!--v2--><div><a name="top-stories" id="top-stories"></a>'
             f'{_sec_label("What China Did")}{out}</div>')
 
