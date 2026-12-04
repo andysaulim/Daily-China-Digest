@@ -2,8 +2,8 @@
 
 Turns a day's digest into a spoken script and, when a voice provider is
 configured, into an MP3 published beside the issue with a podcast feed.
-Ported from the Korea Daily Brief's audio edition; the voice, the pacing and
-the safeguards are the same, the segments are this brief's own.
+The voice, the pacing and the safeguards are shared with the sibling daily
+briefs; the segments are this brief's own.
 
 The script is assembled from the digest itself. No model rewrites it, and
 that is a deliberate constraint rather than a shortcut: every sentence a
@@ -90,7 +90,7 @@ DELIVERY = ("You are the host of a daily news podcast for senior policymakers, t
 # ElevenLabs is the only voice in normal use (see synthesize). Models are tried
 # in order until one is accepted.
 ELEVEN_MODELS = ("eleven_v4", "eleven_v3", "eleven_multilingual_v2")
-# The same stock voice as the Korea Daily Brief, chosen by its editor from a
+# A stock voice chosen by the editor from a
 # voice audition: a calm, mature narrator with precise articulation, picked
 # for a listener used to audiobooks. It is a library voice, not a clone of
 # anyone. The ELEVENLABS_VOICE_ID variable overrides it.
@@ -722,8 +722,7 @@ REGION_SECTIONS = (("taiwan_gov", "taiwan_government", CUE_TAIWAN_GOV, True, Fal
 
 # The episode's length. About eleven minutes at the voice's pace: the leading
 # daily briefs run ten to twelve, and past that a listener on a commute stops.
-# The Korea edition's budget is 1,550 words with leads told up to 170; this
-# brief has up to five leads and then six regional lists that are its whole
+# This brief has up to five leads and then six regional lists that are its whole
 # point, so the leads are told shorter (LEAD_WORDS) and the budget is a
 # little longer, or a full issue would be five leads and one item a region.
 # Every other item is cut to its opening sentences; then whole items are
