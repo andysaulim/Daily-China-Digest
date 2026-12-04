@@ -178,8 +178,6 @@ _DARK_BG = {
     "#FAF5F5":  "#22262C",  # table header rows
     "#FAEDEE":  "#3E1C1F",  # Today at a Glance
     "#FBF0F1":  "#2A1518",  # discourse flag
-    "#FFFDF7":  "#2A2519",  # location card, elevated
-    "#FFF8F8":  "#2A1B1C",  # location card, alert
     "#FBF3F0":  "#2A1D15",  # caution panel
     "#F9EEEF":  "#3E1C1F",  # inset panels
     "#E7EBF0":  "#22262C",
@@ -534,7 +532,7 @@ def _count_rendered_words(html_body: str) -> int:
     The old estimate walked the digest dict and summed a fixed list of fields.
     It was wrong in both directions at once: it counted `so_what` and
     `pattern_note`, which were removed from the brief but stayed in the schema,
-    while missing the ministry actions, trade status, calendar, official posts
+    while missing the calendar, official posts
     and On This Day, all of which do render. The published word count and the
     "X min read" beside it were both fiction, and the word-floor check in
     run.py was measuring the wrong number.
@@ -1623,11 +1621,8 @@ def _with_preheader(html: str, preheader: str) -> str:
 #     in an outlined box as live text, then the date, number and read time,
 #     the Listen card, then a card with a plain two-line row of contents
 #     links (no numbers, one face). A hidden preheader opens the body (_v2_preheader).
-#   * Stat of the day follows Overnight: the navy bar over a blue body. ROK Government is a
-#     grid of agency cards; Public Sentiment classic's approval figure beside
-#     three party boxes, the trend line under both; trade a
-#     tracker table. The sign-off card is black, the footer navy with the
-#     Korea Chair lockup.
+#   * Stat of the day follows the top stories: the navy bar over an accent
+#     body. The sign-off card is black, the footer navy with the chair lockup.
 #   * Items carry a teal kicker (source, then whatever category adds
 #     meaning, then a date where the data has one; red for an alert item, as
 #     classic marks them), a Georgia headline and the sans body, divided by
@@ -1637,17 +1632,14 @@ def _with_preheader(html: str, preheader: str) -> str:
 #     pale blue tint with a left rule and its navy numbered circles, the
 #     company chips under business items, the red alert kicker, the
 #     "Bottom line" callout and the Stat of the Day's serif figure.
-#     Pyongyang Watch is a card like the rest, not classic's navy panel.
 #   * Two faces where the client has no web fonts (Gmail, Outlook): the
 #     platform sans for body and furniture, Georgia for headlines and the
 #     figures. Where it loads them (Apple Mail, the web page, the PDF), all
 #     of it is Synthese, the CSIS brand face (_v2_font_css, _v2_print_head).
 #     No size is larger than classic's: top
 #     stories 16px, other headlines 15px at most. No arrows, dots or emoji.
-#   * The tracker facts (KCNA watch flag trend, provocations logged) sit in
-#     Pyongyang Watch (_v2_status_facts); the sites with new reporting are
-#     Satellite & location watch's. The sign-off card closes the brief with
-#     tomorrow's scheduled items and the reply address.
+#   * The sign-off card closes the brief with tomorrow's scheduled items
+#     and the reply address.
 #   * Only top stories run in full. Every other item keeps up to two
 #     sentences or about fifty words, whichever comes first (_v2_lead, cut
 #     at a real sentence end), and the contents card links to the issue's
@@ -1671,9 +1663,7 @@ def _with_preheader(html: str, preheader: str) -> str:
 # Segoe UI on Windows and in Outlook, Roboto on Android (as sans-serif), then
 # Arial. The names are unquoted, which CSS allows, because a quote would
 # break the double- and single-quoted style attributes it is written into.
-# v2 used to carry three sans stacks (classic's body stack, its own, and one
-# with Korean faces on the wrapper); the brief has no Korean text outside a
-# translated quote, so one stack serves the page.
+# One stack serves the page.
 #
 # Georgia sets the headlines, the figures and the CSIS letters. "Times" is not
 # in the stack: where Georgia is missing (Linux, ChromeOS, the PDF runner) it
@@ -1736,30 +1726,27 @@ _V2_DARK_BG = {_V2_GROUND: "#121212"}
 # Already light on navy in both schemes.
 _V2_DARK_EXEMPT = {_V2_NAVY, _V2_FOOT}
 
-# No family code. Each bar used to carry a 5px edge on its left (flag red for
-# the North, flag blue for the South, a light blue for Washington and the
-# world) and each family's card a faint matching tint. The owner asked for
+# No family code. Each bar used to carry a 5px coloured edge on its left
+# and each family's card a faint matching tint. The owner asked for
 # plain navy bars; without the edge a tint had no key and read as an
 # off-white card rather than a code, so the cards are white again too.
-# Flag red and blue stay exempt from the dark map: they are the alert
-# kicker and the ROK card rule, drawn as borders with their own dark rules.
+# The alert red and the accent stay exempt from the dark map: they are
+# drawn as borders with their own dark rules.
 _V2_DARK_EXEMPT |= {ALERT_RED, ACCENT}
 # The section numerals on the navy bar: a muted light blue (7.3:1), quiet
 # beside the white name. They were red, which read as an alert on every bar;
 # red is kept for alerts. They keep their colour in dark mode, as the bars do.
 _V2_NUM = "#CC9FA3"
-# The stat's body under its navy bar: the flag blue, white type, both schemes.
+# The stat's body under its navy bar: the accent, white type, both schemes.
 _V2_STAT_BG = ACCENT
 # The sign-off card: black in both schemes, with light type.
 _V2_BLACK = "#14181F"
 _V2_ON_BLACK = "#CC9FA3"      # 9.7:1 on the black card
 _V2_DARK_EXEMPT |= {_V2_NUM, _V2_STAT_BG, _V2_BLACK, _V2_ON_BLACK}
 
-# Reading order. A policymaker at 6 a.m. wants what happened, then the two
-# Koreas, then Washington, then the region; the forward look and the analysis
-# next; the location watch last. The stat of the day follows Overnight, on
-# the first screens. (A Leaders' words card once followed the top stories;
-# the owner removed it, and its quotes are back under Statements.)
+# Reading order. A policymaker at 6 a.m. wants what happened, then each
+# region, then what Beijing said; the wire and the forward look close. The
+# stat of the day follows the top stories, on the first screens.
 _V2_ORDER = ("top-stories", "key-stat", "taiwan", "india", "sea", "editorials", "beijing", "wire", "upcoming",
              "overnight", "business", "analysis")
 
@@ -1970,24 +1957,14 @@ def _v2_subhead(text: str) -> str:
             f'border-bottom:2px solid {_V2_NAVY};">{text}</div>')
 
 
-def _v2_button(href: str, text: str) -> str:
-    """An outlined navy link to a standing page. None on paper (PRINT)."""
-    if PRINT:
-        return ""
-    return ('<table cellpadding="0" cellspacing="0" border="0" style="margin:14px 0 4px;"><tr>'
-            f'<td class="v2-btn" style="border:1px solid {_V2_NAVY};padding:7px 14px;font-family:{_V2_SANS};">'
-            f'<a href="{_esc(href)}" style="font-size:13px;font-weight:700;color:{_V2_NAVY};'
-            f'text-decoration:none;">{text}</a></td></tr></table>')
-
-
 def _v2_cal_row(month: str, day: str, label: str, title: str, why: str = "", where: str = "") -> str:
-    """One calendar entry: classic's blue date box (month over the day, white on the flag blue), then
+    """One calendar entry: classic's date box (month over the day, white on the accent), then
     label, title, why, where. Upcoming and the Hill schedule share it.
 
     The box is the original design's, which the owner asked back: a filled
     square, 46px wide, the month at 11px (classic's 10px, at the owner's
-    floor) over the day numeral at 16px. Both stay white on blue in dark
-    mode, as the flag blue is exempt from the dark map.
+    floor) over the day numeral at 16px. Both stay white on the accent in
+    dark mode, as the accent is exempt from the dark map.
     """
     return ('<table width="100%" cellpadding="0" cellspacing="0" border="0" class="v2-it" '
             f'style="border-top:1px solid {_V2_HAIR};"><tr>'
@@ -2270,7 +2247,6 @@ def _v2_stat(key_stat: dict, href: str = "") -> str:
 # tests) the wordmark is Georgia text. Images do not count toward Gmail's clip.
 _V2_ASSET_DIR = __import__("pathlib").Path(__file__).resolve().parent / "assets"
 _V2_FONTS = ("synthese-400.woff2", "synthese-700.woff2")
-_V2_BRAND_ALT = "CSIS Freeman Chair"
 
 
 def _v2_base(digest: dict) -> str:
@@ -2329,7 +2305,7 @@ def _v2_masthead(digest: dict, now, listen_bar: str) -> str:
 
     The wordmark is the official image (_v2_wordmark), its alt text standing
     in when images are blocked; with no web URL to load it from, it is
-    Georgia text. The Korea Chair lockup is the footer's. The brief's name stays live text. The date card's
+    Georgia text. The chair lockup is the footer's. The brief's name stays live text. The date card's
     contents line is resolved in _v2_finish, once it is known which
     sections rendered.
     """
@@ -2363,7 +2339,7 @@ def _v2_masthead(digest: dict, now, listen_bar: str) -> str:
     # The wordmark is the official one (_v2_wordmark), 2x for a crisp 1x;
     # blocked, its alt text "CSIS" is set in Georgia at the wordmark's size.
     # With no web URL to load it from it is Georgia text. The full lockup,
-    # with the Korea Chair line, is in the footer.
+    # with the chair's line, is in the footer.
     mark = _v2_wordmark(digest) or (
         f'<span class="v2-csis" style="font-family:{_V2_SERIF};font-size:32px;line-height:30px;color:#FFFFFF;">CSIS</span>')
     band = (f'<div bgcolor="{_V2_NAVY}" class="mast-band" style="background-color:{_V2_NAVY};padding:30px 16px 22px;'
@@ -2406,8 +2382,7 @@ def _v2_masthead(digest: dict, now, listen_bar: str) -> str:
         f'color:{_V2_FOOT};"><b style="white-space:nowrap;color:#FFFFFF;">{now:%A, %B} {now.day}, {now.year}</b>'
         '<!--c-->' + "".join(f"&emsp; {nw}{f}</span>" for f in facts) + '<!--/c--></div>'))
     # The contents card: the contents line and the shortened-sections note,
-    # nothing else (the Peninsula status line is gone; its facts live in
-    # Pyongyang Watch and the location watch). Built in _v2_finish, which
+    # nothing else. Built in _v2_finish, which
     # leaves it out when it would be empty, as on paper.
     date_card = "%%TOCCARD%%"
     # The band sits in the cards' gap, so its edges are theirs: 16px in from
@@ -2419,7 +2394,7 @@ def _v2_masthead(digest: dict, now, listen_bar: str) -> str:
 
 
 def _v2_numbers(digest: dict) -> str:
-    """Peninsula hard numbers on a white card: navy figures, signed changes in green and red.
+    """The market figures on a white card: navy figures, signed changes in green and red.
 
     Fixed-width blocks that wrap by themselves: one row of six on a desktop,
     two rows of three on a phone, with or without the stylesheet. Outlook,
@@ -2510,7 +2485,7 @@ _V2_ABBR = _re.compile(r"(?:\b(?:[A-Z]\.){1,3}|\b(?:Gen|Lt|Col|Maj|Capt|Adm|Sgt|
                        r"Gov|Pres|Amb|Prof|vs|Inc|Corp|Co|Ltd|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.)$")
 _V2_QUOTE = _re.compile(r"(?<![A-Za-z])'|'(?![A-Za-z])")
 # Abbreviations _V2_ABBR misses, mostly lower case, that are never a
-# sentence end before a capital ("at 9 a.m. Seoul time", "e.g. Samsung").
+# sentence end before a capital ("at 9 a.m. Beijing time", "e.g. Huawei").
 _V2_ABBR_LC = _re.compile(r"\b(?:a\.m|p\.m|e\.g|i\.e|approx|est|Dept|Univ|Mt|Ft|Op|Fig|Vol)\.$")
 
 
@@ -2624,8 +2599,7 @@ def _v2_first_sentence(text: str, min_words: int = 4, min_rest: int = 8) -> str:
 # What the email shortens to its lead (_v2_lead), by section anchor: each list
 # in the digest and the fields of its items that carry running text.
 # Untouched: top stories (full text), the glance, Overnight and The Wire
-# (already one line), the calendars, the numbers strip, Pyongyang Watch's
-# bottom line, and every quotation, which is never cut short.
+# (already one line), the calendars, the numbers strip, and every quotation, which is never cut short.
 _V2_SHORTEN = (
     ("business", "business_economy", ("body_text",)),
     ("analysis", "opeds_today", ("summary",)),
@@ -3003,15 +2977,13 @@ _V2_CSS = """
       .wrapper .v2-it, .wrapper .v2-rule, .wrapper .v2-rule td { border-color:#3A4048 !important; }
       .wrapper .v2-sub, .wrapper .v2-btn, .wrapper [style*="border-bottom:2px solid #7A0A12"] { border-color:#E88F97 !important; }
       .wrapper .v2-bl, .wrapper .v2-tint { border-left-color:#D65C67 !important; }
-      .wrapper .v2-pst .v2-rule { border-color:#34465F !important; }
       .wrapper .v2-glance td.v2-rule { border-color:#34465F !important; }
       .wrapper .listen-bar, .wrapper .listen-bar td { background:#262A30 !important; }
       .wrapper .listen-bar .listen-title { color:#E8E6E1 !important; }
       .wrapper .listen-bar .listen-sub { color:#9AA3AE !important; }
       .wrapper .listen-bar .listen-btn { color:#E88F97 !important; border-color:#E88F97 !important; }
-      .wrapper .v2-rct, .wrapper .v2-trk, .wrapper .v2-cell, .wrapper .v2-psb { border-color:#3A4048 !important; }
+      .wrapper .v2-cell { border-color:#3A4048 !important; }
       .wrapper .v2-signoff { border:1px solid #3A4048 !important; }
-      .wrapper .v2-pw { box-shadow:inset 0 0 0 1px #4A515C; }
       .v2-pre { color:#E8E6E1 !important; }
 """ + _v2_dark_css() + """
     }
@@ -3130,7 +3102,7 @@ def _v2_prune_css(css: str, body: str) -> str:
 def _v2_first_clause(text: str) -> str:
     """Text up to its first comma, semicolon, colon or sentence end, without the model's emphasis marks.
 
-    A cut that would leave under six words ("President Lee Jae-myung," before
+    A cut that would leave under six words ("President Lai Ching-te," before
     an apposition) is not a clause; the next one is tried.
     """
     t = _re.sub(r"\*+", "", str(text or "")).strip()
@@ -3173,7 +3145,7 @@ def _v2_preheader(digest: dict, low: int = 90, high: int = 110) -> str:
 # Chromium fell back to Liberation Serif and DejaVu Sans. On paper the brief
 # is set in the CSIS brand face, Synthèse, embedded from assets/ as data
 # URIs (no Google Fonts, no network), with Liberation Sans behind it for the
-# few characters it lacks (the minus sign, the won sign). make_pdf waits for
+# few characters it lacks (the minus sign). make_pdf waits for
 # document.fonts.ready before printing. The lockup is a data URI too.
 #
 # The layout is for a page, not an inbox: white, no grey ground or tints but
@@ -3241,12 +3213,8 @@ _V2_PRINT_HEAD = (
   /* The stat and sign-off cards, whole. Its own rule: a selector Chromium
      cannot parse would take the rest of the list down with it. */
   .v2-gap:has(> .v2-card:not([style*="background:#FFFFFF"])) { break-inside:avoid !important; page-break-inside:avoid !important; }
-  /* The ROK agency cards one to a row, each whole. Two to a row, a pair
-     that did not fit left a third of a page empty; a flex row split a card
-     from its own heading. */
-  /* Public Sentiment across the page's wider column: the approval block
-     wide enough for its survey dates on one line, the party boxes a little
-     wider, so the row ends nearer the right margin. */
+  /* Rules for card grids this brief no longer renders; kept so the PDF
+     stylesheet's bytes do not change. */
   .v2-ps { max-width:240px !important; }
   .v2-pp { max-width:430px !important; }
   .v2-rg { display:block !important; }
@@ -3255,7 +3223,7 @@ _V2_PRINT_HEAD = (
   .v2-card > tbody > tr > td.v2-in > :first-child:not(.v2-it) { break-after:avoid !important; page-break-after:avoid !important; }
   /* Restyled classic sections hold their items in one-column tables, where
      break-inside:avoid is ignored; as blocks they behave like v2's own. A
-     table with cells side by side (the tariff tracker, a calendar row)
+     table with cells side by side (a calendar row)
      stays a table. */
   .v2-in table:not(:has(> tbody > tr > td + td)), .v2-in table:not(:has(> tbody > tr > td + td)) > tbody,
   .v2-in table:not(:has(> tbody > tr > td + td)) > tbody > tr,
