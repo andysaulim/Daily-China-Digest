@@ -1,0 +1,504 @@
+{
+  "digest_date": "Saturday, December 5, 2026",
+  "re_line": "China Coast Guard fires water cannon on Philippine ship twice · 33 PLA aircraft/ships ring Taiwan · Beijing welcomes Indonesia's South China Sea joint-development idea",
+  "morning_memo": [
+    "The **Philippine Coast Guard** said a China Coast Guard ship fired a water cannon at BRP Teresa Magbanua twice in one day near a Chinese survey vessel off Ilocos Norte.",
+    "Taiwan's Ministry of National Defense said it detected *23* PLA aircraft and 9 PLAN ships operating around Taiwan in the 24 hours to 6 a.m. Saturday, with 18 sorties crossing the median line.",
+    "Chinese Foreign Ministry spokesperson **Guo Jiakun** said joint maritime development with Indonesia can \"set an example\" for managing South China Sea disputes after President Prabowo's proposal."
+  ],
+  "key_stat": null,
+  "top_stories": [
+    {
+      "url": "https://www.inquirer.net/498075/china-coast-guard-fires-water-cannon-at-ph-ship-twice-in-one-day/",
+      "source": "PH Coast Guard",
+      "category_tag": "Philippines",
+      "headline": "China Coast Guard fires water cannon at Philippine ship twice in one day",
+      "body": "A China Coast Guard ship fired a water cannon at BRP Teresa Magbanua from about 30 meters away off Cagayan on Saturday, the second such incident that day, the Philippine Coast Guard said. The ship had been monitoring Chinese research vessel Tan Suo Er Hao, which it said had operated in the Philippine EEZ for nine days. All personnel aboard the Teresa Magbanua were reported safe.",
+      "src_line": "Inquirer.net, relaying the Philippine Coast Guard",
+      "so_what": null,
+      "coverage": [
+        {
+          "place": "Taiwan",
+          "kind": "press",
+          "source": "UDN (pan-blue)",
+          "line": "UDN reported the Philippine Coast Guard's account that a China Coast Guard ship came within \"about 73 meters\" of BRP Teresa Magbanua before firing a water cannon.",
+          "url": "https://udn.com/news/story/6809/9922408",
+          "lang": "ZH-TW",
+          "original_headline": "菲律賓海防隊：大陸海警船發射水砲阻撓菲方監控科研船",
+          "lean": "pan-blue"
+        },
+        {
+          "place": "Philippines",
+          "kind": "government",
+          "source": "Inquirer.net",
+          "line": "PCG spokesperson for the West Philippine Sea Rear Adm.",
+          "url": "https://www.inquirer.net/497938/pcg-3rd-militia-vessel-joins-chinese-research-ship-off-ilocos-norte/"
+        }
+      ]
+    },
+    {
+      "url": "https://mna.mnd.gov.tw/news/detail/?UserKey=55c837bc-5edd-4258-9480-f22f3631c403",
+      "source": "國防部 Taiwan MND",
+      "category_tag": "Taiwan",
+      "headline": "Taiwan military tracks 33 PLA aircraft, ships around Taiwan Strait",
+      "body": "Taiwan's Ministry of National Defense said it detected 23 sorties of PLA aircraft, with 18 crossing the median line into Taiwan's northern, central, southwestern and eastern airspace, plus 9 PLAN ships and one official ship, as of 6 a.m. Saturday. The ministry said it used \"task aircraft, ships and shore-based missile systems\" to monitor and respond.",
+      "src_line": "國防部軍事新聞通訊社 (Military News Agency)",
+      "so_what": null,
+      "coverage": [
+        {
+          "place": "Taiwan",
+          "kind": "government",
+          "source": "Taiwan MND, via 中央社 CNA",
+          "line": "CNA reported the same tally of 23 PLA aircraft sorties and 9 PLAN ships, saying China conducted the activity under the guise of \"joint combat readiness patrols\".",
+          "url": "https://www.cna.com.tw/news/aipl/202612050032.aspx",
+          "lang": "ZH-TW",
+          "original_headline": "中共33機艦船台海周邊活動國軍嚴密監控應處"
+        },
+        {
+          "place": "Taiwan",
+          "kind": "government",
+          "source": "Taiwan MND",
+          "line": "The Ministry of National Defense said it detected 11 sorties of PLA aircraft, 7 PLAN ships and 1 official ship around Taiwan.",
+          "url": "https://air.mnd.gov.tw/EN/News/News_Detail.aspx?CID=214&ID=59442"
+        }
+      ],
+      "lang": "ZH-TW",
+      "original_headline": "中共解放軍臺海周邊活動 國軍嚴密監控應處"
+    },
+    {
+      "url": "https://news.republika.co.id/berita/tphvhv484/prabowo-ajak-xi-jinping-kerja-sama-di-laut-china-selatan",
+      "source": "Sekretariat Kabinet RI",
+      "category_tag": "South China Sea",
+      "headline": "Beijing says joint development with Indonesia can be South China Sea model",
+      "body": "Indonesian President Prabowo Subianto said at the New Asia Forum in Bali that Indonesia and China had agreed to pursue joint development in overlapping South China Sea claims. Chinese Foreign Ministry spokesperson Guo Jiakun said such cooperation reflects Beijing's approach to \"shelve disputes and pursue joint development\" and can \"set a positive example\" for the South China Sea.",
+      "src_line": "republika.co.id, relaying the Indonesian government",
+      "so_what": null,
+      "coverage": [],
+      "lang": "ID",
+      "original_headline": "Prabowo Ajak Xi Jinping Kerja Sama di Laut China Selatan"
+    },
+    {
+      "url": "https://www.setn.com/news/1949637",
+      "source": "海巡署 Coast Guard Administration",
+      "category_tag": "Taiwan",
+      "headline": "Four China Coast Guard ships enter restricted waters off Kinmen",
+      "body": "Taiwan's Coast Guard Administration said four China Coast Guard vessels, numbered 14608, 14531, 14604 and 14530, formed up outside Kinmen's restricted waters at around 8 a.m. Saturday before entering, prompting Taiwanese patrol boats to intercept and broadcast warnings in Chinese and English. The agency said China's coast guard has repeatedly announced patrols around Kinmen and Taiwan's east since the Nov. 28 local elections despite Taiwan's protests.",
+      "src_line": "三立新聞 SETN, relaying the Coast Guard Administration",
+      "so_what": null,
+      "coverage": [
+        {
+          "place": "Taiwan",
+          "kind": "press",
+          "source": "ETtoday 新聞雲",
+          "line": "Fujian party secretary Zhao Long said the province will keep pushing water, electricity, gas and bridge links to \"Kinmen.",
+          "url": "https://www.ettoday.net/news/20261204/3283422.htm",
+          "lang": "ZH-TW",
+          "original_headline": "福建新任省委書記趙龍：持續推動金馬「四通」　探索兩岸共同市場"
+        }
+      ],
+      "lang": "ZH-TW",
+      "original_headline": "中國海警船侵擾金門水域　海巡：全天候掌握動態捍衛國家主權"
+    }
+  ],
+  "official_line": [
+    {
+      "speaker": "Jiang Lue",
+      "role": "China Coast Guard spokesperson",
+      "topic": "Philippine interference with research vessel",
+      "statement": "We solemnly warn the Philippine side to immediately stop its provocative and disruptive activities and false narratives. China has indisputable sovereignty over the islands of the South China Sea and their adjacent waters.",
+      "original_zh": "我们正告菲方，立即停止挑衅滋扰活动和虚假叙事。中国对南海诸岛及其附近海域拥有无可争辩的主权，对相关海域拥有主权权利和管辖权。",
+      "addressed_to": "Philippines",
+      "context": "A Philippine Coast Guard ship approached the Chinese survey vessel Tan Suo Er Hao, prompting China Coast Guard vessel 4304 to use water cannon and route-blocking maneuvers.",
+      "source": "中华人民共和国国防部",
+      "url": "http://www.mod.gov.cn/gfbw/qwfb/yw_214049/16504059.html"
+    },
+    {
+      "speaker": "Guo Jiakun",
+      "role": "Foreign Ministry spokesperson",
+      "topic": "Joint maritime development with Indonesia",
+      "statement": "China has always been committed to working with maritime neighbors, including Indonesia, to better manage disputes, advance cooperation, maintain stability and achieve win-win outcomes through joint maritime development.",
+      "original_zh": null,
+      "addressed_to": "South China Sea claimants",
+      "context": "Indonesian President Prabowo Subianto said at the New Asia Forum that Jakarta and Beijing had agreed to pursue joint development in overlapping South China Sea claims.",
+      "source": "Global Times",
+      "url": "https://www.globaltimes.cn/page/202612/1375626.shtml"
+    },
+    {
+      "speaker": "Zhu Fenglian",
+      "role": "Taiwan Affairs Office spokesperson",
+      "topic": "Labeling of Taipei 101 as \"China Taipei\"",
+      "statement": "Taiwan is part of China, compatriots on both sides of the Strait belong to the same Chinese nation and are all Chinese; it is something compatriots on both sides enjoy doing, to view the world with fresh eyes and feel the charm of Chinese culture.",
+      "original_zh": "台湾是中国的一部分，两岸同胞同属中华民族，都是中国人，以全新的眼光看世界，感受中华文化的魅力，是两岸同胞喜欢做的事。",
+      "addressed_to": "Taiwan",
+      "context": "A promotional clip for singer Jay Chou's travel show labeled Taipei 101 as \"China Taipei,\" drawing online debate in Taiwan.",
+      "source": "京报网",
+      "url": "https://news.bjd.com.cn/2026/12/05/12055613.shtml"
+    }
+  ],
+  "prc_visits": [
+    {
+      "direction": "to_china",
+      "official": "Chen Yu-chen",
+      "title": "Kinmen County Magistrate-elect",
+      "destination": "Beijing",
+      "from": "Taiwan",
+      "dates": "",
+      "status": "concluded",
+      "detail": "Chen Yu-chen and KMT Vice Chairman Chang Jung-kung met Taiwan Affairs Office Director Song Tao in Beijing after Taiwan's local elections.",
+      "source": "ETtoday新聞雲",
+      "url": "https://www.ettoday.net/news/20261205/3283777.htm",
+      "first_reported": "2026-12-05"
+    },
+    {
+      "direction": "to_china",
+      "official": "Anutin Charnvirakul",
+      "title": "Prime Minister",
+      "destination": "Xiamen, Fujian",
+      "from": "Thailand",
+      "dates": "Dec 3",
+      "status": "concluded",
+      "detail": "Anutin met Fujian party secretary Zhao Long and discussed durian trade, clean-energy investment and tourist safety with Chinese leaders during his Xiamen visit.",
+      "source": "Thai MFA",
+      "url": "https://mfa.go.th/en/content/thxiamen-eng?cate=5d5bcb4e15e39c306000683c",
+      "first_reported": "2026-12-05"
+    }
+  ],
+  "calendar_watch": [
+    {
+      "month": "Jan",
+      "day": 1,
+      "headline": "Singapore takes ASEAN chair from the Philippines",
+      "detail": "Singapore assumes the ASEAN chairmanship for 2027 and will host ASEAN-China meetings including South China Sea Code of Conduct talks."
+    },
+    {
+      "month": "Jan",
+      "day": 1,
+      "headline": "ASEAN Foreign Ministers' Retreat set for Singapore",
+      "detail": "ASEAN foreign ministers are due to hold their annual retreat in Singapore in January 2027, with dates not yet announced."
+    }
+  ],
+  "taiwan_government": [
+    {
+      "url": "https://focustaiwan.tw/politics/202612050008",
+      "source": "Focus Taiwan",
+      "kicker": "Mainland Affairs Council",
+      "headline": "Taiwan expresses condolences over Fujian tunnel fire that killed 26",
+      "body_text": "The Mainland Affairs Council extended condolences to China over 26 deaths in a truck fire inside a tunnel in Ningde, Fujian. The MAC said *734* Taiwanese nationals were registered in Fujian and it would coordinate with the Straits Exchange Foundation to check on their welfare.",
+      "relayed": true
+    },
+    {
+      "url": "https://en.mofa.gov.tw/News_Content.aspx?n=1329&s=123370",
+      "source": "Ministry of Foreign Affairs, Republic of China (Taiwan)",
+      "kicker": "Taiwan MOFA",
+      "headline": "MOFA solemnly refutes false claims regarding the ROC (Taiwan) in China-Oman joint statement",
+      "body_text": "MOFA said it \"solemnly refutes\" claims in a China-Oman joint statement citing the \"one China principle\" and UNGA Resolution 2758, saying the resolution \"makes no mention of Taiwan.\" It stated \"the ROC (Taiwan) is a sovereign and independent country\" and that Taiwan's sovereignty belongs solely to its people."
+    },
+    {
+      "url": "https://news.ltn.com.tw/news/politics/paper/1780933",
+      "source": "自由時報 (Liberty Times) (pan-green)",
+      "kicker": "Executive Yuan",
+      "headline": "Anti-Infiltration Act amendment to expose China's local collaborators, Cabinet weighs foreign agent registration",
+      "body_text": "Executive Yuan spokesperson Lee Hui-chih said the government is studying amendments to the Anti-Infiltration Act to curb people \"actively or passively assisting foreign forces,\" and for the first time voiced support for a \"foreign agent registration system\" to expose \"local collaborators.\" She cited AI-generated images attacking candidates and accounts linked to China during the elections.",
+      "relayed": true,
+      "lang": "ZH-TW",
+      "original_headline": "反滲透法修法 揭露中國在地協力者 政院研議納外國代理人登記制",
+      "lean": "pan-green"
+    }
+  ],
+  "taiwan_press": [
+    {
+      "url": "https://news.ltn.com.tw/news/world/breakingnews/5663878",
+      "source": "自由時報 Liberty Times 國際 (pan-green)",
+      "lang": "ZH-TW",
+      "original_headline": "獨家》菲國12次「用航空頻率」驅離中國海警 網笑：船艦根本收不到",
+      "kicker": "South China Sea",
+      "headline": "Exclusive: Philippines broadcasts 12 warnings on aviation frequency to expel Chinese coast guard, can't be heard",
+      "body_text": "A Philippine government aircraft radioed a Chinese coast guard ship 12 times, warning \"you are currently engaged in illegal activities\" within the Philippine EEZ and demanding it stop. The broadcasts used an aviation emergency frequency rather than the maritime channel, meaning the ship could not receive them.",
+      "lean": "pan-green"
+    },
+    {
+      "url": "https://money.udn.com/money/story/5599/9862381",
+      "source": "經濟日報 Economic Daily News (pan-blue)",
+      "lang": "ZH-TW",
+      "original_headline": "高市早苗「台灣有事」答詢將滿週年 北京批日本原地打轉",
+      "kicker": "Diplomacy",
+      "headline": "As anniversary of Takaichi's 'Taiwan contingency' remarks nears, Beijing accuses Japan of 'going in circles'",
+      "body_text": "China's foreign ministry spokesperson Guo Jiakun said \"the responsibility lies entirely with Japan\" and accused Tokyo of \"going in circles, evading the issue,\" a year after Japanese PM Takaichi's Diet remarks on a Taiwan contingency. Japan's chief cabinet secretary said Japan's position on Taiwan \"has not changed.\"",
+      "lean": "pan-blue"
+    },
+    {
+      "url": "https://news.pts.org.tw/article/838772",
+      "source": "公視新聞 PTS",
+      "lang": "ZH-TW",
+      "original_headline": "黃仁勳坦承存在晶片走私轉運 川普態度現鬆動跡象",
+      "kicker": "Chip supply chain",
+      "headline": "Huang admits chip smuggling and transshipment exists, warns of risk to Taiwan's semiconductor supply chain",
+      "body_text": "A National Taipei University of Technology assistant professor warned Taiwan's semiconductor supply chain could see short-term \"fluctuation\" after Nvidia CEO Jensen Huang acknowledged AI chip smuggling and transshipment to China at a Senate hearing. Analysts said Taiwan's stock market could see further volatility the following Monday."
+    },
+    {
+      "url": "https://www.taipeitimes.com/News/taiwan/archives/2026/12/05/2003868926",
+      "source": "Taipei Times (pan-green)",
+      "kicker": "Online backlash",
+      "headline": "GTA VI sparks China backlash over Taiwanese flag",
+      "body_text": "A depiction of the Republic of China flag in the video game Grand Theft Auto VI has \"sparked a backlash in China,\" where the game has not been officially released. Chinese gamers have still widely played it through gray market consoles and overseas digital storefronts.",
+      "lean": "pan-green"
+    }
+  ],
+  "india_government": [],
+  "india_press": [
+    {
+      "url": "https://www.thehindu.com/sci-tech/technology/chinese-linked-hackers-said-to-have-hacked-several-us-agencies-report/article71779909.ece",
+      "source": "The Hindu",
+      "kicker": "Cyber",
+      "headline": "Chinese-linked hackers said to have hacked several U.S. agencies: Report",
+      "body_text": "The Hindu reported that hackers tied to China were likely behind intrusions into US government computer systems, including CIA and FBI networks, using an advanced AI hacking tool. The report, citing The New York Times, said Reuters could not immediately verify the claims."
+    },
+    {
+      "url": "https://navbharattimes.indiatimes.com/india/india-philippines-tejas-akash-air-defence-deal-beijing-problems-in-south-china-sea/articleshow/136478669.cms",
+      "source": "Navbharat Times",
+      "kicker": "Defense Exports",
+      "headline": "After BrahMos, Tejas and Akash Next? India Offers Philippines Big Deal Amid South China Sea Tensions",
+      "body_text": "Navbharat Times reported India has offered the Philippines its indigenous Tejas fighter jet and Akash air defence missile system amid rising tension with China in the South China Sea. The report noted the Philippines has already bought BrahMos missiles from India.",
+      "lang": "HI",
+      "original_headline": "ब्रह्मोस के बाद तेजस और आकाश की बारी! भारत ने फिलीपींस को दिया बड़ा ऑफर, चीन को समुद्र में चौतरफा घेरने की तैयारी?"
+    }
+  ],
+  "sea_government": [
+    {
+      "url": "https://vnembassy-manila.mofa.gov.vn/en/web/ministry-of-foreign-affairs/detail/chi-tiet/vietnam-china-seek-stronger-substantive-parliamentary-cooperation-62746-590.html",
+      "source": "Vietnam MOFA",
+      "kicker": "Vietnam MOFA",
+      "headline": "Vietnam, China seek stronger substantive parliamentary cooperation",
+      "body_text": "Vietnam's Standing Deputy Minister of Foreign Affairs Nguyen Minh Vu said stronger legislature ties would make parliamentary cooperation \"more practical and effective\" and benefit both countries' people and businesses.",
+      "country": "Vietnam"
+    },
+    {
+      "url": "https://mediaindonesia.com/ekonomi/963555/tindak-lanjut-pertemuan-prabowo-xi-icic-gandeng-bkpm-genjot-investasi-tiongkok-di-sektor-produktif",
+      "source": "Media Indonesia",
+      "kicker": "Indonesia Cabinet Secretariat",
+      "headline": "Following Prabowo-Xi meeting, ICIC partners with BKPM to boost Chinese investment",
+      "body_text": "Indonesia's Investment Ministry/BKPM coordinated with the Indonesia-China Industrial Cooperation Association to accelerate Chinese capital flows into \"productive sectors\" that create jobs, following up on the Prabowo-Xi meeting.",
+      "lang": "ID",
+      "original_headline": "Tindak Lanjut Pertemuan Prabowo-Xi, ICIC Gandeng BKPM Genjot Investasi Tiongkok di Sektor Produktif",
+      "country": "Indonesia",
+      "relayed": true
+    },
+    {
+      "url": "https://www.posttoday.com/politics/752977",
+      "source": "posttoday",
+      "kicker": "Thai Government",
+      "headline": "Anutin says China confident in Thai tourism, discusses more durian purchases",
+      "body_text": "PM Anutin Charnvirakul said after meeting Chinese Premier Li Qiang in Xiamen that both President Xi and Li Qiang affirmed no safety concerns over Chinese tourists in Thailand, and discussed expanding durian exports and high-tech investment.",
+      "lang": "TH",
+      "original_headline": "‘อนุทิน’ เผยจีนเชื่อมั่นเที่ยวไทย หารือเพิ่มซื้อทุเรียน ดึงลงทุนเทคโนโลยีขั้นสูง–ยานยนต์",
+      "country": "Thailand",
+      "relayed": true
+    },
+    {
+      "url": "https://www.mofa.gov.mm/en/myanmar-ambassador-to-china-attends-and-delivers-an-opening-remarks-at-the-opening-ceremony-of-the-2026-belt-and-road-global-chambers-of-commerce-and-associations-conference/",
+      "source": "Myanmar MOFA",
+      "kicker": "Myanmar MOFA",
+      "headline": "Myanmar Ambassador to China delivers opening remarks at Belt and Road chambers conference",
+      "body_text": "Ambassador U Zaw Win Myint told the Beijing conference the China-Myanmar Economic Corridor \"remains an important pillar of Myanmar's economic development, connectivity and regional integration.\"",
+      "country": "Myanmar"
+    }
+  ],
+  "sea_press": [
+    {
+      "url": "https://www.thestar.com.my/business/insight/2026/12/05/china-factor-in-dc-boom",
+      "source": "The Star",
+      "kicker": "Tech investment",
+      "headline": "China factor in DC boom",
+      "body_text": "The Star examines how dependent Malaysia's data centre boom is on Chinese technology companies as Washington tightens rules on Chinese access to computing power housed in overseas data centres.",
+      "country": "Malaysia"
+    },
+    {
+      "url": "https://www.orientaldaily.com.my/news/nation/2026/12/05/868178",
+      "source": "東方日報 Oriental Daily",
+      "kicker": "Trade and technology",
+      "headline": "Deputy minister urges firms to use Chinese technology to boost downstream rare earth value",
+      "body_text": "Malaysia's deputy investment, trade and industry minister Shen Shi Qin said Malaysia should develop downstream rare earth industries using Chinese technology rather than \"simply export raw materials.\"",
+      "lang": "ZH",
+      "original_headline": "沈志勤鼓励企业善用中国技术 推动下游产业提高附加价",
+      "country": "Malaysia"
+    },
+    {
+      "url": "https://www.bangkokpost.com/thailand/general/3366660/china-to-join-blitz-on-crime",
+      "source": "Bangkok Post",
+      "kicker": "Crime cooperation",
+      "headline": "China to join blitz on crime",
+      "body_text": "Thailand and China agreed to step up cooperation against transnational crime and improve tourist safety, after concerns over a missing Chinese tourist and a decline in arrivals following a travel advisory from the Chinese embassy.",
+      "country": "Thailand"
+    },
+    {
+      "url": "https://www.nationthailand.com/news/world/40074312",
+      "source": "Nation Thailand",
+      "kicker": "Diplomacy",
+      "headline": "Xi sends National Day greetings to Thai King, pledges stronger ties",
+      "body_text": "Xi Jinping's message praised the Thai King's \"dedication to the Thai people\" and pledged to continue \"strategic cooperation\" with Thailand amid global uncertainty, Nation Thailand reported.",
+      "country": "Thailand"
+    },
+    {
+      "url": "https://elevenmyanmar.com/news/myanmar-affairs-analyst-u-min-zin-detained-by-china-transferred-to-a-criminal-detention-centre",
+      "source": "Eleven Media",
+      "kicker": "Detention",
+      "headline": "Myanmar analyst U Min Zin, detained by China, transferred to criminal detention centre",
+      "body_text": "The US State Department and U Min Zin's wife said Chinese authorities moved him to a criminal detention facility in Yunnan; China's Foreign Ministry says he was held on suspicion of \"espionage and endangering China's national security.\"",
+      "country": "Myanmar"
+    },
+    {
+      "url": "https://burma.irrawaddy.com/news/2026/12/05/418102.html",
+      "source": "ဧရာဝတီ Irrawaddy (Burmese)",
+      "kicker": "Labor dispute",
+      "headline": "Workers at Chinese-owned garment factory struggle under no-raise pledge amid rising prices",
+      "body_text": "Over 900 workers at the Chinese-owned GTIG Eastar garment factory in the Wa Htar Yar zone said they are forced to annually sign a pledge not to demand wage increases, one worker saying current pay \"does not match\" rising prices.",
+      "lang": "MY",
+      "original_headline": "ကုန်ဈေးနှုန်းကြီးနေချိန် လစာတိုးမတောင်းရ စာချုပ်ကြောင့် တရုတ်စက်ရုံမှ လုပ်သားတို့ အခက်ကြုံ",
+      "country": "Myanmar"
+    },
+    {
+      "url": "https://www.gnlm.com.mm/1500-chinese-tourists-to-visit-yangon-mandalay-and-nay-pyi-taw-2/",
+      "source": "Global New Light of Myanmar (state-linked)",
+      "kicker": "Tourism",
+      "headline": "1,500 Chinese tourists to visit Yangon, Mandalay and Nay Pyi Taw",
+      "body_text": "The Myanmar Tourism Federation said 1,500 Chinese tourists will attend the Myanmar-China business summit and tour Yangon, Mandalay and Nay Pyi Taw from Dec 10 to 20.",
+      "country": "Myanmar",
+      "state_linked": true
+    },
+    {
+      "url": "https://www.pelitabrunei.gov.bn/berita/nasional/ppdb-sertai-perhimpunan-agung-interpol-ke-94",
+      "source": "Pelita Brunei (state-linked)",
+      "kicker": "Policing",
+      "headline": "Royal Brunei Police Force attends 94th INTERPOL General Assembly in Hong Kong",
+      "body_text": "The Royal Brunei Police Force delegation, led by Police Commissioner Dato Paduka Seri Awang Sulaiman bin Alidin, met the Hong Kong Police Commissioner at the assembly held in Hong Kong from Nov 30 to Dec 3.",
+      "lang": "MS",
+      "original_headline": "PPDB sertai Perhimpunan Agung INTERPOL Ke-94",
+      "country": "Brunei",
+      "state_linked": true
+    }
+  ],
+  "editorials": [
+    {
+      "source": "自由評論網 (pan-green)",
+      "country": "Taiwan",
+      "kind": "editorial",
+      "author": null,
+      "headline": "Beijing packages unification '10-year plan' as consensus, seizing on signal from TAO",
+      "quote": "This response did not offer substantive discussion of the specific content of the \"10-year plan,\" but instead steered the issue back to the political premise Beijing has long set.",
+      "original_quote": "此番回應並未針對「10年計畫」的具體內容提出實質討論，而是將議題導回北京長期設定的政治前提，藉由選擇性肯定臺灣人士的主張，強化其統一論述及政治框架。",
+      "lang": "ZH-TW",
+      "url": "https://talk.ltn.com.tw/article/breakingnews/5656537",
+      "lean": "pan-green"
+    },
+    {
+      "source": "Takshashila Institution",
+      "country": "India",
+      "kind": "think tank",
+      "author": null,
+      "headline": "China's Robots Export Rule",
+      "quote": "India, therefore, needs to prepare for the licensing delays now, and it needs to start making the parts of the robot joint that it buys from China today.",
+      "original_quote": null,
+      "url": "https://takshashila.org.in/content/blogs/china-robots-export-controls.html"
+    },
+    {
+      "source": "PhilStar",
+      "country": "Philippines",
+      "kind": "column",
+      "author": null,
+      "headline": "A war over Taiwan: Is the Philippines prepared?",
+      "quote": "Our geographical proximity to Taiwan, defense relationship with the US and economic ties with China create competing national interests that will become increasingly difficult to manage in the event of war.",
+      "url": "https://www.philstar.com/opinion/2026/12/05/2574655/war-over-taiwan-philippines-prepared"
+    },
+    {
+      "source": "The Jakarta Post",
+      "country": "Indonesia",
+      "kind": "column",
+      "author": null,
+      "headline": "The power and peril of a binding South China Sea code of conduct",
+      "quote": "This divergence reflects a deep strategic divide between ASEAN member states and China regarding the interplay among international rules, sovereignty and power.",
+      "url": "https://www.thejakartapost.com/opinion/2026/12/04/the-power-and-peril-of-a-binding-south-china-sea-code-of-conduct"
+    },
+    {
+      "source": "中時新聞網 (state-linked, pan-blue)",
+      "country": "Taiwan",
+      "kind": "editorial",
+      "author": null,
+      "headline": "The test of cross-strait policy for ruling and opposition parties",
+      "quote": "The CCP will certainly continue pressuring the DPP, forcing Lai Ching-te to retreat to maintaining the status quo in the Taiwan Strait as his bottom line.",
+      "original_quote": "中共應仍將以「和戰」兩手策略遂行其對台統戰。一方面，中共定將繼續加大施壓民進黨，逼迫賴清德退守到維持台海現狀為底線。",
+      "lang": "ZH-TW",
+      "url": "https://www.chinatimes.com/opinion/20261205002755-262104",
+      "state_linked": true,
+      "lean": "pan-blue"
+    },
+    {
+      "source": "Fulcrum",
+      "country": "Singapore",
+      "kind": "think tank",
+      "author": null,
+      "headline": "Trump's AI Chip Controls and Malaysia's Data Centre Dilemma",
+      "quote": "Caught in Sino-US technology competition, Malaysia needs to think strategically about such technology-dependent sectors.",
+      "url": "https://fulcrum.sg/article/commentaries/trumps-ai-chip-controls-and-malaysias-data-centre-dilemma/"
+    }
+  ],
+  "market_indicators": {
+    "usd_cny": {
+      "value": "6.6693",
+      "change_pct": 0.08,
+      "as_of": "Dec 05"
+    },
+    "usd_cnh": {
+      "value": "6.6650",
+      "change_pct": 0.07,
+      "as_of": "Dec 04"
+    },
+    "sse_composite": {
+      "value": "3,618.69",
+      "change_pct": -1.52,
+      "as_of": "Dec 04"
+    },
+    "brent": {
+      "value": "91.63",
+      "change_pct": -4.21,
+      "as_of": "Dec 04"
+    },
+    "hang_seng": {
+      "value": "22,272.52",
+      "change_pct": -1.86,
+      "as_of": "Dec 04"
+    },
+    "cgb_10y": {
+      "value": "—",
+      "change_pct": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "pboc_lpr": {
+      "lpr_1y": "—",
+      "lpr_5y": "—",
+      "as_of": "",
+      "unavailable": true
+    },
+    "china_cds": {
+      "value": "—",
+      "change_bps": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "gdp_yoy": {
+      "value": "—",
+      "period": "",
+      "source": "",
+      "unavailable": true
+    },
+    "china_macro": {
+      "pmi_mfg": "49.4"
+    }
+  },
+  "story_count": 200,
+  "source_count": 305,
+  "web_url": "https://andysaulim.github.io/Daily-China-Digest/2026-12-05.html",
+  "pdf_url": "https://andysaulim.github.io/Daily-China-Digest/2026-12-05.pdf",
+  "archive_url": "https://andysaulim.github.io/Daily-China-Digest/archive.html",
+  "_word_count": 2472
+}
