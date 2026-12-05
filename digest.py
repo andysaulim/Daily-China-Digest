@@ -1276,9 +1276,9 @@ SPLIT_CAPS = {
         "press": {"taiwan": 10, "india": 10, "sea": 14},
         "beijing_statements": 10, "beijing_media": 4, "wire": 6, "visits": 10,
     },
-    # Taiwan's press block was the largest request (96,000 input tokens in test
-    # 9) and filled its lists with room to spare; 44 -> 32.
-    "taiwan": {"government": 18, "press": 32, "editorial": 12},
+    # Test 11 cut this to 32 to save money and the press list fell from 5 items
+    # to 2; about $1 an issue is acceptable (Dec 4 2026), so it stays at 44.
+    "taiwan": {"government": 18, "press": 44, "editorial": 12},
     "india": {"government": 18, "press": 56, "editorial": 12},
     "sea": {"government": 28, "press": 66, "editorial": 16},
 }
@@ -2406,7 +2406,11 @@ def _robust_json_parse(raw: str) -> dict:
 FAST_MODEL = os.environ.get("DIGEST_FAST_MODEL") or "claude-sonnet-5"
 # Extraction requests (the visits panel, what Beijing said): find and list,
 # no editorial judgment. Twenty times cheaper than the fast model per token.
-EXTRACT_MODEL = os.environ.get("DIGEST_EXTRACT_MODEL") or "claude-haiku-5-5"
+# Test 11 ran these on claude-haiku-5-5 for half a cent each and they picked a
+# PLA Weibo history post, a May customs notice and Germany's FM visit as
+# "what Beijing said"; back on the fast model. Set DIGEST_EXTRACT_MODEL to try
+# a cheaper one.
+EXTRACT_MODEL = os.environ.get("DIGEST_EXTRACT_MODEL") or FAST_MODEL
 PRIMARY_MODEL = os.environ.get("DIGEST_PRIMARY_MODEL") or "claude-opus-5"
 
 # Adaptive thinking; budget_tokens is rejected on this generation. Effort

@@ -62,13 +62,15 @@ government statements and words. The brief quotes local analysis; it writes none
 - **Cost and requests.** Generation is SPLIT into six requests (Dec 4 2026): the frame
   (top stories with coverage, stat, Beijing, calendar) first, then concurrently Taiwan,
   India, Southeast Asia (each with its own Local analysis candidates), the visits panel
-  and What Beijing said. The two extraction requests start on `EXTRACT_MODEL` (Haiku),
-  the rest on `FAST_MODEL`, all at low effort with 8,000 to 20,000-token ceilings and a
+  and What Beijing said. The two extraction requests run on `EXTRACT_MODEL`, which is
+  `FAST_MODEL` by default (Haiku, tried in test 11, picked a PLA history post and a May
+  customs notice as Beijing statements), all at low effort with 8,000 to 20,000-token ceilings and a
   cached shared prefix. An unparseable part gets one cheap retry, then the strong model
   for that part only, unless the run has passed `RUN_BUDGET_USD` ($1.50). Every call is
   in `TOKEN_LEDGER`, failed ones included. `repair_english` translates any reader-facing
   field that came back in another language; `_gate_english` drops what is still not
-  English. Test 9: $0.94 before the extraction requests moved to Haiku.
+  English. About $0.90 an issue (tests 9 and 10), which the owner accepted on Dec 4
+  2026. `run._gate_official_scope` drops a Beijing statement that names none of the region.
 - **How the region frames China.** Every item quotes at least one phrase in the source's
   own words; `run._verify_inline_quotes` removes the quotation marks from a phrase not
   found in an English article. Taiwan outlets carry pan-green or pan-blue from

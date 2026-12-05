@@ -2804,6 +2804,43 @@ def _relevance_reason(section: str, item: dict, art: dict) -> str | None:
     return None
 
 
+_BEIJING_REGION_EXTRA = (
+    "south china sea", "南海", "黄岩", "黃岩", "huangyan", "scarborough", "spratly", "南沙",
+    "西沙", "中沙", "paracel", "asean", "东盟", "東盟", "台湾", "台灣", "两岸", "兩岸", "金门",
+    "金門", "印度", "印尼", "菲律宾", "菲律賓", "越南", "马来西亚", "馬來西亞", "泰国", "泰國",
+    "缅甸", "緬甸", "柬埔寨", "老挝", "寮國", "新加坡", "文莱", "汶萊", "东帝汶", "東帝汶")
+
+
+def _gate_official_scope(digest: dict) -> list[str]:
+    """What Beijing said is Beijing on Taiwan, India, Southeast Asia or the
+    South China Sea. Test 11 carried Germany's foreign minister's visit and a
+    PLA Weibo post on Ming dynasty tribute. A statement whose topic, words and
+    addressee name none of the region goes, unless it is the last one."""
+    import digest as _d
+    items = digest.get("official_line")
+    if not isinstance(items, list) or len(items) <= 1:
+        return []
+    terms = tuple(_d.any_region_terms()) + _BEIJING_REGION_EXTRA
+    log, kept = [], []
+    for it in items:
+        if not isinstance(it, dict):
+            continue
+        text = " ".join(str(it.get(f) or "") for f in
+                        ("topic", "statement", "original_zh", "addressed_to", "context"))
+        addressed = str(it.get("addressed_to") or "").strip().lower()
+        regional = _d.has_terms(_d.norm_text(text), terms) and addressed != "other"
+        if not regional:
+            log.append(f"    - official_line: dropped '{str(it.get('topic'))[:50]}' "
+                       "(not about Taiwan, India, Southeast Asia or the South China Sea)")
+            _note_drop("official_line", it, "not about the region")
+            continue
+        kept.append(it)
+    if not kept:                       # keep the first rather than an empty section
+        kept = [items[0]]
+    digest["official_line"] = kept
+    return log
+
+
 def _gate_relevance(digest: dict, payload: dict) -> list[str]:
     """Selection rule 2, in code. Cheap term tests on the ARTICLE.
 
@@ -3134,6 +3171,7 @@ def _postprocess_digest(digest: dict, payload: dict, prev_urls: set, prev_titles
     log += _gate_coverage_story(digest, payload)
     log += _gate_government_voice(digest, payload)
     log += _gate_relevance(digest, payload)
+    log += _gate_official_scope(digest)
     log += _gate_local_analysis(digest, payload)
     log += _dedupe_cross_day(digest, prev_urls, prev_titles)
     log += _dedupe_within(digest)
