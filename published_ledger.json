@@ -1,300 +1,6 @@
 {
  "entries": [
   {
-   "date": "2026-11-20",
-   "url": "https://www.nytimes.com/2026/11/19/world/asia/trump-xi-putin.html",
-   "title": "trump xi putin hold first trilateral summit issue peace declaration",
-   "headline": "Trump, Xi, Putin hold first trilateral summit, issue peace declaration"
-  },
-  {
-   "date": "2026-11-20",
-   "url": "https://www.cnbc.com/2026/11/19/nvidia-amd-china-chip-sales-congress.html",
-   "title": "commerce approved 879 000 ai chip sales to chinese firms mast says",
-   "headline": "Commerce approved 879,000+ AI chip sales to Chinese firms, Mast says"
-  },
-  {
-   "date": "2026-11-20",
-   "url": "https://www.taipeitimes.com/News/biz/archives/2026/11/20/2003868041",
-   "title": "tsmc tightens china ai chip curbs as us rules close loophole",
-   "headline": "TSMC tightens China AI chip curbs as US rules close loophole"
-  },
-  {
-   "date": "2026-11-20",
-   "url": "https://www.reuters.com/world/beijing-bar-young-red-chip-firms-listing-outside-mainland-china-sources-say-2026-11-20/",
-   "title": "beijing to bar young red chip firms from listing outside mainland",
-   "headline": "Beijing to bar young 'red-chip' firms from listing outside mainland"
-  },
-  {
-   "date": "2026-11-20",
-   "url": "https://www.taipeitimes.com/News/front/archives/2026/11/20/2003868061",
-   "title": "uscc china eyes taiwan s nov 28 elections as coercion test",
-   "headline": "USCC: China eyes Taiwan's Nov. 28 elections as coercion test"
-  },
-  {
-   "date": "2026-11-20",
-   "url": "https://www.cnbc.com/2026/11/19/nvidia-california-bonta-subpoena-china-chips.html",
-   "title": "california ag subpoenas nvidia in china chip diversion probe",
-   "headline": "California AG subpoenas Nvidia in China chip-diversion probe"
-  },
-  {
-   "date": "2026-11-20",
-   "url": "https://www.bloomberg.com/news/articles/2026-11-19/amd-slides-after-hunterbrook-shorts-stock-cites-circular-deals",
-   "title": "amd shares slide on short seller report alleging china links",
-   "headline": "AMD shares slide on short-seller report alleging China links"
-  },
-  {
-   "date": "2026-11-20",
-   "url": "https://www.cnn.com/2026/11/19/politics/nvidia-chips-china-universities-invs",
-   "title": "blacklisted chinese universities procured nvidia chips records show",
-   "headline": "Blacklisted Chinese universities procured Nvidia chips, records show"
-  },
-  {
-   "date": "2026-11-20",
-   "url": "https://www.reuters.com/world/fcc-votes-ban-chinese-telecoms-direct-access-us-phone-numbers-2026-11-19/",
-   "title": "fcc votes to ban chinese telecoms from us phone number access",
-   "headline": "FCC votes to ban Chinese telecoms from US phone-number access"
-  },
-  {
-   "date": "2026-11-20",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxObHhQcjdyV1I0MV9WaGxraEpScE9YSFhxMGpRYk4wMEZsSmFkaVZxalpYQktobUE1TXFkbTBtaGFoOS1IT1h3NG91d3JKV0hTMXpvbHhIT2lQM2JPcDNfSTJ0X3JzWkxRdlF0WW12blNQMkZ1ZHRNSVUyWVE0blhabG5lUnJxcHNtQkxUTmx2NDVPVUc1T25kY0trX2h1aHYxMUpZZkxpQzFqS2ZmNlE1WnpYb3I?oc=5",
-   "title": "us lawmakers near deal to ban chinese cars in lame duck session",
-   "headline": "US lawmakers near deal to ban Chinese cars in lame-duck session"
-  },
-  {
-   "date": "2026-11-20",
-   "url": "https://www.reuters.com/business/autos-transportation/us-should-not-certify-chinese-aircraft-restrict-investments-chinas-aerospace-2026-11-19/",
-   "title": "lawmakers urge curbs on investment in china s aerospace sector",
-   "headline": "Lawmakers urge curbs on investment in China's aerospace sector"
-  },
-  {
-   "date": "2026-11-20",
-   "url": "https://www.reuters.com/technology/trump-says-he-chinas-xi-want-moderate-ai-rules-2026-11-19/",
-   "title": "trump says he and xi want moderate ai rules",
-   "headline": "Trump says he and Xi want 'moderate' AI rules"
-  },
-  {
-   "date": "2026-11-20",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPMVJxajFFWVpKWFIzZjFkQjg3bzRfeTRmbGdhX0JtYmhXMDFiSDhmZ012TXRfUTYxOG8yNXQ1NFBWTWp5NDRIdzludmtZS0xGLXNENE5LNHo0Zk01OHR4S2hRZFhjRUZKMkRRdHBiQm1BTFluWWVzTTJORmluTXNCSWxmUV8xVEJ3Vlc4Q1l5NU9sQ3VxUzlMOEZUa21nZW11UFZtb3lVNGlEaGdNb25WazZISXFhQXY5dG1OZzVGUS0zN2pMTFE?oc=5",
-   "title": "trump nuclear arms limits with china russia very hard",
-   "headline": "Trump: nuclear arms limits with China, Russia 'very hard'"
-  },
-  {
-   "date": "2026-11-20",
-   "url": "https://www.reuters.com/world/china/taiwan-tells-meta-thousands-china-linked-accounts-seek-influence-elections-2026-11-20/",
-   "title": "taiwan tells meta thousands of china linked accounts seek to influence elections",
-   "headline": "Taiwan tells Meta thousands of China-linked accounts seek to influence elections"
-  },
-  {
-   "date": "2026-11-20",
-   "url": "https://www.voachinese.com/a/trump-said-us-does-not-support-taiwan-independence-as-issue-took-backseat-in-meeting-with-xi-20261119/8225787.html",
-   "title": "trump reiterates no us support for taiwan independence at shenzhen summit",
-   "headline": "Trump reiterates no US support for Taiwan independence at Shenzhen summit"
-  },
-  {
-   "date": "2026-11-20",
-   "url": "https://www.reuters.com/world/china/indonesias-prabowo-chinas-xi-discuss-future-south-china-sea-cooperation-2026-11-20/",
-   "title": "indonesia s prabowo xi discuss future south china sea cooperation",
-   "headline": "Indonesia's Prabowo, Xi discuss future South China Sea cooperation"
-  },
-  {
-   "date": "2026-11-20",
-   "url": "https://www.bloomberg.com/news/articles/2026-11-20/japanese-see-china-russia-ties-as-worst-on-record-survey-shows",
-   "title": "record 93 of japanese view china ties negatively",
-   "headline": "Record 93% of Japanese view China ties negatively"
-  },
-  {
-   "date": "2026-11-20",
-   "url": "https://www.bloomberg.com/news/articles/2026-11-19/india-japan-deepen-defense-ties-amid-china-us-uncertainty",
-   "title": "india japan deepen defense ties amid china us uncertainty",
-   "headline": "India, Japan deepen defense ties amid China, US uncertainty"
-  },
-  {
-   "date": "2026-11-20",
-   "url": "https://www.bloomberg.com/news/articles/2026-11-19/japan-s-takaichi-walks-tightrope-with-russia-china-on-asia-trip",
-   "title": "takaichi walks tightrope with russia china on asia trip",
-   "headline": "Takaichi walks tightrope with Russia, China on Asia trip"
-  },
-  {
-   "date": "2026-11-20",
-   "url": "https://www.ft.com/content/ddbf0f75-047a-421a-87c0-3e60bf42ed22?syn-25a6b1a6=1",
-   "title": "australia pm xi hail turnaround despite iron ore tensions",
-   "headline": "Australia PM, Xi hail 'turnaround' despite iron ore tensions"
-  },
-  {
-   "date": "2026-11-20",
-   "url": "https://apnews.com/article/russia-nuclear-aircraft-vietnam-xi-putin-trump-7e52cafb91547b329c41d9488f1ecd8c",
-   "title": "russian nuclear capable bombers leave vietnam as putin meets leaders in china",
-   "headline": "Russian nuclear-capable bombers leave Vietnam as Putin meets leaders in China"
-  },
-  {
-   "date": "2026-11-20",
-   "url": "https://www.bloomberg.com/news/articles/2026-11-19/eu-climate-chief-says-us-china-russia-energy-deal-is-unfortunate",
-   "title": "eu climate chief calls us china russia energy deal unfortunate",
-   "headline": "EU climate chief calls US-China-Russia energy deal 'unfortunate'"
-  },
-  {
-   "date": "2026-11-20",
-   "url": "https://www.reuters.com/business/retail-consumer/chinas-alibaba-beats-quarterly-revenue-estimates-2026-11-19/",
-   "title": "alibaba tops revenue estimates on ai cloud growth",
-   "headline": "Alibaba tops revenue estimates on AI cloud growth"
-  },
-  {
-   "date": "2026-11-20",
-   "url": "https://www.nytimes.com/2026/11/19/business/anthropic-ipo-china-hong-kong.html",
-   "title": "anthropic excludes china hong kong investors from ipo",
-   "headline": "Anthropic excludes China, Hong Kong investors from IPO"
-  },
-  {
-   "date": "2026-11-20",
-   "url": "https://www.ft.com/content/97912585-2412-496c-a224-78e69328bcdb?syn-25a6b1a6=1",
-   "title": "nscale warns of exposure to suppliers facing us blacklist",
-   "headline": "Nscale warns of exposure to suppliers facing US blacklist"
-  },
-  {
-   "date": "2026-11-20",
-   "url": "https://www.bloomberg.com/news/articles/2026-11-20/china-solar-cell-exports-rise-for-second-month-on-tariff-rush",
-   "title": "china solar cell exports rise for second month on tariff rush",
-   "headline": "China solar cell exports rise for second month on tariff rush"
-  },
-  {
-   "date": "2026-11-20",
-   "url": "https://www.bloomberg.com/news/articles/2026-11-19/offshore-chinese-yuan-drops-to-weakest-level-in-over-a-month-mwnvjmz2",
-   "title": "offshore yuan drops to weakest level in over a month",
-   "headline": "Offshore yuan drops to weakest level in over a month"
-  },
-  {
-   "date": "2026-11-20",
-   "url": "https://www.wsj.com/tech/ai/chinas-ai-firms-are-addicted-to-nvidia-chips-now-they-are-facing-withdrawal-ba851ca9",
-   "title": "china s ai firms face withdrawal from nvidia chip dependence",
-   "headline": "China's AI firms face 'withdrawal' from Nvidia chip dependence"
-  },
-  {
-   "date": "2026-11-20",
-   "url": "https://www.bloomberg.com/news/articles/2026-11-19/white-house-takes-press-phones-upon-departure-from-china-summit",
-   "title": "white house took reporters phones as trump departed china",
-   "headline": "White House took reporters' phones as Trump departed China"
-  },
-  {
-   "date": "2026-11-20",
-   "url": "https://apnews.com/article/media-reporter-china-trump-xi-b0bf8c5fb6366f3e546d9f94d0e0c824",
-   "title": "china bars bloomberg reporter from trilateral meeting",
-   "headline": "China bars Bloomberg reporter from trilateral meeting"
-  },
-  {
-   "date": "2026-11-20",
-   "url": "https://www.bloomberg.com/news/articles/2026-11-19/us-clashes-with-china-and-russia-over-iran-nuclear-stalemate",
-   "title": "us clashes with china russia over iran nuclear stalemate",
-   "headline": "US clashes with China, Russia over Iran nuclear stalemate"
-  },
-  {
-   "date": "2026-11-20",
-   "url": "https://www.washingtonpost.com/world/2026/11/19/summit-with-trump-putin-xi-put-himself-china-center-stage/",
-   "title": "xi put himself and china at center stage of trilateral summit",
-   "headline": "Xi put himself and China at center stage of trilateral summit"
-  },
-  {
-   "date": "2026-11-20",
-   "url": "https://www.economist.com/asia/2026/11/19/china-is-kicking-up-a-fuss-over-a-japanese-spy-show",
-   "title": "china objects to japanese television drama about espionage",
-   "headline": "China objects to Japanese television drama about espionage"
-  },
-  {
-   "date": "2026-11-20",
-   "url": "https://www.ft.com/content/913e3748-6bf2-4c59-b2b6-31bf58a166ab?syn-25a6b1a6=1",
-   "title": "kenya awards prized rare earth deposit to us group",
-   "headline": "Kenya awards prized rare earth deposit to US group"
-  },
-  {
-   "date": "2026-11-20",
-   "url": "https://www.nytimes.com/2026/11/20/world/europe/putin-trump-xi-summit-apec.html",
-   "title": "putin secures symbolic win standing alongside us chinese leaders",
-   "headline": "Putin secures symbolic win standing alongside US, Chinese leaders"
-  },
-  {
-   "date": "2026-11-20",
-   "url": "https://www.bloomberg.com/news/articles/2026-11-19/china-copper-squeeze-starts-drawing-metal-from-huge-us-stockpile",
-   "title": "china s copper squeeze starts drawing metal from us stockpile",
-   "headline": "China's copper squeeze starts drawing metal from US stockpile"
-  },
-  {
-   "date": "2026-11-20",
-   "url": "https://www.ft.com/content/73e7d386-c5d1-4422-8abb-adbfaf92aa0d?syn-25a6b1a6=1",
-   "title": "china s sovereign fund pushes to restart us private equity bets",
-   "headline": "China's sovereign fund pushes to restart US private equity bets"
-  },
-  {
-   "date": "2026-11-20",
-   "url": "https://www.nytimes.com/2026/11/20/business/china-ai-investment-spending.html",
-   "title": "china s ai ambitions run into a funding gap",
-   "headline": "China's AI ambitions run into a funding gap"
-  },
-  {
-   "date": "2026-11-20",
-   "url": "http://www.mod.gov.cn/gfbw/qwfb/16501140.html",
-   "title": "china us militaries hold annual maritime safety consultation meeting",
-   "headline": "China, US militaries hold annual maritime safety consultation meeting"
-  },
-  {
-   "date": "2026-11-20",
-   "url": "https://www.nytimes.com/2026/11/19/world/asia/xi-putin-trump-meeting-china-russia.html",
-   "title": "nyt xi putin share vision of challenging us primacy",
-   "headline": "NYT: Xi, Putin share vision of challenging US primacy"
-  },
-  {
-   "date": "2026-11-20",
-   "url": "https://cn.nytimes.com/china/20261120/china-japan-propaganda-xi-takaichi/",
-   "title": "beijing escalates anti japan propaganda campaign over takaichi remarks",
-   "headline": "Beijing escalates anti-Japan propaganda campaign over Takaichi remarks"
-  },
-  {
-   "date": "2026-11-20",
-   "url": "https://thediplomat.com/2026/11/takaichi-meets-putin-a-day-after-suspected-russian-aircraft-violate-japanese-airspace/",
-   "title": "takaichi meets putin after suspected russian airspace violation",
-   "headline": "Takaichi meets Putin after suspected Russian airspace violation"
-  },
-  {
-   "date": "2026-11-20",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOUnMxRXltSkhTN1oyU0VSUGRMXy1Uc0pvTDlkVzdJZ1NadjRWZXVfY1U2VjQtbVhwQnJZQmZqTE5RTlRaSnJLMDBYTEZSLWlLbTV1Q2NyTER4SUdvMVZsRmRJTDJhX0JEN2hOWW9DclBUVHlNMHFKV24yVnVCM1A4R1Ewdm5yTU9Dd2VTVnYwbkhNbmdnb0ZVaENHNXFXOVBEZlJkNml5aTl6NkxEVVhKcXJ0d0VQNWEyS1F1T19R?oc=5",
-   "title": "china s weakened job market starts feeling ai impact",
-   "headline": "China's weakened job market starts feeling AI impact"
-  },
-  {
-   "date": "2026-11-20",
-   "url": "https://www.bloomberg.com/news/articles/2026-11-20/china-has-capacity-but-maybe-not-the-will-to-boost-fuel-exports",
-   "title": "china has capacity but maybe not will to boost fuel exports",
-   "headline": "China has capacity but maybe not will to boost fuel exports"
-  },
-  {
-   "date": "2026-11-20",
-   "url": "https://www.reuters.com/business/retail-consumer/us-ai-chip-curbs-hit-china-tech-stocks-spur-self-sufficiency-push-2026-11-20/",
-   "title": "us ai chip curbs hit china tech stocks spur self sufficiency push",
-   "headline": "US AI chip curbs hit China tech stocks, spur self-sufficiency push"
-  },
-  {
-   "date": "2026-11-20",
-   "url": "https://m.sohu.com/a/1104109717_122656950?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334",
-   "title": "tao responds to proposal for 2032 cross strait unified currency",
-   "headline": "TAO responds to proposal for 2032 cross-strait unified currency"
-  },
-  {
-   "date": "2026-11-20",
-   "url": "https://www.economist.com/china/2026/11/19/chinas-prison-for-the-elite-is-massively-expanding",
-   "title": "china s extralegal detention system for elites is expanding",
-   "headline": "China's extralegal detention system for elites is expanding"
-  },
-  {
-   "date": "2026-11-20",
-   "url": "https://www.economist.com/china/2026/11/19/chinas-efforts-to-strengthen-its-safety-net-fuel-public-anger",
-   "title": "china s safety net push fuels public anger",
-   "headline": "China's safety-net push fuels public anger"
-  },
-  {
-   "date": "2026-11-20",
-   "url": "https://www.bloomberg.com/news/articles/2026-11-20/china-axes-palm-oil-purchases-with-storage-space-running-out",
-   "title": "china halts palm oil purchases as storage space runs out",
-   "headline": "China halts palm oil purchases as storage space runs out"
-  },
-  {
    "date": "2026-11-21",
    "url": "https://www.nytimes.com/2026/11/19/world/asia/russia-china-united-states-oil-joint-statement.html",
    "title": "xi trump and putin hold first ever trilateral summit pledge to boost oil supply",
@@ -3713,6 +3419,222 @@
    "url": "https://www.reuters.com/world/china/under-fire-washington-nvidias-huang-finds-sympathy-china-2026-12-04/",
    "title": "huang finds sympathy in china after rough senate week",
    "headline": "Huang Finds Sympathy in China After Rough Senate Week"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://www.inquirer.net/498075/china-coast-guard-fires-water-cannon-at-ph-ship-twice-in-one-day/",
+   "title": "china coast guard fires water cannon at philippine ship twice in one day",
+   "headline": "China Coast Guard fires water cannon at Philippine ship twice in one day"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://mna.mnd.gov.tw/news/detail/?UserKey=55c837bc-5edd-4258-9480-f22f3631c403",
+   "title": "taiwan military tracks 33 pla aircraft ships around taiwan strait",
+   "headline": "Taiwan military tracks 33 PLA aircraft, ships around Taiwan Strait"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://news.republika.co.id/berita/tphvhv484/prabowo-ajak-xi-jinping-kerja-sama-di-laut-china-selatan",
+   "title": "beijing says joint development with indonesia can be south china sea model",
+   "headline": "Beijing says joint development with Indonesia can be South China Sea model"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://www.setn.com/news/1949637",
+   "title": "four china coast guard ships enter restricted waters off kinmen",
+   "headline": "Four China Coast Guard ships enter restricted waters off Kinmen"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://focustaiwan.tw/politics/202612050008",
+   "title": "taiwan expresses condolences over fujian tunnel fire that killed 26",
+   "headline": "Taiwan expresses condolences over Fujian tunnel fire that killed 26"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://en.mofa.gov.tw/News_Content.aspx?n=1329&s=123370",
+   "title": "mofa solemnly refutes false claims regarding the roc taiwan in china oman joint statement",
+   "headline": "MOFA solemnly refutes false claims regarding the ROC (Taiwan) in China-Oman joint statement"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://news.ltn.com.tw/news/politics/paper/1780933",
+   "title": "anti infiltration act amendment to expose china s local collaborators cabinet weighs foreign agent registration",
+   "headline": "Anti-Infiltration Act amendment to expose China's local collaborators, Cabinet weighs foreign agent registration"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://vnembassy-manila.mofa.gov.vn/en/web/ministry-of-foreign-affairs/detail/chi-tiet/vietnam-china-seek-stronger-substantive-parliamentary-cooperation-62746-590.html",
+   "title": "vietnam china seek stronger substantive parliamentary cooperation",
+   "headline": "Vietnam, China seek stronger substantive parliamentary cooperation"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://mediaindonesia.com/ekonomi/963555/tindak-lanjut-pertemuan-prabowo-xi-icic-gandeng-bkpm-genjot-investasi-tiongkok-di-sektor-produktif",
+   "title": "following prabowo xi meeting icic partners with bkpm to boost chinese investment",
+   "headline": "Following Prabowo-Xi meeting, ICIC partners with BKPM to boost Chinese investment"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://www.posttoday.com/politics/752977",
+   "title": "anutin says china confident in thai tourism discusses more durian purchases",
+   "headline": "Anutin says China confident in Thai tourism, discusses more durian purchases"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://www.mofa.gov.mm/en/myanmar-ambassador-to-china-attends-and-delivers-an-opening-remarks-at-the-opening-ceremony-of-the-2026-belt-and-road-global-chambers-of-commerce-and-associations-conference/",
+   "title": "myanmar ambassador to china delivers opening remarks at belt and road chambers conference",
+   "headline": "Myanmar Ambassador to China delivers opening remarks at Belt and Road chambers conference"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://news.ltn.com.tw/news/world/breakingnews/5663878",
+   "title": "exclusive philippines broadcasts 12 warnings on aviation frequency to expel chinese coast guard can t be heard",
+   "headline": "Exclusive: Philippines broadcasts 12 warnings on aviation frequency to expel Chinese coast guard, can't be heard"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://money.udn.com/money/story/5599/9862381",
+   "title": "as anniversary of takaichi s taiwan contingency remarks nears beijing accuses japan of going in circles",
+   "headline": "As anniversary of Takaichi's 'Taiwan contingency' remarks nears, Beijing accuses Japan of 'going in circles'"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://news.pts.org.tw/article/838772",
+   "title": "huang admits chip smuggling and transshipment exists warns of risk to taiwan s semiconductor supply chain",
+   "headline": "Huang admits chip smuggling and transshipment exists, warns of risk to Taiwan's semiconductor supply chain"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://www.taipeitimes.com/News/taiwan/archives/2026/12/05/2003868926",
+   "title": "gta vi sparks china backlash over taiwanese flag",
+   "headline": "GTA VI sparks China backlash over Taiwanese flag"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://www.thehindu.com/sci-tech/technology/chinese-linked-hackers-said-to-have-hacked-several-us-agencies-report/article71779909.ece",
+   "title": "chinese linked hackers said to have hacked several u s agencies report",
+   "headline": "Chinese-linked hackers said to have hacked several U.S. agencies: Report"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://navbharattimes.indiatimes.com/india/india-philippines-tejas-akash-air-defence-deal-beijing-problems-in-south-china-sea/articleshow/136478669.cms",
+   "title": "after brahmos tejas and akash next india offers philippines big deal amid south china sea tensions",
+   "headline": "After BrahMos, Tejas and Akash Next? India Offers Philippines Big Deal Amid South China Sea Tensions"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://www.thestar.com.my/business/insight/2026/12/05/china-factor-in-dc-boom",
+   "title": "china factor in dc boom",
+   "headline": "China factor in DC boom"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://www.orientaldaily.com.my/news/nation/2026/12/05/868178",
+   "title": "deputy minister urges firms to use chinese technology to boost downstream rare earth value",
+   "headline": "Deputy minister urges firms to use Chinese technology to boost downstream rare earth value"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://www.bangkokpost.com/thailand/general/3366660/china-to-join-blitz-on-crime",
+   "title": "china to join blitz on crime",
+   "headline": "China to join blitz on crime"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://www.nationthailand.com/news/world/40074312",
+   "title": "xi sends national day greetings to thai king pledges stronger ties",
+   "headline": "Xi sends National Day greetings to Thai King, pledges stronger ties"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://elevenmyanmar.com/news/myanmar-affairs-analyst-u-min-zin-detained-by-china-transferred-to-a-criminal-detention-centre",
+   "title": "myanmar analyst u min zin detained by china transferred to criminal detention centre",
+   "headline": "Myanmar analyst U Min Zin, detained by China, transferred to criminal detention centre"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://burma.irrawaddy.com/news/2026/12/05/418102.html",
+   "title": "workers at chinese owned garment factory struggle under no raise pledge amid rising prices",
+   "headline": "Workers at Chinese-owned garment factory struggle under no-raise pledge amid rising prices"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://www.gnlm.com.mm/1500-chinese-tourists-to-visit-yangon-mandalay-and-nay-pyi-taw-2/",
+   "title": "1 500 chinese tourists to visit yangon mandalay and nay pyi taw",
+   "headline": "1,500 Chinese tourists to visit Yangon, Mandalay and Nay Pyi Taw"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://www.pelitabrunei.gov.bn/berita/nasional/ppdb-sertai-perhimpunan-agung-interpol-ke-94",
+   "title": "royal brunei police force attends 94th interpol general assembly in hong kong",
+   "headline": "Royal Brunei Police Force attends 94th INTERPOL General Assembly in Hong Kong"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://talk.ltn.com.tw/article/breakingnews/5656537",
+   "title": "beijing packages unification 10 year plan as consensus seizing on signal from tao",
+   "headline": "Beijing packages unification '10-year plan' as consensus, seizing on signal from TAO"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://takshashila.org.in/content/blogs/china-robots-export-controls.html",
+   "title": "china s robots export rule",
+   "headline": "China's Robots Export Rule"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://www.philstar.com/opinion/2026/12/05/2574655/war-over-taiwan-philippines-prepared",
+   "title": "a war over taiwan is the philippines prepared",
+   "headline": "A war over Taiwan: Is the Philippines prepared?"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://www.thejakartapost.com/opinion/2026/12/04/the-power-and-peril-of-a-binding-south-china-sea-code-of-conduct",
+   "title": "the power and peril of a binding south china sea code of conduct",
+   "headline": "The power and peril of a binding South China Sea code of conduct"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://www.chinatimes.com/opinion/20261205002755-262104",
+   "title": "the test of cross strait policy for ruling and opposition parties",
+   "headline": "The test of cross-strait policy for ruling and opposition parties"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://fulcrum.sg/article/commentaries/trumps-ai-chip-controls-and-malaysias-data-centre-dilemma/",
+   "title": "trump s ai chip controls and malaysia s data centre dilemma",
+   "headline": "Trump's AI Chip Controls and Malaysia's Data Centre Dilemma"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://udn.com/news/story/6809/9922408",
+   "title": "菲律賓海防隊 大陸海警船發射水砲阻撓菲方監控科研船",
+   "headline": "菲律賓海防隊：大陸海警船發射水砲阻撓菲方監控科研船"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://www.inquirer.net/497938/pcg-3rd-militia-vessel-joins-chinese-research-ship-off-ilocos-norte/",
+   "title": "pcg spokesperson for the west philippine sea rear adm",
+   "headline": "PCG spokesperson for the West Philippine Sea Rear Adm."
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://www.cna.com.tw/news/aipl/202612050032.aspx",
+   "title": "中共33機艦船台海周邊活動國軍嚴密監控應處",
+   "headline": "中共33機艦船台海周邊活動國軍嚴密監控應處"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://air.mnd.gov.tw/EN/News/News_Detail.aspx?CID=214&ID=59442",
+   "title": "the ministry of national defense said it detected 11 sorties of pla aircraft 7 plan ships and 1 official ship around taiwan",
+   "headline": "The Ministry of National Defense said it detected 11 sorties of PLA aircraft, 7 PLAN ships and 1 official ship around Ta"
+  },
+  {
+   "date": "2026-12-05",
+   "url": "https://www.ettoday.net/news/20261204/3283422.htm",
+   "title": "福建新任省委書記趙龍 持續推動金馬 四通 探索兩岸共同市場",
+   "headline": "福建新任省委書記趙龍：持續推動金馬「四通」　探索兩岸共同市場"
   }
  ]
 }
