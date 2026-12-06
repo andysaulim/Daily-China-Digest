@@ -429,7 +429,6 @@ VERIFIED UPCOMING DATES (use these + any dated events from today's articles):
 
 Jan 1 2027: Singapore takes the ASEAN chair from the Philippines for ASEAN's 60th anniversary year; it will host the ASEAN-China meetings and the South China Sea Code of Conduct talks in 2027 (Manila Times, Nov 17 2026).
 Jan 26 2027: India's Republic Day.
-Jan 2027 (dates not announced): ASEAN Foreign Ministers' Retreat, Singapore.
 Feb 6 2027: Lunar New Year (Hong Kong Observatory calendar).
 Feb 28 2027: Taiwan's 228 Peace Memorial Day.
 Mar 2027 (approximate, early in the month; date not announced): China's NPC and CPPCC annual sessions (Two Sessions).

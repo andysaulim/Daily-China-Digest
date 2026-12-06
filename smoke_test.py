@@ -1096,7 +1096,9 @@ def test_run_postprocess_and_validate():
     check("a moved vernacular item keeps lang and its verbatim original headline",
           c0[1].get("lang") == "ZH-TW" and c0[1].get("original_headline") == ZH_TW_HEAD)
     check("a coverage line is one sentence of at most 30 words",
-          all(len(c["line"].split()) <= 30 and c["line"].count(". ") == 0 for c in c0 + cov),
+          all(len(c["line"].split()) <= 30
+              and __import__("render")._v2_first_sentence(c["line"], min_rest=0) == c["line"]
+              for c in c0 + cov),
           str([c["line"] for c in c0]))
     urls = [it["url"] for sec in run._ARTICLE_SECTIONS for it in d[sec]] + \
            [c["url"] for c in _coverage(d)]
@@ -4103,6 +4105,12 @@ def test_round3b_after_test3():
     check("beijing: statements about Germany or Ming tribute are dropped, the region's stay",
           [o["topic"][:12] for o in ol["official_line"]] == ["South China ", "Zhujiajian p"],
           str([o["topic"] for o in ol["official_line"]]))
+
+    check("coverage line: an abbreviation is not a sentence end (Dec 5: 'Rear Adm.')",
+          run._first_sentence("PCG spokesperson Rear Adm. Jay Tarriela said the vessel arrived. It stayed.")
+          == "PCG spokesperson Rear Adm. Jay Tarriela said the vessel arrived.")
+    check("coverage line: a quotation is never left open",
+          run._first_sentence('Zhao said Fujian will push links to "Kinmen. And Matsu" soon. More.').count('"') % 2 == 0)
     src = inspect_source(run._enforce_tags)
     check("coverage: a relayed ministry is printed as the ministry, via the paper",
           '", via "' in src or "via {paper}" in src)
