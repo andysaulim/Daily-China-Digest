@@ -2836,6 +2836,40 @@ _BEIJING_REGION_EXTRA = (
     "缅甸", "緬甸", "柬埔寨", "老挝", "寮國", "新加坡", "文莱", "汶萊", "东帝汶", "東帝汶")
 
 
+def _drop_coverage_url_repeats(digest: dict) -> list[str]:
+    """A coverage entry whose article is already used elsewhere in the brief
+    (a list, Local analysis, What Beijing said, the visits) is dropped here,
+    not sent back for a whole regeneration. The Dec 6 live run paid $0.95 to
+    regenerate every request because the Beijing request quoted the ETtoday
+    article that the frame had used as a coverage line."""
+    used = set()
+    # The same sections the validator checks (_ALL_ITEM_SECTIONS): a visit may
+    # share an article with a coverage line.
+    for sec in _ALL_ITEM_SECTIONS:
+        if sec == "top_stories":
+            continue
+        for it in digest.get(sec) or []:
+            if isinstance(it, dict) and _item_url(it):
+                used.add(_item_url(it))
+    for ts in digest.get("top_stories") or []:
+        if isinstance(ts, dict) and _item_url(ts):
+            used.add(_item_url(ts))
+    log, seen = [], set()
+    for ts, cov in _coverage_entries(digest):
+        keep = []
+        for e in cov:
+            u = _item_url(e) if isinstance(e, dict) else ""
+            if u and (u in used or u in seen):
+                log.append(f"    - coverage: dropped '{str(e.get('line'))[:45]}' (its article is used elsewhere)")
+                _note_drop("coverage", e, "its article is used elsewhere in the brief")
+                continue
+            if u:
+                seen.add(u)
+            keep.append(e)
+        ts["coverage"] = keep
+    return log
+
+
 def _gate_official_scope(digest: dict) -> list[str]:
     """What Beijing said is Beijing on Taiwan, India, Southeast Asia or the
     South China Sea. Test 11 carried Germany's foreign minister's visit and a
@@ -3197,6 +3231,7 @@ def _postprocess_digest(digest: dict, payload: dict, prev_urls: set, prev_titles
     log += _gate_government_voice(digest, payload)
     log += _gate_relevance(digest, payload)
     log += _gate_official_scope(digest)
+    log += _drop_coverage_url_repeats(digest)
     log += _gate_local_analysis(digest, payload)
     log += _dedupe_cross_day(digest, prev_urls, prev_titles)
     log += _dedupe_within(digest)

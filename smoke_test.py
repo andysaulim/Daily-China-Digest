@@ -4111,6 +4111,17 @@ def test_round3b_after_test3():
           == "PCG spokesperson Rear Adm. Jay Tarriela said the vessel arrived.")
     check("coverage line: a quotation is never left open",
           run._first_sentence('Zhao said Fujian will push links to "Kinmen. And Matsu" soon. More.').count('"') % 2 == 0)
+
+    # A coverage URL used elsewhere is dropped, not regenerated (Dec 6 live: $0.95)
+    U6 = "https://www.ettoday.net/news/20261206/3284248.htm"
+    d6 = {"top_stories": [{"url": "https://a.example/t", "coverage": [
+              {"url": U6, "line": "ETtoday reported it."}, {"url": "https://b.example/c", "line": "Other."}]}],
+          "official_line": [{"url": U6, "statement": "x"}]}
+    run._drop_coverage_url_repeats(d6)
+    check("coverage: an entry whose article is quoted in What Beijing said is dropped, not regenerated",
+          [c["url"] for c in d6["top_stories"][0]["coverage"]] == ["https://b.example/c"])
+    check("prompt: quotation marks inside JSON text are curly, never straight",
+          "QUOTATION MARKS INSIDE JSON" in dg.SYSTEM_PROMPT)
     src = inspect_source(run._enforce_tags)
     check("coverage: a relayed ministry is printed as the ministry, via the paper",
           '", via "' in src or "via {paper}" in src)

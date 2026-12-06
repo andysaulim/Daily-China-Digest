@@ -112,7 +112,8 @@ VERNACULAR SOURCES (items whose "lang" is not "EN"):
 - Output "original_headline": the article's title, VERBATIM, in its own language and script, character for character. Do not transliterate, shorten, correct or re-punctuate it.
 - Output "headline": a FAITHFUL English translation of that headline. Translate what it says; do not improve it, soften it, sharpen it or swap in a wire-style headline. If the original headline is a question, the translation is a question. If it uses a term for a place or a party that an English-language outlet would phrase differently, keep the source's term in translation.
 - For English-language items omit lang and original_headline entirely, and use the outlet's own headline as the headline (trim only a trailing outlet name).
-- THEIR OWN WORDS: the brief shows HOW each place frames China, so every top-story body, every body_text and every coverage line carries at least one short phrase in quotation marks taken word for word from the article: the term the outlet or ministry chose ("unauthorized marine scientific research", "gray-zone harassment", "strategic choice and top priority", "infiltration"). For a non-English article the phrase is a faithful translation of the article's own words. Quote the source's choice of words; never characterize it yourself ("a hawkish take", "a sharp rebuke" are analysis and are forbidden). Post-processing removes the quotation marks from any phrase it cannot find in the article.
+- QUOTATION MARKS INSIDE JSON: in every text value, write quotation marks as curly quotes “like this” (and ‘ ’ inside them), never straight double quotes. A straight " inside a JSON string breaks the reply.
+- THEIR OWN WORDS: the brief shows HOW each place frames China, so every top-story body, every body_text and every coverage line carries at least one short phrase in curly quotation marks “…” taken word for word from the article: the term the outlet or ministry chose ("unauthorized marine scientific research", "gray-zone harassment", "strategic choice and top priority", "infiltration"). For a non-English article the phrase is a faithful translation of the article's own words. Quote the source's choice of words; never characterize it yourself ("a hawkish take", "a sharp rebuke" are analysis and are forbidden). Post-processing removes the quotation marks from any phrase it cannot find in the article.
 - A TRANSLATED HEADLINE KEEPS ITS TONE: an exclamation, a loaded word or a sarcastic question in the original stays in the English ("Outrageous! Beijing hypes claim that Batanes belongs to China", not "Report on Batanes claim").
 - NO FILLER: never a sentence that says what an article does not contain ("The report gives no further detail", "No further information was given"). End the item instead.
 - A US company, a US court or the US Congress is not the story of this brief: an item about Nvidia, a congressional hearing or US export rules belongs only when a government or company IN the region acts on it, and then that action is the item.
@@ -2621,8 +2622,15 @@ def _stream_claude(client, messages: list, max_tokens: int = MAX_OUTPUT_TOKENS,
             raise ValueError("Empty response from Claude API")
         try:
             parsed = _robust_json_parse(raw_text)
-        except json.JSONDecodeError:
-            _fail("unparseable reply" + (" (truncated at max_tokens)" if stop == "max_tokens" else ""))
+        except json.JSONDecodeError as e:
+            # Name where the JSON broke, with the text around it: the Dec 6 live
+            # frame failed twice and the log said only "unparseable reply".
+            pos = getattr(e, "pos", None)
+            where = ""
+            if isinstance(pos, int) and 0 <= pos <= len(raw_text):
+                where = f" at char {pos}: ...{raw_text[max(0, pos - 80):pos + 40]!r}..."
+            _fail("unparseable reply" + (" (truncated at max_tokens)" if stop == "max_tokens" else "")
+                  + (f" ({e.msg}{where})" if getattr(e, "msg", None) else ""))
             raise
         if not isinstance(parsed, dict):
             _fail("reply is not a JSON object")
