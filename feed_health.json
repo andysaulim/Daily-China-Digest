@@ -7,7 +7,7 @@
  },
  "8視界 8world": {
   "empty_runs": 0,
-  "last_count": 76,
+  "last_count": 75,
   "last_ok": "2026-12-06",
   "last_seen": "2026-12-06"
  },
@@ -87,7 +87,7 @@
  "Abante (Tagalog)": {
   "empty_runs": 0,
   "fallback": "2026-12-06",
-  "last_count": 6,
+  "last_count": 5,
   "last_ok": "2026-12-06",
   "last_seen": "2026-12-06"
  },
@@ -226,7 +226,7 @@
  "BBC हिंदी": {
   "empty_runs": 0,
   "fallback": "2026-12-06",
-  "last_count": 36,
+  "last_count": 37,
   "last_ok": "2026-12-06",
   "last_seen": "2026-12-06"
  },
@@ -395,7 +395,7 @@
  "Borneo Post": {
   "empty_runs": 0,
   "fallback": "2026-12-06",
-  "last_count": 75,
+  "last_count": 73,
   "last_ok": "2026-12-06",
   "last_seen": "2026-12-06"
  },
@@ -470,7 +470,7 @@
  },
  "Báo Chính phủ (VGP)": {
   "empty_runs": 0,
-  "last_count": 84,
+  "last_count": 85,
   "last_ok": "2026-12-06",
   "last_seen": "2026-12-06"
  },
@@ -598,7 +598,7 @@
  },
  "CRI Tiếng Việt (China Media Group)": {
   "empty_runs": 0,
-  "last_count": 12,
+  "last_count": 8,
   "last_ok": "2026-12-06",
   "last_seen": "2026-12-06"
  },
@@ -616,7 +616,7 @@
  },
  "CRI தமிழ் (China Media Group)": {
   "empty_runs": 0,
-  "last_count": 3,
+  "last_count": 2,
   "last_ok": "2026-12-06",
   "last_seen": "2026-12-06"
  },
@@ -801,7 +801,7 @@
  "China Daily Opinion": {
   "empty_runs": 0,
   "fallback": "2026-12-04",
-  "last_count": 77,
+  "last_count": 78,
   "last_ok": "2026-12-06",
   "last_seen": "2026-12-06"
  },
@@ -911,7 +911,7 @@
  "DW हिन्दी": {
   "empty_runs": 0,
   "fallback": "2026-12-06",
-  "last_count": 39,
+  "last_count": 41,
   "last_ok": "2026-12-06",
   "last_seen": "2026-12-06"
  },
@@ -923,7 +923,7 @@
  },
  "Deccan Herald": {
   "empty_runs": 0,
-  "last_count": 93,
+  "last_count": 95,
   "last_ok": "2026-12-06",
   "last_seen": "2026-12-06"
  },
@@ -941,7 +941,7 @@
  },
  "Delhi Policy Group": {
   "empty_runs": 0,
-  "last_count": 55,
+  "last_count": 54,
   "last_ok": "2026-12-06",
   "last_seen": "2026-12-06"
  },
@@ -1053,7 +1053,7 @@
  "Financial Express": {
   "empty_runs": 0,
   "fallback": "2026-12-06",
-  "last_count": 58,
+  "last_count": 59,
   "last_ok": "2026-12-06",
   "last_seen": "2026-12-06"
  },
@@ -1121,7 +1121,7 @@
  },
  "Fresh News": {
   "empty_runs": 0,
-  "last_count": 31,
+  "last_count": 29,
   "last_ok": "2026-12-06",
   "last_seen": "2026-12-06"
  },
@@ -1656,7 +1656,7 @@
  },
  "Jakarta Post": {
   "empty_runs": 0,
-  "last_count": 16,
+  "last_count": 14,
   "last_ok": "2026-12-06",
   "last_seen": "2026-12-06"
  },
@@ -1705,7 +1705,7 @@
  },
  "KPL (Lao News Agency)": {
   "empty_runs": 0,
-  "last_count": 54,
+  "last_count": 53,
   "last_ok": "2026-12-06",
   "last_seen": "2026-12-06"
  },
@@ -1946,7 +1946,7 @@
  },
  "Maritim Malaysia (MMEA)": {
   "empty_runs": 0,
-  "last_count": 47,
+  "last_count": 42,
   "last_ok": "2026-12-06",
   "last_seen": "2026-12-06"
  },
@@ -1958,7 +1958,7 @@
  },
  "Media Indonesia Editorial": {
   "empty_runs": 0,
-  "last_count": 68,
+  "last_count": 67,
   "last_ok": "2026-12-06",
   "last_seen": "2026-12-06"
  },
@@ -1992,7 +1992,7 @@
  "Mothership": {
   "empty_runs": 0,
   "fallback": "2026-12-06",
-  "last_count": 40,
+  "last_count": 39,
   "last_ok": "2026-12-06",
   "last_seen": "2026-12-06"
  },
@@ -2269,7 +2269,7 @@
  },
  "PRC Embassy Manila": {
   "empty_runs": 0,
-  "last_count": 8,
+  "last_count": 9,
   "last_ok": "2026-12-06",
   "last_seen": "2026-12-06"
  },
@@ -2293,7 +2293,7 @@
  },
  "PTI": {
   "empty_runs": 0,
-  "last_count": 26,
+  "last_count": 25,
   "last_ok": "2026-12-06",
   "last_seen": "2026-12-06"
  },
@@ -2380,7 +2380,7 @@
  },
  "Phnom Penh Post Opinion": {
   "empty_runs": 0,
-  "last_count": 89,
+  "last_count": 87,
   "last_ok": "2026-12-06",
   "last_seen": "2026-12-06"
  },
@@ -2411,7 +2411,7 @@
  },
  "Quân đội Nhân dân": {
   "empty_runs": 0,
-  "last_count": 26,
+  "last_count": 27,
   "last_ok": "2026-12-06",
   "last_seen": "2026-12-06"
  },
@@ -2436,7 +2436,7 @@
  },
  "RTI English": {
   "empty_runs": 0,
-  "last_count": 29,
+  "last_count": 24,
   "last_ok": "2026-12-06",
   "last_seen": "2026-12-06"
  },
@@ -2469,7 +2469,7 @@
  "Republika": {
   "empty_runs": 0,
   "fallback": "2026-12-06",
-  "last_count": 30,
+  "last_count": 15,
   "last_ok": "2026-12-06",
   "last_seen": "2026-12-06"
  },
@@ -3037,7 +3037,7 @@
  },
  "The Telegraph India": {
   "empty_runs": 0,
-  "last_count": 45,
+  "last_count": 44,
   "last_ok": "2026-12-06",
   "last_seen": "2026-12-06"
  },
@@ -3638,7 +3638,7 @@
  },
  "আনন্দবাজার পত্রিকা Anandabazar": {
   "empty_runs": 0,
-  "last_count": 55,
+  "last_count": 59,
   "last_ok": "2026-12-06",
   "last_seen": "2026-12-06"
  },
@@ -3656,7 +3656,7 @@
  },
  "বর্তমান Bartaman": {
   "empty_runs": 0,
-  "last_count": 44,
+  "last_count": 43,
   "last_ok": "2026-12-06",
   "last_seen": "2026-12-06"
  },
@@ -3668,13 +3668,13 @@
  },
  "সংবাদ প্রতিদিন Sangbad Pratidin": {
   "empty_runs": 0,
-  "last_count": 86,
+  "last_count": 88,
   "last_ok": "2026-12-06",
   "last_seen": "2026-12-06"
  },
  "ਜਗ ਬਾਣੀ Jag Bani": {
   "empty_runs": 0,
-  "last_count": 21,
+  "last_count": 20,
   "last_ok": "2026-12-06",
   "last_seen": "2026-12-06"
  },
@@ -3735,7 +3735,7 @@
  },
  "தினத்தந்தி Daily Thanthi": {
   "empty_runs": 0,
-  "last_count": 54,
+  "last_count": 55,
   "last_ok": "2026-12-06",
   "last_seen": "2026-12-06"
  },
@@ -3765,7 +3765,7 @@
  },
  "ఆంధ్రజ్యోతి Andhra Jyothy": {
   "empty_runs": 0,
-  "last_count": 40,
+  "last_count": 39,
   "last_ok": "2026-12-06",
   "last_seen": "2026-12-06"
  },
@@ -3913,7 +3913,7 @@
  },
  "ไทยพีบีเอส Thai PBS": {
   "empty_runs": 0,
-  "last_count": 82,
+  "last_count": 83,
   "last_ok": "2026-12-06",
   "last_seen": "2026-12-06"
  },
@@ -3933,7 +3933,7 @@
  },
  "မြန်မာ၊ တရုတ် ခရီးစဉ်များ": {
   "empty_runs": 0,
-  "last_count": 36,
+  "last_count": 2,
   "last_ok": "2026-12-06",
   "last_seen": "2026-12-06"
  },
@@ -3963,7 +3963,7 @@
  },
  "ថ្មីៗ Thmey Thmey": {
   "empty_runs": 0,
-  "last_count": 45,
+  "last_count": 44,
   "last_ok": "2026-12-06",
   "last_seen": "2026-12-06"
  },
@@ -4029,7 +4029,7 @@
  },
  "中国海警 (China Coast Guard ZH)": {
   "empty_runs": 0,
-  "last_count": 29,
+  "last_count": 28,
   "last_ok": "2026-12-06",
   "last_seen": "2026-12-06"
  },
@@ -4061,13 +4061,13 @@
  },
  "中國時報 時論廣場": {
   "empty_runs": 0,
-  "last_count": 34,
+  "last_count": 30,
   "last_ok": "2026-12-06",
   "last_seen": "2026-12-06"
  },
  "中國時報 社論": {
   "empty_runs": 0,
-  "last_count": 34,
+  "last_count": 30,
   "last_ok": "2026-12-06",
   "last_seen": "2026-12-06"
  },
@@ -4171,13 +4171,13 @@
  },
  "北京会见 南亚与中南半岛 (Beijing meetings ZH, mainland)": {
   "empty_runs": 0,
-  "last_count": 15,
+  "last_count": 14,
   "last_ok": "2026-12-06",
   "last_seen": "2026-12-06"
  },
  "北京会见 海洋东南亚 (Beijing meetings ZH, maritime)": {
   "empty_runs": 0,
-  "last_count": 15,
+  "last_count": 13,
   "last_ok": "2026-12-06",
   "last_seen": "2026-12-06"
  },
@@ -4415,7 +4415,7 @@
  },
  "来华访问 海洋东南亚 (visits to China ZH, maritime)": {
   "empty_runs": 0,
-  "last_count": 18,
+  "last_count": 17,
   "last_ok": "2026-12-06",
   "last_seen": "2026-12-06"
  },
@@ -4451,7 +4451,7 @@
  },
  "海军出访与靠泊 (PLA Navy port calls ZH)": {
   "empty_runs": 0,
-  "last_count": 37,
+  "last_count": 35,
   "last_ok": "2026-12-06",
   "last_seen": "2026-12-06"
  },
@@ -4590,7 +4590,7 @@
  },
  "聯合報 社論": {
   "empty_runs": 0,
-  "last_count": 79,
+  "last_count": 78,
   "last_ok": "2026-12-06",
   "last_seen": "2026-12-06"
  },
