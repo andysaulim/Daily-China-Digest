@@ -112,7 +112,8 @@ VERNACULAR SOURCES (items whose "lang" is not "EN"):
 - Output "original_headline": the article's title, VERBATIM, in its own language and script, character for character. Do not transliterate, shorten, correct or re-punctuate it.
 - Output "headline": a FAITHFUL English translation of that headline. Translate what it says; do not improve it, soften it, sharpen it or swap in a wire-style headline. If the original headline is a question, the translation is a question. If it uses a term for a place or a party that an English-language outlet would phrase differently, keep the source's term in translation.
 - For English-language items omit lang and original_headline entirely, and use the outlet's own headline as the headline (trim only a trailing outlet name).
-- THEIR OWN WORDS: the brief shows HOW each place frames China, so every top-story body, every body_text and every coverage line carries at least one short phrase in quotation marks taken word for word from the article: the term the outlet or ministry chose ("unauthorized marine scientific research", "gray-zone harassment", "strategic choice and top priority", "infiltration"). For a non-English article the phrase is a faithful translation of the article's own words. Quote the source's choice of words; never characterize it yourself ("a hawkish take", "a sharp rebuke" are analysis and are forbidden). Post-processing removes the quotation marks from any phrase it cannot find in the article.
+- QUOTATION MARKS INSIDE JSON: in every text value, write quotation marks as curly quotes “like this” (and ‘ ’ inside them), never straight double quotes. A straight " inside a JSON string breaks the reply.
+- THEIR OWN WORDS: the brief shows HOW each place frames China, so every top-story body, every body_text and every coverage line carries at least one short phrase in curly quotation marks “…” taken word for word from the article: the term the outlet or ministry chose ("unauthorized marine scientific research", "gray-zone harassment", "strategic choice and top priority", "infiltration"). For a non-English article the phrase is a faithful translation of the article's own words. Quote the source's choice of words; never characterize it yourself ("a hawkish take", "a sharp rebuke" are analysis and are forbidden). Post-processing removes the quotation marks from any phrase it cannot find in the article.
 - A TRANSLATED HEADLINE KEEPS ITS TONE: an exclamation, a loaded word or a sarcastic question in the original stays in the English ("Outrageous! Beijing hypes claim that Batanes belongs to China", not "Report on Batanes claim").
 - NO FILLER: never a sentence that says what an article does not contain ("The report gives no further detail", "No further information was given"). End the item instead.
 - A US company, a US court or the US Congress is not the story of this brief: an item about Nvidia, a congressional hearing or US export rules belongs only when a government or company IN the region acts on it, and then that action is the item.
@@ -429,7 +430,6 @@ VERIFIED UPCOMING DATES (use these + any dated events from today's articles):
 
 Jan 1 2027: Singapore takes the ASEAN chair from the Philippines for ASEAN's 60th anniversary year; it will host the ASEAN-China meetings and the South China Sea Code of Conduct talks in 2027 (Manila Times, Nov 17 2026).
 Jan 26 2027: India's Republic Day.
-Jan 2027 (dates not announced): ASEAN Foreign Ministers' Retreat, Singapore.
 Feb 6 2027: Lunar New Year (Hong Kong Observatory calendar).
 Feb 28 2027: Taiwan's 228 Peace Memorial Day.
 Mar 2027 (approximate, early in the month; date not announced): China's NPC and CPPCC annual sessions (Two Sessions).
@@ -1276,9 +1276,9 @@ SPLIT_CAPS = {
         "press": {"taiwan": 10, "india": 10, "sea": 14},
         "beijing_statements": 10, "beijing_media": 4, "wire": 6, "visits": 10,
     },
-    # Taiwan's press block was the largest request (96,000 input tokens in test
-    # 9) and filled its lists with room to spare; 44 -> 32.
-    "taiwan": {"government": 18, "press": 32, "editorial": 12},
+    # Test 11 cut this to 32 to save money and the press list fell from 5 items
+    # to 2; about $1 an issue is acceptable (Dec 4 2026), so it stays at 44.
+    "taiwan": {"government": 18, "press": 44, "editorial": 12},
     "india": {"government": 18, "press": 56, "editorial": 12},
     "sea": {"government": 28, "press": 66, "editorial": 16},
 }
@@ -2406,7 +2406,11 @@ def _robust_json_parse(raw: str) -> dict:
 FAST_MODEL = os.environ.get("DIGEST_FAST_MODEL") or "claude-sonnet-5"
 # Extraction requests (the visits panel, what Beijing said): find and list,
 # no editorial judgment. Twenty times cheaper than the fast model per token.
-EXTRACT_MODEL = os.environ.get("DIGEST_EXTRACT_MODEL") or "claude-haiku-5-5"
+# Test 11 ran these on claude-haiku-5-5 for half a cent each and they picked a
+# PLA Weibo history post, a May customs notice and Germany's FM visit as
+# "what Beijing said"; back on the fast model. Set DIGEST_EXTRACT_MODEL to try
+# a cheaper one.
+EXTRACT_MODEL = os.environ.get("DIGEST_EXTRACT_MODEL") or FAST_MODEL
 PRIMARY_MODEL = os.environ.get("DIGEST_PRIMARY_MODEL") or "claude-opus-5"
 
 # Adaptive thinking; budget_tokens is rejected on this generation. Effort
@@ -2618,8 +2622,15 @@ def _stream_claude(client, messages: list, max_tokens: int = MAX_OUTPUT_TOKENS,
             raise ValueError("Empty response from Claude API")
         try:
             parsed = _robust_json_parse(raw_text)
-        except json.JSONDecodeError:
-            _fail("unparseable reply" + (" (truncated at max_tokens)" if stop == "max_tokens" else ""))
+        except json.JSONDecodeError as e:
+            # Name where the JSON broke, with the text around it: the Dec 6 live
+            # frame failed twice and the log said only "unparseable reply".
+            pos = getattr(e, "pos", None)
+            where = ""
+            if isinstance(pos, int) and 0 <= pos <= len(raw_text):
+                where = f" at char {pos}: ...{raw_text[max(0, pos - 80):pos + 40]!r}..."
+            _fail("unparseable reply" + (" (truncated at max_tokens)" if stop == "max_tokens" else "")
+                  + (f" ({e.msg}{where})" if getattr(e, "msg", None) else ""))
             raise
         if not isinstance(parsed, dict):
             _fail("reply is not a JSON object")
