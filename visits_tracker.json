@@ -16,15 +16,53 @@
   {
    "direction": "to_china",
    "official": "To Lam",
-   "title": "Party General Secretary and State President",
+   "title": "General Secretary and State President",
    "destination": "China",
    "from": "Vietnam",
    "status": "announced",
-   "detail": "Vietnam's permanent Deputy Foreign Minister Nguyen Minh Vu gave an interview ahead of the state visit to China by To Lam and his wife, the Vietnamese embassy in Beijing said.",
-   "source": "Vietnam MOFA / Embassy in Beijing",
+   "detail": "Vietnam's General Secretary and President To Lam will make a state visit to China with his spouse, Deputy Foreign Minister Nguyen Minh Vu said.",
+   "source": "Bộ Ngoại giao Việt Nam",
    "url": "https://vnembassy-beijing.mofa.gov.vn/vi/web/guest/tin-chi-tiet/chi-tiet/uy-vien-trung-uong-dang-pho-bi-thu-dang-uy-bo-thu-truong-thuong-truc-bo-ngoai-giao-nguyen-minh-vu-tra-loi-phong-van-truoc-chuyen-tham-cap-nha-nuoc-den-trung-quoc-cua-tong-bi-thu-chu-tich-nuoc-to-lam-va-phu-nhan-59410-140.html",
    "first_reported": "2026-12-06",
-   "last_reported": "2026-12-06"
+   "last_reported": "2026-12-07"
+  },
+  {
+   "direction": "to_china",
+   "official": "Chen Yu-jen",
+   "title": "Kinmen County Magistrate-elect and Legislator",
+   "destination": "Beijing",
+   "from": "Taiwan",
+   "status": "concluded",
+   "detail": "Met Taiwan Affairs Office Director Song Tao in Beijing shortly after winning the Kinmen magistrate race, PTS reported.",
+   "source": "PTS",
+   "url": "https://news.pts.org.tw/article/838919",
+   "first_reported": "2026-12-07",
+   "last_reported": "2026-12-07"
+  },
+  {
+   "direction": "to_china",
+   "official": "To Lam, General Secretary and State President of Vietnam",
+   "title": "Vietnam's Deputy Foreign Minister Nguyen Minh Vu gives interview ahead of state visit to China by To Lam and his spouse",
+   "destination": "China",
+   "from": "Vietnam",
+   "status": "announced",
+   "detail": "Deputy Foreign Minister Nguyen Minh Vu answered an interview ahead of the state-level visit to China by General Secretary and State President To Lam and his spouse.",
+   "source": "Đại sứ quán Việt Nam tại Trung Quốc (Bộ Ngoại giao Việt Nam)",
+   "url": "https://vnembassy-beijing.mofa.gov.vn/vi/web/guest/tin-chi-tiet/chi-tiet/uy-vien-trung-uong-dang-pho-bi-thu-dang-uy-bo-thu-truong-thuong-truc-bo-ngoai-giao-nguyen-minh-vu-tra-loi-phong-van-truoc-chuyen-tham-cap-nha-nuoc-den-trung-quoc-cua-tong-bi-thu-chu-tich-nuoc-to-lam-va-phu-nhan-59410-140.html",
+   "first_reported": "2026-12-07",
+   "last_reported": "2026-12-07"
+  },
+  {
+   "direction": "to_region",
+   "official": "Lu Shan",
+   "title": "Shanghai Vice Mayor",
+   "destination": "Taiwan",
+   "status": "announced",
+   "detail": "Shanghai is expected to send Vice Mayor Lu Shan to lead its delegation to the Taipei-Shanghai Forum, with MAC Chairman Chiu Chui-cheng noting Shanghai sent a vice mayor in 2024 as well.",
+   "source": "中央社 CNA",
+   "url": "https://www.cna.com.tw/news/acn/202612070087.aspx",
+   "first_reported": "2026-12-07",
+   "last_reported": "2026-12-07"
   }
  ]
 }
