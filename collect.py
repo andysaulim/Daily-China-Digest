@@ -1590,6 +1590,43 @@ SEA_BUSINESS_FEEDS = {
         '("Hengyi" OR "Chinese Chamber" OR investors OR "Muara Besar" OR BEDB) (China OR Chinese)'),
 }
 
+# Native Chinese-language press across ASEAN (Dec 8 2026, Andy: "wherever there's
+# chinese press in those countries that's native"). Each domain was confirmed only by
+# indexed 2026 article pages found through web search; no feed was fetched from the
+# build container, so every native feed below is unverified. Lingua Sinica's outlet
+# dispatches are the basis for most state_linked calls. Left out for want of a working
+# site: Overseas Chinese Daily News (Sabah), Harian Indonesia, Tong Hua Daily, Kia Hua
+# Tong Nguan, Asia News Times, Sin Chew Cambodia, Commercial News (Cambodia), the
+# Chinese Times (Laos, Facebook only). World Journal Thailand closed Jan 1 2025.
+# Brunei and Timor-Leste have no native Chinese-language outlet.
+SEA_CHINESE_PRESS_FEEDS = {
+    "光明日報 Guang Ming Daily":   _press("Malaysia", "ZH", "guangming.com.my"),
+    "光華日報 Kwong Wah Yit Poh":  _press("Malaysia", "ZH", "kwongwah.com.my",
+                                          "https://www.kwongwah.com.my/feed/"),  # unverified
+    "詩華日報 See Hua Daily News": _press("Malaysia", "ZH", "news.seehua.com"),
+    "新明日報 Shin Min Daily News": _press("Singapore", "ZH", "shinmin.sg"),  # SPH Media, tagged as Zaobao is
+    "印尼商報 Indonesia Shang Bao": _press("Indonesia", "ZH", "shangbaoindonesia.com"),
+    "國際日報 Guoji Ribao":        _press("Indonesia", "ZH", "guojiribao.com",
+                                          "https://guojiribao.com/feed/"),  # unverified; Jawa Pos Group, editorially pro-Beijing, no state ownership found
+    "千島日報 Harian Nusantara":   _press("Indonesia", "ZH", "qiandaoribao.com",
+                                          "https://qiandaoribao.com/feed/"),  # unverified
+    "印華日報 Harian InHua":       _press("Indonesia", "ZH", "harianinhuaonline.com"),  # Lingua Sinica: Taiwan and Hong Kong coverage follows CCP lines; ownership not shown, so not tagged
+    "商報 Chinese Commercial News": _press("Philippines", "ZH", "shangbao.com.ph", state_linked=True),  # PRC: China News Service is a key partner; the site republishes CNS copy
+    "世界日報 World News (PH)":    _press("Philippines", "ZH", "worldnews.net.ph", state_linked=True),  # PRC: member of the CNS-run Global Chinese Media Cooperative Union; unverified, no indexed pages found
+    "聯合日報 United Daily News (PH)": _press("Philippines", "ZH", "unitednews.net.ph"),
+    "泰國頭條新聞 Thailand Headlines": _press("Thailand", "ZH", "thaiheadlines.com",
+                                          "https://www.thaiheadlines.com/feed/",  # unverified
+                                          state_linked=True),  # PRC: Thai Jiaranai Group, linked by Lingua Sinica to CITIC
+    "泰國網 Taiguo.com":           _press("Thailand", "ZH", "taiguo.com",
+                                          "https://www.taiguo.com/feed/"),  # unverified; Xin Tai Daily's site
+    "柬華日報 Jian Hua Daily":     _press("Cambodia", "ZH", "jianhuadaily.com"),  # organ of the Federation of Khmer Chinese in Cambodia, close to the PRC embassy; a community body, not tagged
+    "柬中時報 Cambodia China Times": _press("Cambodia", "ZH", "cc-times.com"),
+    "金鳳凰 Golden Phoenix":       _press("Myanmar", "ZH", "mmgpmedia.com"),  # licensed by Myanmar's Ministry of Information; no PRC ownership shown
+    "西貢解放日報 SGGP Chinese":   _press("Vietnam", "ZH", "cn.sggp.org.vn", state_linked=True),  # Vietnam: Ho Chi Minh City party committee paper
+    "越通社 VietnamPlus Chinese":  _press("Vietnam", "ZH", "zh.vietnamplus.vn", state_linked=True),  # Vietnam: Vietnam News Agency
+    "人民報 Nhan Dan Chinese":     _press("Vietnam", "ZH", "cn.nhandan.vn", state_linked=True),  # Vietnam: Communist Party organ
+}
+
 FEED_GROUPS = [
     ("taiwan", "government", TAIWAN_GOV_FEEDS,      48),
     ("india",  "government", INDIA_GOV_FEEDS,       48),
@@ -1602,6 +1639,7 @@ FEED_GROUPS = [
     ("india",  "press",      INDIA_TOPIC_FEEDS,     24),
     ("sea",    "press",      SEA_PRESS_FEEDS,       24),
     ("sea",    "press",      SEA_BUSINESS_FEEDS,    48),
+    ("sea",    "press",      SEA_CHINESE_PRESS_FEEDS, 24),
     ("taiwan", "press",      TAIWAN_VISIT_FEEDS,    72),
     ("india",  "press",      INDIA_VISIT_FEEDS,     72),
     ("sea",    "press",      SEA_VISIT_FEEDS,       72),
