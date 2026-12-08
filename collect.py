@@ -1988,20 +1988,8 @@ SEA_GOV_EXTRA_FEEDS = {
     "Jabatan Perdana Menteri Prime Minister's Office (Brunei)": _gov('Brunei', 'EN', 'pmo.gov.bn'),
     # evidence: https://www.mindef.gov.bn/Lists/News/print.aspx?ID=6490
     'Kementerian Pertahanan Ministry of Defence (Brunei)': _gov('Brunei', 'EN', 'mindef.gov.bn'),
-    # evidence: https://www.rtbnews.rtb.gov.bn/Lists/News%202018/NewDispForm.aspx?ID=53049
-    'RTB News Radio Television Brunei': _press('Brunei', 'EN', 'rtbnews.rtb.gov.bn', state_linked=True),  # Brunei: Radio Television Brunei is a department of the Prime Minister's Office.
     # evidence: https://na.gov.la/%E0%BA%9E%E0%BA%BB%E0%BA%9A%E0%BA%9B%E0%BA%B0%E0%BA%AA%E0%BA%AD%E0%BA%87%E0%BA%9D%E0%BB%88%E0%BA%B2%E0%BA%8D-%E0%BA%A5%E0%BA%B2%E0%BA%A7-%E0%BA%88%E0%BA%B5%E0%BA%99/
     'ສະພາແຫ່ງຊາດ National Assembly of the Lao PDR': _gov('Laos', 'LO', 'na.gov.la'),
-    # evidence: https://lnr.org.la/%E0%BA%8A%E0%BA%B5%E0%BB%89%E0%BB%81%E0%BA%88%E0%BA%87%E0%BB%80%E0%BA%AB%E0%BA%94%E0%BA%9C%E0%BA%B9%E0%BB%89%E0%BB%82%E0%BA%94%E0%BA%8D%E0%BA%AA%E0%BA%B2%E0%BA%99%E0%BA%95%E0%BB%88%E0%BA%B2%E0%BA%87/
-    'ວິທະຍຸແຫ່ງຊາດລາວ Lao National Radio': _press('Laos', 'LO', 'lnr.org.la', state_linked=True),  # Laos: national broadcaster under the Ministry of Information, Culture and Tourism.
-    # evidence: https://lntv.gov.la/content/521
-    'ໂທລະພາບແຫ່ງຊາດລາວ Lao National Television (LNTV)': _press('Laos', 'LO', 'lntv.gov.la', state_linked=True),  # Laos: national television under the Ministry of Information, Culture and Tourism.
-    # evidence: https://laoedaily.com.la/2024/07/09/134252/
-    'ໜັງສືພິມເສດຖະກິດລາວ Lao Economic Daily': _press('Laos', 'LO', 'laoedaily.com.la'),
-    # evidence: https://myawady.net.mm/vice-president-daw-nan-ni-ni-aye-receives-ambassador-peoples-republic-china-myanmar-he-ms-ma-jia
-    'မြဝတီ Myawady (Tatmadaw news)': _press('Myanmar', 'EN', 'myawady.net.mm', state_linked=True),  # Myanmar: owned and run by the armed forces (Tatmadaw).
-    # evidence: https://www.mrtv.gov.mm/en/news-276556
-    'မြန်မာ့အသံနှင့်ရုပ်မြင်သံကြား MRTV': _press('Myanmar', 'MY', 'mrtv.gov.mm', state_linked=True),  # Myanmar: state broadcaster under the Ministry of Information.
     # evidence: https://pressocm.gov.kh/en/archives/124423
     'អង្គភាពអ្នកនាំពាក្យរាជរដ្ឋាភិបាល Press and Quick Reaction Unit, Office of the Council of Ministers': _gov('Cambodia', 'EN', 'pressocm.gov.kh'),
     # evidence: https://www.information.gov.kh/articles/198436
@@ -2012,12 +2000,82 @@ SEA_GOV_EXTRA_FEEDS = {
     'ក្រុមប្រឹក្សាអភិវឌ្ឍន៍កម្ពុជា Council for the Development of Cambodia, China Desk': _gov('Cambodia', 'EN', 'cdc.gov.kh/category/china-desk'),
     # evidence: https://senate.gov.kh/foreign-affairs-news/100853/
     'ព្រឹទ្ធសភា Senate of Cambodia, foreign affairs news': _gov('Cambodia', 'KM', 'senate.gov.kh/foreign-affairs-news'),
-    # evidence: https://www.tvk.gov.kh/%E1%9E%96%E1%9E%B7%E1%9E%96%E1%9F%90%E1%9E%9A%E1%9E%8E%E1%9F%8D%E1%9E%A2%E1%9E%B6%E1%9E%80%E1%9E%B6%E1%9E%9F%E1%9E%85%E1%9E%9A%E1%9E%8E%E1%9F%8D%E1%9E%85%E1%9E%B7%E1%9E%93-airshow-china-%E1%9E%94/
-    'ទូរទស្សន៍ជាតិកម្ពុជា TVK National Television of Cambodia': _press('Cambodia', 'KM', 'tvk.gov.kh', state_linked=True),  # Cambodia: state broadcaster under the Ministry of Information.
     # evidence: https://presidenciarepublica.tl/president-ramos-horta-welcomes-chinese-defense-minister-dong-jun-to-deepen-bilateral-defense-cooperation-and-strategic-partnership/
     'Presidência da República Presidency of Timor-Leste': _gov('Timor-Leste', 'EN', 'presidenciarepublica.tl'),
     # evidence: https://mnec.gov.tl/node/147
     'Ministério dos Negócios Estrangeiros e Cooperação Ministry of Foreign Affairs and Cooperation (Timor-Leste)': _gov('Timor-Leste', 'EN', 'mnec.gov.tl'),
+    # evidence: https://aipasecretariat.org/portfolio-item/on-22-june-2026-h-e-dr-chem-widhya-secretary-general-of-aipa-attended-the-jakarta-forum-2026-in-commemoration-of-the-5th-anniversary-of-the-asean-china-comprehensive-strategic-partnership/
+    'ASEAN Inter-Parliamentary Assembly (AIPA) Secretariat': _gov('ASEAN', 'EN', 'aipasecretariat.org'),
+    # evidence: https://admm.asean.org/index.php/events/current-calendar-year.html
+    "ASEAN Defence Ministers' Meeting (ADMM / ADMM-Plus)": _gov('ASEAN', 'EN', 'admm.asean.org'),
+    # evidence: http://www.asean-china-center.org/english/2025-04/14930.html
+    'ASEAN-China Centre 中国—东盟中心': _gov('ASEAN', 'EN', 'asean-china-center.org'),
+    # evidence: https://beijingpe.dfa.gov.ph/embassy-news?start=30
+    'Philippine Embassy in Beijing': _gov('Philippines', 'EN', 'beijingpe.dfa.gov.ph'),
+    # evidence: https://dti.gov.ph/news/secretary-pascual-calls-strong-collaboration-between-ph-government
+    'Department of Trade and Industry (Philippines)': _gov('Philippines', 'EN', 'dti.gov.ph'),
+    # evidence: https://en.baochinhphu.vn/tran-thanh-man-re-elected-as-top-vietnamese-legislator-111260406
+    'Quốc hội National Assembly of Vietnam': _gov('Vietnam', 'VI', 'quochoi.vn'),
+    # evidence: https://www.bkpm.go.id/en/info/press-release/investment-realization-in-2025-exceeds-target
+    'Kementerian Investasi dan Hilirisasi/BKPM Ministry of Investment (Indonesia)': _gov('Indonesia', 'ID', 'bkpm.go.id'),
+    # evidence: https://berkas.dpr.go.id/akd/dokumen/komisi1-14-d0963006b9d5cd8b45f1f33f70ca44bd.pdf
+    'DPR RI Komisi I House of Representatives, Commission I (foreign affairs and defence)': _gov('Indonesia', 'ID', 'dpr.go.id'),
+    # evidence: https://www.mida.gov.my/mida-news/miti-facilitates-rm13-2-bln-in-potential-investments-fro
+    'MITI Ministry of Investment, Trade and Industry (Malaysia)': _gov('Malaysia', 'EN', 'miti.gov.my'),
+    # evidence: https://www.kln.gov.my/web/chn_beijing/travel_advisory
+    'Kedutaan Besar Malaysia di Beijing Embassy of Malaysia in Beijing': _gov('Malaysia', 'EN', 'kln.gov.my/web/chn_beijing'),
+    # evidence: https://beijing.mfa.gov.sg/about-the-embassy/
+    'Embassy of the Republic of Singapore in Beijing': _gov('Singapore', 'EN', 'beijing.mfa.gov.sg'),
+    # evidence: https://www.mti.gov.sg/Newsroom/Parliamentary-Replies/2024/02/Oral-reply-to-PQ-on-trade-op
+    'Ministry of Trade and Industry (Singapore)': _gov('Singapore', 'EN', 'mti.gov.sg'),
+    # evidence: https://www.mfa.go.th/en/content/beijing-081225-2
+    'สถานเอกอัครราชทูตไทย ณ กรุงปักกิ่ง Royal Thai Embassy in Beijing': _gov('Thailand', 'TH', 'thaiembbeij.org'),
+    # evidence: https://moit.gov.vn/tin-tuc/xuc-tien-thuong-mai/hon-120-doanh-nghiep-viet-nam-tham-du-caexpo-2026.html
+    'Bộ Công Thương Ministry of Industry and Trade (Vietnam)': _gov('Vietnam', 'VI', 'moit.gov.vn'),
+    # evidence: https://canhsatbien.vn/ket-thuc-tot-dep-chuyen-tuan-tra-lien-hop-canh-sat-bien-viet-nam-trung-quoc-lan-thu-nhat-nam-2026/15305/110
+    'Cảnh sát biển Việt Nam Vietnam Coast Guard': _gov('Vietnam', 'VI', 'canhsatbien.vn'),
+    # evidence: http://biengioilanhtho.gov.vn/vi/tin-tuc/hop-tac-phat-trien-khu-vuc-bien-gioi-trong-tinh-hinh-moi-1339835.html
+    'Ủy ban Biên giới quốc gia National Boundary Commission (Vietnam)': _gov('Vietnam', 'VI', 'biengioilanhtho.gov.vn'),
+    # evidence: https://presidenri.go.id/siaran-pers/presiden-prabowo-dan-presiden-xi-jinping-tegaskan-penguatan-kemitraan-strategis-indonesia-tiongkok/
+    'Presiden Republik Indonesia': _gov('Indonesia', 'ID', 'presidenri.go.id'),
+    # evidence: https://www.kemendag.go.id/berita/siaran-pers/dampingi-presiden-ri-bertemu-presiden-xi-jinping-mendag-busan-momentum-penguatan-hubungan-dagang-dan-investasi
+    'Kementerian Perdagangan Ministry of Trade (Indonesia)': _gov('Indonesia', 'ID', 'kemendag.go.id'),
+    # evidence: https://www.tnial.mil.id/berita/92081/KODAERAL-V-SAMBUT-KEDATANGAN-DUA-KAPAL-ANGKATAN-LAUT-TIONGKOK-DI-TANJUNG-PERAK-SURABAYA/
+    'TNI Angkatan Laut Indonesian Navy': _gov('Indonesia', 'ID', 'tnial.mil.id'),
+    # evidence: https://www.pmo.gov.my/en/speeches-en/verbatim-speech-text-by-yab-dato-seri-anwar-bin-ibrahim-prime-minister-of-malaysia-at-the-apec-ceo-summit-2026/
+    "Pejabat Perdana Menteri Prime Minister's Office (Malaysia)": _gov('Malaysia', 'EN', 'pmo.gov.my'),
+    # evidence: https://www.mod.gov.my/index.php/en/media3/news/the-minister-of-defence-conducts-a-courtesy-visit-on-the-minister-of-national-defence-of-the-peoples-republic-of-china
+    'Kementerian Pertahanan Ministry of Defence (Malaysia)': _gov('Malaysia', 'EN', 'mod.gov.my'),
+    # evidence: https://hansard.parlimen.gov.my/hansard/dewan-rakyat/2026-07-14
+    'Parlimen Malaysia Parliament of Malaysia (Hansard)': _gov('Malaysia', 'MS', 'parlimen.gov.my'),
+    # evidence: https://fleet.navy.mi.th/djovxwcwa7xl
+    'กองทัพเรือ Royal Thai Navy': _gov('Thailand', 'TH', 'navy.mi.th'),
+    # evidence: https://www.moc.go.th/th/gallery/article/detail/id/5/iid/1877
+    'กระทรวงพาณิชย์ Ministry of Commerce (Thailand)': _gov('Thailand', 'TH', 'moc.go.th'),
+    # evidence: https://web.parliament.go.th/view/613/%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%81/TH-TH
+    'คณะกรรมาธิการการต่างประเทศ สภาผู้แทนราษฎร House Foreign Affairs Committee (Thailand)': _gov('Thailand', 'TH', 'web.parliament.go.th'),
+    # evidence: https://congress.gov.ph/media/press-releases/view/?content=9251
+    'House of Representatives of the Philippines': _gov('Philippines', 'EN', 'congress.gov.ph'),
+    # evidence: https://www.mpa.gov.sg/media-centre/details/singapore-and-china-sign-agreement-to-establish-green-and-digital-shipping-corridor
+    'Maritime and Port Authority of Singapore': _gov('Singapore', 'EN', 'mpa.gov.sg'),
+}
+
+# The press half of the same research (state agencies, private and exile outlets).
+SEA_PRESS_EXTRA_FEEDS = {
+    # evidence: https://www.rtbnews.rtb.gov.bn/Lists/News%202018/NewDispForm.aspx?ID=53049
+    'RTB News Radio Television Brunei': _press('Brunei', 'EN', 'rtbnews.rtb.gov.bn', state_linked=True),  # Brunei: Radio Television Brunei is a department of the Prime Minister's Office.
+    # evidence: https://lnr.org.la/%E0%BA%8A%E0%BA%B5%E0%BB%89%E0%BB%81%E0%BA%88%E0%BA%87%E0%BB%80%E0%BA%AB%E0%BA%94%E0%BA%9C%E0%BA%B9%E0%BB%89%E0%BB%82%E0%BA%94%E0%BA%8D%E0%BA%AA%E0%BA%B2%E0%BA%99%E0%BA%95%E0%BB%88%E0%BA%B2%E0%BA%87/
+    'ວິທະຍຸແຫ່ງຊາດລາວ Lao National Radio': _press('Laos', 'LO', 'lnr.org.la', state_linked=True),  # Laos: national broadcaster under the Ministry of Information, Culture and Tourism.
+    # evidence: https://lntv.gov.la/content/521
+    'ໂທລະພາບແຫ່ງຊາດລາວ Lao National Television (LNTV)': _press('Laos', 'LO', 'lntv.gov.la', state_linked=True),  # Laos: national television under the Ministry of Information, Culture and Tourism.
+    # evidence: https://laoedaily.com.la/2024/07/09/134252/
+    'ໜັງສືພິມເສດຖະກິດລາວ Lao Economic Daily': _press('Laos', 'LO', 'laoedaily.com.la'),
+    # evidence: https://myawady.net.mm/vice-president-daw-nan-ni-ni-aye-receives-ambassador-peoples-republic-china-myanmar-he-ms-ma-jia
+    'မြဝတီ Myawady (Tatmadaw news)': _press('Myanmar', 'EN', 'myawady.net.mm', state_linked=True),  # Myanmar: owned and run by the armed forces (Tatmadaw).
+    # evidence: https://www.mrtv.gov.mm/en/news-276556
+    'မြန်မာ့အသံနှင့်ရုပ်မြင်သံကြား MRTV': _press('Myanmar', 'MY', 'mrtv.gov.mm', state_linked=True),  # Myanmar: state broadcaster under the Ministry of Information.
+    # evidence: https://www.tvk.gov.kh/%E1%9E%96%E1%9E%B7%E1%9E%96%E1%9F%90%E1%9E%9A%E1%9E%8E%E1%9F%8D%E1%9E%A2%E1%9E%B6%E1%9E%80%E1%9E%B6%E1%9E%9F%E1%9E%85%E1%9E%9A%E1%9E%8E%E1%9F%8D%E1%9E%85%E1%9E%B7%E1%9E%93-airshow-china-%E1%9E%94/
+    'ទូរទស្សន៍ជាតិកម្ពុជា TVK National Television of Cambodia': _press('Cambodia', 'KM', 'tvk.gov.kh', state_linked=True),  # Cambodia: state broadcaster under the Ministry of Information.
     # evidence: https://id.tatoli.tl/2026/08/19/timor-leste-dan-china-jalin-perjanjian-kerja-sama-di-bidang-pertahanan/
     'Tatoli (Bahasa Indonesia)': _press('Timor-Leste', 'ID', 'id.tatoli.tl', state_linked=True),  # Timor-Leste: Tatoli is the state news agency.
     # evidence: https://timorpost.com/ekonomia/tp-17089/xineza-pozitivu-domina-negosius-iha-timor-leste/
@@ -2032,38 +2090,40 @@ SEA_GOV_EXTRA_FEEDS = {
     'Tempo Timor': _press('Timor-Leste', 'TET', 'tempotimor.com'),
     # evidence: https://stlnews.co/nasional/xanana-too-iha-ministeriu-publiku-dader-deit/
     'STL News Suara Timor Lorosae': _press('Timor-Leste', 'TET', 'stlnews.co'),
-    # evidence: https://aipasecretariat.org/portfolio-item/on-22-june-2026-h-e-dr-chem-widhya-secretary-general-of-aipa-attended-the-jakarta-forum-2026-in-commemoration-of-the-5th-anniversary-of-the-asean-china-comprehensive-strategic-partnership/
-    'ASEAN Inter-Parliamentary Assembly (AIPA) Secretariat': _gov('ASEAN', 'EN', 'aipasecretariat.org'),
-    # evidence: https://admm.asean.org/index.php/events/current-calendar-year.html
-    "ASEAN Defence Ministers' Meeting (ADMM / ADMM-Plus)": _gov('ASEAN', 'EN', 'admm.asean.org'),
-    # evidence: http://www.asean-china-center.org/english/2025-04/14930.html
-    'ASEAN-China Centre 中国—东盟中心': _gov('ASEAN', 'EN', 'asean-china-center.org'),
-    # evidence: https://beijingpe.dfa.gov.ph/embassy-news?start=30
-    'Philippine Embassy in Beijing': _gov('Philippines', 'EN', 'beijingpe.dfa.gov.ph'),
-    # evidence: https://dti.gov.ph/news/secretary-pascual-calls-strong-collaboration-between-ph-government
-    'Department of Trade and Industry (Philippines)': _gov('Philippines', 'EN', 'dti.gov.ph'),
-    # evidence: https://en.baochinhphu.vn/tran-thanh-man-re-elected-as-top-vietnamese-legislator-111260406
-    'Quốc hội National Assembly of Vietnam': _gov('Vietnam', 'VI', 'quochoi.vn'),
     # evidence: https://english.vov.vn/en/politics/vietnam-china-deepen-people-to-people-friendship-cooper
     'VOV World / VOV English': _press('Vietnam', 'EN', 'english.vov.vn', state_linked=True),  # Vietnam: Voice of Vietnam is the state broadcaster.
     # evidence: https://en.qdnd.vn/foreign-affairs/bilateral-relations/vietnamese-chinese-front-organizati
     "People's Army Newspaper (English)": _press('Vietnam', 'EN', 'en.qdnd.vn', state_linked=True),  # Vietnam: organ of the Central Military Commission and the Ministry of National Defence.
-    # evidence: https://www.bkpm.go.id/en/info/press-release/investment-realization-in-2025-exceeds-target
-    'Kementerian Investasi dan Hilirisasi/BKPM Ministry of Investment (Indonesia)': _gov('Indonesia', 'ID', 'bkpm.go.id'),
-    # evidence: https://berkas.dpr.go.id/akd/dokumen/komisi1-14-d0963006b9d5cd8b45f1f33f70ca44bd.pdf
-    'DPR RI Komisi I House of Representatives, Commission I (foreign affairs and defence)': _gov('Indonesia', 'ID', 'dpr.go.id'),
     # evidence: https://rri.co.id/nasional/2356442/komisi-i-dpr-tekankan-kerja-sama-pertahanan-ri-as-berba
     'RRI Radio Republik Indonesia': _press('Indonesia', 'ID', 'rri.co.id', state_linked=True),  # Indonesia: public broadcaster (LPP) funded by the state.
-    # evidence: https://www.mida.gov.my/mida-news/miti-facilitates-rm13-2-bln-in-potential-investments-fro
-    'MITI Ministry of Investment, Trade and Industry (Malaysia)': _gov('Malaysia', 'EN', 'miti.gov.my'),
-    # evidence: https://www.kln.gov.my/web/chn_beijing/travel_advisory
-    'Kedutaan Besar Malaysia di Beijing Embassy of Malaysia in Beijing': _gov('Malaysia', 'EN', 'kln.gov.my/web/chn_beijing'),
-    # evidence: https://beijing.mfa.gov.sg/about-the-embassy/
-    'Embassy of the Republic of Singapore in Beijing': _gov('Singapore', 'EN', 'beijing.mfa.gov.sg'),
-    # evidence: https://www.mti.gov.sg/Newsroom/Parliamentary-Replies/2024/02/Oral-reply-to-PQ-on-trade-op
-    'Ministry of Trade and Industry (Singapore)': _gov('Singapore', 'EN', 'mti.gov.sg'),
-    # evidence: https://www.mfa.go.th/en/content/beijing-081225-2
-    'สถานเอกอัครราชทูตไทย ณ กรุงปักกิ่ง Royal Thai Embassy in Beijing': _gov('Thailand', 'TH', 'thaiembbeij.org'),
+    # evidence: https://www.bienphong.com.vn/thieu-tuong-nguyen-duc-manh-tiep-xa-giao-doan-dai-bieu-chien-khu-mien-nam-quan-giai-phong-nhan-dan-trung-quoc-post509855.html
+    'Báo Biên phòng Border Guard Newspaper': _press('Vietnam', 'VI', 'bienphong.com.vn', state_linked=True),  # Vietnam: newspaper of the Border Guard Command, Ministry of National Defence.
+    # evidence: https://cand.com.vn/su-kien-binh-luan-thoi-su/toan-van-tuyen-bo-chung-giua-hai-nuoc-viet-nam-va-trung-quoc-i802803/
+    "Báo Công an Nhân dân People's Public Security Newspaper": _press('Vietnam', 'VI', 'cand.com.vn', state_linked=True),  # Vietnam: newspaper of the Ministry of Public Security.
+    # evidence: https://infopublik.id/kategori/prioritas-nasional-2026/998329/pertemuan-prabowo-dan-xi-jinping-buka-harapan-baru-produk-ekspor-ri-jadi-perhatian
+    'InfoPublik': _press('Indonesia', 'ID', 'infopublik.id', state_linked=True),  # Indonesia: news portal of the communications ministry (Komdigi).
+    # evidence: https://berita.rtm.gov.my/nasional/senarai-berita-nasional/senarai-artikel/duta-besar-baharu-china-tekad-perkukuh-hubungan-dua-hala/
+    'Berita RTM Radio Televisyen Malaysia': _press('Malaysia', 'MS', 'berita.rtm.gov.my', state_linked=True),  # Malaysia: department of the Ministry of Communications.
+    # evidence: https://www.bernama.com/man/news.php?id=2596912
+    '马新社 Bernama (Chinese)': _press('Malaysia', 'ZH', 'bernama.com/man', state_linked=True),  # Malaysia: national news agency under the Ministry of Communications.
+    # evidence: https://thainews.prd.go.th/thainews/news/view/1801533/?bid=1
+    'สำนักข่าวแห่งชาติ National News Bureau of Thailand (NBT Connext / PRD)': _press('Thailand', 'TH', 'thainews.prd.go.th', state_linked=True),  # Thailand: run by the Government Public Relations Department, Office of the Prime Minister.
+    # evidence: https://rtvm.gov.ph/interview-with-h-e-jaime-a-florcruz-ambassador-of-the-philippines-to-beijing-china/
+    'Radio Television Malacañang (RTVM)': _press('Philippines', 'EN', 'rtvm.gov.ph', state_linked=True),  # Philippines: the President's broadcast unit under the Presidential Communications Office.
+    # evidence: https://pia.gov.ph/news/nsc-rebukes-chinas-undiplomatic-statements-on-west-philippine-sea/
+    'Philippine Information Agency': _press('Philippines', 'EN', 'pia.gov.ph', state_linked=True),  # Philippines: government information agency under the PCO.
+    # evidence: https://burmese.dvb.no/post/118851
+    'DVB မြန်မာ Democratic Voice of Burma (Burmese)': _press('Myanmar', 'MY', 'burmese.dvb.no'),
+    # evidence: https://bur.mizzima.com/2026/11/05/109878
+    'မဇ္စျိမ Mizzima (Burmese)': _press('Myanmar', 'MY', 'bur.mizzima.com'),
+    # evidence: https://yktnews.com/2026/07/254280/
+    'ခေတ်သစ် Khit Thit Media': _press('Myanmar', 'MY', 'yktnews.com'),
+    # evidence: https://news-eleven.com/article/311176
+    'Eleven Media (Burmese)': _press('Myanmar', 'MY', 'news-eleven.com'),
+    # evidence: https://dap-news.com/national/2026/12/05/652106/
+    'DAP News': _press('Cambodia', 'KM', 'dap-news.com'),
+    # evidence: https://www.diligenteonline.com/negociantes-nacionais-dizem-se-prejudicados-por-hegemonia-de-comercio-estrangeiro-e-culpam-governo/
+    'Diligente': _press('Timor-Leste', 'PT', 'diligenteonline.com'),
 }
 
 # Native Chinese-language press across ASEAN (Dec 8 2026, Andy: "wherever there's
@@ -2121,6 +2181,7 @@ FEED_GROUPS = [
     ("sea",    "press",      SEA_BUSINESS_SITES,    48),
     ("sea",    "press",      SEA_SCHOLAR_FEEDS,     36),
     ("sea",    "government", SEA_GOV_EXTRA_FEEDS,   48),
+    ("sea",    "press",      SEA_PRESS_EXTRA_FEEDS, 24),
     ("taiwan", "press",      TAIWAN_VISIT_FEEDS,    72),
     ("india",  "press",      INDIA_VISIT_FEEDS,     72),
     ("sea",    "press",      SEA_VISIT_FEEDS,       72),

@@ -586,6 +586,16 @@ def test_collect_registry():
     import collect
     feeds = collect.FEEDS
     check("feeds: registry is populated", len(feeds) >= 250, str(len(feeds)))
+    # A newspaper registered in a government group is read as the government
+    # speaking (Dec 8 2026: 17 outlets, Tatoli and Timor Post among them, sat in
+    # SEA_GOV_EXTRA_FEEDS). A government spec comes from _gov, which sets "relay".
+    misfiled = [n for region, kind, group, _ in collect.FEED_GROUPS if kind == "government"
+                and region != "prc" for n, sp in group.items() if "relay" not in sp]
+    check("feeds: every feed in a government group is a _gov spec, never press", not misfiled,
+          ", ".join(misfiled[:5]))
+    for flag in ("party", "business"):
+        wrong = [n for n, sp in feeds.items() if sp.get(flag) and sp["kind"] != "press"]
+        check(f"feeds: {flag} feeds are collected as press", not wrong, ", ".join(wrong[:5]))
     groups = {}
     for name, spec in feeds.items():
         missing = [k for k in ("candidates", "region", "kind", "country", "lang",

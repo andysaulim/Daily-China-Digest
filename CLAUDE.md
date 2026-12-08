@@ -25,7 +25,7 @@ government statements and words. The brief quotes local analysis; it writes none
   old Local analysis block. The audio reads the same five perspectives country by country.
 - **Dec 8 2026 sourcing pass.** Four research passes (scholars, business, parties,
   government and press gaps) added `SEA_PARTY_SITES`, `SEA_BUSINESS_SITES`,
-  `SEA_SCHOLAR_FEEDS` and `SEA_GOV_EXTRA_FEEDS`, plus the ILD site (`idcpc.org.cn`) on
+  `SEA_SCHOLAR_FEEDS`, `SEA_GOV_EXTRA_FEEDS` and `SEA_PRESS_EXTRA_FEEDS` (a press outlet in a government group would read as the government speaking; the smoke test forbids it), plus the ILD site (`idcpc.org.cn`) on
   the PRC side. Each domain was confirmed only by a dated 2025-2026 page found through web
   search (an `# evidence:` line sits above each); nothing was fetched from the build
   container and no native feed was seen, so the first live runs are the real test. Rows the
@@ -63,8 +63,8 @@ government statements and words. The brief quotes local analysis; it writes none
   and `original_quote`. Fed by 122 feeds tagged `editorial: true` with `analysis_kind`.
 - **What Beijing said** (`official_line`, 1-5). Verbatim, with `original_zh`. A
   paraphrase is no item.
-- **Feeds.** 753 in `collect.FEEDS`, tagged `region`, `kind`, `country`, `lang`,
-  `state_linked`, `editorial`/`analysis_kind`, `visit`, `business`, `party`. 380 are not in English, among them 29 Chinese-language press feeds in eight ASEAN countries (`SEA_CHINESE_PRESS_FEEDS` plus the Malaysian, Singapore and Thai titles already in `SEA_PRESS_FEEDS`; Laos, Brunei and Timor-Leste have no native Chinese site). Native RSS
+- **Feeds.** 791 in `collect.FEEDS`, tagged `region`, `kind`, `country`, `lang`,
+  `state_linked`, `editorial`/`analysis_kind`, `visit`, `business`, `party`. 405 are not in English, among them 29 Chinese-language press feeds in eight ASEAN countries (`SEA_CHINESE_PRESS_FEEDS` plus the Malaysian, Singapore and Thai titles already in `SEA_PRESS_FEEDS`; Laos, Brunei and Timor-Leste have no native Chinese site). Native RSS
   first, Google News as fallback, about 700 Google News requests a run. State news agencies and ministry newspapers (`collect.STATE_MEDIA_HOSTS`) are press with `state_linked`, never government. A government relay item must name both China (`collect.CHINA_TERMS`, per language) and the ministry or minister in its headline. A ministry
   "relay" search is limited to that country's own papers; `collect.publisher_region`
   says which region an outlet belongs to. Many native URLs and several think-tank domains
@@ -132,8 +132,8 @@ government statements and words. The brief quotes local analysis; it writes none
 
 ```
 collect.py  ->  resolve.py  ->  fulltext.py  ->  digest.py  ->  run.py post-process
-753 feeds       Google News     article body     Sonnet 5,       URL gate, dedup,
-(380 non-EN)    -> real URLs    for the model    Opus 5 retry    ledger, style
+791 feeds       Google News     article body     Sonnet 5,       URL gate, dedup,
+(405 non-EN)    -> real URLs    for the model    Opus 5 retry    ledger, style
      -> validate (CRITICAL blocks) -> podcast.py (live only) -> render.py -> web_page.py archive -> send_email.py
                                                                        -> ledger, last_sent.txt, metrics.jsonl
 ```
