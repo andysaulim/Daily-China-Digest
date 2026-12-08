@@ -16,11 +16,13 @@ government statements and words. The brief quotes local analysis; it writes none
   India; their feeds stay registered (publisher lookups need them) and their lists have a
   minimum of 0, so an empty Taiwan or India day blocks nothing and takes no space. To bring a
   region back, add it to `ACTIVE_REGIONS`. The Southeast Asia section renders each country
-  under four labeled perspectives: Government (`sea_government`), Press (`sea_press` plus
+  under five labeled perspectives: Government (`sea_government`), Party (`sea_party`, 0-6,
+  fed by `collect.SEA_PARTY_FEEDS` and party sites tagged `party`; a party, its paper or
+  its exchanges with the CPC, never a minister speaking for the government), Press (`sea_press` plus
   editorials of kind editorial), Scholars (editorials of kind column or think tank) and
   Business (`sea_business`, 0-6, fed by `collect.SEA_BUSINESS_FEEDS`, articles tagged
   `business`). An empty perspective prints nothing. Editorials from outside ASEAN keep the
-  old Local analysis block. The audio reads the same four perspectives country by country.
+  old Local analysis block. The audio reads the same five perspectives country by country.
 - **Page order.** Today at a glance, What China did, Stat of the day, Visits, Taiwan,
   India, Southeast Asia, Local analysis, What Beijing said, Upcoming. No market strip and
   no wire: both were dropped Dec 4 2026 (`market_indicators` stays in the prompt as

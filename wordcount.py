@@ -30,21 +30,23 @@ one-line entries showing how a government or outlet in the region reported it.
 # The six regional lists. Every item in them has the same shape:
 # {headline, body_text, source, url, kicker, country, lang, original_headline}.
 GOVERNMENT_SECTIONS = ("taiwan_government", "india_government", "sea_government")
-PRESS_SECTIONS = ("taiwan_press", "india_press", "sea_press", "sea_business")
+PRESS_SECTIONS = ("taiwan_press", "india_press", "sea_press", "sea_party", "sea_business")
 # `sea_business` (Dec 8 2026): the Business perspective, a press article about a
 # country's chambers, federations, investors or company groups on China. Same
 # item shape as the other regional lists; the renderer files it by country.
+# `sea_party` (Dec 8 2026): the Party perspective, a press article about a
+# country's political parties on China or their exchanges with the CPC.
 REGION_SECTIONS = (
     "taiwan_government", "taiwan_press",
     "india_government", "india_press",
-    "sea_government", "sea_press", "sea_business",
+    "sea_government", "sea_party", "sea_press", "sea_business",
 )
 
 # section -> the collector's `region` tag for the articles that belong in it.
 SECTION_REGION = {
     "taiwan_government": "taiwan", "taiwan_press": "taiwan",
     "india_government": "india", "india_press": "india",
-    "sea_government": "sea", "sea_press": "sea", "sea_business": "sea",
+    "sea_government": "sea", "sea_press": "sea", "sea_party": "sea", "sea_business": "sea",
 }
 
 # Every section rendered as a list of items, in reading order.
@@ -52,7 +54,7 @@ ITEM_SECTIONS = (
     "top_stories",
     "taiwan_government", "taiwan_press",
     "india_government", "india_press",
-    "sea_government", "sea_press", "sea_business",
+    "sea_government", "sea_party", "sea_press", "sea_business",
     "editorials", "official_line", "prc_visits", "calendar_watch",
 )
 
@@ -76,6 +78,7 @@ SECTION_CAPS = {
     # Southeast Asia is ten-plus countries, so its lists are the longest.
     "sea_government":    (0, 10),
     "sea_press":         (2, 16),
+    "sea_party":         (0, 6),
     "sea_business":      (0, 6),
     # `editorials` is the Local Analysis section: a paper's editorial, a signed
     # column or a regional think tank's paper. The key name did not change.

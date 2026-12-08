@@ -726,10 +726,11 @@ REGION_SECTIONS = (("taiwan_gov", "taiwan_government", CUE_TAIWAN_GOV, True, Fal
                    ("india_press", "india_press", CUE_INDIA_PRESS, False, False),
                    ("sea_gov", "sea_government", CUE_SEA_GOV, True, True),
                    ("sea_press", "sea_press", CUE_SEA_PRESS, False, True),
+                   ("sea_party", "sea_party", CUE_SEA, False, True),
                    ("sea_biz", "sea_business", CUE_SEA, False, True))
 # The order a country's lines are read in, as the page prints its four
-# perspectives: government, press (with the editorials), scholars, business.
-SEA_RANK = {"sea_gov": 0, "sea_press": 1, "sea_eds": 2, "sea_biz": 3}
+# perspectives: government, party, press (with the editorials), scholars, business.
+SEA_RANK = {"sea_gov": 0, "sea_party": 1, "sea_press": 2, "sea_eds": 3, "sea_biz": 4}
 
 # The episode's length. About eleven minutes at the voice's pace: the leading
 # daily briefs run ten to twelve, and past that a listener on a commute stops.
@@ -764,7 +765,8 @@ ROUNDUP_TRIM = (
     ("sea_press", 1), ("sea_gov", 1))
 # The business and analysis lines of a country go with the press lists.
 ROUNDUP_TRIM = tuple(x for key, floor in ROUNDUP_TRIM
-                     for x in (((key, floor), ("sea_biz", max(floor - 2, 0)))
+                     for x in (((key, floor), ("sea_biz", max(floor - 2, 0)),
+                                ("sea_party", max(floor - 2, 0)))
                                if key == "sea_press" else
                                ((key, floor), ("sea_eds", floor)) if key == "editorials"
                                else ((key, floor),)))
@@ -990,7 +992,7 @@ def build_script(digest: dict) -> str:
     if visits:
         sections.append(("visits", CUE_VISITS, visits))
 
-    sea: dict[str, list] = {"sea_gov": [], "sea_press": [], "sea_eds": [], "sea_biz": []}  # (country, spoken item)
+    sea: dict[str, list] = {"sea_gov": [], "sea_party": [], "sea_press": [], "sea_eds": [], "sea_biz": []}  # (country, spoken item)
     for key, name, cue, government, by_country in REGION_SECTIONS:
         kept = []
         for it in _items(digest, name):
@@ -1005,7 +1007,7 @@ def build_script(digest: dict) -> str:
         if kept:
             sections.append((key, cue, kept))
     # Southeast Asia's two lists are trimmed apart and read together, by country.
-    for key in ("sea_gov", "sea_press", "sea_biz"):
+    for key in ("sea_gov", "sea_party", "sea_press", "sea_biz"):
         sections.append((key, "", sea[key]))
 
     # Local analysis: one printed line each, in English, with who wrote it and

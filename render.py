@@ -1042,12 +1042,12 @@ def render(digest: dict) -> str:
         """)
 
     # Southeast Asia, by country, then by perspective (Dec 8 2026): inside each
-    # country block, up to four labelled groups in a fixed order. Government is
-    # sea_government; Press is sea_press and a paper's own editorials; Scholars
+    # country block, up to five labelled groups in a fixed order. Government is
+    # sea_government; Party is sea_party; Press is sea_press and a paper's own editorials; Scholars
     # is think tanks and signed columns from `editorials`; Business is
     # sea_business. The country is said once, in the heading, never again inside
     # an item. A perspective with nothing that day takes no space.
-    _PERSPECTIVES = ("Government", "Press", "Scholars", "Business")
+    _PERSPECTIVES = ("Government", "Party", "Press", "Scholars", "Business")
 
     def _ed_row(e) -> str:
         _q = _emphasis(_esc(_str(e.get("quote"))))
@@ -1091,6 +1091,8 @@ def render(digest: dict) -> str:
             _put(e.get("country"), "Press" if _kind == "editorial" else "Scholars", _ed_row(e))
         else:
             _eds_left.append(e)
+    for item in _cn_items("sea_party"):
+        _put(item.get("country"), "Party", _item_row(item, False))
     for item in _cn_items("sea_business"):
         _put(item.get("country"), "Business", _item_row(item, False))
     if _sea:

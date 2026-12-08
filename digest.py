@@ -1280,7 +1280,7 @@ SPLIT_CAPS = {
     # to 2; about $1 an issue is acceptable (Dec 4 2026), so it stays at 44.
     "taiwan": {"government": 18, "press": 44, "editorial": 12},
     "india": {"government": 18, "press": 56, "editorial": 12},
-    "sea": {"government": 28, "press": 66, "editorial": 16, "business": 24},
+    "sea": {"government": 28, "press": 66, "editorial": 16, "business": 24, "party": 20},
 }
 # Summary lengths in the split prompts: (head of the group, lower-ranked half).
 _FRAME_CHARS = (800, 450)        # the frame writes 2-3 sentences and one-line coverage
@@ -1400,8 +1400,9 @@ def select_for_split(payload: dict, scale: float = 1.0, filtered: bool | None = 
         by_country = region == "sea"
         gov = [a for a in mine if kind_of(a) == "government" and not a.get("editorial")]
         press = [a for a in mine if kind_of(a) == "press" and not a.get("editorial")
-                 and not a.get("business")]
+                 and not a.get("business") and not a.get("party")]
         business = [a for a in mine if a.get("business") and not a.get("editorial")]
+        party = [a for a in mine if a.get("party") and not a.get("editorial")]
         analysis = [a for a in mine if a.get("editorial")]
         rc = SPLIT_CAPS[region]
         out["regions"][region] = {
@@ -1409,6 +1410,7 @@ def select_for_split(payload: dict, scale: float = 1.0, filtered: bool | None = 
             "press": rank_for_prompt(press, cap(rc["press"]), by_country, groups),
             "editorial": rank_for_prompt(analysis, cap(rc["editorial"]), by_country),
             "business": rank_for_prompt(business, cap(rc.get("business", 0)), by_country, groups),
+            "party": rank_for_prompt(party, cap(rc.get("party", 0)), by_country, groups),
         }
         out["frame"]["government"][region] = rank_for_prompt(
             gov, cap(fc["government"][region]), by_country, groups)
@@ -1432,7 +1434,7 @@ def _split_groups(sel: dict) -> list:
     groups += [f["press"][r] for r in REGIONAL_REGIONS]
     groups += [f["wire"], f["beijing_media"]]
     for r in REGIONAL_REGIONS:
-        groups += [sel["regions"][r].get(k) or [] for k in ("government", "press", "editorial", "business")]
+        groups += [sel["regions"][r].get(k) or [] for k in ("government", "press", "editorial", "business", "party")]
     return groups
 
 
@@ -1801,6 +1803,7 @@ Return a digest object with:
 - india_press: {_rng("india_press")} items from BLOCK B / INDIA. Different outlets; include vernacular outlets when the block has them. No outlet more than twice.
 - sea_government: {_rng("sea_government")} items from BLOCK A / SOUTHEAST ASIA. As many countries as the block has statements on China from.
 - sea_press: {_rng("sea_press")} items from BLOCK B / SOUTHEAST ASIA. Breadth first: at least five countries across the two sea lists when the blocks have them, no more than three items from one country when other countries have qualifying items; include vernacular outlets when the block has them. No outlet more than twice.
+- sea_party: {_rng("sea_party")} items from BLOCK B / SOUTHEAST ASIA. How a country's political parties see China: a party, its leader speaking for it, or its paper on China; party delegations and exchanges with the Communist Party of China. Same fields as sea_press; country REQUIRED; kicker names the party. Never a story used in sea_press.
 - sea_business: {_rng("sea_business")} items from BLOCK B / SOUTHEAST ASIA. How a country's business community sees China: a chamber, federation, ethnic Chinese business association, investment body or company group saying or doing something about China, as that country's press reports it. Same fields as sea_press; country REQUIRED. Never a story used in sea_press.
 
 {_spec_editorials()}
@@ -2188,7 +2191,7 @@ def build_region_prompt(payload: dict, date_str: str, sel: dict, region: str,
     gov_key, press_key = f"{region}_government", f"{region}_press"
 
     def _block(kind: str, chars: int, tail_chars) -> str:
-        items = [a for a in r[kind] if a.get("url") not in taken["urls"]]
+        items = [a for a in (r.get(kind) or []) if a.get("url") not in taken["urls"]]
         return (f"({len(items)} articles, {sum(1 for a in items if is_vernacular(a))} not in English)\n"
                 + _article_json(items, chars, groups=groups, tail_chars=tail_chars, mark_bare=mark))
 
@@ -2205,17 +2208,22 @@ def build_region_prompt(payload: dict, date_str: str, sel: dict, region: str,
         f"- {v.get('official')} ({v.get('direction')}, {v.get('destination')})"
         for v in (taken.get("visits") or []) if isinstance(v, dict)) or "(none)"
     biz = region == "sea"
-    biz_key = ", sea_business" if biz else ""
+    biz_key = ", sea_party, sea_business" if biz else ""
     biz_block = (f"""
 {_RULE}
 BLOCK B3: {title} / BUSINESS (press reports on the country's chambers, federations, investors and company groups; the main input for sea_business)
 {_RULE}
 {_block("business", head, tail)}
+{_RULE}
+BLOCK B4: {title} / PARTIES (press reports and party sites on the country's political parties and China, and their exchanges with the Communist Party of China; the main input for sea_party)
+{_RULE}
+{_block("party", head, tail)}
 """ if biz else "")
-    biz_spec = ("""
+    biz_spec = (f"""
+- sea_party: {_rng("sea_party")} items. HOW THE COUNTRY'S POLITICAL PARTIES SEE CHINA: a ruling or opposition party, its leader speaking for the party, its youth or women's wing, or its paper saying or doing something about China; a party delegation to China or a CPC delegation received by the party; party-to-party agreements and training. Mostly from BLOCK B4, also from BLOCK B. Same fields as sea_press (kicker: the party, 1-4 words, e.g. "MCA", "Communist Party of Vietnam"; country REQUIRED). A minister speaking for the government is sea_government, not this; a story already used in sea_press is never repeated here.
 - sea_business: {_rng("sea_business")} items. HOW THE COUNTRY'S BUSINESS COMMUNITY SEES CHINA: a chamber of commerce, an industry federation, an ethnic Chinese business association, an investment promotion body, a company group or investors saying or doing something about China, Chinese investment, Chinese competition or Chinese firms, as that country's press reports it. Mostly from BLOCK B3, also from BLOCK B. Same fields as sea_press (kicker: the business body or sector, 1-4 words; country REQUIRED). Never a government statement (that is sea_government) and never a story already used in sea_press.""" if biz else "")
     return f"""THIS REQUEST: THE {title} PART of today's brief. Return ONE JSON object with exactly these keys: {gov_key}, {press_key}{biz_key}, editorials, prc_visits. Use ONLY the articles in this request; every one of them is tagged region "{region}".
-{"THE BRIEF IS ORGANIZED BY COUNTRY AND BY FOUR PERSPECTIVES: GOVERNMENT (sea_government), PRESS (sea_press, and editorials of kind editorial), SCHOLARS (editorials of kind think tank or column: think tanks and signed analysis by experts) and BUSINESS (sea_business). Fill each perspective for as many countries as the blocks allow." if biz else ""}
+{"THE BRIEF IS ORGANIZED BY COUNTRY AND BY FIVE PERSPECTIVES: GOVERNMENT (sea_government), PARTY (sea_party), PRESS (sea_press, and editorials of kind editorial), SCHOLARS (editorials of kind think tank or column: think tanks and signed analysis by experts) and BUSINESS (sea_business). Fill each perspective for as many countries as the blocks allow." if biz else ""}
 {_covered_block(payload)}
 {_RULE}
 TOP STORIES ALREADY CHOSEN (written by the frame request; they lead the brief)
@@ -2295,7 +2303,7 @@ def merge_parts(frame: dict, regions: dict, payload: dict, date_str: str) -> dic
     per_region = []
     for region in REGIONAL_REGIONS:
         part = regions.get(region) or {}
-        for key in (f"{region}_government", f"{region}_press") + (("sea_business",) if region == "sea" else ()):
+        for key in (f"{region}_government", f"{region}_press") + (("sea_party", "sea_business") if region == "sea" else ()):
             items = part.get(key)
             digest[key] = [it for it in items if isinstance(it, dict)] if isinstance(items, list) else []
         eds = part.get("editorials")
@@ -2850,7 +2858,7 @@ def _generate_split(client, payload: dict, date_str: str, db_context: str = "",
     def _region(region: str) -> dict:
         # A region with no articles (Taiwan and India since Dec 8 2026: the
         # collector no longer reads them) costs no request.
-        if not any(sel["regions"][region].get(k) for k in ("government", "press", "editorial", "business")):
+        if not any(sel["regions"][region].get(k) for k in ("government", "press", "editorial", "business", "party")):
             return {}
         try:
             return _run_part(

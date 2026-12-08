@@ -1547,8 +1547,8 @@ PRC_VISIT_FEEDS = {
 # tag ahead of the paper's general feed, and a regional paper beats a wire.
 # The analysis and visit groups are kind "press": the contract has two kinds,
 # and the `editorial` and `visit` flags are what set those articles apart.
-# Dec 8 2026: the brief covers the ASEAN states only, by country, from four
-# perspectives (government, press, scholars, business). Taiwan and India feeds
+# Dec 8 2026: the brief covers the ASEAN states only, by country, from five
+# perspectives (government, party, press, scholars, business). Taiwan and India feeds
 # stay in the registry but are not collected; add a region here to bring it back.
 ACTIVE_REGIONS = ("sea", "wire")
 
@@ -1559,6 +1559,23 @@ def _business(country: str, lang: str, *queries: str) -> dict:
     Business perspective; a headline must still carry a China term."""
     spec = _topic(country, lang, *queries)
     spec["business"] = True
+    return spec
+
+
+def _party(country: str, lang: str, *queries: str) -> dict:
+    """A search of the country's own press for its political parties on China:
+    party statements, and exchanges with the Communist Party of China. Feeds
+    the Party perspective; a headline must still carry a China term."""
+    spec = _topic(country, lang, *queries)
+    spec["party"] = True
+    return spec
+
+
+def _party_site(country: str, lang: str, domain: str, native: str | None = None, **kw) -> dict:
+    """A party's own site or paper. Collected as press (it is not the
+    government), tagged for the Party perspective."""
+    spec = _press(country, lang, domain, native, **kw)
+    spec["party"] = True
     return spec
 
 
@@ -1588,6 +1605,35 @@ SEA_BUSINESS_FEEDS = {
         '("Lao National Chamber" OR LNCCI OR investors OR "Laos-China Railway" OR "special economic zone") (China OR Chinese)'),
     "Brunei business on China": _business("Brunei", "EN",
         '("Hengyi" OR "Chinese Chamber" OR investors OR "Muara Besar" OR BEDB) (China OR Chinese)'),
+}
+
+# The Party perspective (Dec 8 2026, Andy: "make party orgs a fifth line"): each
+# country's own press on its parties and China, above all party-to-party exchanges
+# with the Communist Party of China. Party sites and papers are added below from the
+# party research. Brunei has no political party of note and no search.
+SEA_PARTY_FEEDS = {
+    "Vietnamese party on China": _party("Vietnam", "VI",
+        '("Đảng Cộng sản Trung Quốc" OR "Ban Đối ngoại Trung ương" OR "Ban Liên lạc Đối ngoại" OR "đoàn đại biểu Đảng") "Trung Quốc"'),
+    "Lao party on China": _party("Laos", "EN",
+        '("Lao People\'s Revolutionary Party" OR LPRP OR "Party Central Committee") (China OR Chinese OR CPC)'),
+    "Cambodian party on China": _party("Cambodia", "EN",
+        '("Cambodian People\'s Party" OR CPP OR "Candlelight Party" OR FUNCINPEC) (China OR Chinese OR CPC)'),
+    "Malaysian parties on China": _party("Malaysia", "EN",
+        '(UMNO OR MCA OR DAP OR PKR OR PAS OR Gerakan OR Bersatu) ("Communist Party of China" OR CPC OR China)'),
+    "马来西亚政党与中国 (Malaysia, Chinese press)": _party("Malaysia", "ZH",
+        '(马华 OR 巫统 OR 行动党 OR 公正党 OR 伊党 OR 民政党) (中共 OR 中联部 OR 中国共产党)'),
+    "Singapore parties on China": _party("Singapore", "EN",
+        '("People\'s Action Party" OR "Workers\' Party" OR "Progress Singapore Party") (China OR CPC)'),
+    "Indonesian parties on China": _party("Indonesia", "ID",
+        '("PDI Perjuangan" OR PDIP OR Golkar OR Gerindra OR PKB OR NasDem OR PKS OR Demokrat) ("Partai Komunis China" OR "Partai Komunis Tiongkok" OR PKC OR China OR Tiongkok)'),
+    "Philippine parties on China": _party("Philippines", "EN",
+        '(Lakas-CMD OR "Partido Federal" OR Nacionalista OR "Liberal Party" OR Akbayan OR Makabayan OR PDP-Laban) (China OR Chinese OR CPC)'),
+    "Thai parties on China": _party("Thailand", "TH",
+        '(พรรคเพื่อไทย OR พรรคภูมิใจไทย OR พรรคประชาชน OR พรรคประชาธิปัตย์ OR พรรครวมไทยสร้างชาติ OR พรรคคอมมิวนิสต์จีน) จีน'),
+    "Myanmar parties on China": _party("Myanmar", "EN",
+        '(USDP OR NLD OR "National Unity Government" OR "Union Solidarity and Development Party") (China OR Chinese OR CPC)'),
+    "Timor-Leste parties on China": _party("Timor-Leste", "EN",
+        '(CNRT OR Fretilin OR "Democratic Party" OR KHUNTO) (China OR Chinese)'),
 }
 
 # Native Chinese-language press across ASEAN (Dec 8 2026, Andy: "wherever there's
@@ -1640,6 +1686,7 @@ FEED_GROUPS = [
     ("sea",    "press",      SEA_PRESS_FEEDS,       24),
     ("sea",    "press",      SEA_BUSINESS_FEEDS,    48),
     ("sea",    "press",      SEA_CHINESE_PRESS_FEEDS, 24),
+    ("sea",    "press",      SEA_PARTY_FEEDS,       48),
     ("taiwan", "press",      TAIWAN_VISIT_FEEDS,    72),
     ("india",  "press",      INDIA_VISIT_FEEDS,     72),
     ("sea",    "press",      SEA_VISIT_FEEDS,       72),
@@ -3124,6 +3171,8 @@ def _collect_feeds(feeds: dict) -> list:
                 extra["visit"] = True
             if spec.get("business"):
                 extra["business"] = True
+            if spec.get("party"):
+                extra["party"] = True
             if spec["kind"] == "government":
                 if relayed:
                     # A press report of what the ministry said, not its own page.
