@@ -19,7 +19,7 @@
  },
  "ABS-CBN News": {
   "empty_runs": 0,
-  "last_count": 69,
+  "last_count": 70,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -375,7 +375,7 @@
  },
  "Bisnis Indonesia": {
   "empty_runs": 0,
-  "last_count": 86,
+  "last_count": 82,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -395,7 +395,7 @@
  "Borneo Post": {
   "empty_runs": 0,
   "fallback": "2026-12-08",
-  "last_count": 33,
+  "last_count": 32,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -420,6 +420,12 @@
  "Brunei Sultan / MINDEF": {
   "empty_runs": 0,
   "last_count": 100,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
+ },
+ "Brunei business on China": {
+  "empty_runs": 0,
+  "last_count": 17,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -727,6 +733,12 @@
  "Cambodian Institute for Cooperation and Peace": {
   "empty_runs": 0,
   "last_count": 13,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
+ },
+ "Cambodian business on China": {
+  "empty_runs": 0,
+  "last_count": 100,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -1562,6 +1574,12 @@
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
+ "Indonesian business on China": {
+  "empty_runs": 0,
+  "last_count": 100,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
+ },
  "Inquirer": {
   "empty_runs": 0,
   "last_count": 40,
@@ -1651,13 +1669,13 @@
  },
  "Jakarta Globe Opinion": {
   "empty_runs": 0,
-  "last_count": 42,
+  "last_count": 43,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
  "Jakarta Post": {
   "empty_runs": 0,
-  "last_count": 25,
+  "last_count": 23,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -1706,7 +1724,7 @@
  },
  "KPL (Lao News Agency)": {
   "empty_runs": 0,
-  "last_count": 7,
+  "last_count": 5,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -1756,7 +1774,7 @@
  },
  "Kompas.id": {
   "empty_runs": 0,
-  "last_count": 80,
+  "last_count": 81,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -1779,6 +1797,12 @@
   "last_seen": "2026-12-04"
  },
  "Lao Party and Government leaders": {
+  "empty_runs": 0,
+  "last_count": 100,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
+ },
+ "Lao business on China": {
   "empty_runs": 0,
   "last_count": 100,
   "last_ok": "2026-12-08",
@@ -1914,9 +1938,15 @@
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
+ "Malaysian business on China": {
+  "empty_runs": 0,
+  "last_count": 100,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
+ },
  "Manila Bulletin": {
   "empty_runs": 0,
-  "last_count": 47,
+  "last_count": 46,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -1984,7 +2014,7 @@
   "last_seen": "2026-12-08"
  },
  "Mizzima": {
-  "empty_runs": 25,
+  "empty_runs": 26,
   "first_empty": "2026-12-04",
   "last_count": 0,
   "last_ok": null,
@@ -2034,6 +2064,12 @@
   "last_ok": "2026-12-04",
   "last_seen": "2026-12-04"
  },
+ "Myanmar business on China": {
+  "empty_runs": 0,
+  "last_count": 100,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
+ },
  "Myanmar: official travel with China": {
   "empty_runs": 0,
   "last_count": 100,
@@ -2067,7 +2103,7 @@
  },
  "NST Columnists": {
   "empty_runs": 0,
-  "last_count": 5,
+  "last_count": 6,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -2160,7 +2196,7 @@
  },
  "Nhân Dân": {
   "empty_runs": 0,
-  "last_count": 70,
+  "last_count": 72,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -2367,6 +2403,12 @@
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
+ "Philippine business on China": {
+  "empty_runs": 0,
+  "last_count": 100,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
+ },
  "Philippines: official travel with China": {
   "empty_runs": 0,
   "last_count": 100,
@@ -2381,13 +2423,13 @@
  },
  "Phnom Penh Post Opinion": {
   "empty_runs": 0,
-  "last_count": 82,
+  "last_count": 85,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
  "Pilipino Star Ngayon": {
   "empty_runs": 0,
-  "last_count": 42,
+  "last_count": 38,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -2596,6 +2638,12 @@
   "last_seen": "2026-12-08"
  },
  "Singapore PMO": {
+  "empty_runs": 0,
+  "last_count": 100,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
+ },
+ "Singapore business on China": {
   "empty_runs": 0,
   "last_count": 100,
   "last_ok": "2026-12-08",
@@ -2861,13 +2909,13 @@
  "Tempo": {
   "empty_runs": 0,
   "fallback": "2026-12-08",
-  "last_count": 37,
+  "last_count": 41,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
  "Tempo English": {
   "empty_runs": 0,
-  "last_count": 7,
+  "last_count": 8,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -2886,6 +2934,12 @@
  "Thai PBS World": {
   "empty_runs": 0,
   "fallback": "2026-12-08",
+  "last_count": 100,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
+ },
+ "Thai business on China": {
+  "empty_runs": 0,
   "last_count": 100,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
@@ -3272,6 +3326,12 @@
  "VietnamPlus (Tiếng Việt)": {
   "empty_runs": 0,
   "last_count": 50,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
+ },
+ "Vietnamese business on China": {
+  "empty_runs": 0,
+  "last_count": 100,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -3725,7 +3785,7 @@
  },
  "தமிழ் முரசு Tamil Murasu": {
   "empty_runs": 0,
-  "last_count": 74,
+  "last_count": 75,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -3927,7 +3987,7 @@
   "last_seen": "2026-12-08"
  },
  "ປະຊາຊົນ Pasaxon": {
-  "empty_runs": 25,
+  "empty_runs": 26,
   "first_empty": "2026-12-04",
   "last_count": 0,
   "last_ok": null,
@@ -3953,7 +4013,7 @@
  },
  "កម្ពុជា៖ ទស្សនកិច្ចជាមួយចិន": {
   "empty_runs": 0,
-  "last_count": 40,
+  "last_count": 41,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -3965,7 +4025,7 @@
  },
  "ថ្មីៗ Thmey Thmey": {
   "empty_runs": 0,
-  "last_count": 50,
+  "last_count": 48,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -4031,7 +4091,7 @@
  },
  "中国海警 (China Coast Guard ZH)": {
   "empty_runs": 0,
-  "last_count": 39,
+  "last_count": 37,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -4172,13 +4232,13 @@
  },
  "北京会见 南亚与中南半岛 (Beijing meetings ZH, mainland)": {
   "empty_runs": 0,
-  "last_count": 19,
+  "last_count": 20,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
  "北京会见 海洋东南亚 (Beijing meetings ZH, maritime)": {
   "empty_runs": 0,
-  "last_count": 13,
+  "last_count": 11,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -4395,7 +4455,7 @@
   "last_seen": "2026-12-04"
  },
  "星暹日報 Sing Sian Yer Pao": {
-  "empty_runs": 25,
+  "empty_runs": 26,
   "first_empty": "2026-12-04",
   "last_count": 0,
   "last_ok": null,
@@ -4410,13 +4470,13 @@
  },
  "来华访问 南亚与中南半岛 (visits to China ZH, mainland)": {
   "empty_runs": 0,
-  "last_count": 30,
+  "last_count": 32,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
  "来华访问 海洋东南亚 (visits to China ZH, maritime)": {
   "empty_runs": 0,
-  "last_count": 38,
+  "last_count": 37,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -4452,7 +4512,7 @@
  },
  "海军出访与靠泊 (PLA Navy port calls ZH)": {
   "empty_runs": 0,
-  "last_count": 24,
+  "last_count": 25,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -4727,6 +4787,12 @@
   "last_count": 100,
   "last_ok": "2026-12-04",
   "last_seen": "2026-12-04"
+ },
+ "马来西亚华商与中国 (Malaysia, Chinese press)": {
+  "empty_runs": 0,
+  "last_count": 100,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
  },
  "马来西亚：与中国的官方往来": {
   "empty_runs": 0,
