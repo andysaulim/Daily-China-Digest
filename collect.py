@@ -1790,10 +1790,6 @@ SEA_BUSINESS_SITES = {
     'Malaysia: business associations on China (query) (2)': _business('Malaysia', 'EN', '(ACCCIM OR "Malaysia-China Chamber" OR CECCM OR FMM OR NCCIM OR MIDA) China'),
     # evidence: https://mb.com.ph/2025/12/16/philippine-chinese-business-group-unveils-plan-to-narrow-trade-deficit-with-china
     '菲华商联总会 Federation of Filipino-Chinese Chambers of Commerce and Industry (FFCCCII)': _business_site('Philippines', 'EN', 'ffcccii.org'),
-    # evidence: https://guangzhoupcg.dfa.gov.ph/en/newsroom/2025-press-releases/354-15-april-2025-ccpit-hainan-x-pcci-mou
-    'Philippine Chamber of Commerce and Industry (PCCI)': _business_site('Philippines', 'EN', 'philippinechamber.com'),
-    # evidence: https://tribune.net.ph/2025/06/06/peza-china-remains-top-source-of-foreign-investments-for-phl
-    'Philippine Economic Zone Authority (PEZA)': _business_site('Philippines', 'EN', 'peza.gov.ph', state_linked=True),  # Philippines: government agency attached to DTI
     # evidence: https://tribune.net.ph/2026/10/19/ffcccii-taps-asean-networks-to-expand-philippine-business
     'Daily Tribune Business': _press('Philippines', 'EN', 'tribune.net.ph'),
     # evidence: none recorded
@@ -1814,10 +1810,6 @@ SEA_BUSINESS_SITES = {
     'Singapore: business associations on China (query)': _business('Singapore', 'ZH', '(新加坡中华总商会 OR 工商联合总会 OR 通商中国 OR 中资企业协会) 中国'),
     # evidence: none recorded
     'Singapore: business associations on China (query) (2)': _business('Singapore', 'EN', '(SCCCI OR "Singapore Business Federation" OR "Business China" OR "China Enterprises Association") China'),
-    # evidence: https://www.nationthailand.com/business/40073503
-    'หอการค้าไทยและสภาหอการค้าแห่งประเทศไทย Thai Chamber of Commerce and Board of Trade of Thailand': _business_site('Thailand', 'TH', 'thaichamber.org'),
-    # evidence: https://www.infoquest.co.th/?p=485790
-    'สภาอุตสาหกรรมแห่งประเทศไทย Federation of Thai Industries (FTI)': _business_site('Thailand', 'TH', 'fti.or.th'),
     # evidence: https://www.boi.go.th/upload/content/China%20Q425_697c57d90be06.pdf
     'สำนักงานคณะกรรมการส่งเสริมการลงทุน Board of Investment (BOI) Thailand': _business_site('Thailand', 'EN', 'boi.go.th', state_linked=True),  # Thailand: government agency under the Office of the Prime Minister
     # evidence: https://www.prachachat.net/economic/news-2041434
@@ -1850,8 +1842,6 @@ SEA_BUSINESS_SITES = {
     'Vietnam: business associations on China (query)': _business('Vietnam', 'VI', '(VCCI OR "Hiệp hội doanh nghiệp" OR "doanh nghiệp Trung Quốc" OR "nhà đầu tư Trung Quốc") "Trung Quốc"'),
     # evidence: https://www.ccc.org.kh/en/home
     'សភាពាណិជ្ជកម្មកម្ពុជា Cambodia Chamber of Commerce (CCC)': _business_site('Cambodia', 'EN', 'ccc.org.kh'),
-    # evidence: https://akp.gov.kh/post/detail/372439
-    'ក្រុមប្រឹក្សាអភិវឌ្ឍន៍កម្ពុជា Council for the Development of Cambodia (CDC)': _business_site('Cambodia', 'EN', 'cdc.gov.kh', state_linked=True),  # Cambodia: government investment board chaired by the PM
     # evidence: none recorded
     'Cambodia: business associations on China (query)': _business('Cambodia', 'KM', '(សភាពាណិជ្ជកម្ម OR ក្រុមប្រឹក្សាអភិវឌ្ឍន៍កម្ពុជា OR វិនិយោគិនចិន) ចិន'),
     # evidence: none recorded
@@ -1876,6 +1866,20 @@ SEA_BUSINESS_SITES = {
     'Timor-Leste: business associations on China (query)': _business('Timor-Leste', 'PT', '(TradeInvest OR "Câmara de Comércio" OR CCI-TL OR "investidores chineses" OR "empresas chinesas") China Timor'),
     # evidence: none recorded
     'ASEAN: business associations on China (query)': _business('ASEAN', 'EN', '("ASEAN-BAC" OR "China-ASEAN Business Council" OR "ASEAN Chinese Business Leaders" OR "China-ASEAN Expo") China chamber'),
+    # Added from the business re-check (Dec 8 2026). PCCI, PEZA, the Thai Chamber,
+    # FTI and the CDC's own sites were not found on their own domains; searches cover them.
+    # evidence: https://www.thestar.com.my/business/business-news/2026/07/28/nccim-appoints-norsyahrin-hamidon-as-new-president
+    'National Chamber of Commerce and Industry of Malaysia (NCCIM)': _business_site('Malaysia', 'EN', 'nccim.org.my'),
+    # evidence: https://vir.com.vn/chinese-investment-wave-opens-new-doors-157122-157122.html
+    'Vietnam Investment Review (VIR)': _press('Vietnam', 'EN', 'vir.com.vn'),
+    # evidence: https://en.vneconomy.vn/tag/chinese-investors
+    'VnEconomy English': _press('Vietnam', 'EN', 'en.vneconomy.vn', state_linked=True),  # Vietnam: published by the Vietnam Economic Association, a Party-state supervised body
+    # evidence: none recorded
+    'Thailand chambers on China (TH query, refined)': _business('Thailand', 'TH', '("สภาหอการค้า" OR "หอการค้าไทย" OR "หอการค้าไทย-จีน" OR "ส.อ.ท." OR "สภาอุตสาหกรรม") (จีน OR สินค้าจีน OR ทุนจีน)'),
+    # evidence: none recorded
+    'Philippines PCCI/PEZA/BOI on China (EN query)': _business('Philippines', 'EN', '(PCCI OR PEZA OR "Board of Investments" OR FFCCCII) (China OR Chinese)'),
+    # evidence: none recorded
+    'Cambodia CDC on Chinese investment (EN query)': _business('Cambodia', 'EN', '("Council for the Development of Cambodia" OR CDC) (China OR Chinese) investment'),
 }
 
 # Scholars from the Dec 8 2026 scholars research: think tanks, university centres and
@@ -1950,6 +1954,29 @@ SEA_SCHOLAR_FEEDS = {
     'สถาบันวิจัยเพื่อการพัฒนาประเทศไทย Thailand Development Research Institute (TDRI)': _analysis('Thailand', 'TH', 'tdri.or.th', kind='think tank'),
     # evidence: https://eria.org/news-and-views/vetting-chinas-diplomacy-a-thai-view
     'Economic Research Institute for ASEAN and East Asia (ERIA), News and Views': _analysis('ASEAN', 'EN', 'eria.org/news-and-views', kind='think tank'),  # Intergovernmental: set up by East Asia Summit leaders and funded by member governments (Japan the largest)
+    # Added from the scholars re-check (Dec 8 2026). Left out: Sin Chew's 言路 and
+    # Nanyang's opinion pages (Sin Chew runs the PRC ambassador's column 大使笔迹 there
+    # and Nanyang reprints PRC media, which the Local analysis gate cannot tell apart),
+    # ISIS Chulalongkorn (domain only from a directory), Antonio Carpio (no column), and
+    # every low-confidence row. Laos still has no scholar source with a site of its own.
+    # evidence: https://image.mfa.go.th/mfa/0/4OJCTby7gE/ISC_Annual_2025.pdf
+    'ศูนย์ศึกษาการต่างประเทศ International Studies Center (ISC), Thai Ministry of Foreign Affairs': _analysis('Thailand', 'TH', 'isc.mfa.go.th', kind='think tank'),  # Thailand: unit of the Devawongse Varopakarn Institute of Foreign Affairs, Ministry of Foreign Affairs
+    # evidence: https://www.thansettakij.com/blogs/columnist/Chinese-dragon/658066
+    "มังกรกระพือปีก (ดร.ไพจิตร วิบูลย์ธนสาร) ฐานเศรษฐกิจ 'Chinese dragon' column, Thansettakij": _analysis('Thailand', 'TH', 'thansettakij.com/blogs/columnist/chinese-dragon', kind='column'),
+    # evidence: https://www.bangkokbiznews.com/opinion/1225009
+    'Bangkokbiznews Opinion and Blogs (กรุงเทพธุรกิจ บทความ/คอลัมน์)': _analysis('Thailand', 'TH', 'bangkokbiznews.com/opinion', kind='column'),
+    # evidence: https://www.ac.upd.edu.ph/index.php/news-announcements/3581-navigating-partnerships-lessons-from-50-years-of-philippines-china-relations-an-online-roundtable
+    'UP Asian Center, University of the Philippines Diliman': _analysis('Philippines', 'EN', 'ac.upd.edu.ph', kind='think tank'),
+    # evidence: https://law.upd.edu.ph/wp-content/uploads/2026/07/West-Philippine-Sea-Primer-2026-Revised-Edition.pdf
+    'UP Institute for Maritime Affairs and Law of the Sea (UP IMLOS)': _analysis('Philippines', 'EN', 'law.upd.edu.ph/institute-for-maritime-affairs-and-law-of-the-sea', kind='think tank'),
+    # evidence: https://fisipol.ugm.ac.id/en/75-years-of-indonesia-china-relations-fisipol-ugms-go-south-reflects-future-prospects/
+    'Institute of International Studies (IIS), FISIPOL Universitas Gadjah Mada': _analysis('Indonesia', 'EN', 'iis.fisipol.ugm.ac.id', kind='think tank'),
+    # evidence: https://ejournal.brin.go.id/jpp/article/view/10928
+    'Pusat Riset Politik, Badan Riset dan Inovasi Nasional (BRIN) Research Centre for Politics (incl. Jurnal Penelitian Politik)': _analysis('Indonesia', 'ID', 'ejournal.brin.go.id/jpp', kind='think tank'),  # Indonesia: national research agency (government)
+    # evidence: https://asli.com.my/insight/2025/01/strengthening-malaysia-china-ties-through-city-level-collaboration
+    'Asian Strategy and Leadership Institute (ASLI)': _analysis('Malaysia', 'EN', 'asli.com.my/insight', kind='think tank'),
+    # evidence: https://ari.nus.edu.sg/app-essay-joseph-chinyong-liow-yuen-foong-khong
+    'Asia Research Institute (ARI), National University of Singapore': _analysis('Singapore', 'EN', 'ari.nus.edu.sg', kind='think tank'),
 }
 
 # Government and press gaps from the Dec 8 2026 research, aimed first at Brunei, Laos,
