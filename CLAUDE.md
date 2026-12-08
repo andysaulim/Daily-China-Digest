@@ -25,9 +25,11 @@ government statements and words. The brief quotes local analysis; it writes none
   Myanmar, Laos, Brunei, Timor-Leste, ASEAN), government items first. The code takes each
   item's country from the article's feed tag, not from the model.
 - **Visits** (`prc_visits`, 0-8), the one dark card, ported from the Korea brief's DPRK
-  panel. Two directions: `to_region` (Chinese officials in India or Southeast Asia) and
-  `to_china` (regional officials in China; for Taiwan, opposition leaders, mayors and
-  legislators crossing the strait). `visits_tracker.json` carries an announced or
+  panel. Since Dec 8 2026 it lists ONLY Chinese officials and delegations coming to the
+  region (`to_region`): ministries, the ILD, provinces, agencies, PLA, and official
+  think-tank and business delegations. `_gate_visits` drops any `to_china` trip, but
+  keeps it long enough to recognize a host (a provincial secretary meeting a visiting
+  prime minister at home is not a visit to that country). `visits_tracker.json` carries an announced or
   under-way visit forward until it ends. A Chinese city delegation to Taiwan counts.
   `run._merge_one_meeting` keeps one entry per meeting (the head of government's) and
   drops a host listed as visiting the region. This is not the tracker chapter removed on

@@ -1553,13 +1553,12 @@ def _spec_official_line() -> str:
 
 
 def _spec_visits() -> str:
-    return f"""- prc_visits: {_rng("prc_visits")} items. OFFICIAL TRAVEL, a tracker in two directions; every entry carries direction.
-  direction "to_region": a Chinese official in India or a Southeast Asian state. In scope: PRC party, state, military and provincial officials at vice-minister level or above; special envoys; PLA Navy port calls and exercises hosted in India or a Southeast Asian state; and a meeting between such an official and a regional head of state or government, foreign minister or defense minister when it takes place IN the region. "Taiwan" is never a destination here. destination is ONE country; a multi-country trip is one entry per country.
-  direction "to_china": a head of state or government, minister, vice-minister, military chief, party leader or senior envoy from India or a Southeast Asian state visiting the PRC; for Taiwan, opposition party leaders, mayors, magistrates and legislators travelling to the mainland, and city-to-city forums held there. A meeting held in China between a regional leader and a Chinese leader on the margins of a summit there counts. destination is the Chinese city, and from is the visitor's country, or "Taiwan".
-  LOOK FOR BOTH DIRECTIONS EVERY DAY, in BLOCK F first and then in every other block. Outbound: the PRC foreign minister and vice foreign ministers, the party's International Department, other ministers and vice-ministers, provincial party secretaries and governors, PLA delegations and PLA Navy port calls, in India or a Southeast Asian state. Inbound: regional leaders, ministers, military chiefs and party delegations in China, and Taiwan's opposition leaders, mayors, magistrates and legislators on the mainland. One entry per visit the articles report, up to the cap: a short list on a day when the blocks report more is a miss.
-  Out of scope in both directions: an ambassador's routine calls and business delegations. A regional leader's trip to China belongs HERE, not in a regional list, unless the trip produced a separate story.
+    return f"""- prc_visits: {_rng("prc_visits")} items. CHINESE VISITS TO THE REGION (Dec 8 2026: the owner tracks only Chinese officials and delegations coming to the region; a regional leader's trip to China is not a visit here). Every entry has direction "to_region".
+  In scope: PRC party, state, military and provincial officials and delegations in India or a Southeast Asian state: the foreign minister and vice foreign ministers, the party's International Department (ILD), other ministers and vice-ministers and their agencies, provincial party secretaries, governors and provincial delegations, PLA delegations and PLA Navy port calls, special envoys, and official Chinese think-tank and business delegations led by an official or a state body (CCPIT, a provincial commerce department, a state enterprise group). A Chinese minister co-chairing a meeting held in the region counts. destination is ONE country; a multi-country trip is one entry per country. "Taiwan" is never a destination.
+  LOOK EVERY DAY, in BLOCK F first and then in every other block, including regional reports of a Chinese delegation's call on a minister, governor or chamber.
+  Out of scope: an ambassador's routine calls, private business trips, and any trip by a regional official to China.
   Look for announcements in the PRC foreign ministry's "at the invitation of" notices in BLOCK C and in the host or sending government's own announcements in BLOCK A; when both a regional source and a PRC source carry the visit, use the regional one. A PRC-tagged article is allowed as the source here; a wire article is not.
-  Each: direction, official (the name as the source gives it; for a port call, the ship or flotilla as named), title (as the source gives it), destination, from (ONLY for "to_china"), dates (the calendar dates of the visit, written exactly like "Dec 8" or "Dec 8-10", month abbreviated, taken from the source; an empty string "" when the source gives no calendar date. Never a phrase such as "next week", "after the election" or "not stated"), status (EXACTLY one of "announced", "under way", "concluded"), detail (ONE sentence, at most 30 words: who they meet or met and what was signed or said, as reported; no analysis), source, url (copy verbatim from input). Only visits today's articles report: visits reported on earlier days are carried forward by post-processing, so do not restate them from memory or from ALREADY COVERED. An empty array when today's articles report none. An article used here may also be used in a list."""
+  Each: direction, official (the name as the source gives it; for a port call, the ship or flotilla as named), title (as the source gives it), destination, dates (the calendar dates of the visit, written exactly like "Dec 8" or "Dec 8-10", month abbreviated, taken from the source; an empty string "" when the source gives no calendar date. Never a phrase such as "next week", "after the election" or "not stated"), status (EXACTLY one of "announced", "under way", "concluded"), detail (ONE sentence, at most 30 words: who they meet or met and what was signed or said, as reported; no analysis), source, url (copy verbatim from input). Only visits today's articles report: visits reported on earlier days are carried forward by post-processing, so do not restate them from memory or from ALREADY COVERED. An empty array when today's articles report none. An article used here may also be used in a list."""
 
 
 def _spec_calendar() -> str:
@@ -1700,7 +1699,7 @@ BLOCK E: INTERNATIONAL WIRES (region "wire"), CONTEXT FOR top_stories ONLY
 {_article_json(sel["wire"], _CONTEXT_SUMMARY_CHARS, mark_bare=mark_bare)}
 
 {_RULE}
-BLOCK F: OFFICIAL TRAVEL ("visit": true; visit notices and reports, both directions)
+BLOCK F: OFFICIAL TRAVEL ("visit": true; visit notices and reports; only Chinese visits to the region are listed)
 {_RULE}
 The first place to look for prc_visits: "at the invitation of" notices from
 Beijing and the host government's or host press's own announcement. An article
@@ -1929,7 +1928,7 @@ def build_visits_prompt(payload: dict, date_str: str, listed: list) -> str:
     cands = visit_candidates(payload)
     have = "\n".join(f"- {v.get('official')} ({v.get('direction')}, {v.get('destination')})"
                       for v in listed if isinstance(v, dict)) or "(none)"
-    return f"""THIS REQUEST: THE VISITS PANEL of today's brief ({date_str}). Return ONE JSON object with exactly one key: prc_visits. Your only job is to find EVERY official visit these articles report, in both directions, and list it.
+    return f"""THIS REQUEST: THE VISITS PANEL of today's brief ({date_str}). Return ONE JSON object with exactly one key: prc_visits. Your only job is to find EVERY visit to the region by a Chinese official or official Chinese delegation that these articles report, and list it. A regional official's trip to China is not one.
 
 {_RULE}
 VISIT ARTICLES ({len(cands)}: the visit searches and every headline that reports travel and names China)
@@ -2095,7 +2094,7 @@ BLOCK E: INTERNATIONAL WIRES (region "wire"), CONTEXT FOR top_stories ONLY
 {_article_json(f["wire"], _CONTEXT_SUMMARY_CHARS, mark_bare=mark)}
 
 {_RULE}
-BLOCK F: OFFICIAL TRAVEL ("visit": true; visit notices and reports, both directions)
+BLOCK F: OFFICIAL TRAVEL ("visit": true; visit notices and reports; only Chinese visits to the region are listed)
 {_RULE}
 The first place to look for prc_visits: "at the invitation of" notices from
 Beijing and the host government's or host press's own announcement. An article
@@ -2250,7 +2249,7 @@ the lists, return shorter lists: a short list is acceptable, a padded one is not
 
 - {gov_key}: {_rng(gov_key)} items from BLOCK A. What this place's ministries, agencies and named officials said or released about China today. Every government statement on China in BLOCK A makes it, unless it duplicates one you placed, repeats a top story or is not about China. In a parliament, only a minister's reply, a government statement or a committee report is a government item; an opposition member's speech is not, and a speech that only compares something domestic to China ("our parliament will look like China's") is not about China.
 - {press_key}: {_rng(press_key)} items from BLOCK B. Different outlets; include vernacular outlets when the block has them. No outlet more than twice.
-- prc_visits: 0-{REGION_VISITS_MAX} items. OFFICIAL TRAVEL that the articles above report and the frame has not listed: a Chinese official (vice-minister or above, provincial leader, envoy, PLA delegation or port call) in this place, or an official of this place (minister or above, military chief, party leader; for Taiwan also opposition leaders, mayors, magistrates and legislators) in China. A Chinese minister co-chairing a meeting held here counts. Not ambassadors' routine calls, not business delegations. Same fields and rules as the frame's prc_visits: direction ("to_region" or "to_china"), official, title, destination (one country for "to_region"; the Chinese city for "to_china"), from (ONLY for "to_china"), dates ("Dec 8" or "Dec 8-10", or "" when the article gives no date), status ("announced", "under way" or "concluded"), detail (one sentence, at most 30 words), source, url. An article used here may also be used in a list. An empty array when there are none.
+- prc_visits: 0-{REGION_VISITS_MAX} items. CHINESE VISITS TO THIS PLACE that the articles above report and the frame has not listed: a Chinese official (vice-minister or above, provincial leader or delegation, ILD, envoy, PLA delegation or port call) or an official Chinese think-tank or business delegation in this place. A Chinese minister co-chairing a meeting held here counts. Never a trip by an official of this place to China. Not ambassadors' routine calls. Fields: direction (always "to_region"), official, title, destination (this country), dates ("Dec 8" or "Dec 8-10", or "" when the article gives no date), status ("announced", "under way" or "concluded"), detail (one sentence, at most 30 words), source, url. An article used here may also be used in a list. An empty array when there are none.
   Visits the frame already listed (do not repeat them):
 {visits_listed}
 
@@ -2266,7 +2265,7 @@ FINAL CHECKS before you return:
 7. Every editorials quote is a 12 to 40 word sentence from the body of a BLOCK B2 article, not its headline; a translated quote carries the verbatim original_quote.
 8. Zero emojis and zero em-dashes; no "signals", "suggests", "underscores" or "comes amid".
 9. Every headline and body_text is written in English, translated from the article; non-English text appears only in original_headline and original_quote.
-10. Every Chinese official (vice-minister or above) reported in this place, and every official of this place reported in China, is ALSO in prc_visits, even when you used the same article in a list: a Chinese minister co-chairing a meeting here is a visit.
+10. Every Chinese official or official Chinese delegation reported in this place is ALSO in prc_visits, even when you used the same article in a list: a Chinese minister co-chairing a meeting here is a visit.
 
 Return ONLY valid JSON. Begin your response with {{ and end it with }}. No code fences, no preamble, no commentary before or after the JSON."""
 

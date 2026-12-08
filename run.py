@@ -2171,7 +2171,7 @@ _HEAD_TITLE_RE = re.compile(
     re.IGNORECASE)
 
 
-def _merge_one_meeting(visits: list) -> tuple:
+def _merge_one_meeting(visits: list, china_trips: list | None = None) -> tuple:
     """Test 9 printed one Xiamen meeting three times: the Thai prime minister,
     his foreign minister who travelled with him, and Fujian's party secretary
     as a 'Chinese official in Thailand' though he hosted it at home. Two rules:
@@ -2179,7 +2179,7 @@ def _merge_one_meeting(visits: list) -> tuple:
     same city is part of that visit; a host named in a visit to China is not
     also a Chinese official visiting the region."""
     log = []
-    heads = [v for v in visits if v.get("direction") == "to_china"
+    heads = [v for v in list(visits) + list(china_trips or []) if v.get("direction") == "to_china"
              and _HEAD_TITLE_RE.search(str(v.get("title") or ""))
              and _normalize_visit_dates(str(v.get("dates") or ""))]
     out = []
@@ -2295,7 +2295,7 @@ def _gate_visits(digest: dict, payload: dict, stored: list | None, today) -> lis
     stored = [v for v in (stored or []) if isinstance(v, dict)]
     by_key = {_visit_key(v): v for v in stored}
     today_iso = today.isoformat()
-    kept, seen, events = [], set(), {}
+    kept, seen, events, china_trips = [], set(), {}, []
     for v in (digest.get(VISITS_SECTION) or []):
         if not isinstance(v, dict):
             continue
@@ -2305,6 +2305,10 @@ def _gate_visits(digest: dict, payload: dict, stored: list | None, today) -> lis
         art = arts.get(_item_url(v))
         if not all(str(v.get(f) or "").strip() for f in ("official", "destination", "detail")):
             reason = "official, destination or detail missing"
+        elif direction == "to_china":
+            # Dec 8 2026: the panel tracks only Chinese visits to the region.
+            reason = "a trip to China; the panel lists only Chinese visits to the region"
+            china_trips.append({**v, "direction": "to_china"})
         elif direction not in VISIT_DIRECTIONS:
             reason = f"unknown direction '{direction}'"
         elif status not in VISIT_STATUSES:
@@ -2346,7 +2350,10 @@ def _gate_visits(digest: dict, payload: dict, stored: list | None, today) -> lis
         v.pop("carried", None)
         kept.append(v)
 
-    kept, merged_log = _merge_one_meeting(kept)
+    # Trips to China are not listed, but they still identify a host: Fujian's
+    # party secretary meeting the Thai prime minister in Xiamen is not a visit
+    # to Thailand.
+    kept, merged_log = _merge_one_meeting(kept, china_trips)
     log += merged_log
     carried = 0
     for v in sorted(stored, key=lambda x: str(x.get("last_reported") or ""), reverse=True):
