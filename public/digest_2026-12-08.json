@@ -1,0 +1,410 @@
+{
+  "digest_date": "Tuesday, December 8, 2026",
+  "re_line": "RE: CCG water cannon on PH ship draws protest · China, Russia back Myanmar military at UNSC · Beijing presses Taipei on mainland entertainers",
+  "morning_memo": [
+    "The Philippine Department of Foreign Affairs filed a diplomatic protest after a China Coast Guard vessel fired water cannons at BRP Teresa Magbanua, according to The Manila Times.",
+    "The Philippine Coast Guard confirmed China's research vessel Tan Suo Er Hao exited the Philippine EEZ after *11* days off Ilocos Norte, Philstar.com reports.",
+    "China and Russia spoke in defense of Myanmar's military authorities at a rare UN Security Council debate on the ICJ's genocide ruling, Myanmar Now reports."
+  ],
+  "key_stat": {
+    "number": "30 meters",
+    "label": "Closest range of CCG water cannon fire on PH vessel",
+    "context": "China Coast Guard vessel 4304 fired its water cannon twice at BRP Teresa Magbanua from as close as 30 meters during encounters off Ilocos Norte and Calayan, per the Philippine Coast Guard.",
+    "source": "Inquirer.net",
+    "url": "https://www.inquirer.net/498378/canada-hits-chinas-water-cannon-attacks-on-ph-ship/"
+  },
+  "top_stories": [
+    {
+      "url": "https://tribune.net.ph/2026/12/08/china-justifies-water-cannon-attack-accuses-philippines-of-provocation",
+      "source": "Daily Tribune",
+      "category_tag": "Philippines",
+      "headline": "Beijing defends water cannon strike, blames Manila for provocation",
+      "body": "China's foreign ministry spokesperson **Mao Ning** defended the China Coast Guard's use of a water cannon against the Philippine vessel BRP Teresa Magbanua, accusing it of disrupting “normal scientific research” being conducted by the Chinese ship Tan Suo Er Hao. The Philippine Department of Foreign Affairs had filed a diplomatic protest over what it called dangerous and coercive actions by the China Coast Guard. The Daily Tribune reports the clashes took place off Ilocos Norte as the Chinese research vessel operated inside the Philippine exclusive economic zone.",
+      "src_line": "Daily Tribune",
+      "so_what": null,
+      "coverage": [
+        {
+          "place": "Philippines",
+          "kind": "government",
+          "source": "The Manila Times",
+          "line": "Philippine authorities said three more countries raised concern over the China Coast Guard's “dangerous actions” against a Philippine vessel in the South China Sea.",
+          "url": "https://www.manilatimes.net/2026/12/08/news/three-more-countries-call-out-china-coast-guard-over-dangerous-actions-vs-ph-vessel/2485509"
+        }
+      ]
+    },
+    {
+      "url": "https://myanmar-now.org/mm/news/82830/",
+      "source": "Myanmar Now (Burmese)",
+      "category_tag": "Myanmar",
+      "headline": "China, Russia defend Myanmar military at rare UN Security Council debate",
+      "body": "At the UN Security Council's first open debate on Myanmar in over two years, Russia and China spoke in defense of the authorities in Naypyidaw, Myanmar Now reports. Britain and France called for implementation of the “historic genocide ruling” issued by the International Court of Justice against Myanmar.",
+      "src_line": "Myanmar Now",
+      "so_what": null,
+      "coverage": [],
+      "lang": "MY",
+      "original_headline": "ICJ စီရင်ချက် ကုလလုံခြုံရေးကောင်စီတွင် ဆွေးနွေးရာ တရုတ်နှင့် ရုရှားက မြန်မာစစ်တပ်ကို ကာကွယ်ပြောဆို"
+    },
+    {
+      "url": "https://www.fj.chinanews.com.cn/news/2026/2026-12-08/594993.html",
+      "source": "Taiwan Affairs Office",
+      "category_tag": "Taiwan",
+      "headline": "TAO urges Taipei to let mainland entertainers visit Taiwan",
+      "body": "**Zhu Fenglian**, spokesperson for China's Taiwan Affairs Office, urged Taiwan's Democratic Progressive Party authorities to “face up to” the wishes of Taiwanese fans hoping mainland performer Zhang Lingxi and others can visit. She said the DPP's refusal “completely goes against public opinion and wins no popular support,” and rejected Taiwan's criticism of the Mandarin dub of a Taiwanese puppet-theater film now showing in mainland cinemas.",
+      "src_line": "China News Service (Fujian)",
+      "so_what": null,
+      "coverage": [],
+      "lang": "ZH",
+      "original_headline": "再谈张凌赫赴台 国台办要求正视民众期盼"
+    }
+  ],
+  "official_line": [
+    {
+      "speaker": "Zhu Fenglian",
+      "role": "Taiwan Affairs Office spokesperson",
+      "topic": "Mainland entertainers visiting Taiwan",
+      "statement": "The DPP authorities disregard the wishes of the people of Taiwan, especially young people, and refuse to allow mainland performing artists to visit Taiwan for exchanges, completely going against public opinion and winning no popular support.",
+      "original_zh": "民进党当局罔顾岛内民众特别是台湾青年的愿望，拒不同意有关大陆演艺人员赴台交流，完全违逆民意，不得人心。",
+      "addressed_to": "Taiwan",
+      "context": "Taiwan's Mainland Affairs Council had said mainland performer Zhang Lingxi's visit to Taiwan “has no possibility.”",
+      "source": "Taiwan Affairs Office",
+      "url": "https://www.fj.chinanews.com.cn/news/2026/2026-12-08/594993.html"
+    }
+  ],
+  "prc_visits": [
+    {
+      "direction": "to_region",
+      "official": "Chung Phuc Hung",
+      "title": "Deputy Director, Information and Procuratorial Technology Center, Supreme People's Procuratorate of China",
+      "destination": "Vietnam",
+      "dates": "",
+      "status": "concluded",
+      "detail": "Led a Chinese Supreme People's Procuratorate delegation to meet Dong Thap's People's Procuracy for a working visit and exchange of experience.",
+      "source": "dangcongsan.vn (state-linked)",
+      "url": "https://dangcongsan.vn/dongthap/xay-dung-dang/vksnd-tinh-dong-thap-tiep-lam-viec-va-trao-doi-kinh-nghiem-voi-doan-dai-bieu-vksnd-toi-cao-trung-quoc.html",
+      "state_linked": true,
+      "first_reported": "2026-12-08"
+    },
+    {
+      "direction": "to_china",
+      "official": "To Lam",
+      "title": "General Secretary and State President",
+      "destination": "China",
+      "from": "Vietnam",
+      "status": "announced",
+      "detail": "Vietnam's General Secretary and President To Lam will make a state visit to China with his spouse, Deputy Foreign Minister Nguyen Minh Vu said.",
+      "source": "Bộ Ngoại giao Việt Nam",
+      "url": "https://vnembassy-beijing.mofa.gov.vn/vi/web/guest/tin-chi-tiet/chi-tiet/uy-vien-trung-uong-dang-pho-bi-thu-dang-uy-bo-thu-truong-thuong-truc-bo-ngoai-giao-nguyen-minh-vu-tra-loi-phong-van-truoc-chuyen-tham-cap-nha-nuoc-den-trung-quoc-cua-tong-bi-thu-chu-tich-nuoc-to-lam-va-phu-nhan-59410-140.html",
+      "first_reported": "2026-12-06",
+      "carried": true
+    },
+    {
+      "direction": "to_china",
+      "official": "Chen Yu-jen",
+      "title": "Kinmen County Magistrate-elect and Legislator",
+      "destination": "Beijing",
+      "from": "Taiwan",
+      "status": "concluded",
+      "detail": "Met Taiwan Affairs Office Director Song Tao in Beijing shortly after winning the Kinmen magistrate race, PTS reported.",
+      "source": "PTS",
+      "url": "https://news.pts.org.tw/article/838919",
+      "first_reported": "2026-12-07",
+      "carried": true
+    },
+    {
+      "direction": "to_china",
+      "official": "To Lam, General Secretary and State President of Vietnam",
+      "title": "Vietnam's Deputy Foreign Minister Nguyen Minh Vu gives interview ahead of state visit to China by To Lam and his spouse",
+      "destination": "China",
+      "from": "Vietnam",
+      "status": "announced",
+      "detail": "Deputy Foreign Minister Nguyen Minh Vu answered an interview ahead of the state-level visit to China by General Secretary and State President To Lam and his spouse.",
+      "source": "Đại sứ quán Việt Nam tại Trung Quốc (Bộ Ngoại giao Việt Nam)",
+      "url": "https://vnembassy-beijing.mofa.gov.vn/vi/web/guest/tin-chi-tiet/chi-tiet/uy-vien-trung-uong-dang-pho-bi-thu-dang-uy-bo-thu-truong-thuong-truc-bo-ngoai-giao-nguyen-minh-vu-tra-loi-phong-van-truoc-chuyen-tham-cap-nha-nuoc-den-trung-quoc-cua-tong-bi-thu-chu-tich-nuoc-to-lam-va-phu-nhan-59410-140.html",
+      "first_reported": "2026-12-07",
+      "carried": true
+    },
+    {
+      "direction": "to_region",
+      "official": "Lu Shan",
+      "title": "Shanghai Vice Mayor",
+      "destination": "Taiwan",
+      "status": "announced",
+      "detail": "Shanghai is expected to send Vice Mayor Lu Shan to lead its delegation to the Taipei-Shanghai Forum, with MAC Chairman Chiu Chui-cheng noting Shanghai sent a vice mayor in 2024 as well.",
+      "source": "中央社 CNA",
+      "url": "https://www.cna.com.tw/news/acn/202612070087.aspx",
+      "first_reported": "2026-12-07",
+      "carried": true
+    },
+    {
+      "direction": "to_china",
+      "official": "Chen Yu-chen",
+      "title": "Kinmen County Magistrate-elect",
+      "destination": "Beijing",
+      "from": "Taiwan",
+      "status": "concluded",
+      "detail": "Chen Yu-chen and KMT deputy chairman Chang Jung-kung met Taiwan Affairs Office director Song Tao in Beijing after the Nov 28 local elections, ETtoday reported.",
+      "source": "ETtoday新聞雲",
+      "url": "https://www.ettoday.net/news/20261205/3283777.htm",
+      "first_reported": "2026-12-05",
+      "carried": true
+    }
+  ],
+  "calendar_watch": [
+    {
+      "month": "Jan",
+      "day": 1,
+      "headline": "Singapore takes over ASEAN chair from the Philippines",
+      "detail": "Singapore assumes the ASEAN chair for 2027 and will host ASEAN-China meetings and South China Sea Code of Conduct talks."
+    }
+  ],
+  "taiwan_government": [],
+  "taiwan_press": [],
+  "india_government": [],
+  "india_press": [],
+  "sea_government": [
+    {
+      "url": "https://www.inquirer.net/498203/dfa-rejects-calls-replace-lazaro-defends-china-policy/",
+      "source": "Inquirer.net",
+      "kicker": "Foreign Affairs Secretary Ma. Theresa Lazaro",
+      "headline": "DFA rejects calls to replace Lazaro, defends China policy",
+      "body_text": "The Philippine DFA pushed back against calls to replace Foreign Secretary Ma. Theresa Lazaro, rejecting what it called the “mischaracterization of the country’s foreign policy” toward China.",
+      "country": "Philippines",
+      "relayed": true
+    },
+    {
+      "url": "https://mediaindonesia.com/internasional/964598/prabowo-pilih-kerja-sama-laut-china-selatan-kemlu-jamin-kedaulatan-ri",
+      "source": "Media Indonesia",
+      "kicker": "Indonesia MFA",
+      "headline": "Prabowo prefers South China Sea cooperation with China, Foreign Ministry guarantees Indonesia's sovereignty",
+      "body_text": "Foreign Ministry spokesperson Vahd Nabyl A. Mulachela said Indonesia's basic position on the South China Sea “tetap konsisten” (remains consistent) after Prabowo proposed joint development with China.",
+      "country": "Indonesia",
+      "lang": "ID",
+      "original_headline": "Prabowo Pilih Kerja Sama Laut China Selatan, Kemlu Jamin Kedaulatan RI",
+      "relayed": true
+    },
+    {
+      "url": "https://www.infoquest.co.th/2026/691143",
+      "source": "อินโฟเควสท์ InfoQuest",
+      "kicker": "Thai Government",
+      "headline": "PM to attend Mekong-Lancang meeting in China Dec 28-29, to raise Myanmar transboundary pollution",
+      "body_text": "Government spokesperson Eakkaphob Phianphiset said the prime minister will attend the Mekong-Lancang meeting in China and hold bilateral talks including with Myanmar on cross-border dust, smoke and water pollution.",
+      "country": "Thailand",
+      "lang": "TH",
+      "original_headline": "นายกฯ เตรียมร่วมประชุมแม่โขงล้านช้างที่จีน 28-29 ธ.ค.นี้ จ่อถก “เมียนมา” มลพิษข้ามแดน : อินโฟเควสท์"
+    }
+  ],
+  "sea_press": [
+    {
+      "url": "https://www.philstar.com/headlines/2026/12/08/2575420/china-research-vessels-retreat-philippines-waters",
+      "source": "Philstar.com",
+      "kicker": "",
+      "headline": "China research vessels retreat from Philippines waters",
+      "body_text": "The Philippine Coast Guard confirmed the Chinese research vessel Tan Suo Er Hao exited the Philippine EEZ after 11 days off Ilocos Norte.",
+      "country": "Philippines"
+    },
+    {
+      "url": "https://vnexpress.net/31-nguoi-trung-quoc-o-tp-hcm-dung-app-gia-gai-du-dau-tu-tien-ao-5153764.html",
+      "source": "VnExpress",
+      "kicker": "Scam operation",
+      "headline": "31 Chinese nationals in HCMC used fake dating profiles to lure crypto investment victims",
+      "body_text": "Vietnam's Ho Chi Minh City court tried 31 Chinese nationals accused of posing as women online to defraud Japanese men of over 14 billion dong through fake crypto websites.",
+      "country": "Vietnam",
+      "lang": "VI",
+      "original_headline": "31 người Trung Quốc ở TP HCM dùng app giả gái, dụ đầu tư tiền ảo"
+    },
+    {
+      "url": "https://www.malaymail.com/news/malaysia/2026/12/07/nrd-lodges-police-mcmc-reports-over-false-claims-of-mykad-issuance-to-chinese-nationals/246372",
+      "source": "Malay Mail",
+      "kicker": "Immigration/IDs",
+      "headline": "NRD lodges police, MCMC reports over false claims of MyKad issuance to Chinese nationals",
+      "body_text": "Malaysia's National Registration Department filed police and communications-regulator reports over false claims that it had issued identity cards to Chinese nationals.",
+      "country": "Malaysia"
+    },
+    {
+      "url": "https://www.zaobao.com.sg/news/singapore/story20261208-10122207",
+      "source": "聯合早報 Lianhe Zaobao",
+      "kicker": "Investment dispute",
+      "headline": "Chinese businessman sues over $2.54 million lost in failed Singapore relocation investment",
+      "body_text": "A Chinese businessman filed suit in Singapore's High Court alleging a local consultancy misled him into investing over S$2.54 million tied to a work-pass relocation scheme, which collapsed.",
+      "country": "Singapore",
+      "lang": "ZH",
+      "original_headline": "为移居狮城投254万元血本无归 中国商人高庭提告"
+    },
+    {
+      "url": "https://www.khaosodenglish.com/news/2026/12/08/249-chinese-scam-suspects-handed-over-via-mae-sot-airport-for-flights-to-china/",
+      "source": "Khaosod English",
+      "kicker": "Scam crackdown",
+      "headline": "249 Chinese scam suspects handed over via Mae Sot airport for flights to China",
+      "body_text": "Thai security officials transferred 249 Chinese nationals detained in Myawaddy for suspected scam operations through Mae Sot airport for flights back to China to face prosecution.",
+      "country": "Thailand"
+    },
+    {
+      "url": "https://www.gnlm.com.mm/36-suspects-arrested-in-cybercrime-crackdown/",
+      "source": "Global New Light of Myanmar (state-linked)",
+      "kicker": "Cybercrime crackdown",
+      "headline": "36 suspects arrested in cybercrime crackdown",
+      "body_text": "Myanmar authorities arrested 36 people, including 26 Chinese nationals, along with equipment used in online scam and gambling operations in Mandalay Region.",
+      "country": "Myanmar",
+      "state_linked": true
+    },
+    {
+      "url": "http://www.mmgpmedia.com/static/content/ZH/2026-12-07/1579550701779030016.html",
+      "source": "金鳳凰 Golden Phoenix",
+      "kicker": "Tourism",
+      "headline": "Over 800,000 foreign tourists have visited Myanmar this year, with Chinese visitors among the most numerous",
+      "body_text": "Myanmar's tourism ministry data shows 865,105 foreign arrivals from January to October 2026, with Thailand and China providing the largest numbers of visitors.",
+      "country": "Myanmar",
+      "lang": "ZH",
+      "original_headline": "今年已有超80万外国人来缅甸旅游，中国游客来得多"
+    }
+  ],
+  "sea_party": [
+    {
+      "url": "https://dangcongsan.vn/dongthap/xay-dung-dang/vksnd-tinh-dong-thap-tiep-lam-viec-va-trao-doi-kinh-nghiem-voi-doan-dai-bieu-vksnd-toi-cao-trung-quoc.html",
+      "source": "dangcongsan.vn (state-linked)",
+      "kicker": "Communist Party of Vietnam",
+      "headline": "Dong Thap Procuracy meets, exchanges experience with China's Supreme People's Procuratorate delegation",
+      "body_text": "The Communist Party-run portal reported Dong Thap's People's Procuracy hosted a Chinese Supreme People's Procuratorate delegation led by Chung Phuc Hung for a working visit and experience exchange.",
+      "country": "Vietnam",
+      "lang": "VI",
+      "original_headline": "VKSND tỉnh Đồng Tháp tiếp, làm việc và trao đổi kinh nghiệm với Đoàn đại biểu VKSND tối cao Trung Quốc",
+      "state_linked": true
+    }
+  ],
+  "sea_business": [
+    {
+      "url": "https://mediaindonesia.com/teknologi/965075/dana-perusahaan-hidupkan-pusat-data-asia-tenggara-mitra-nvidia-dan-tiongkok",
+      "source": "Media Indonesia",
+      "kicker": "Data centers",
+      "headline": "Corporate funds revive Southeast Asian data centers partnered with Nvidia and China",
+      "body_text": "Billions of dollars in investment are turning Southeast Asian data centers, including sites in Indonesia, Malaysia, Singapore and Thailand, into computing hubs for Chinese tech firms bypassing US chip export rules.",
+      "country": "Indonesia",
+      "lang": "ID",
+      "original_headline": "Dana Perusahaan Hidupkan Pusat Data Asia Tenggara Mitra Nvidia dan Tiongkok"
+    },
+    {
+      "url": "https://vcci.com.vn/tin-tuc/gia-xuat-khau-gao-giam-gan-5",
+      "source": "VCCI (state-linked)",
+      "kicker": "Rice exports",
+      "headline": "Vietnam's rice export value to China jumps 78.9% even as overall export prices fall",
+      "body_text": "Vietnam's chamber of commerce reported rice export value to China rose 78.9% in the first ten months of 2026, even as average export prices fell 4.9% overall.",
+      "country": "Vietnam",
+      "lang": "VI",
+      "original_headline": "Giá xuất khẩu gạo giảm gần 5%",
+      "state_linked": true
+    },
+    {
+      "url": "https://www.thestar.com.my/business/business-news/2026/12/07/four-hong-kong-etfs-make-cross-listing-debut-on-bursa-malaysia-main-market",
+      "source": "The Star",
+      "kicker": "Cross-listing",
+      "headline": "Four Hong Kong ETFs make cross-listing debut on Bursa Malaysia Main Market",
+      "body_text": "Bursa Malaysia chief executive Fad'l Mohamed said four Hong Kong-issued ETFs, including ChinaAMC funds, began trading in Malaysia's first cross-listing of Hong Kong-listed ETFs.",
+      "country": "Malaysia"
+    },
+    {
+      "url": "https://ekonomi.republika.co.id/berita/tpo32q370/perdagangan-indonesiachina-tembus-17054-miliar-dolar-as-hong-kong-tawarkan-jalur-ekspansi-bisnis",
+      "source": "republika.co.id",
+      "kicker": "Trade",
+      "headline": "Indonesia-China trade hits $170.54 billion, Hong Kong offers business expansion channel",
+      "body_text": "Indonesia-China trade reached $170.54 billion from January to October 2026, up 26.6% year on year, as Hong Kong launched a permanent cooperation mechanism for business expansion into mainland China.",
+      "country": "Indonesia",
+      "lang": "ID",
+      "original_headline": "Perdagangan Indonesia-China Tembus 170,54 Miliar Dolar AS, Hong Kong Tawarkan Jalur Ekspansi Bisnis"
+    }
+  ],
+  "editorials": [
+    {
+      "source": "CELIOS — Center of Economic and Law Studies",
+      "country": "Indonesia",
+      "kind": "think tank",
+      "author": "Muhammad Zulfikar Rakhmat, Yeta Purnama",
+      "headline": "One China-placating line in Bali could cost Indonesia its sea",
+      "quote": "The authors argue that President Prabowo's remarks in Bali about overlapping claims with China could weaken Indonesia's position on its maritime rights near the Natuna Islands.",
+      "url": "https://celios.co.id/publications/one-china-placating-line-in-bali-could-cost-indonesia-its-sea"
+    },
+    {
+      "source": "Berita Harian",
+      "country": "Malaysia",
+      "kind": "column",
+      "author": null,
+      "headline": "Balabac tests Malaysia's 'defense' in waters north of Sabah",
+      "quote": "How far can Malaysia make decisions based on its own considerations if a crisis between the United States and China spreads to waters near Sabah.",
+      "original_quote": "SEJAUH manakah Malaysia mampu membuat keputusan berdasarkan pertimbangannya sendiri sekiranya krisis antara Amerika Syarikat (AS) dengan China merebak hingga ke perairan berhampiran Sabah.",
+      "lang": "MS",
+      "url": "https://www.bharian.com.my/rencana/lain-lain/2026/12/1749652/balabac-uji-pertahanan-malaysia-di-laut-utara-sabah"
+    },
+    {
+      "source": "Manila Times",
+      "country": "Philippines",
+      "kind": "column",
+      "author": null,
+      "headline": "Future-thinking our national security",
+      "quote": "The country now faced the reality of China's creeping invasion, which ramped up its construction of artificial islands and military facilities in the Spratlys.",
+      "url": "https://www.manilatimes.net/2026/12/08/opinion/columns/future-thinking-our-national-security/2484798"
+    }
+  ],
+  "market_indicators": {
+    "sse_composite": {
+      "value": "3,639.59",
+      "change_pct": -0.77,
+      "as_of": "Dec 08"
+    },
+    "usd_cny": {
+      "value": "6.6731",
+      "change_pct": 0.15,
+      "as_of": "Dec 08"
+    },
+    "hang_seng": {
+      "value": "22,552.78",
+      "change_pct": -1.09,
+      "as_of": "Dec 08"
+    },
+    "brent": {
+      "value": "90.59",
+      "change_pct": -2.53,
+      "as_of": "Dec 08"
+    },
+    "usd_cnh": {
+      "value": "6.6743",
+      "change_pct": 0.11,
+      "as_of": "Dec 08"
+    },
+    "cgb_10y": {
+      "value": "—",
+      "change_pct": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "pboc_lpr": {
+      "lpr_1y": "—",
+      "lpr_5y": "—",
+      "as_of": "",
+      "unavailable": true
+    },
+    "china_cds": {
+      "value": "—",
+      "change_bps": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "gdp_yoy": {
+      "value": "—",
+      "period": "",
+      "source": "",
+      "unavailable": true
+    },
+    "china_macro": {
+      "retail": "+2.9%",
+      "pmi_mfg": "49.4"
+    }
+  },
+  "story_count": 162,
+  "source_count": 239,
+  "web_url": "https://andysaulim.github.io/Daily-China-Digest/2026-12-08.html",
+  "pdf_url": "https://andysaulim.github.io/Daily-China-Digest/2026-12-08.pdf",
+  "archive_url": "https://andysaulim.github.io/Daily-China-Digest/archive.html",
+  "_word_count": 1786,
+  "audio_url": "https://andysaulim.github.io/Daily-China-Digest/digest_2026-12-08.mp3",
+  "audio_minutes": 9,
+  "listen_url": "https://andysaulim.github.io/Daily-China-Digest/listen/2026-12-08.html?utm_source=email&utm_medium=email&utm_campaign=china-daily-brief&utm_content=listen-bar"
+}
