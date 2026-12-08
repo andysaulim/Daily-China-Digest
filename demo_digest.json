@@ -183,6 +183,16 @@
       "original_headline": "พาดหัวตัวอย่าง: พาดหัวต้นฉบับของหนังสือพิมพ์"
     }
   ],
+  "sea_party": [
+    {
+      "headline": "Example headline 1: placeholder for the outlet's own headline",
+      "body_text": "Illustrative placeholder. A real item states what a political party said or did about China, as the country's press or the party's own site reported it.",
+      "source": "Example Party Portal",
+      "url": "https://example.org/demo/sea_party-1",
+      "kicker": "Example party",
+      "country": "Vietnam"
+    }
+  ],
   "sea_business": [
     {
       "headline": "Example headline 1: placeholder for the outlet's own headline",

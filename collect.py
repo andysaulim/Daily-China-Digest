@@ -1523,6 +1523,12 @@ PRC_VISIT_FEEDS = {
     "Xinhua / CGTN visit reports":  _prc("EN", _windowed(
         '("to visit" OR "will visit" OR "arrives in" OR "official visit" OR "state visit") (China OR Chinese) '
         "(site:news.cn OR site:xinhuanet.com OR site:cgtn.com)", 3), state_media=True, visit=True),
+    # The International Department's own site (Dec 8 2026 party research): the
+    # minister's and vice-ministers' meetings, where its readouts with the region's
+    # parties are posted (2025-26 readouts with Laos, Vietnam, Cambodia, DAP, Golkar,
+    # Gerindra). Google News only; no feed was seen.
+    "中联部 网站 (ILD site ZH)":    _prc("ZH", _gnews_zh("site:idcpc.org.cn")),
+    "ILD site (EN)":               _prc("EN", _gnews("site:idcpc.org.cn/english2023")),
     # The CPC International Department, by office and by its head.
     "中联部 对外交往 (CPC International Department ZH)": _prc("ZH", _windowed(
         "(中联部 OR 中联部部长 OR 刘海星) (会见 OR 访问 OR 率中共代表团) (越南 OR 老挝 OR 柬埔寨 OR 印度 OR 马来西亚 OR 印尼 OR 泰国)", 3, "zh-CN"), visit=True),
@@ -1547,8 +1553,8 @@ PRC_VISIT_FEEDS = {
 # tag ahead of the paper's general feed, and a regional paper beats a wire.
 # The analysis and visit groups are kind "press": the contract has two kinds,
 # and the `editorial` and `visit` flags are what set those articles apart.
-# Dec 8 2026: the brief covers the ASEAN states only, by country, from four
-# perspectives (government, press, scholars, business). Taiwan and India feeds
+# Dec 8 2026: the brief covers the ASEAN states only, by country, from five
+# perspectives (government, party, press, scholars, business). Taiwan and India feeds
 # stay in the registry but are not collected; add a region here to bring it back.
 ACTIVE_REGIONS = ("sea", "wire")
 
@@ -1562,24 +1568,49 @@ def _business(country: str, lang: str, *queries: str) -> dict:
     return spec
 
 
+def _party(country: str, lang: str, *queries: str) -> dict:
+    """A search of the country's own press for its political parties on China:
+    party statements, and exchanges with the Communist Party of China. Feeds
+    the Party perspective; a headline must still carry a China term."""
+    spec = _topic(country, lang, *queries)
+    spec["party"] = True
+    return spec
+
+
+def _party_site(country: str, lang: str, domain: str, native: str | None = None, **kw) -> dict:
+    """A party's own site or paper. Collected as press (it is not the
+    government), tagged for the Party perspective."""
+    spec = _press(country, lang, domain, native, **kw)
+    spec["party"] = True
+    return spec
+
+
+def _business_site(country: str, lang: str, domain: str, native: str | None = None, **kw) -> dict:
+    """A chamber, federation, business association or investment agency's own
+    site. Collected as press, tagged for the Business perspective."""
+    spec = _press(country, lang, domain, native, **kw)
+    spec["business"] = True
+    return spec
+
+
 _BIZ_EN = ('("chamber of commerce" OR "business federation" OR "business council" OR '
            '"business groups" OR "business community" OR investors OR manufacturers OR exporters) '
            '(China OR Chinese OR Beijing)')
 SEA_BUSINESS_FEEDS = {
     "Philippine business on China": _business("Philippines", "EN",
-        '(FFCCCII OR PCCI OR "Makati Business Club" OR "Philippine Exporters" OR PEZA) (China OR Chinese)', _BIZ_EN),
+        '(FFCCCII OR PCCI OR "Makati Business Club" OR "Philippine Exporters" OR PEZA) (China OR Chinese)'),
     "Vietnamese business on China": _business("Vietnam", "VI",
-        '(VCCI OR "hiệp hội doanh nghiệp" OR "doanh nghiệp") ("Trung Quốc")', _BIZ_EN),
+        '(VCCI OR "hiệp hội doanh nghiệp" OR "doanh nghiệp") ("Trung Quốc")'),
     "Indonesian business on China": _business("Indonesia", "ID",
-        '(KADIN OR Apindo OR HIPMI OR pengusaha OR investor) (China OR Tiongkok)', _BIZ_EN),
+        '(KADIN OR Apindo OR HIPMI OR pengusaha OR investor) (China OR Tiongkok)'),
     "Malaysian business on China": _business("Malaysia", "EN",
-        '(ACCCIM OR FMM OR MCCC OR "Malaysia-China Chamber" OR SMI OR investors) (China OR Chinese)', _BIZ_EN),
+        '(ACCCIM OR FMM OR MCCC OR "Malaysia-China Chamber" OR SMI OR investors) (China OR Chinese)'),
     "马来西亚华商与中国 (Malaysia, Chinese press)": _business("Malaysia", "ZH",
         '(中华总商会 OR 商联会 OR 厂商公会 OR 商会 OR 中资) 中国'),
     "Singapore business on China": _business("Singapore", "EN",
-        '(SBF OR SCCCI OR "Singapore Business Federation" OR "Enterprise Singapore" OR investors) (China OR Chinese)', _BIZ_EN),
+        '(SBF OR SCCCI OR "Singapore Business Federation" OR "Enterprise Singapore" OR investors) (China OR Chinese)'),
     "Thai business on China": _business("Thailand", "TH",
-        '(สภาหอการค้า OR สภาอุตสาหกรรม OR หอการค้าไทย-จีน OR ผู้ประกอบการ OR นักลงทุน) จีน', _BIZ_EN),
+        '(สภาหอการค้า OR สภาอุตสาหกรรม OR หอการค้าไทย-จีน OR ผู้ประกอบการ OR นักลงทุน) จีน'),
     "Cambodian business on China": _business("Cambodia", "EN",
         '("Cambodia Chamber of Commerce" OR "Chinese Chamber" OR CDC OR investors OR "special economic zone") (China OR Chinese)'),
     "Myanmar business on China": _business("Myanmar", "EN",
@@ -1588,6 +1619,511 @@ SEA_BUSINESS_FEEDS = {
         '("Lao National Chamber" OR LNCCI OR investors OR "Laos-China Railway" OR "special economic zone") (China OR Chinese)'),
     "Brunei business on China": _business("Brunei", "EN",
         '("Hengyi" OR "Chinese Chamber" OR investors OR "Muara Besar" OR BEDB) (China OR Chinese)'),
+}
+
+# The Party perspective (Dec 8 2026, Andy: "make party orgs a fifth line"): each
+# country's own press on its parties and China, above all party-to-party exchanges
+# with the Communist Party of China. Party sites and papers are added below from the
+# party research. Brunei has no political party of note and no search.
+SEA_PARTY_FEEDS = {
+    "Vietnamese party on China": _party("Vietnam", "VI",
+        '("Đảng Cộng sản Trung Quốc" OR "Ban Đối ngoại Trung ương" OR "Ban Liên lạc Đối ngoại" OR "đoàn đại biểu Đảng") "Trung Quốc"'),
+    "Lao party on China": _party("Laos", "EN",
+        '("Lao People\'s Revolutionary Party" OR LPRP OR "Party Central Committee") (China OR Chinese OR CPC)'),
+    "Cambodian party on China": _party("Cambodia", "EN",
+        '("Cambodian People\'s Party" OR CPP OR "Candlelight Party" OR FUNCINPEC) (China OR Chinese OR CPC)'),
+    "Malaysian parties on China": _party("Malaysia", "EN",
+        '(UMNO OR MCA OR DAP OR PKR OR PAS OR Gerakan OR Bersatu) ("Communist Party of China" OR CPC OR China)'),
+    "马来西亚政党与中国 (Malaysia, Chinese press)": _party("Malaysia", "ZH",
+        '(马华 OR 巫统 OR 行动党 OR 公正党 OR 伊党 OR 民政党) (中共 OR 中联部 OR 中国共产党)'),
+    "Singapore parties on China": _party("Singapore", "EN",
+        '("People\'s Action Party" OR "Workers\' Party" OR "Progress Singapore Party") (China OR CPC)'),
+    "Indonesian parties on China": _party("Indonesia", "ID",
+        '("PDI Perjuangan" OR PDIP OR Golkar OR Gerindra OR PKB OR NasDem OR PKS OR Demokrat) ("Partai Komunis China" OR "Partai Komunis Tiongkok" OR PKC OR China OR Tiongkok)'),
+    "Philippine parties on China": _party("Philippines", "EN",
+        '(Lakas-CMD OR "Partido Federal" OR Nacionalista OR "Liberal Party" OR Akbayan OR Makabayan OR PDP-Laban) (China OR Chinese OR CPC)'),
+    "Thai parties on China": _party("Thailand", "TH",
+        '(พรรคเพื่อไทย OR พรรคภูมิใจไทย OR พรรคประชาชน OR พรรคประชาธิปัตย์ OR พรรครวมไทยสร้างชาติ OR พรรคคอมมิวนิสต์จีน) จีน'),
+    "Myanmar parties on China": _party("Myanmar", "EN",
+        '(USDP OR NLD OR "National Unity Government" OR "Union Solidarity and Development Party") (China OR Chinese OR CPC)'),
+    "Timor-Leste parties on China": _party("Timor-Leste", "EN",
+        '(CNRT OR Fretilin OR "Democratic Party" OR KHUNTO) (China OR Chinese)'),
+}
+
+# Party sites, party papers and party searches from the Dec 8 2026 party research.
+# Every domain was confirmed by a dated 2025-2026 page found through web search (the
+# evidence line above each); none was fetched from the build container and no native
+# feed was seen. Low-confidence rows were left out: Pasaxon (already collected as
+# press), Alounmai, the Ho Chi Minh Academy, the Fatherland Front, Gerakan, PKB, USDP,
+# CNRT, FRETILIN and the Candlelight Party. Brunei has no party of consequence.
+SEA_PARTY_SITES = {
+    # evidence: https://tulieuvankien.dangcongsan.vn/he-thong-van-ban/van-ban-cua-dang/quyet-dinh-so-492-qd-tw-ngay-16-10-2026-cua-bo-chinh-tri-ve-viec-doi-ten-dang-uy-mat-tran-to-quoc-cac-doan-the-trung-uon.html?categoryId=102000092
+    'Báo điện tử Đảng Cộng sản Việt Nam (CPV Online Newspaper)': _party_site('Vietnam', 'VI', 'dangcongsan.vn', state_linked=True),  # Vietnam: Communist Party of Vietnam is the sole legal party; organ of its Central Committee
+    # evidence: https://en.dangcongsan.vn/about-us.html
+    'Communist Party of Vietnam Online Newspaper (EN)': _party_site('Vietnam', 'EN', 'en.dangcongsan.vn', state_linked=True),  # Vietnam: Communist Party of Vietnam is the sole legal party; organ of its Central Committee
+    # evidence: https://dangcongsan.org.vn/noidung/tintuc/lists/xaydungdang/view_detail.aspx?itemid=2699
+    'Cổng TTĐT Đảng Cộng sản Việt Nam (CPV portal, dangcongsan.org.vn)': _party_site('Vietnam', 'VI', 'dangcongsan.org.vn', state_linked=True),  # Vietnam: Communist Party of Vietnam is the sole legal party; organ of its Central Committee
+    # evidence: https://hssk.tapchicongsan.org.vn/an-pham/tap-chi-cong-san-1079-2-2026-52.html
+    'Tạp chí Cộng sản (Communist Review)': _party_site('Vietnam', 'VI', 'tapchicongsan.org.vn', state_linked=True),  # Vietnam: Communist Party of Vietnam is the sole legal party; organ of its Central Committee
+    # evidence: https://hdll.vn/vi/tin-tuc/dong-chi-nguyen-xuan-thang-tham-va-lam-viec-voi-hoc-vien-can-bo-dien-an-tinh-thiem-tay-trung-quoc.html
+    'Hội đồng Lý luận Trung ương (Central Theoretical Council)': _party_site('Vietnam', 'VI', 'hdll.vn', state_linked=True),  # Vietnam: Communist Party of Vietnam is the sole legal party; organ of its Central Committee
+    # evidence: https://nhandan.vn/dac-phai-vien-cua-tong-bi-thu-to-lam-hoi-dam-voi-truong-ban-lien-lac-doi-ngoai-trung-uong-trung-quoc-post941102.html
+    'Ban Đối ngoại Trung ương / quan hệ Đảng - Đảng Việt Trung (query, VI)': _party('Vietnam', 'VI', '"Đảng Cộng sản Trung Quốc" (hội đàm OR tiếp OR "đoàn đại biểu" OR "Ban Liên lạc Đối ngoại")'),
+    # evidence: https://www.idcpc.org.cn/english2023/bzhd/202601/t20260115_168607.html
+    'ພັກ ປະຊາຊົນປະຕິວັດລາວ ກັບ ພັກກອມມູນິດຈີນ LPRP-CPC exchanges (query, LO)': _party('Laos', 'LO', 'ພັກກອມມູນິດຈີນ OR "ພັກກອມມູນິດ ຈີນ" OR "ຄະນະພົວພັນຕ່າງປະເທດສູນກາງພັກ"'),
+    # evidence: https://kpl.gov.la/En/detail.aspx?id=96387
+    'LPRP and Communist Party of China (query, EN)': _party('Laos', 'EN', '("Lao People\'s Revolutionary Party" OR LPRP) ("Communist Party of China" OR CPC)'),
+    # evidence: https://www.cpp.org.kh/en/details/468948
+    "គណបក្សប្រជាជនកម្ពុជា Cambodian People's Party (EN)": _party_site('Cambodia', 'EN', 'cpp.org.kh/en', state_linked=True),  # Cambodia: de facto one-party rule by the Cambodian People's Party, which controls government, Senate and National Assembly
+    # evidence: https://www.cpp.org.kh/en/details/469060
+    "គណបក្សប្រជាជនកម្ពុជា Cambodian People's Party (Khmer)": _party_site('Cambodia', 'KM', 'cpp.org.kh', state_linked=True),  # Cambodia: de facto one-party rule by the Cambodian People's Party, which controls government, Senate and National Assembly
+    # evidence: https://www.cpp.org.kh/en/details/468948
+    'គណបក្សប្រជាជនកម្ពុជា និង បក្សកុម្មុយនិស្តចិន CPP-CPC exchanges (query, KM)': _party('Cambodia', 'KM', '"បក្សកុម្មុយនិស្តចិន" OR "គណបក្សកុម្មុយនិស្តចិន"'),
+    # evidence: https://www.cpp.org.kh/en/details/468935
+    "Cambodian People's Party and CPC (query, EN)": _party('Cambodia', 'EN', '("Cambodian People\'s Party" OR CPP) ("Communist Party of China" OR CPC OR "International Department")'),
+    # evidence: https://www.mca.org.my/1/Content/SinglePage?_param1=07-022026-105566-02-202607&_param2=TS
+    '马来西亚华人公会 Malaysian Chinese Association (MCA)': _party_site('Malaysia', 'ZH', 'mca.org.my'),
+    # evidence: https://umno-online.my/2026/10/02/ahmad-zahid-terima-kunjungan-hormat-perpisahan-duta-besar-china/
+    'Pertubuhan Kebangsaan Melayu Bersatu UMNO Online': _party_site('Malaysia', 'MS', 'umno-online.my'),
+    # evidence: https://dapmalaysia.org/cn/2026/02/13/%E5%90%84%E5%B7%9E%E9%A6%96%E5%BA%9C%E5%85%A8%E9%9D%A2%E6%8E%A8%E8%A1%8Cbas-my-%E9%99%86%E5%85%86%E7%A6%8F%EF%BC%9A%E4%BA%A4%E9%80%9A%E9%83%A8%E9%A6%96%E8%A6%81%E4%BB%BB%E5%8A%A1/
+    'Democratic Action Party DAP (EN/BM/ZH)': _party_site('Malaysia', 'ZH', 'dapmalaysia.org'),
+    # evidence: https://keadilanrakyat.org/general/ucapan-dasar-kongres-nasional-keadilan-2026-ke-19/
+    'Parti Keadilan Rakyat (PKR)': _party_site('Malaysia', 'MS', 'keadilanrakyat.org'),
+    # evidence: https://harakahdaily.net/2026/12/08/pas-bawa-ekonomi-yang-terbuka-kepada-semua-kaum/
+    'Harakah Daily (PAS party paper)': _party_site('Malaysia', 'MS', 'harakahdaily.net'),
+    # evidence: https://berita.pas.org.my/2026/06/14/semua-keputusan-pas-perkasa-agenda-penyatuan-ummah/
+    'Berita PAS (Parti Islam Se-Malaysia)': _party_site('Malaysia', 'MS', 'berita.pas.org.my'),
+    # evidence: https://www.idcpc.org.cn/bzhd/wshd/202603/t20260312_168800.html
+    'Malaysian parties and the CPC (query, ZH)': _party('Malaysia', 'ZH', '(马华 OR 行动党 OR 民政党 OR 人联党 OR 巫统 OR 公正党) (中共 OR 中联部 OR 中国共产党)'),
+    # evidence: https://umno-online.my/2026/10/02/ahmad-zahid-terima-kunjungan-hormat-perpisahan-duta-besar-china/
+    'Parti politik Malaysia dan Parti Komunis China (query, MS)': _party('Malaysia', 'MS', '(UMNO OR PKR OR PAS OR Bersatu OR DAP OR MCA) ("Parti Komunis China" OR "CPC" OR "delegasi parti")'),
+    # evidence: https://www.pap.org.sg/featured/pap-hosts-a-delegation-from-communist-party-of-china/
+    "People's Action Party (PAP)": _party_site('Singapore', 'EN', 'pap.org.sg'),
+    # evidence: https://petir.sg/2026/02/05/friendship-goodwill-and-understanding-different-leadership-approaches-the-importance-of-our-partys-study-visit-to-china/
+    'Petir (PAP party magazine)': _party_site('Singapore', 'EN', 'petir.sg'),
+    # evidence: https://www.wp.sg/news/workers-party-national-day-message-2026
+    "The Workers' Party": _party_site('Singapore', 'EN', 'wp.sg'),
+    # evidence: https://www.pap.org.sg/events/desmond-lee-leads-pap-delegation-on-a-study-trip-to-china/
+    'Singapore parties on China (query, EN)': _party('Singapore', 'EN', '("People\'s Action Party" OR PAP OR "Workers\' Party") ("Communist Party of China" OR CPC OR "study trip to China")'),
+    # evidence: https://www.pap.org.sg/featured/pap-hosts-a-delegation-from-communist-party-of-china/
+    '新加坡政党与中共 (query, ZH)': _party('Singapore', 'ZH', '(人民行动党 OR 工人党) (中共 OR 中联部 OR 中国共产党)'),
+    # evidence: https://gerindra.id/2026/09/22/bertemu-wang-huning-di-beijing-ahmad-muzani-tegaskan-dukungan-mpr-terhadap-one-china-policy/
+    'Partai Gerindra': _party_site('Indonesia', 'ID', 'gerindra.id'),
+    # evidence: https://www.partaigolkar.com/2024/08/01/menko-airlangga-bertemu-sun-haiyan-golkar-diundang-pkt-studi-makan-gizi-gratis-ke-cina/
+    'Partai Golongan Karya (Golkar)': _party_site('Indonesia', 'ID', 'partaigolkar.com'),
+    # evidence: https://www.pdiperjuangan.id/berita
+    'PDI Perjuangan': _party_site('Indonesia', 'ID', 'pdiperjuangan.id'),
+    # evidence: https://partainasdem.id/2026/06/02/perkuat-kerja-sama-internasional-untuk-mendukung-pembangunan-daerah/
+    'Partai NasDem': _party_site('Indonesia', 'ID', 'partainasdem.id'),
+    # evidence: https://fraksi.pks.id/2026/09/24/pengurus-dpp-partai-keadilan-sejahtera-pks-melakukan-kunjungan-silaturahmi-ke-kantor-dpp-partai-golkar/
+    'Partai Keadilan Sejahtera (PKS)': _party_site('Indonesia', 'ID', 'pks.id'),
+    # evidence: https://www.idcpc.org.cn/lldt/202604/t20260428_169232.html
+    'Partai Indonesia dan Partai Komunis Tiongkok (query, ID)': _party('Indonesia', 'ID', '("Partai Komunis Tiongkok" OR "Partai Komunis China" OR PKT) (Gerindra OR Golkar OR PDIP OR "PDI Perjuangan" OR PKB OR NasDem OR PKS OR delegasi)'),
+    # evidence: https://akbayan.org.ph/news/akbayan-to-govt-formulate-strategy-to-remove-illegal-chinese-structures-in-panatag-shoal
+    'Akbayan Partylist': _party_site('Philippines', 'EN', 'akbayan.org.ph'),
+    # evidence: https://liberal.ph/tag/west-philippine-sea/
+    'Liberal Party of the Philippines': _party_site('Philippines', 'EN', 'liberal.ph'),
+    # evidence: https://abs-cbn.com/news/nation/2026/1/21/lp-akbayan-ml-call-china-s-warning-vs-ph-officials-reckless-escalation-1740
+    'Philippine parties on China (query, EN)': _party('Philippines', 'EN', '("Lakas-CMD" OR "Partido Federal" OR PFP OR Nacionalista OR "Liberal Party" OR Akbayan OR Makabayan OR "Mamamayang Liberal") (China OR "West Philippine Sea")'),
+    # evidence: https://balita.mb.com.ph/2026/01/21/liberal-akbayan-ml-partylist-umalma-sa-umanoy-pagbabanta-ng-china/
+    'Mga partido at Tsina (query, FIL)': _party('Philippines', 'TL', '(partido OR Akbayan OR Lakas OR "Liberal Party" OR Makabayan) (Tsina OR China) ("West Philippine Sea" OR embahada)'),
+    # evidence: https://www.ptp.or.th/archives/51311
+    'พรรคเพื่อไทย Pheu Thai Party': _party_site('Thailand', 'TH', 'ptp.or.th'),
+    # evidence: https://bhumjaithai.com/
+    'พรรคภูมิใจไทย Bhumjaithai Party': _party_site('Thailand', 'TH', 'bhumjaithai.com'),
+    # evidence: https://peoplesparty.or.th/shadow-cabinet-tag/%E0%B8%AD%E0%B8%B2%E0%B8%8A%E0%B8%8D%E0%B8%B2%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1%E0%B8%88%E0%B8%B5%E0%B8%99/
+    "พรรคประชาชน People's Party": _party_site('Thailand', 'TH', 'peoplesparty.or.th'),
+    # evidence: https://www.democrat.or.th/071269-1/
+    'พรรคประชาธิปัตย์ Democrat Party': _party_site('Thailand', 'TH', 'democrat.or.th'),
+    # evidence: https://www.ptp.or.th/archives/51311
+    'พรรคการเมืองไทย กับ พรรคคอมมิวนิสต์จีน (query, TH)': _party('Thailand', 'TH', '"พรรคคอมมิวนิสต์จีน" (เพื่อไทย OR ภูมิใจไทย OR พรรคประชาชน OR ประชาธิปัตย์ OR กล้าธรรม OR คณะผู้แทน)'),
+    # evidence: https://www.idcpc.org.cn/bzhd/wshd/202609/t20260901_170060.html
+    '泰国政党与中共 (query, ZH)': _party('Thailand', 'ZH', '(为泰党 OR 自豪泰党 OR 人民党 OR 民主党) (中共 OR 中联部 OR 中国共产党) 泰国'),
+    # evidence: https://www.nugmyanmar.org/statement-on-engagements-with-the-military-junta-new-investments-and-economic-and-infrastructure-related-agreements-in-myanmar/
+    'National Unity Government of Myanmar (NLD-led, in exile)': _party_site('Myanmar', 'EN', 'nugmyanmar.org'),
+    # evidence: https://mofa.nugmyanmar.org/statements/
+    'NUG Ministry of Foreign Affairs statements': _party_site('Myanmar', 'EN', 'mofa.nugmyanmar.org'),
+    # evidence: https://www.irrawaddy.com/news/burma/beijing-boosts-ties-with-myanmar-militarys-proxy-party-amid-poll-plan.html
+    'USDP / NLD / NUG နှင့် တရုတ်ကွန်မြူနစ်ပါတီ (query, MY)': _party('Myanmar', 'MY', '"တရုတ်ကွန်မြူနစ်ပါတီ" OR (ကြံ့ခိုင်ဖွံ့ဖြိုးရေးပါတီ တရုတ်)'),
+    # evidence: https://www.irrawaddy.com/news/burma/myanmar-delegation-including-hardline-pro-junta-politicians-visits-china.html
+    'Myanmar parties and the CPC (query, EN)': _party('Myanmar', 'EN', '(USDP OR NLD OR "National Unity Government" OR UWSA OR MNDAA OR TNLA OR "Arakan Army") ("Communist Party of China" OR CPC OR Beijing)'),
+    # evidence: https://en.people.cn/n3/2024/0802/c90000-20201690.html
+    'Partidu sira no Xina (query, TL/PT)': _party('Timor-Leste', 'PT', '(CNRT OR FRETILIN OR PLP OR KHUNTO) (China OR Xina OR "Partido Comunista da China" OR "Communist Party of China")'),
+    # evidence: https://www.idcpc.org.cn/bzhd/wshd/202505/t20250526_167012.html
+    'ASEAN parties and the CPC (query, EN)': _party('ASEAN', 'EN', '("Communist Party of China" OR CPC) ("political parties" OR "party delegation") (ASEAN OR "Southeast Asia" OR "Lancang-Mekong" OR ICAPP)'),
+}
+
+# Business bodies and searches from the Dec 8 2026 business research: chambers,
+# ethnic Chinese associations, investment agencies (tagged business), and business
+# papers (plain press, so general China economy news stays out of the Business line).
+# Same evidence rule as above. PRC business bodies in the region (the China
+# chambers in Indonesia, Malaysia, Singapore, Thailand, Cambodia and Laos) have no
+# confirmed site; the searches name them.
+SEA_BUSINESS_SITES = {
+    # evidence: https://kadin.id/en/kabar/kadin-indonesia-komitmen-jaga-relasi-dengan-china/
+    'Kamar Dagang dan Industri Indonesia (KADIN) Indonesian Chamber of Commerce and Industry': _business_site('Indonesia', 'ID', 'kadin.id'),
+    # evidence: https://apindo.or.id/en/news/opening-new-investment-opportunities-beijing-yingtai-international-partners-with-apindo-and-psmti-central-sulawesi
+    "Asosiasi Pengusaha Indonesia (APINDO) Employers' Association of Indonesia": _business_site('Indonesia', 'ID', 'apindo.or.id'),
+    # evidence: https://bkpm.go.id/id/info/siaran-pers/35-kesepakatan-bisnis-indonesia-tiongkok-diteken-di-shenzhen-rencana-investasi-tembus-rp274-triliun
+    'Kementerian Investasi dan Hilirisasi/BKPM Ministry of Investment and Downstreaming': _business_site('Indonesia', 'ID', 'bkpm.go.id/id/info/siaran-pers', state_linked=True),  # Indonesia: government ministry
+    # evidence: https://nasional.kontan.co.id/news/investasi-china-di-indonesia-masih-kuat-fokus-pada-hilirisasi-dan-ekonomi-digital
+    'Kontan': _press('Indonesia', 'ID', 'kontan.co.id'),
+    # evidence: https://katadata.co.id/berita/industri/6ae1a8c93e084/ri-akan-digempur-investasi-cina-aspal-buton-industri-tekstil-hingga-otomotif
+    'Katadata': _press('Indonesia', 'ID', 'katadata.co.id'),
+    # evidence: https://investortrust.id/business/123232/indonesia-china-business-forum-2026-hasilkan-nilai-investasi-us-15-miliar-ketum-kadin-soroti-stabilitas-di-tengah-ketidakpastian-global
+    'Investortrust': _press('Indonesia', 'ID', 'investortrust.id'),
+    # evidence: https://wartaekonomi.co.id/read609234/kuartal-i-2026-investasi-china-di-indonesia-melonjak-22-persen-dan-mengalir-deras-ke-sektor-hilirisasi
+    'Warta Ekonomi': _press('Indonesia', 'ID', 'wartaekonomi.co.id'),
+    # evidence: none recorded
+    'Indonesia: business associations on China (query)': _business('Indonesia', 'ID', '(Kadin OR Apindo OR "Kamar Dagang China" OR "pengusaha Tionghoa" OR INTI OR PSMTI) (Tiongkok OR China OR Cina)'),
+    # evidence: https://acccim.org.my/en/events/asean-ai-business-summit-2025/
+    '马来西亚中华总商会 Associated Chinese Chambers of Commerce and Industry of Malaysia (ACCCIM)': _business_site('Malaysia', 'EN', 'acccim.org.my'),
+    # evidence: https://mccc.my/en/2025/12
+    '马中总商会 Malaysia-China Chamber of Commerce (MCCC)': _business_site('Malaysia', 'ZH', 'mccc.my'),
+    # evidence: https://www.fmm.org.my/Articles/Details/FMM-@-Courtesy_Visit_by_China_Enterprises_Chamber_of_Commerce_in_Malaysia_(CECCM)_on_May_8,_2026/3a707964-023b-4063-a899-a5d66ec3ade5
+    'Federation of Malaysian Manufacturers (FMM)': _business_site('Malaysia', 'EN', 'fmm.org.my'),
+    # evidence: https://www.mida.gov.my/wp-content/uploads/2026/11/MIDA-Media-Release-For-Immediate-Release-MALAYSIA-RECORDS-RM350.4-BILLION-IN-APPROVED-INVESTMENTS-IN-THE-FIRST-NINE-MONTHS-OF-2026-UP-20.7.pdf
+    'Malaysian Investment Development Authority (MIDA)': _business_site('Malaysia', 'EN', 'mida.gov.my', state_linked=True),  # Malaysia: statutory agency under the trade ministry (MITI)
+    # evidence: none recorded
+    'Malaysia: business associations on China (query)': _business('Malaysia', 'ZH', '(中华总商会 OR 马中总商会 OR 中国企业商会 OR 隆雪中华总商会) 中国'),
+    # evidence: none recorded
+    'Malaysia: business associations on China (query) (2)': _business('Malaysia', 'EN', '(ACCCIM OR "Malaysia-China Chamber" OR CECCM OR FMM OR NCCIM OR MIDA) China'),
+    # evidence: https://mb.com.ph/2025/12/16/philippine-chinese-business-group-unveils-plan-to-narrow-trade-deficit-with-china
+    '菲华商联总会 Federation of Filipino-Chinese Chambers of Commerce and Industry (FFCCCII)': _business_site('Philippines', 'EN', 'ffcccii.org'),
+    # evidence: https://tribune.net.ph/2026/10/19/ffcccii-taps-asean-networks-to-expand-philippine-business
+    'Daily Tribune Business': _press('Philippines', 'EN', 'tribune.net.ph'),
+    # evidence: none recorded
+    'Philippines: business associations on China (query)': _business('Philippines', 'EN', '(FFCCCII OR "Filipino-Chinese chamber" OR PCCI OR "Makati Business Club" OR PEZA OR "Board of Investments") China'),
+    # evidence: none recorded
+    'Philippines: business associations on China (query) (2)': _business('Philippines', 'ZH', '(菲华商联总会 OR 中资企业协会 OR 菲律宾中国商会) 中国'),
+    # evidence: https://www.sccci.org.sg/upload/files/SCCCIOMW09-Programme%20Itinerary_Eng%201.pdf
+    '新加坡中华总商会 Singapore Chinese Chamber of Commerce and Industry (SCCCI)': _business_site('Singapore', 'EN', 'sccci.org.sg'),
+    # evidence: https://www.sbf.org.sg/newsroom/media/press-releases/detail/three-mous-signed-at-singapore-china-economic-partnership-conference-to-foster-bilateral-economic-ties
+    '新加坡工商联合总会 Singapore Business Federation (SBF)': _business_site('Singapore', 'EN', 'sbf.org.sg/newsroom/media/press-releases'),
+    # evidence: https://businesschina.org.sg/business-china-deepens-collaboration-with-china-enterprises-association-singapore/
+    '通商中国 Business China': _business_site('Singapore', 'EN', 'businesschina.org.sg'),
+    # evidence: https://www.edb.gov.sg/en/corporate-news/edb-year-2025-in-review
+    'Economic Development Board (EDB)': _business_site('Singapore', 'EN', 'edb.gov.sg', state_linked=True),  # Singapore: statutory board under MTI
+    # evidence: https://www.enterprisesg.gov.sg/resources/media-centre/media-releases/2026/august/mr03726_singapore-and-guangdongs-bilateral-trade-reaches-us$15-09-billion-in-the-first-half-of-2026
+    'Enterprise Singapore': _business_site('Singapore', 'EN', 'enterprisesg.gov.sg/resources/media-centre/media-releases', state_linked=True),  # Singapore: statutory board under MTI
+    # evidence: none recorded
+    'Singapore: business associations on China (query)': _business('Singapore', 'ZH', '(新加坡中华总商会 OR 工商联合总会 OR 通商中国 OR 中资企业协会) 中国'),
+    # evidence: none recorded
+    'Singapore: business associations on China (query) (2)': _business('Singapore', 'EN', '(SCCCI OR "Singapore Business Federation" OR "Business China" OR "China Enterprises Association") China'),
+    # evidence: https://www.boi.go.th/upload/content/China%20Q425_697c57d90be06.pdf
+    'สำนักงานคณะกรรมการส่งเสริมการลงทุน Board of Investment (BOI) Thailand': _business_site('Thailand', 'EN', 'boi.go.th', state_linked=True),  # Thailand: government agency under the Office of the Prime Minister
+    # evidence: https://www.prachachat.net/economic/news-2041434
+    'ประชาชาติธุรกิจ Prachachat Turakij': _press('Thailand', 'TH', 'prachachat.net'),
+    # evidence: https://www.thansettakij.com/economy/662038
+    'ฐานเศรษฐกิจ Thansettakij': _press('Thailand', 'TH', 'thansettakij.com'),
+    # evidence: https://www.infoquest.co.th/?p=554891
+    'อินโฟเควสท์ InfoQuest': _press('Thailand', 'TH', 'infoquest.co.th'),
+    # evidence: none recorded
+    'Thailand: business associations on China (query)': _business('Thailand', 'TH', '(หอการค้าไทย OR หอการค้าไทย-จีน OR สภาอุตสาหกรรม OR ส.อ.ท. OR สมาคมการค้าวิสาหกิจจีน) จีน'),
+    # evidence: none recorded
+    'Thailand: business associations on China (query) (2)': _business('Thailand', 'ZH', '(泰国中华总商会 OR 泰国中国企业总商会 OR 泰中合作博览会) 中国'),
+    # evidence: https://vcci.com.vn/tin-tuc/3-dinh-huong-lon-trong-quan-he-hop-tac-doanh-nghiep-viet-nam-trung-quoc
+    'Phòng Thương mại và Công nghiệp Việt Nam (VCCI) Vietnam Chamber of Commerce and Industry': _business_site('Vietnam', 'VI', 'vcci.com.vn', state_linked=True),  # Vietnam: national chamber under the Party-state's oversight (Fatherland Front member); not independent
+    # evidence: https://diendandoanhnghiep.vn/dong-von-dau-tu-khong-lo-cua-trung-quoc-chay-ve-dau-10170389.html
+    'Diễn đàn Doanh nghiệp Enterprise Forum (VCCI newspaper)': _press('Vietnam', 'VI', 'diendandoanhnghiep.vn', state_linked=True),  # Vietnam: organ of VCCI
+    # evidence: https://trungtamwto.vn/tin-tuc/31665-dong-von-dau-tu-khong-lo-cua-trung-quoc-chay-ve-dau
+    'Trung tâm WTO và Hội nhập (VCCI)': _press('Vietnam', 'VI', 'trungtamwto.vn', state_linked=True),  # Vietnam: unit of VCCI
+    # evidence: https://vneconomy.vn/5-cau-hoi-lon-ve-kinh-te-trung-quoc-nam-2026.htm
+    'VnEconomy (Thời báo Kinh tế Việt Nam)': _press('Vietnam', 'VI', 'vneconomy.vn', state_linked=True),  # Vietnam: published by the Vietnam Economic Association, a Party-state supervised body
+    # evidence: https://cafef.vn/doanh-nghiep-trung-quoc.html
+    'CafeF': _press('Vietnam', 'VI', 'cafef.vn'),
+    # evidence: https://nhadautu.vn/tu-cong-xuong-sang-thi-truong-tieu-thu-thong-diep-moi-cua-trung-quoc-tai-davos-2026-d102518.html
+    'Nhà Đầu tư': _press('Vietnam', 'VI', 'nhadautu.vn'),
+    # evidence: https://www.tinnhanhchungkhoan.vn/fdi-trung-quoc-tag35298.html
+    'Tinnhanhchungkhoan (Đầu tư Chứng khoán)': _press('Vietnam', 'VI', 'tinnhanhchungkhoan.vn'),
+    # evidence: https://thesaigontimes.vn/tag/kinh-te-trung-quoc/
+    'Thesaigontimes (Kinh tế Sài Gòn)': _press('Vietnam', 'VI', 'thesaigontimes.vn'),
+    # evidence: none recorded
+    'Vietnam: business associations on China (query)': _business('Vietnam', 'VI', '(VCCI OR "Hiệp hội doanh nghiệp" OR "doanh nghiệp Trung Quốc" OR "nhà đầu tư Trung Quốc") "Trung Quốc"'),
+    # evidence: https://www.ccc.org.kh/en/home
+    'សភាពាណិជ្ជកម្មកម្ពុជា Cambodia Chamber of Commerce (CCC)': _business_site('Cambodia', 'EN', 'ccc.org.kh'),
+    # evidence: none recorded
+    'Cambodia: business associations on China (query)': _business('Cambodia', 'KM', '(សភាពាណិជ្ជកម្ម OR ក្រុមប្រឹក្សាអភិវឌ្ឍន៍កម្ពុជា OR វិនិយោគិនចិន) ចិន'),
+    # evidence: none recorded
+    'Cambodia: business associations on China (query) (2)': _business('Cambodia', 'ZH', '(柬埔寨中华总商会 OR 柬华理事总会 OR 中资企业) 柬埔寨'),
+    # evidence: https://investlaos.gov.la/ipmc-reviews-the-governments-investment-promotion-and-management-measures/
+    'Investment Promotion Department (Ministry of Finance / formerly MPI) Invest Laos': _business_site('Laos', 'EN', 'investlaos.gov.la', state_linked=True),  # Laos: government department
+    # evidence: none recorded
+    'Laos: business associations on China (query)': _business('Laos', 'LO', '(ສະພາການຄ້າ OR ນັກລົງທຶນຈີນ OR ການລົງທຶນ) ຈີນ'),
+    # evidence: https://www.dica.gov.mm/wp-content/uploads/2026/04/Eng-Translation-Ammend-Final-Yuan-Notification-20251216-1.pdf
+    'Directorate of Investment and Company Administration (DICA)': _business_site('Myanmar', 'EN', 'dica.gov.mm', state_linked=True),  # Myanmar: military government agency
+    # evidence: https://irrawaddy.com/news/myanmar-china-watch/chinese-investment-in-myanmar-to-pivot-to-cutting-edge-consumer-markets.html
+    'The Irrawaddy: Myanmar-China Watch and China Briefing': _press('Myanmar', 'EN', 'irrawaddy.com/news/myanmar-china-watch'),
+    # evidence: none recorded
+    'Myanmar: business associations on China (query)': _business('Myanmar', 'MY', '(ကုန်သည်စက်မှုလုပ်ငန်းရှင် OR UMFCCI OR ရင်းနှီးမြှုပ်နှံ) တရုတ်'),
+    # evidence: https://www.bedb.gov.bn/news
+    'Brunei Economic Development Board (BEDB)': _business_site('Brunei', 'EN', 'bedb.gov.bn/news', state_linked=True),  # Brunei: government statutory board
+    # evidence: https://www.mofe.gov.bn/wp-content/uploads/2026/04/Press-Release-24.04.2026-English-COMTIEC-6.pdf
+    'Ministry of Finance and Economy (MOFE) Brunei: trade and investment releases': _business_site('Brunei', 'EN', 'mofe.gov.bn', state_linked=True),  # Brunei: government ministry
+    # evidence: none recorded
+    'Brunei: business associations on China (query)': _business('Brunei', 'MS', '("Dewan Perniagaan" OR "Chinese Chamber" OR BEDB OR Hengyi OR "pelaburan China") Brunei China'),
+    # evidence: none recorded
+    'Timor-Leste: business associations on China (query)': _business('Timor-Leste', 'PT', '(TradeInvest OR "Câmara de Comércio" OR CCI-TL OR "investidores chineses" OR "empresas chinesas") China Timor'),
+    # evidence: none recorded
+    'ASEAN: business associations on China (query)': _business('ASEAN', 'EN', '("ASEAN-BAC" OR "China-ASEAN Business Council" OR "ASEAN Chinese Business Leaders" OR "China-ASEAN Expo") China chamber'),
+    # Added from the business re-check (Dec 8 2026). PCCI, PEZA, the Thai Chamber,
+    # FTI and the CDC's own sites were not found on their own domains; searches cover them.
+    # evidence: https://www.thestar.com.my/business/business-news/2026/07/28/nccim-appoints-norsyahrin-hamidon-as-new-president
+    'National Chamber of Commerce and Industry of Malaysia (NCCIM)': _business_site('Malaysia', 'EN', 'nccim.org.my'),
+    # evidence: https://vir.com.vn/chinese-investment-wave-opens-new-doors-157122-157122.html
+    'Vietnam Investment Review (VIR)': _press('Vietnam', 'EN', 'vir.com.vn'),
+    # evidence: https://en.vneconomy.vn/tag/chinese-investors
+    'VnEconomy English': _press('Vietnam', 'EN', 'en.vneconomy.vn', state_linked=True),  # Vietnam: published by the Vietnam Economic Association, a Party-state supervised body
+    # evidence: none recorded
+    'Thailand chambers on China (TH query, refined)': _business('Thailand', 'TH', '("สภาหอการค้า" OR "หอการค้าไทย" OR "หอการค้าไทย-จีน" OR "ส.อ.ท." OR "สภาอุตสาหกรรม") (จีน OR สินค้าจีน OR ทุนจีน)'),
+    # evidence: none recorded
+    'Philippines PCCI/PEZA/BOI on China (EN query)': _business('Philippines', 'EN', '(PCCI OR PEZA OR "Board of Investments" OR FFCCCII) (China OR Chinese)'),
+    # evidence: none recorded
+    'Cambodia CDC on Chinese investment (EN query)': _business('Cambodia', 'EN', '("Council for the Development of Cambodia" OR CDC) (China OR Chinese) investment'),
+}
+
+# Scholars from the Dec 8 2026 scholars research: think tanks, university centres and
+# signed columns based in the region. Evidence rule as for the party sites. Left out as
+# low confidence: the Khmer Times, Kompas and Bangkok Post column paths (no author page),
+# Brunei's CSPS (domain unconfirmed) and rows with undated evidence. The Lao Institute
+# of Foreign Affairs, LASES and Myanmar ISIS have no site of their own.
+SEA_SCHOLAR_FEEDS = {
+    # evidence: https://ias.ubd.edu.bn/?p=10226
+    'Institute of Asian Studies, Universiti Brunei Darussalam': _analysis('Brunei', 'EN', 'ias.ubd.edu.bn', kind='think tank'),
+    # evidence: https://ubd.edu.bn/2026/09/02/universiti-brunei-darussalam-and-chinese-academy-of-social-sciences-convene-the-brunei-darussalam-china-forum-2026/
+    'Universiti Brunei Darussalam newsroom': _analysis('Brunei', 'EN', 'ubd.edu.bn', kind='think tank'),
+    # evidence: https://mdn.gov.mm/my/node/195318
+    'မြန်မာနိုင်ငံ မဟာဗျူဟာနှင့် နိုင်ငံတကာလေ့လာရေးဌာန Myanmar Institute of Strategic and International Studies (Myanmar ISIS)': _analysis('Myanmar', 'MY', 'mdn.gov.mm', kind='think tank'),  # Myanmar: government think tank set up 1991, chaired by the (junta) foreign minister
+    # evidence: https://mmpeacemonitor.org/?p=338213
+    'Myanmar Peace Monitor (BNI)': _analysis('Myanmar', 'EN', 'mmpeacemonitor.org', kind='think tank'),
+    # evidence: https://camtech.edu.kh/china-asean-studies-centre/
+    'China-ASEAN Studies Centre (CASC), CamTech University': _analysis('Cambodia', 'EN', 'camtech.edu.kh', kind='think tank'),
+    # evidence: https://elibrary.rac.gov.kh/download_pdf/publication/275/1756779145zEb2BK6Ctv.pdf
+    'រាជបណ្ឌិត្យសភាកម្ពុជា Royal Academy of Cambodia (incl. International Relations Institute of Cambodia, Institute of China Studies)': _analysis('Cambodia', 'KM', 'rac.gov.kh', kind='think tank'),  # Cambodia: national academy under the government; IRIC director-general Kin Phea and Institute of China Studies DG Ky Sereyvath are state officials
+    # evidence: https://old.rupp.edu.kh/iispp/cseas/southeast_asia_quarterly_update/2025/documents/SEA%20Quarterly%20Update%202025%20Q2.pdf
+    'Center for Southeast Asian Studies, IISPP, Royal University of Phnom Penh': _analysis('Cambodia', 'EN', 'rupp.edu.kh/iispp/cseas', kind='think tank'),
+    # evidence: https://cdri.org.kh/news/cdri-welcomed-a-delegation-from-the-central-foreign-affairs-commission-cfac
+    'Cambodia Development Resource Institute (CDRI)': _analysis('Cambodia', 'EN', 'cdri.org.kh', kind='think tank'),
+    # evidence: https://www.fundasaunmahein.org/category/maheinsblog/
+    'Fundasaun Mahein': _analysis('Timor-Leste', 'EN', 'fundasaunmahein.org', kind='think tank'),
+    # evidence: https://www.laohamutuk.org/misc/China/2309ChinaInTLen.pdf
+    "La'o Hamutuk (Timor-Leste Institute for Development Monitoring and Analysis)": _analysis('Timor-Leste', 'EN', 'laohamutuk.org', kind='think tank'),
+    # evidence: https://cids.up.edu.ph/wp-content/uploads/2025/09/The-Proposed-Spratly-Islands-Marine-Park_A-History.pdf
+    'UP Center for Integrative and Development Studies (UP CIDS)': _analysis('Philippines', 'EN', 'cids.up.edu.ph', kind='think tank'),
+    # evidence: https://fsi.gov.ph/revisiting-the-need-for-a-legally-binding-code-of-conduct-in-the-south-china-sea-chasing-a-moving-target/
+    'Foreign Service Institute (FSI) Philippines': _analysis('Philippines', 'EN', 'fsi.gov.ph', kind='think tank'),  # Philippines: research and training arm of the Department of Foreign Affairs
+    # evidence: https://www.ndcp.edu.ph/a-look-into-chinas-race-to-the-seabed-understanding-chinas-future-in-the-deep-sea-and-its-potential-threat-to-the-philippines/
+    'National Defense College of the Philippines (NDCP)': _analysis('Philippines', 'EN', 'ndcp.edu.ph', kind='think tank'),  # Philippines: Department of National Defense college
+    # evidence: https://www.ateneo.edu/news/2025/01/21/asog-conducts-roundtable-discussion-center-naval-analyses-us-security-cooperation
+    'Ateneo School of Government (ASOG), Ateneo de Manila University': _analysis('Philippines', 'EN', 'ateneo.edu', kind='think tank'),
+    # evidence: https://www.amadorresearchservices.com/
+    'Amador Research Services': _analysis('Philippines', 'EN', 'amadorresearchservices.com', kind='think tank'),
+    # evidence: https://opinion.inquirer.net/byline/richard-heydarian
+    'Richard Heydarian, Inquirer Opinion column': _analysis('Philippines', 'EN', 'opinion.inquirer.net/byline/richard-heydarian', kind='column'),
+    # evidence: https://iaps.vass.gov.vn/nghien-cuu-trung-quoc/tinh-hinh-kinh-te-xa-hoi-trung-quoc-nam-2025-567356
+    'Viện Nghiên cứu Châu Á - Thái Bình Dương, mục Nghiên cứu Trung Quốc (VASS) Institute for Asia-Pacific Studies, China research': _analysis('Vietnam', 'VI', 'iaps.vass.gov.vn/nghien-cuu-trung-quoc', kind='think tank'),  # Vietnam: Vietnam Academy of Social Sciences is a government agency
+    # evidence: https://vass.gov.vn/tin-tuc/tin-tuc/hoi-thao-quoc-te-quan-he-viet---trung-trong-boi-ca-d14-t9735.html
+    'Viện Hàn lâm Khoa học xã hội Việt Nam (VASS) Vietnam Academy of Social Sciences': _analysis('Vietnam', 'VI', 'vass.gov.vn', kind='think tank'),  # Vietnam: government academy
+    # evidence: https://nghiencuuquocte.org/2025/12/30/cuoc-chien-kinh-te-truong-ky-cua-trung-quoc/
+    'Nghiên cứu Quốc tế': _analysis('Vietnam', 'VI', 'nghiencuuquocte.org', kind='think tank'),
+    # evidence: https://tiasang.com.vn/trung-quoc-dan-dau-nghien-cuu-ve-cong-nghe-moi-5039297.html
+    'Tạp chí Tia Sáng': _analysis('Vietnam', 'VI', 'tiasang.com.vn', kind='column'),  # Vietnam: magazine of the Ministry of Science and Technology
+    # evidence: https://www.lab45.id/detail/330/ambivalensi-indonesia-dalam-hubungan-jakarta-beijing
+    'Laboratorium Indonesia 2045 (LAB 45)': _analysis('Indonesia', 'ID', 'lab45.id', kind='think tank'),
+    # evidence: https://habibiecenter.or.id/storage/publications/TA_December_2025.pdf
+    'The Habibie Center': _analysis('Indonesia', 'EN', 'habibiecenter.or.id', kind='think tank'),
+    # evidence: https://indef.or.id/wp-content/uploads/2025/04/Press-Brief-Perang-Dagang-dan-Guncangan-Pasar-Keuangan.pdf
+    'Institute for Development of Economics and Finance (INDEF)': _analysis('Indonesia', 'ID', 'indef.or.id', kind='think tank'),
+    # evidence: https://ir.fisip.ui.ac.id/en/2025/09/
+    'Departemen Hubungan Internasional FISIP Universitas Indonesia': _analysis('Indonesia', 'ID', 'ir.fisip.ui.ac.id', kind='think tank'),
+    # evidence: https://ics.um.edu.my/img/files/IJCS%20V16N2/IJCS_Vol16No2%20complete_12Dec2025%20v2%20-%20Full%20Issue.pdf
+    'Institut Pengajian China, Universiti Malaya Institute of China Studies (ICS UM)': _analysis('Malaysia', 'EN', 'ics.um.edu.my', kind='think tank'),
+    # evidence: https://penanginstitute.org/publications/issues/deconstructing-trumps-tariffs-the-impact-on-penangs-trade-and-economic-resilience/
+    'Penang Institute': _analysis('Malaysia', 'EN', 'penanginstitute.org', kind='think tank'),  # Malaysia (sub-national): think tank of the Penang state government
+    # evidence: https://www.ideas.org.my/for-media/malaysia-needs-asean-to-navigate-a-pathway-between-the-west-and-the-rest/
+    'Institute for Democracy and Economic Affairs (IDEAS)': _analysis('Malaysia', 'EN', 'ideas.org.my', kind='think tank'),
+    # evidence: http://www.emirresearch.com/how-malaysia-keeps-its-compass-steady-amid-tariff-shocks-and-builds-for-whats-next/
+    'EMIR Research': _analysis('Malaysia', 'EN', 'emirresearch.com', kind='think tank'),
+    # evidence: https://research.nus.edu.sg/eai/wp-content/uploads/2026/10/EAI-Commentary-No.-107-What-is-Wrong-with-Chinas-Fiscal-Policy.pdf
+    'East Asian Institute (EAI), National University of Singapore 新加坡国立大学东亚研究所': _analysis('Singapore', 'EN', 'research.nus.edu.sg/eai', kind='think tank'),
+    # evidence: https://lkyspp.nus.edu.sg/cag/publications/center-publications/publication-article/detail/made-in-china--make-in-india--bilateral-economic-relations-reimagined-through-industrial-policy
+    'Centre on Asia and Globalisation (CAG), Lee Kuan Yew School of Public Policy, NUS': _analysis('Singapore', 'EN', 'lkyspp.nus.edu.sg/cag', kind='think tank'),
+    # evidence: http://www.csc.ias.chula.ac.th/
+    'ศูนย์จีนศึกษา สถาบันเอเชียศึกษา จุฬาฯ Chinese Studies Center, Institute of Asian Studies, Chulalongkorn University': _analysis('Thailand', 'TH', 'csc.ias.chula.ac.th', kind='think tank'),
+    # evidence: https://tdri.or.th/2025/02/deepseek-siliconvalley-china-what-should-thailand-learn-article/
+    'สถาบันวิจัยเพื่อการพัฒนาประเทศไทย Thailand Development Research Institute (TDRI)': _analysis('Thailand', 'TH', 'tdri.or.th', kind='think tank'),
+    # evidence: https://eria.org/news-and-views/vetting-chinas-diplomacy-a-thai-view
+    'Economic Research Institute for ASEAN and East Asia (ERIA), News and Views': _analysis('ASEAN', 'EN', 'eria.org/news-and-views', kind='think tank'),  # Intergovernmental: set up by East Asia Summit leaders and funded by member governments (Japan the largest)
+    # Added from the scholars re-check (Dec 8 2026). Left out: Sin Chew's 言路 and
+    # Nanyang's opinion pages (Sin Chew runs the PRC ambassador's column 大使笔迹 there
+    # and Nanyang reprints PRC media, which the Local analysis gate cannot tell apart),
+    # ISIS Chulalongkorn (domain only from a directory), Antonio Carpio (no column), and
+    # every low-confidence row. Laos still has no scholar source with a site of its own.
+    # evidence: https://image.mfa.go.th/mfa/0/4OJCTby7gE/ISC_Annual_2025.pdf
+    'ศูนย์ศึกษาการต่างประเทศ International Studies Center (ISC), Thai Ministry of Foreign Affairs': _analysis('Thailand', 'TH', 'isc.mfa.go.th', kind='think tank'),  # Thailand: unit of the Devawongse Varopakarn Institute of Foreign Affairs, Ministry of Foreign Affairs
+    # evidence: https://www.thansettakij.com/blogs/columnist/Chinese-dragon/658066
+    "มังกรกระพือปีก (ดร.ไพจิตร วิบูลย์ธนสาร) ฐานเศรษฐกิจ 'Chinese dragon' column, Thansettakij": _analysis('Thailand', 'TH', 'thansettakij.com/blogs/columnist/chinese-dragon', kind='column'),
+    # evidence: https://www.bangkokbiznews.com/opinion/1225009
+    'Bangkokbiznews Opinion and Blogs (กรุงเทพธุรกิจ บทความ/คอลัมน์)': _analysis('Thailand', 'TH', 'bangkokbiznews.com/opinion', kind='column'),
+    # evidence: https://www.ac.upd.edu.ph/index.php/news-announcements/3581-navigating-partnerships-lessons-from-50-years-of-philippines-china-relations-an-online-roundtable
+    'UP Asian Center, University of the Philippines Diliman': _analysis('Philippines', 'EN', 'ac.upd.edu.ph', kind='think tank'),
+    # evidence: https://law.upd.edu.ph/wp-content/uploads/2026/07/West-Philippine-Sea-Primer-2026-Revised-Edition.pdf
+    'UP Institute for Maritime Affairs and Law of the Sea (UP IMLOS)': _analysis('Philippines', 'EN', 'law.upd.edu.ph/institute-for-maritime-affairs-and-law-of-the-sea', kind='think tank'),
+    # evidence: https://fisipol.ugm.ac.id/en/75-years-of-indonesia-china-relations-fisipol-ugms-go-south-reflects-future-prospects/
+    'Institute of International Studies (IIS), FISIPOL Universitas Gadjah Mada': _analysis('Indonesia', 'EN', 'iis.fisipol.ugm.ac.id', kind='think tank'),
+    # evidence: https://ejournal.brin.go.id/jpp/article/view/10928
+    'Pusat Riset Politik, Badan Riset dan Inovasi Nasional (BRIN) Research Centre for Politics (incl. Jurnal Penelitian Politik)': _analysis('Indonesia', 'ID', 'ejournal.brin.go.id/jpp', kind='think tank'),  # Indonesia: national research agency (government)
+    # evidence: https://asli.com.my/insight/2025/01/strengthening-malaysia-china-ties-through-city-level-collaboration
+    'Asian Strategy and Leadership Institute (ASLI)': _analysis('Malaysia', 'EN', 'asli.com.my/insight', kind='think tank'),
+    # evidence: https://ari.nus.edu.sg/app-essay-joseph-chinyong-liow-yuen-foong-khong
+    'Asia Research Institute (ARI), National University of Singapore': _analysis('Singapore', 'EN', 'ari.nus.edu.sg', kind='think tank'),
+}
+
+# Government and press gaps from the Dec 8 2026 research, aimed first at Brunei, Laos,
+# Myanmar, Cambodia, Timor-Leste and ASEAN. The web-search budget ran out before the
+# larger countries were checked; their unchecked rows were left out. Myanmar's National
+# Unity Government is NOT the government of Myanmar and is collected as a party site.
+SEA_GOV_EXTRA_FEEDS = {
+    # evidence: https://www.pmo.gov.bn/his-majesty-presents-receives-letters-of-credence/
+    "Jabatan Perdana Menteri Prime Minister's Office (Brunei)": _gov('Brunei', 'EN', 'pmo.gov.bn'),
+    # evidence: https://www.mindef.gov.bn/Lists/News/print.aspx?ID=6490
+    'Kementerian Pertahanan Ministry of Defence (Brunei)': _gov('Brunei', 'EN', 'mindef.gov.bn'),
+    # evidence: https://na.gov.la/%E0%BA%9E%E0%BA%BB%E0%BA%9A%E0%BA%9B%E0%BA%B0%E0%BA%AA%E0%BA%AD%E0%BA%87%E0%BA%9D%E0%BB%88%E0%BA%B2%E0%BA%8D-%E0%BA%A5%E0%BA%B2%E0%BA%A7-%E0%BA%88%E0%BA%B5%E0%BA%99/
+    'ສະພາແຫ່ງຊາດ National Assembly of the Lao PDR': _gov('Laos', 'LO', 'na.gov.la'),
+    # evidence: https://pressocm.gov.kh/en/archives/124423
+    'អង្គភាពអ្នកនាំពាក្យរាជរដ្ឋាភិបាល Press and Quick Reaction Unit, Office of the Council of Ministers': _gov('Cambodia', 'EN', 'pressocm.gov.kh'),
+    # evidence: https://www.information.gov.kh/articles/198436
+    'ក្រសួងព័ត៌មាន Ministry of Information (Cambodia)': _gov('Cambodia', 'EN', 'information.gov.kh'),
+    # evidence: https://moc.gov.kh/en-US/news/4149
+    'ក្រសួងពាណិជ្ជកម្ម Ministry of Commerce (Cambodia)': _gov('Cambodia', 'EN', 'moc.gov.kh'),
+    # evidence: https://cdc.gov.kh/category/china-desk/
+    'ក្រុមប្រឹក្សាអភិវឌ្ឍន៍កម្ពុជា Council for the Development of Cambodia, China Desk': _gov('Cambodia', 'EN', 'cdc.gov.kh/category/china-desk'),
+    # evidence: https://senate.gov.kh/foreign-affairs-news/100853/
+    'ព្រឹទ្ធសភា Senate of Cambodia, foreign affairs news': _gov('Cambodia', 'KM', 'senate.gov.kh/foreign-affairs-news'),
+    # evidence: https://presidenciarepublica.tl/president-ramos-horta-welcomes-chinese-defense-minister-dong-jun-to-deepen-bilateral-defense-cooperation-and-strategic-partnership/
+    'Presidência da República Presidency of Timor-Leste': _gov('Timor-Leste', 'EN', 'presidenciarepublica.tl'),
+    # evidence: https://mnec.gov.tl/node/147
+    'Ministério dos Negócios Estrangeiros e Cooperação Ministry of Foreign Affairs and Cooperation (Timor-Leste)': _gov('Timor-Leste', 'EN', 'mnec.gov.tl'),
+    # evidence: https://aipasecretariat.org/portfolio-item/on-22-june-2026-h-e-dr-chem-widhya-secretary-general-of-aipa-attended-the-jakarta-forum-2026-in-commemoration-of-the-5th-anniversary-of-the-asean-china-comprehensive-strategic-partnership/
+    'ASEAN Inter-Parliamentary Assembly (AIPA) Secretariat': _gov('ASEAN', 'EN', 'aipasecretariat.org'),
+    # evidence: https://admm.asean.org/index.php/events/current-calendar-year.html
+    "ASEAN Defence Ministers' Meeting (ADMM / ADMM-Plus)": _gov('ASEAN', 'EN', 'admm.asean.org'),
+    # evidence: http://www.asean-china-center.org/english/2025-04/14930.html
+    'ASEAN-China Centre 中国—东盟中心': _gov('ASEAN', 'EN', 'asean-china-center.org'),
+    # evidence: https://beijingpe.dfa.gov.ph/embassy-news?start=30
+    'Philippine Embassy in Beijing': _gov('Philippines', 'EN', 'beijingpe.dfa.gov.ph'),
+    # evidence: https://dti.gov.ph/news/secretary-pascual-calls-strong-collaboration-between-ph-government
+    'Department of Trade and Industry (Philippines)': _gov('Philippines', 'EN', 'dti.gov.ph'),
+    # evidence: https://en.baochinhphu.vn/tran-thanh-man-re-elected-as-top-vietnamese-legislator-111260406
+    'Quốc hội National Assembly of Vietnam': _gov('Vietnam', 'VI', 'quochoi.vn'),
+    # evidence: https://www.bkpm.go.id/en/info/press-release/investment-realization-in-2025-exceeds-target
+    'Kementerian Investasi dan Hilirisasi/BKPM Ministry of Investment (Indonesia)': _gov('Indonesia', 'ID', 'bkpm.go.id'),
+    # evidence: https://berkas.dpr.go.id/akd/dokumen/komisi1-14-d0963006b9d5cd8b45f1f33f70ca44bd.pdf
+    'DPR RI Komisi I House of Representatives, Commission I (foreign affairs and defence)': _gov('Indonesia', 'ID', 'dpr.go.id'),
+    # evidence: https://www.mida.gov.my/mida-news/miti-facilitates-rm13-2-bln-in-potential-investments-fro
+    'MITI Ministry of Investment, Trade and Industry (Malaysia)': _gov('Malaysia', 'EN', 'miti.gov.my'),
+    # evidence: https://www.kln.gov.my/web/chn_beijing/travel_advisory
+    'Kedutaan Besar Malaysia di Beijing Embassy of Malaysia in Beijing': _gov('Malaysia', 'EN', 'kln.gov.my/web/chn_beijing'),
+    # evidence: https://beijing.mfa.gov.sg/about-the-embassy/
+    'Embassy of the Republic of Singapore in Beijing': _gov('Singapore', 'EN', 'beijing.mfa.gov.sg'),
+    # evidence: https://www.mti.gov.sg/Newsroom/Parliamentary-Replies/2024/02/Oral-reply-to-PQ-on-trade-op
+    'Ministry of Trade and Industry (Singapore)': _gov('Singapore', 'EN', 'mti.gov.sg'),
+    # evidence: https://www.mfa.go.th/en/content/beijing-081225-2
+    'สถานเอกอัครราชทูตไทย ณ กรุงปักกิ่ง Royal Thai Embassy in Beijing': _gov('Thailand', 'TH', 'thaiembbeij.org'),
+    # evidence: https://moit.gov.vn/tin-tuc/xuc-tien-thuong-mai/hon-120-doanh-nghiep-viet-nam-tham-du-caexpo-2026.html
+    'Bộ Công Thương Ministry of Industry and Trade (Vietnam)': _gov('Vietnam', 'VI', 'moit.gov.vn'),
+    # evidence: https://canhsatbien.vn/ket-thuc-tot-dep-chuyen-tuan-tra-lien-hop-canh-sat-bien-viet-nam-trung-quoc-lan-thu-nhat-nam-2026/15305/110
+    'Cảnh sát biển Việt Nam Vietnam Coast Guard': _gov('Vietnam', 'VI', 'canhsatbien.vn'),
+    # evidence: http://biengioilanhtho.gov.vn/vi/tin-tuc/hop-tac-phat-trien-khu-vuc-bien-gioi-trong-tinh-hinh-moi-1339835.html
+    'Ủy ban Biên giới quốc gia National Boundary Commission (Vietnam)': _gov('Vietnam', 'VI', 'biengioilanhtho.gov.vn'),
+    # evidence: https://presidenri.go.id/siaran-pers/presiden-prabowo-dan-presiden-xi-jinping-tegaskan-penguatan-kemitraan-strategis-indonesia-tiongkok/
+    'Presiden Republik Indonesia': _gov('Indonesia', 'ID', 'presidenri.go.id'),
+    # evidence: https://www.kemendag.go.id/berita/siaran-pers/dampingi-presiden-ri-bertemu-presiden-xi-jinping-mendag-busan-momentum-penguatan-hubungan-dagang-dan-investasi
+    'Kementerian Perdagangan Ministry of Trade (Indonesia)': _gov('Indonesia', 'ID', 'kemendag.go.id'),
+    # evidence: https://www.tnial.mil.id/berita/92081/KODAERAL-V-SAMBUT-KEDATANGAN-DUA-KAPAL-ANGKATAN-LAUT-TIONGKOK-DI-TANJUNG-PERAK-SURABAYA/
+    'TNI Angkatan Laut Indonesian Navy': _gov('Indonesia', 'ID', 'tnial.mil.id'),
+    # evidence: https://www.pmo.gov.my/en/speeches-en/verbatim-speech-text-by-yab-dato-seri-anwar-bin-ibrahim-prime-minister-of-malaysia-at-the-apec-ceo-summit-2026/
+    "Pejabat Perdana Menteri Prime Minister's Office (Malaysia)": _gov('Malaysia', 'EN', 'pmo.gov.my'),
+    # evidence: https://www.mod.gov.my/index.php/en/media3/news/the-minister-of-defence-conducts-a-courtesy-visit-on-the-minister-of-national-defence-of-the-peoples-republic-of-china
+    'Kementerian Pertahanan Ministry of Defence (Malaysia)': _gov('Malaysia', 'EN', 'mod.gov.my'),
+    # evidence: https://hansard.parlimen.gov.my/hansard/dewan-rakyat/2026-07-14
+    'Parlimen Malaysia Parliament of Malaysia (Hansard)': _gov('Malaysia', 'MS', 'parlimen.gov.my'),
+    # evidence: https://fleet.navy.mi.th/djovxwcwa7xl
+    'กองทัพเรือ Royal Thai Navy': _gov('Thailand', 'TH', 'navy.mi.th'),
+    # evidence: https://www.moc.go.th/th/gallery/article/detail/id/5/iid/1877
+    'กระทรวงพาณิชย์ Ministry of Commerce (Thailand)': _gov('Thailand', 'TH', 'moc.go.th'),
+    # evidence: https://web.parliament.go.th/view/613/%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%81/TH-TH
+    'คณะกรรมาธิการการต่างประเทศ สภาผู้แทนราษฎร House Foreign Affairs Committee (Thailand)': _gov('Thailand', 'TH', 'web.parliament.go.th'),
+    # evidence: https://congress.gov.ph/media/press-releases/view/?content=9251
+    'House of Representatives of the Philippines': _gov('Philippines', 'EN', 'congress.gov.ph'),
+    # evidence: https://www.mpa.gov.sg/media-centre/details/singapore-and-china-sign-agreement-to-establish-green-and-digital-shipping-corridor
+    'Maritime and Port Authority of Singapore': _gov('Singapore', 'EN', 'mpa.gov.sg'),
+}
+
+# The press half of the same research (state agencies, private and exile outlets).
+SEA_PRESS_EXTRA_FEEDS = {
+    # evidence: https://www.rtbnews.rtb.gov.bn/Lists/News%202018/NewDispForm.aspx?ID=53049
+    'RTB News Radio Television Brunei': _press('Brunei', 'EN', 'rtbnews.rtb.gov.bn', state_linked=True),  # Brunei: Radio Television Brunei is a department of the Prime Minister's Office.
+    # evidence: https://lnr.org.la/%E0%BA%8A%E0%BA%B5%E0%BB%89%E0%BB%81%E0%BA%88%E0%BA%87%E0%BB%80%E0%BA%AB%E0%BA%94%E0%BA%9C%E0%BA%B9%E0%BB%89%E0%BB%82%E0%BA%94%E0%BA%8D%E0%BA%AA%E0%BA%B2%E0%BA%99%E0%BA%95%E0%BB%88%E0%BA%B2%E0%BA%87/
+    'ວິທະຍຸແຫ່ງຊາດລາວ Lao National Radio': _press('Laos', 'LO', 'lnr.org.la', state_linked=True),  # Laos: national broadcaster under the Ministry of Information, Culture and Tourism.
+    # evidence: https://lntv.gov.la/content/521
+    'ໂທລະພາບແຫ່ງຊາດລາວ Lao National Television (LNTV)': _press('Laos', 'LO', 'lntv.gov.la', state_linked=True),  # Laos: national television under the Ministry of Information, Culture and Tourism.
+    # evidence: https://laoedaily.com.la/2024/07/09/134252/
+    'ໜັງສືພິມເສດຖະກິດລາວ Lao Economic Daily': _press('Laos', 'LO', 'laoedaily.com.la'),
+    # evidence: https://myawady.net.mm/vice-president-daw-nan-ni-ni-aye-receives-ambassador-peoples-republic-china-myanmar-he-ms-ma-jia
+    'မြဝတီ Myawady (Tatmadaw news)': _press('Myanmar', 'EN', 'myawady.net.mm', state_linked=True),  # Myanmar: owned and run by the armed forces (Tatmadaw).
+    # evidence: https://www.mrtv.gov.mm/en/news-276556
+    'မြန်မာ့အသံနှင့်ရုပ်မြင်သံကြား MRTV': _press('Myanmar', 'MY', 'mrtv.gov.mm', state_linked=True),  # Myanmar: state broadcaster under the Ministry of Information.
+    # evidence: https://www.tvk.gov.kh/%E1%9E%96%E1%9E%B7%E1%9E%96%E1%9F%90%E1%9E%9A%E1%9E%8E%E1%9F%8D%E1%9E%A2%E1%9E%B6%E1%9E%80%E1%9E%B6%E1%9E%9F%E1%9E%85%E1%9E%9A%E1%9E%8E%E1%9F%8D%E1%9E%85%E1%9E%B7%E1%9E%93-airshow-china-%E1%9E%94/
+    'ទូរទស្សន៍ជាតិកម្ពុជា TVK National Television of Cambodia': _press('Cambodia', 'KM', 'tvk.gov.kh', state_linked=True),  # Cambodia: state broadcaster under the Ministry of Information.
+    # evidence: https://id.tatoli.tl/2026/08/19/timor-leste-dan-china-jalin-perjanjian-kerja-sama-di-bidang-pertahanan/
+    'Tatoli (Bahasa Indonesia)': _press('Timor-Leste', 'ID', 'id.tatoli.tl', state_linked=True),  # Timor-Leste: Tatoli is the state news agency.
+    # evidence: https://timorpost.com/ekonomia/tp-17089/xineza-pozitivu-domina-negosius-iha-timor-leste/
+    'Timor Post (Tetum)': _press('Timor-Leste', 'TET', 'timorpost.com'),
+    # evidence: https://pt.timorpost.com/galeria-de-fotos/tp-28166/china-e-timor-leste-um-novo-capitulo-de-amizade-aplaudida-por-povos/
+    'Timor Post Português': _press('Timor-Leste', 'PT', 'pt.timorpost.com'),
+    # evidence: https://en.timorpost.com/international/tp-456/foreign-journalists-experience-chinas-new-quality-productive-forces-in-jiangsu/
+    'Timor Post English': _press('Timor-Leste', 'EN', 'en.timorpost.com'),
+    # evidence: https://www.independente.tl/nasionali/pr-horta-adezaun-ba-asean-2025-sei-aumenta-investimentu-xines-sira-iha-area-hotel
+    'Jornal Independente': _press('Timor-Leste', 'TET', 'independente.tl'),
+    # evidence: https://tempotimor.com/ekonomia/1805-emprezariu-xina-hakarak-ajuda-tl-hamenus-dezempregu
+    'Tempo Timor': _press('Timor-Leste', 'TET', 'tempotimor.com'),
+    # evidence: https://stlnews.co/nasional/xanana-too-iha-ministeriu-publiku-dader-deit/
+    'STL News Suara Timor Lorosae': _press('Timor-Leste', 'TET', 'stlnews.co'),
+    # evidence: https://english.vov.vn/en/politics/vietnam-china-deepen-people-to-people-friendship-cooper
+    'VOV World / VOV English': _press('Vietnam', 'EN', 'english.vov.vn', state_linked=True),  # Vietnam: Voice of Vietnam is the state broadcaster.
+    # evidence: https://en.qdnd.vn/foreign-affairs/bilateral-relations/vietnamese-chinese-front-organizati
+    "People's Army Newspaper (English)": _press('Vietnam', 'EN', 'en.qdnd.vn', state_linked=True),  # Vietnam: organ of the Central Military Commission and the Ministry of National Defence.
+    # evidence: https://rri.co.id/nasional/2356442/komisi-i-dpr-tekankan-kerja-sama-pertahanan-ri-as-berba
+    'RRI Radio Republik Indonesia': _press('Indonesia', 'ID', 'rri.co.id', state_linked=True),  # Indonesia: public broadcaster (LPP) funded by the state.
+    # evidence: https://www.bienphong.com.vn/thieu-tuong-nguyen-duc-manh-tiep-xa-giao-doan-dai-bieu-chien-khu-mien-nam-quan-giai-phong-nhan-dan-trung-quoc-post509855.html
+    'Báo Biên phòng Border Guard Newspaper': _press('Vietnam', 'VI', 'bienphong.com.vn', state_linked=True),  # Vietnam: newspaper of the Border Guard Command, Ministry of National Defence.
+    # evidence: https://cand.com.vn/su-kien-binh-luan-thoi-su/toan-van-tuyen-bo-chung-giua-hai-nuoc-viet-nam-va-trung-quoc-i802803/
+    "Báo Công an Nhân dân People's Public Security Newspaper": _press('Vietnam', 'VI', 'cand.com.vn', state_linked=True),  # Vietnam: newspaper of the Ministry of Public Security.
+    # evidence: https://infopublik.id/kategori/prioritas-nasional-2026/998329/pertemuan-prabowo-dan-xi-jinping-buka-harapan-baru-produk-ekspor-ri-jadi-perhatian
+    'InfoPublik': _press('Indonesia', 'ID', 'infopublik.id', state_linked=True),  # Indonesia: news portal of the communications ministry (Komdigi).
+    # evidence: https://berita.rtm.gov.my/nasional/senarai-berita-nasional/senarai-artikel/duta-besar-baharu-china-tekad-perkukuh-hubungan-dua-hala/
+    'Berita RTM Radio Televisyen Malaysia': _press('Malaysia', 'MS', 'berita.rtm.gov.my', state_linked=True),  # Malaysia: department of the Ministry of Communications.
+    # evidence: https://www.bernama.com/man/news.php?id=2596912
+    '马新社 Bernama (Chinese)': _press('Malaysia', 'ZH', 'bernama.com/man', state_linked=True),  # Malaysia: national news agency under the Ministry of Communications.
+    # evidence: https://thainews.prd.go.th/thainews/news/view/1801533/?bid=1
+    'สำนักข่าวแห่งชาติ National News Bureau of Thailand (NBT Connext / PRD)': _press('Thailand', 'TH', 'thainews.prd.go.th', state_linked=True),  # Thailand: run by the Government Public Relations Department, Office of the Prime Minister.
+    # evidence: https://rtvm.gov.ph/interview-with-h-e-jaime-a-florcruz-ambassador-of-the-philippines-to-beijing-china/
+    'Radio Television Malacañang (RTVM)': _press('Philippines', 'EN', 'rtvm.gov.ph', state_linked=True),  # Philippines: the President's broadcast unit under the Presidential Communications Office.
+    # evidence: https://pia.gov.ph/news/nsc-rebukes-chinas-undiplomatic-statements-on-west-philippine-sea/
+    'Philippine Information Agency': _press('Philippines', 'EN', 'pia.gov.ph', state_linked=True),  # Philippines: government information agency under the PCO.
+    # evidence: https://burmese.dvb.no/post/118851
+    'DVB မြန်မာ Democratic Voice of Burma (Burmese)': _press('Myanmar', 'MY', 'burmese.dvb.no'),
+    # evidence: https://bur.mizzima.com/2026/11/05/109878
+    'မဇ္စျိမ Mizzima (Burmese)': _press('Myanmar', 'MY', 'bur.mizzima.com'),
+    # evidence: https://yktnews.com/2026/07/254280/
+    'ခေတ်သစ် Khit Thit Media': _press('Myanmar', 'MY', 'yktnews.com'),
+    # evidence: https://news-eleven.com/article/311176
+    'Eleven Media (Burmese)': _press('Myanmar', 'MY', 'news-eleven.com'),
+    # evidence: https://dap-news.com/national/2026/12/05/652106/
+    'DAP News': _press('Cambodia', 'KM', 'dap-news.com'),
+    # evidence: https://www.diligenteonline.com/negociantes-nacionais-dizem-se-prejudicados-por-hegemonia-de-comercio-estrangeiro-e-culpam-governo/
+    'Diligente': _press('Timor-Leste', 'PT', 'diligenteonline.com'),
 }
 
 # Native Chinese-language press across ASEAN (Dec 8 2026, Andy: "wherever there's
@@ -1640,6 +2176,12 @@ FEED_GROUPS = [
     ("sea",    "press",      SEA_PRESS_FEEDS,       24),
     ("sea",    "press",      SEA_BUSINESS_FEEDS,    48),
     ("sea",    "press",      SEA_CHINESE_PRESS_FEEDS, 24),
+    ("sea",    "press",      SEA_PARTY_FEEDS,       48),
+    ("sea",    "press",      SEA_PARTY_SITES,       48),
+    ("sea",    "press",      SEA_BUSINESS_SITES,    48),
+    ("sea",    "press",      SEA_SCHOLAR_FEEDS,     36),
+    ("sea",    "government", SEA_GOV_EXTRA_FEEDS,   48),
+    ("sea",    "press",      SEA_PRESS_EXTRA_FEEDS, 24),
     ("taiwan", "press",      TAIWAN_VISIT_FEEDS,    72),
     ("india",  "press",      INDIA_VISIT_FEEDS,     72),
     ("sea",    "press",      SEA_VISIT_FEEDS,       72),
@@ -3124,6 +3666,8 @@ def _collect_feeds(feeds: dict) -> list:
                 extra["visit"] = True
             if spec.get("business"):
                 extra["business"] = True
+            if spec.get("party"):
+                extra["party"] = True
             if spec["kind"] == "government":
                 if relayed:
                     # A press report of what the ministry said, not its own page.
