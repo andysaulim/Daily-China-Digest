@@ -7,7 +7,7 @@
  },
  "8視界 8world": {
   "empty_runs": 0,
-  "last_count": 47,
+  "last_count": 45,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -19,7 +19,7 @@
  },
  "ABS-CBN News": {
   "empty_runs": 0,
-  "last_count": 70,
+  "last_count": 69,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -349,7 +349,7 @@
  },
  "Berita Harian Rencana": {
   "empty_runs": 0,
-  "last_count": 100,
+  "last_count": 2,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -375,7 +375,7 @@
  },
  "Bisnis Indonesia": {
   "empty_runs": 0,
-  "last_count": 82,
+  "last_count": 84,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -425,7 +425,7 @@
  },
  "Brunei business on China": {
   "empty_runs": 0,
-  "last_count": 17,
+  "last_count": 12,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -476,7 +476,7 @@
  },
  "Báo Chính phủ (VGP)": {
   "empty_runs": 0,
-  "last_count": 57,
+  "last_count": 56,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -879,7 +879,7 @@
  },
  "Chinese provincial, party and vice-ministerial delegations in Southeast Asia": {
   "empty_runs": 0,
-  "last_count": 94,
+  "last_count": 95,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -1133,7 +1133,7 @@
  },
  "Fresh News": {
   "empty_runs": 0,
-  "last_count": 22,
+  "last_count": 21,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -1166,7 +1166,7 @@
  "GMA News": {
   "empty_runs": 0,
   "fallback": "2026-12-08",
-  "last_count": 25,
+  "last_count": 24,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -1663,13 +1663,13 @@
  },
  "Jakarta Globe": {
   "empty_runs": 0,
-  "last_count": 100,
+  "last_count": 3,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
  "Jakarta Globe Opinion": {
   "empty_runs": 0,
-  "last_count": 43,
+  "last_count": 42,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -1724,7 +1724,7 @@
  },
  "KPL (Lao News Agency)": {
   "empty_runs": 0,
-  "last_count": 5,
+  "last_count": 6,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -1946,7 +1946,7 @@
  },
  "Manila Bulletin": {
   "empty_runs": 0,
-  "last_count": 46,
+  "last_count": 47,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -2023,7 +2023,7 @@
  "Mothership": {
   "empty_runs": 0,
   "fallback": "2026-12-08",
-  "last_count": 33,
+  "last_count": 32,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -2312,7 +2312,7 @@
  },
  "PRC Embassy New Delhi": {
   "empty_runs": 0,
-  "last_count": 15,
+  "last_count": 14,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -2423,7 +2423,7 @@
  },
  "Phnom Penh Post Opinion": {
   "empty_runs": 0,
-  "last_count": 85,
+  "last_count": 82,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -2909,7 +2909,7 @@
  "Tempo": {
   "empty_runs": 0,
   "fallback": "2026-12-08",
-  "last_count": 41,
+  "last_count": 42,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -4059,9 +4059,16 @@
   "last_ok": "2026-12-04",
   "last_seen": "2026-12-04"
  },
+ "世界日報 World News (PH)": {
+  "empty_runs": 1,
+  "first_empty": "2026-12-08",
+  "last_count": 0,
+  "last_ok": null,
+  "last_seen": "2026-12-08"
+ },
  "东部战区 (Eastern Theater Command ZH)": {
   "empty_runs": 0,
-  "last_count": 7,
+  "last_count": 6,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -4193,6 +4200,12 @@
   "last_ok": "2026-12-04",
   "last_seen": "2026-12-04"
  },
+ "人民報 Nhan Dan Chinese": {
+  "empty_runs": 0,
+  "last_count": 100,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
+ },
  "人民日报 (People's Daily ZH)": {
   "empty_runs": 0,
   "fallback": "2026-12-08",
@@ -4211,6 +4224,19 @@
   "last_count": 100,
   "last_ok": "2026-12-04",
   "last_seen": "2026-12-04"
+ },
+ "光明日報 Guang Ming Daily": {
+  "empty_runs": 0,
+  "last_count": 50,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
+ },
+ "光華日報 Kwong Wah Yit Poh": {
+  "empty_runs": 0,
+  "fallback": "2026-12-08",
+  "last_count": 100,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
  },
  "全球化智库 CCG (ZH)": {
   "empty_runs": 0,
@@ -4248,6 +4274,12 @@
   "last_ok": "2026-12-04",
   "last_seen": "2026-12-04"
  },
+ "千島日報 Harian Nusantara": {
+  "empty_runs": 0,
+  "last_count": 10,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
+ },
  "华尔街日报中文 (WSJ Chinese ZH)": {
   "empty_runs": 0,
   "last_count": 100,
@@ -4266,6 +4298,18 @@
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
+ "印尼商報 Indonesia Shang Bao": {
+  "empty_runs": 0,
+  "last_count": 100,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
+ },
+ "印華日報 Harian InHua": {
+  "empty_runs": 0,
+  "last_count": 8,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
+ },
  "台灣智庫 Taiwan Thinktank": {
   "empty_runs": 0,
   "last_count": 100,
@@ -4275,6 +4319,12 @@
  "商务部 (MOFCOM ZH)": {
   "empty_runs": 0,
   "last_count": 100,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
+ },
+ "商報 Chinese Commercial News": {
+  "empty_runs": 0,
+  "last_count": 10,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -4330,6 +4380,13 @@
   "empty_runs": 0,
   "last_count": 100,
   "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
+ },
+ "國際日報 Guoji Ribao": {
+  "empty_runs": 1,
+  "first_empty": "2026-12-08",
+  "last_count": 0,
+  "last_ok": null,
   "last_seen": "2026-12-08"
  },
  "复旦美国研究中心 (ZH)": {
@@ -4429,6 +4486,12 @@
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
+ "新明日報 Shin Min Daily News": {
+  "empty_runs": 0,
+  "last_count": 1,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
+ },
  "新頭殼 Newtalk": {
   "empty_runs": 0,
   "fallback": "2026-12-04",
@@ -4492,6 +4555,18 @@
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
+ "柬中時報 Cambodia China Times": {
+  "empty_runs": 0,
+  "last_count": 3,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
+ },
+ "柬華日報 Jian Hua Daily": {
+  "empty_runs": 0,
+  "last_count": 17,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
+ },
  "民視新聞 FTV": {
   "empty_runs": 0,
   "last_count": 100,
@@ -4509,6 +4584,20 @@
   "last_count": 100,
   "last_ok": "2026-12-04",
   "last_seen": "2026-12-04"
+ },
+ "泰國網 Taiguo.com": {
+  "empty_runs": 0,
+  "fallback": "2026-12-08",
+  "last_count": 15,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
+ },
+ "泰國頭條新聞 Thailand Headlines": {
+  "empty_runs": 0,
+  "fallback": "2026-12-08",
+  "last_count": 16,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
  },
  "海军出访与靠泊 (PLA Navy port calls ZH)": {
   "empty_runs": 0,
@@ -4655,6 +4744,12 @@
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
+ "聯合日報 United Daily News (PH)": {
+  "empty_runs": 0,
+  "last_count": 1,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
+ },
  "聯合早報 Lianhe Zaobao": {
   "empty_runs": 0,
   "fallback": "2026-12-04",
@@ -4664,7 +4759,7 @@
  },
  "聯合早報 社论": {
   "empty_runs": 0,
-  "last_count": 13,
+  "last_count": 14,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -4710,6 +4805,12 @@
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
+ "西貢解放日報 SGGP Chinese": {
+  "empty_runs": 0,
+  "last_count": 3,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
+ },
  "观察者网 (Guancha ZH)": {
   "empty_runs": 0,
   "last_count": 100,
@@ -4717,6 +4818,12 @@
   "last_seen": "2026-12-04"
  },
  "解放军报 (PLA Daily ZH)": {
+  "empty_runs": 0,
+  "last_count": 100,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
+ },
+ "詩華日報 See Hua Daily News": {
   "empty_runs": 0,
   "last_count": 100,
   "last_ok": "2026-12-08",
@@ -4740,9 +4847,21 @@
   "last_ok": "2026-12-04",
   "last_seen": "2026-12-04"
  },
+ "越通社 VietnamPlus Chinese": {
+  "empty_runs": 0,
+  "last_count": 4,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
+ },
  "遠景基金會 Prospect Foundation": {
   "empty_runs": 0,
   "last_count": 100,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
+ },
+ "金鳳凰 Golden Phoenix": {
+  "empty_runs": 0,
+  "last_count": 9,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
