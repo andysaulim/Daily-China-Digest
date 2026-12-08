@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:podcast="https://podcastindex.org/namespace/1.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>China Daily Brief</title>
+    <link>https://andysaulim.github.io/Daily-China-Digest/listen/index.html</link>
+    <atom:link href="https://andysaulim.github.io/Daily-China-Digest/podcast.xml" rel="self" type="application/rss+xml"/>
+    <description>The CSIS Freeman Chair's daily brief on how the governments and press of Taiwan, India and Southeast Asia report what China is doing, read aloud by an AI voice. Every sentence is from the printed brief, which links its sources.</description>
+    <language>en-us</language>
+    <itunes:author>CSIS Freeman Chair</itunes:author>
+    <itunes:owner><itunes:name>CSIS Freeman Chair</itunes:name></itunes:owner>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:block>Yes</itunes:block>
+    <item>
+      <title>China Daily Brief | Tuesday, December 8</title>
+      <description>&lt;p&gt;RE: the China Coast Guard water cannon on PH ship draws protest, China, Russia back Myanmar military at the U.N. Security Council, Beijing presses Taipei on mainland entertainers.&lt;/p&gt;&lt;p&gt;Lead stories:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="https://tribune.net.ph/2026/12/08/china-justifies-water-cannon-attack-accuses-philippines-of-provocation"&gt;Beijing defends water cannon strike, blames Manila for provocation&lt;/a&gt; (Daily Tribune)&lt;/li&gt;&lt;li&gt;&lt;a href="https://myanmar-now.org/mm/news/82830/"&gt;China, Russia defend Myanmar military at rare UN Security Council debate&lt;/a&gt; (Myanmar Now (Burmese))&lt;/li&gt;&lt;li&gt;&lt;a href="https://www.fj.chinanews.com.cn/news/2026/2026-12-08/594993.html"&gt;TAO urges Taipei to let mainland entertainers visit Taiwan&lt;/a&gt; (Taiwan Affairs Office)&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;a href="https://andysaulim.github.io/Daily-China-Digest/2026-12-08.html"&gt;Read the full brief, with every source&lt;/a&gt; · &lt;a href="https://andysaulim.github.io/Daily-China-Digest/listen/2026-12-08.html"&gt;Chapters and transcript&lt;/a&gt;&lt;/p&gt;&lt;p&gt;This is an AI-narrated edition of today&amp;#x27;s China Daily Brief from the CSIS Freeman Chair.&lt;/p&gt;</description>
+      <content:encoded><![CDATA[<p>RE: the China Coast Guard water cannon on PH ship draws protest, China, Russia back Myanmar military at the U.N. Security Council, Beijing presses Taipei on mainland entertainers.</p><p>Lead stories:</p><ul><li><a href="https://tribune.net.ph/2026/12/08/china-justifies-water-cannon-attack-accuses-philippines-of-provocation">Beijing defends water cannon strike, blames Manila for provocation</a> (Daily Tribune)</li><li><a href="https://myanmar-now.org/mm/news/82830/">China, Russia defend Myanmar military at rare UN Security Council debate</a> (Myanmar Now (Burmese))</li><li><a href="https://www.fj.chinanews.com.cn/news/2026/2026-12-08/594993.html">TAO urges Taipei to let mainland entertainers visit Taiwan</a> (Taiwan Affairs Office)</li></ul><p><a href="https://andysaulim.github.io/Daily-China-Digest/2026-12-08.html">Read the full brief, with every source</a> · <a href="https://andysaulim.github.io/Daily-China-Digest/listen/2026-12-08.html">Chapters and transcript</a></p><p>This is an AI-narrated edition of today&#x27;s China Daily Brief from the CSIS Freeman Chair.</p>]]></content:encoded>
+      <enclosure url="https://op3.dev/e/andysaulim.github.io/Daily-China-Digest/digest_2026-12-08.mp3" length="4102006" type="audio/mpeg"/>
+      <guid isPermaLink="false">china-daily-brief-2026-12-08</guid>
+      <pubDate>Tue, 08 Dec 2026 11:00:00 +0000</pubDate>
+      <itunes:duration>8:32</itunes:duration>
+      <link>https://andysaulim.github.io/Daily-China-Digest/listen/2026-12-08.html</link>
+      <podcast:chapters url="https://andysaulim.github.io/Daily-China-Digest/digest_2026-12-08.chapters.json" type="application/json+chapters"/>
+      <podcast:transcript url="https://andysaulim.github.io/Daily-China-Digest/digest_2026-12-08.vtt" type="text/vtt" language="en"/>
+      <podcast:transcript url="https://andysaulim.github.io/Daily-China-Digest/digest_2026-12-08.txt" type="text/plain" language="en"/>
+    </item>
+  </channel>
+</rss>

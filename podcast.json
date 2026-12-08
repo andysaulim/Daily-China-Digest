@@ -1,0 +1,32 @@
+[
+  {
+    "date": "2026-12-08",
+    "title": "China Daily Brief | Tuesday, December 8",
+    "summary": "RE: the China Coast Guard water cannon on PH ship draws protest, China, Russia back Myanmar military at the U.N. Security Council, Beijing presses Taipei on mainland entertainers.",
+    "file": "digest_2026-12-08.mp3",
+    "bytes": 4102006,
+    "seconds": 512,
+    "script": "assembled",
+    "transcript_text": "digest_2026-12-08.txt",
+    "notes": [
+      {
+        "headline": "Beijing defends water cannon strike, blames Manila for provocation",
+        "source": "Daily Tribune",
+        "url": "https://tribune.net.ph/2026/12/08/china-justifies-water-cannon-attack-accuses-philippines-of-provocation"
+      },
+      {
+        "headline": "China, Russia defend Myanmar military at rare UN Security Council debate",
+        "source": "Myanmar Now (Burmese)",
+        "url": "https://myanmar-now.org/mm/news/82830/"
+      },
+      {
+        "headline": "TAO urges Taipei to let mainland entertainers visit Taiwan",
+        "source": "Taiwan Affairs Office",
+        "url": "https://www.fj.chinanews.com.cn/news/2026/2026-12-08/594993.html"
+      }
+    ],
+    "transcript": "digest_2026-12-08.vtt",
+    "chapters": "digest_2026-12-08.chapters.json",
+    "page": "listen/2026-12-08.html"
+  }
+]

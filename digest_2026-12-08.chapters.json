@@ -1,0 +1,58 @@
+{
+ "version": "1.2.0",
+ "chapters": [
+  {
+   "startTime": 0.0,
+   "title": "Today's headlines",
+   "endTime": 27.25
+  },
+  {
+   "startTime": 27.25,
+   "title": "The morning memo",
+   "endTime": 63.42
+  },
+  {
+   "startTime": 63.42,
+   "title": "Beijing defends water cannon strike, blames Manila for provocation",
+   "url": "https://tribune.net.ph/2026/12/08/china-justifies-water-cannon-attack-accuses-philippines-of-provocation",
+   "endTime": 113.6
+  },
+  {
+   "startTime": 113.6,
+   "title": "China, Russia defend Myanmar military at rare UN Security Council…",
+   "url": "https://myanmar-now.org/mm/news/82830/",
+   "endTime": 134.17
+  },
+  {
+   "startTime": 134.17,
+   "title": "TAO urges Taipei to let mainland entertainers visit Taiwan",
+   "url": "https://www.fj.chinanews.com.cn/news/2026/2026-12-08/594993.html",
+   "endTime": 163.79
+  },
+  {
+   "startTime": 163.79,
+   "title": "Visits",
+   "endTime": 208.65
+  },
+  {
+   "startTime": 208.65,
+   "title": "Southeast Asia",
+   "endTime": 472.76
+  },
+  {
+   "startTime": 472.76,
+   "title": "What Beijing said",
+   "endTime": 493.84
+  },
+  {
+   "startTime": 493.84,
+   "title": "Coming up",
+   "endTime": 500.74
+  },
+  {
+   "startTime": 500.74,
+   "title": "Close",
+   "endTime": 512.63
+  }
+ ]
+}
