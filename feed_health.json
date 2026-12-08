@@ -7,7 +7,7 @@
  },
  "8視界 8world": {
   "empty_runs": 0,
-  "last_count": 46,
+  "last_count": 44,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -191,6 +191,12 @@
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
+ "Asia Research Institute (ARI), National University of Singapore": {
+  "empty_runs": 0,
+  "last_count": 100,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
+ },
  "Asia Society CCA": {
   "empty_runs": 0,
   "last_count": 45,
@@ -208,6 +214,12 @@
   "last_count": 37,
   "last_ok": "2026-12-04",
   "last_seen": "2026-12-04"
+ },
+ "Asian Strategy and Leadership Institute (ASLI)": {
+  "empty_runs": 0,
+  "last_count": 3,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
  },
  "Asian Survey": {
   "empty_runs": 0,
@@ -378,7 +390,7 @@
  "Bangkok Post": {
   "empty_runs": 0,
   "fallback": "2026-12-08",
-  "last_count": 45,
+  "last_count": 44,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -391,6 +403,12 @@
  "Bangkok Post Opinion": {
   "empty_runs": 0,
   "last_count": 100,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
+ },
+ "Bangkokbiznews Opinion and Blogs (กรุงเทพธุรกิจ บทความ/คอลัมน์)": {
+  "empty_runs": 0,
+  "last_count": 2,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -415,7 +433,7 @@
  },
  "Berita Harian Singapura": {
   "empty_runs": 0,
-  "last_count": 21,
+  "last_count": 20,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -428,7 +446,7 @@
  "Bernama": {
   "empty_runs": 0,
   "fallback": "2026-12-08",
-  "last_count": 14,
+  "last_count": 13,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -461,7 +479,7 @@
  "Borneo Post": {
   "empty_runs": 0,
   "fallback": "2026-12-08",
-  "last_count": 32,
+  "last_count": 33,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -497,7 +515,7 @@
  },
  "Brunei business on China": {
   "empty_runs": 0,
-  "last_count": 16,
+  "last_count": 15,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -554,7 +572,7 @@
  },
  "Báo Chính phủ (VGP)": {
   "empty_runs": 0,
-  "last_count": 53,
+  "last_count": 51,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -802,6 +820,12 @@
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
+ "Cambodia CDC on Chinese investment (EN query)": {
+  "empty_runs": 0,
+  "last_count": 100,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
+ },
  "Cambodia Development Resource Institute (CDRI)": {
   "empty_runs": 0,
   "last_count": 100,
@@ -846,7 +870,7 @@
  },
  "Cambodian People's Party and CPC (query, EN)": {
   "empty_runs": 0,
-  "last_count": 98,
+  "last_count": 100,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -993,7 +1017,7 @@
  },
  "China-ASEAN Studies Centre (CASC), CamTech University": {
   "empty_runs": 0,
-  "last_count": 65,
+  "last_count": 67,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -1122,7 +1146,7 @@
  },
  "Democratic Action Party DAP (EN/BM/ZH)": {
   "empty_runs": 0,
-  "last_count": 89,
+  "last_count": 84,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -1914,6 +1938,12 @@
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
+ "Institute of International Studies (IIS), FISIPOL Universitas Gadjah Mada": {
+  "empty_runs": 0,
+  "last_count": 2,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
+ },
  "Int'l Organization": {
   "empty_runs": 0,
   "last_count": 33,
@@ -1946,7 +1976,7 @@
  },
  "Investortrust": {
   "empty_runs": 0,
-  "last_count": 11,
+  "last_count": 12,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -1994,7 +2024,7 @@
  },
  "Jakarta Post": {
   "empty_runs": 0,
-  "last_count": 26,
+  "last_count": 25,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -2049,7 +2079,7 @@
  },
  "KPL (Lao News Agency)": {
   "empty_runs": 0,
-  "last_count": 6,
+  "last_count": 7,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -2061,7 +2091,7 @@
  },
  "Katadata": {
   "empty_runs": 0,
-  "last_count": 51,
+  "last_count": 53,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -2110,7 +2140,7 @@
  },
  "Khaosod English Opinion": {
   "empty_runs": 0,
-  "last_count": 80,
+  "last_count": 81,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -2135,7 +2165,7 @@
  },
  "Kompas.id": {
   "empty_runs": 0,
-  "last_count": 80,
+  "last_count": 78,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -2319,7 +2349,7 @@
  },
  "Malaysia: business associations on China (query)": {
   "empty_runs": 0,
-  "last_count": 27,
+  "last_count": 100,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -2489,7 +2519,7 @@
  "Mothership": {
   "empty_runs": 0,
   "fallback": "2026-12-08",
-  "last_count": 34,
+  "last_count": 35,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -2621,6 +2651,12 @@
   "last_ok": "2026-12-04",
   "last_seen": "2026-12-04"
  },
+ "National Chamber of Commerce and Industry of Malaysia (NCCIM)": {
+  "empty_runs": 0,
+  "last_count": 1,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
+ },
  "National Defense College of the Philippines (NDCP)": {
   "empty_runs": 0,
   "last_count": 6,
@@ -2698,7 +2734,7 @@
  },
  "Nghiên cứu Quốc tế": {
   "empty_runs": 0,
-  "last_count": 26,
+  "last_count": 25,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -2716,7 +2752,7 @@
  },
  "Nhân Dân": {
   "empty_runs": 0,
-  "last_count": 73,
+  "last_count": 75,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -2746,7 +2782,7 @@
  },
  "PD signed commentary": {
   "empty_runs": 0,
-  "last_count": 13,
+  "last_count": 12,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -3046,6 +3082,12 @@
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
+ "Philippines PCCI/PEZA/BOI on China (EN query)": {
+  "empty_runs": 0,
+  "last_count": 100,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
+ },
  "Philippines: business associations on China (query)": {
   "empty_runs": 0,
   "last_count": 100,
@@ -3073,7 +3115,7 @@
  },
  "Phnom Penh Post Opinion": {
   "empty_runs": 0,
-  "last_count": 85,
+  "last_count": 82,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -3103,6 +3145,12 @@
   "last_seen": "2026-12-08"
  },
  "Presidência da República Presidency of Timor-Leste": {
+  "empty_runs": 0,
+  "last_count": 100,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
+ },
+ "Pusat Riset Politik, Badan Riset dan Inovasi Nasional (BRIN) Research Centre for Politics (incl. Jurnal Penelitian Politik)": {
   "empty_runs": 0,
   "last_count": 100,
   "last_ok": "2026-12-08",
@@ -3633,7 +3681,7 @@
  "Tempo": {
   "empty_runs": 0,
   "fallback": "2026-12-08",
-  "last_count": 42,
+  "last_count": 40,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -3681,6 +3729,12 @@
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
+ "Thailand chambers on China (TH query, refined)": {
+  "empty_runs": 0,
+  "last_count": 100,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
+ },
  "Thailand: business associations on China (query)": {
   "empty_runs": 0,
   "last_count": 100,
@@ -3702,8 +3756,7 @@
  },
  "Thanh Niên": {
   "empty_runs": 0,
-  "fallback": "2026-12-08",
-  "last_count": 55,
+  "last_count": 50,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -4055,9 +4108,21 @@
   "last_ok": "2026-12-04",
   "last_seen": "2026-12-04"
  },
+ "UP Asian Center, University of the Philippines Diliman": {
+  "empty_runs": 0,
+  "last_count": 100,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
+ },
  "UP Center for Integrative and Development Studies (UP CIDS)": {
   "empty_runs": 0,
   "last_count": 100,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
+ },
+ "UP Institute for Maritime Affairs and Law of the Sea (UP IMLOS)": {
+  "empty_runs": 0,
+  "last_count": 1,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -4160,6 +4225,12 @@
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
+ "Vietnam Investment Review (VIR)": {
+  "empty_runs": 0,
+  "last_count": 5,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
+ },
  "Vietnam MOFA": {
   "empty_runs": 0,
   "last_count": 100,
@@ -4210,7 +4281,7 @@
  },
  "Viện Hàn lâm Khoa học xã hội Việt Nam (VASS) Vietnam Academy of Social Sciences": {
   "empty_runs": 0,
-  "last_count": 42,
+  "last_count": 41,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -4235,6 +4306,12 @@
  "VnEconomy (Thời báo Kinh tế Việt Nam)": {
   "empty_runs": 0,
   "last_count": 71,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
+ },
+ "VnEconomy English": {
+  "empty_runs": 0,
+  "last_count": 3,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -4676,7 +4753,7 @@
  },
  "தமிழ் முரசு Tamil Murasu": {
   "empty_runs": 0,
-  "last_count": 74,
+  "last_count": 75,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -4823,7 +4900,7 @@
  },
  "ประชาชาติธุรกิจ Prachachat Turakij": {
   "empty_runs": 0,
-  "last_count": 30,
+  "last_count": 31,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -4882,6 +4959,12 @@
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
+ "มังกรกระพือปีก (ดร.ไพจิตร วิบูลย์ธนสาร) ฐานเศรษฐกิจ 'Chinese dragon' column, Thansettakij": {
+  "empty_runs": 0,
+  "last_count": 38,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
+ },
  "รัฐบาลไทย Thai Government": {
   "empty_runs": 0,
   "last_count": 100,
@@ -4894,9 +4977,15 @@
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
+ "ศูนย์ศึกษาการต่างประเทศ International Studies Center (ISC), Thai Ministry of Foreign Affairs": {
+  "empty_runs": 0,
+  "last_count": 77,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
+ },
  "สถานเอกอัครราชทูตไทย ณ กรุงปักกิ่ง Royal Thai Embassy in Beijing": {
   "empty_runs": 0,
-  "last_count": 2,
+  "last_count": 1,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -4926,7 +5015,7 @@
  },
  "อินโฟเควสท์ InfoQuest": {
   "empty_runs": 0,
-  "last_count": 50,
+  "last_count": 52,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -5004,7 +5093,7 @@
  },
  "မြန်မာနိုင်ငံ မဟာဗျူဟာနှင့် နိုင်ငံတကာလေ့လာရေးဌာန Myanmar Institute of Strategic and International Studies (Myanmar ISIS)": {
   "empty_runs": 0,
-  "last_count": 74,
+  "last_count": 72,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -5016,7 +5105,7 @@
  },
  "မြန်မာ၊ တရုတ် ခရီးစဉ်များ": {
   "empty_runs": 0,
-  "last_count": 37,
+  "last_count": 36,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -5095,7 +5184,7 @@
  },
  "ថ្មីៗ Thmey Thmey": {
   "empty_runs": 0,
-  "last_count": 45,
+  "last_count": 50,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -5170,7 +5259,7 @@
  },
  "东部战区 (Eastern Theater Command ZH)": {
   "empty_runs": 0,
-  "last_count": 6,
+  "last_count": 8,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -5200,7 +5289,7 @@
  },
  "中国海警 (China Coast Guard ZH)": {
   "empty_runs": 0,
-  "last_count": 38,
+  "last_count": 39,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -5366,7 +5455,7 @@
  },
  "北京会见 南亚与中南半岛 (Beijing meetings ZH, mainland)": {
   "empty_runs": 0,
-  "last_count": 20,
+  "last_count": 18,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -5720,7 +5809,7 @@
  "泰國網 Taiguo.com": {
   "empty_runs": 0,
   "fallback": "2026-12-08",
-  "last_count": 12,
+  "last_count": 11,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -5946,7 +6035,7 @@
  },
  "西貢解放日報 SGGP Chinese": {
   "empty_runs": 0,
-  "last_count": 3,
+  "last_count": 100,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -6006,7 +6095,7 @@
  },
  "金鳳凰 Golden Phoenix": {
   "empty_runs": 0,
-  "last_count": 10,
+  "last_count": 11,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -6078,7 +6167,7 @@
  },
  "马来西亚政党与中国 (Malaysia, Chinese press)": {
   "empty_runs": 0,
-  "last_count": 36,
+  "last_count": 35,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
