@@ -304,7 +304,7 @@
  },
  "Balita (Tagalog)": {
   "empty_runs": 0,
-  "last_count": 4,
+  "last_count": 5,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -361,8 +361,8 @@
  },
  "Bernama": {
   "empty_runs": 0,
-  "fallback": "2026-12-07",
-  "last_count": 10,
+  "fallback": "2026-12-08",
+  "last_count": 13,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -375,7 +375,7 @@
  },
  "Bisnis Indonesia": {
   "empty_runs": 0,
-  "last_count": 84,
+  "last_count": 85,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -425,7 +425,7 @@
  },
  "Brunei business on China": {
   "empty_runs": 0,
-  "last_count": 12,
+  "last_count": 14,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -476,7 +476,7 @@
  },
  "Báo Chính phủ (VGP)": {
   "empty_runs": 0,
-  "last_count": 56,
+  "last_count": 53,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -742,6 +742,12 @@
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
+ "Cambodian party on China": {
+  "empty_runs": 0,
+  "last_count": 100,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
+ },
  "Cambodianess": {
   "empty_runs": 0,
   "last_count": 100,
@@ -879,7 +885,7 @@
  },
  "Chinese provincial, party and vice-ministerial delegations in Southeast Asia": {
   "empty_runs": 0,
-  "last_count": 95,
+  "last_count": 94,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -1133,7 +1139,7 @@
  },
  "Fresh News": {
   "empty_runs": 0,
-  "last_count": 21,
+  "last_count": 22,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -1166,7 +1172,7 @@
  "GMA News": {
   "empty_runs": 0,
   "fallback": "2026-12-08",
-  "last_count": 24,
+  "last_count": 23,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -1580,6 +1586,12 @@
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
+ "Indonesian parties on China": {
+  "empty_runs": 0,
+  "last_count": 100,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
+ },
  "Inquirer": {
   "empty_runs": 0,
   "last_count": 40,
@@ -1675,7 +1687,7 @@
  },
  "Jakarta Post": {
   "empty_runs": 0,
-  "last_count": 23,
+  "last_count": 25,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -1774,7 +1786,7 @@
  },
  "Kompas.id": {
   "empty_runs": 0,
-  "last_count": 81,
+  "last_count": 80,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -1805,6 +1817,12 @@
  "Lao business on China": {
   "empty_runs": 0,
   "last_count": 100,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
+ },
+ "Lao party on China": {
+  "empty_runs": 0,
+  "last_count": 99,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -1921,7 +1939,7 @@
  "Malaysiakini": {
   "empty_runs": 0,
   "fallback": "2026-12-08",
-  "last_count": 100,
+  "last_count": 10,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -1944,9 +1962,15 @@
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
+ "Malaysian parties on China": {
+  "empty_runs": 0,
+  "last_count": 100,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
+ },
  "Manila Bulletin": {
   "empty_runs": 0,
-  "last_count": 47,
+  "last_count": 45,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -1983,7 +2007,7 @@
  },
  "Media Indonesia": {
   "empty_runs": 0,
-  "last_count": 82,
+  "last_count": 83,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -2014,7 +2038,7 @@
   "last_seen": "2026-12-08"
  },
  "Mizzima": {
-  "empty_runs": 26,
+  "empty_runs": 27,
   "first_empty": "2026-12-04",
   "last_count": 0,
   "last_ok": null,
@@ -2023,7 +2047,7 @@
  "Mothership": {
   "empty_runs": 0,
   "fallback": "2026-12-08",
-  "last_count": 32,
+  "last_count": 33,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -2065,6 +2089,12 @@
   "last_seen": "2026-12-04"
  },
  "Myanmar business on China": {
+  "empty_runs": 0,
+  "last_count": 100,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
+ },
+ "Myanmar parties on China": {
   "empty_runs": 0,
   "last_count": 100,
   "last_ok": "2026-12-08",
@@ -2348,7 +2378,7 @@
  },
  "Pamahalaan ng Pilipinas (Tagalog)": {
   "empty_runs": 0,
-  "last_count": 30,
+  "last_count": 31,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -2409,6 +2439,12 @@
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
+ "Philippine parties on China": {
+  "empty_runs": 0,
+  "last_count": 100,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
+ },
  "Philippines: official travel with China": {
   "empty_runs": 0,
   "last_count": 100,
@@ -2423,13 +2459,13 @@
  },
  "Phnom Penh Post Opinion": {
   "empty_runs": 0,
-  "last_count": 82,
+  "last_count": 84,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
  "Pilipino Star Ngayon": {
   "empty_runs": 0,
-  "last_count": 38,
+  "last_count": 37,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -2644,6 +2680,12 @@
   "last_seen": "2026-12-08"
  },
  "Singapore business on China": {
+  "empty_runs": 0,
+  "last_count": 100,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
+ },
+ "Singapore parties on China": {
   "empty_runs": 0,
   "last_count": 100,
   "last_ok": "2026-12-08",
@@ -2882,7 +2924,7 @@
  "Tatoli (Português)": {
   "empty_runs": 0,
   "fallback": "2026-12-08",
-  "last_count": 100,
+  "last_count": 10,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -2909,7 +2951,7 @@
  "Tempo": {
   "empty_runs": 0,
   "fallback": "2026-12-08",
-  "last_count": 42,
+  "last_count": 43,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -2939,6 +2981,12 @@
   "last_seen": "2026-12-08"
  },
  "Thai business on China": {
+  "empty_runs": 0,
+  "last_count": 100,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
+ },
+ "Thai parties on China": {
   "empty_runs": 0,
   "last_count": 100,
   "last_ok": "2026-12-08",
@@ -3022,7 +3070,7 @@
  },
  "The Nation": {
   "empty_runs": 0,
-  "last_count": 18,
+  "last_count": 17,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -3166,6 +3214,12 @@
   "last_seen": "2026-12-08"
  },
  "Timor-Leste President / MFA": {
+  "empty_runs": 0,
+  "last_count": 100,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
+ },
+ "Timor-Leste parties on China": {
   "empty_runs": 0,
   "last_count": 100,
   "last_ok": "2026-12-08",
@@ -3330,6 +3384,12 @@
   "last_seen": "2026-12-08"
  },
  "Vietnamese business on China": {
+  "empty_runs": 0,
+  "last_count": 100,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
+ },
+ "Vietnamese party on China": {
   "empty_runs": 0,
   "last_count": 100,
   "last_ok": "2026-12-08",
@@ -3785,7 +3845,7 @@
  },
  "தமிழ் முரசு Tamil Murasu": {
   "empty_runs": 0,
-  "last_count": 75,
+  "last_count": 74,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -3987,7 +4047,7 @@
   "last_seen": "2026-12-08"
  },
  "ປະຊາຊົນ Pasaxon": {
-  "empty_runs": 26,
+  "empty_runs": 27,
   "first_empty": "2026-12-04",
   "last_count": 0,
   "last_ok": null,
@@ -3995,7 +4055,7 @@
  },
  "မြန်မာ၊ တရုတ် ခရီးစဉ်များ": {
   "empty_runs": 0,
-  "last_count": 36,
+  "last_count": 37,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -4013,7 +4073,7 @@
  },
  "កម្ពុជា៖ ទស្សនកិច្ចជាមួយចិន": {
   "empty_runs": 0,
-  "last_count": 41,
+  "last_count": 38,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -4060,7 +4120,7 @@
   "last_seen": "2026-12-04"
  },
  "世界日報 World News (PH)": {
-  "empty_runs": 1,
+  "empty_runs": 2,
   "first_empty": "2026-12-08",
   "last_count": 0,
   "last_ok": null,
@@ -4068,7 +4128,7 @@
  },
  "东部战区 (Eastern Theater Command ZH)": {
   "empty_runs": 0,
-  "last_count": 6,
+  "last_count": 7,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -4190,7 +4250,7 @@
  },
  "中联部 对外交往 (CPC International Department ZH)": {
   "empty_runs": 0,
-  "last_count": 1,
+  "last_count": 3,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -4227,7 +4287,7 @@
  },
  "光明日報 Guang Ming Daily": {
   "empty_runs": 0,
-  "last_count": 50,
+  "last_count": 47,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -4258,7 +4318,7 @@
  },
  "北京会见 南亚与中南半岛 (Beijing meetings ZH, mainland)": {
   "empty_runs": 0,
-  "last_count": 20,
+  "last_count": 18,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -4383,7 +4443,7 @@
   "last_seen": "2026-12-08"
  },
  "國際日報 Guoji Ribao": {
-  "empty_runs": 1,
+  "empty_runs": 2,
   "first_empty": "2026-12-08",
   "last_count": 0,
   "last_ok": null,
@@ -4518,7 +4578,7 @@
   "last_seen": "2026-12-04"
  },
  "星暹日報 Sing Sian Yer Pao": {
-  "empty_runs": 26,
+  "empty_runs": 27,
   "first_empty": "2026-12-04",
   "last_count": 0,
   "last_ok": null,
@@ -4533,13 +4593,13 @@
  },
  "来华访问 南亚与中南半岛 (visits to China ZH, mainland)": {
   "empty_runs": 0,
-  "last_count": 32,
+  "last_count": 31,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
  "来华访问 海洋东南亚 (visits to China ZH, maritime)": {
   "empty_runs": 0,
-  "last_count": 37,
+  "last_count": 38,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -4588,7 +4648,7 @@
  "泰國網 Taiguo.com": {
   "empty_runs": 0,
   "fallback": "2026-12-08",
-  "last_count": 15,
+  "last_count": 13,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -4745,8 +4805,9 @@
   "last_seen": "2026-12-08"
  },
  "聯合日報 United Daily News (PH)": {
-  "empty_runs": 0,
-  "last_count": 1,
+  "empty_runs": 1,
+  "first_empty": "2026-12-08",
+  "last_count": 0,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -4807,7 +4868,7 @@
  },
  "西貢解放日報 SGGP Chinese": {
   "empty_runs": 0,
-  "last_count": 3,
+  "last_count": 100,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -4861,7 +4922,7 @@
  },
  "金鳳凰 Golden Phoenix": {
   "empty_runs": 0,
-  "last_count": 9,
+  "last_count": 10,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
@@ -4910,6 +4971,12 @@
  "马来西亚华商与中国 (Malaysia, Chinese press)": {
   "empty_runs": 0,
   "last_count": 100,
+  "last_ok": "2026-12-08",
+  "last_seen": "2026-12-08"
+ },
+ "马来西亚政党与中国 (Malaysia, Chinese press)": {
+  "empty_runs": 0,
+  "last_count": 36,
   "last_ok": "2026-12-08",
   "last_seen": "2026-12-08"
  },
