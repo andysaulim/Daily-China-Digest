@@ -183,6 +183,18 @@
       "original_headline": "พาดหัวตัวอย่าง: พาดหัวต้นฉบับของหนังสือพิมพ์"
     }
   ],
+  "sea_business": [
+    {
+      "headline": "Example headline 1: placeholder for the outlet's own headline",
+      "body_text": "Illustrative placeholder. A real item states what a business chamber or company group said about China, as the country's press reported it.",
+      "source": "Example Chinese Daily",
+      "url": "https://example.org/demo/sea_business-1",
+      "kicker": "Example chamber",
+      "country": "Malaysia",
+      "lang": "ZH",
+      "original_headline": "示例标题：报纸原标题"
+    }
+  ],
   "editorials": [
     {
       "source": "Example Daily",

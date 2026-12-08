@@ -76,6 +76,7 @@ U = {
     "id_press": "https://www.kompas.id/artikel/kapal-china-natuna-utara",
     "kh_press": "https://www.khmertimeskh.com/501800001/ream-joint-exercise/",
     "my_press": "https://www.thestar.com.my/news/nation/2026/09/04/wisma-putra-weekly-briefing",
+    "my_biz": "https://www.sinchew.com.my/news/20260904/finance/7000001",
     "ph_editorial": "https://www.inquirer.net/opinion/editorial/450002",
     "in_column": "https://www.thehindu.com/opinion/lead/border-talks-column/article70000002.ece",
     "sg_thinktank": "https://www.example-institute.sg/commentary/scarborough-2026-09",
@@ -179,6 +180,11 @@ def make_payload():
             _art("China, Cambodia begin joint naval exercise at Ream", U["kh_press"],
                  "The exercise at Ream Naval Base will run for five days.", "Khmer Times", "sea",
                  "press", "Cambodia", state_linked=True),
+            _art("Chinese chamber urges Putrajaya to court Chinese EV makers in Kedah", U["my_biz"],
+                 "The Associated Chinese Chambers of Commerce and Industry of Malaysia said Chinese "
+                 "electric vehicle makers had shortlisted three sites in Kedah and asked the "
+                 "government to speed up approvals.", "星洲日報 Sin Chew Daily", "sea", "press",
+                 "Malaysia", "ZH", business=True),
             _art("Wisma Putra holds weekly briefing", U["my_press"],
                  "The foreign ministry held its weekly briefing.", "The Star", "sea", "press",
                  "Malaysia"),
@@ -400,6 +406,15 @@ def make_digest():
              "country": "Malaysia", "headline": "Wisma Putra holds weekly briefing",
              "body_text": "The ministry held its regular press briefing; specific details were "
                           "not provided."},
+        ],
+        "sea_business": [
+            {"url": U["my_biz"], "source": "星洲日報 Sin Chew Daily", "kicker": "ACCCIM",
+             "country": "Malaysia", "lang": "ZH",
+             "original_headline": "中华总商会促政府吸引中国电动车厂落户吉打",
+             "headline": "Chinese chamber urges Putrajaya to court Chinese EV makers in Kedah",
+             "body_text": "The paper reported the Associated Chinese Chambers of Commerce and "
+                          "Industry of Malaysia saying Chinese electric vehicle makers had "
+                          "shortlisted three sites in Kedah."},
         ],
         "editorials": [
             {"source": "Philippine Daily Inquirer", "country": "Philippines",
@@ -789,9 +804,9 @@ def test_digest_module():
     check("Southeast Asia is briefed for breadth: five countries, three per country, short bodies",
           "at least FIVE different countries" in prompt
           and "No more than THREE" in prompt and "1-2 sentences (25-40 words)" in prompt)
-    check("visits: both directions, the scope and the announcement sources are briefed",
-          '"to_region"' in prompt and '"to_china"' in prompt
-          and "at the invitation of" in prompt and "vice-minister level or above" in prompt
+    check("visits: Chinese visits to the region only, the scope and the announcement sources are briefed",
+          '"to_region"' in prompt and "a regional leader's trip to China is not a visit here" in prompt
+          and "at the invitation of" in prompt and "vice foreign ministers" in prompt
           and "An ambassador's routine calls".lower() in prompt.lower()
           and '"announced", "under way", "concluded"' in prompt)
     check("the article JSON carries analysis_kind for the analysis pool",
@@ -821,7 +836,7 @@ def test_digest_module():
     mins = digest._check_content_minimums({"morning_memo": ["a", "b", "c"]})
     check("content minimums come from the schema",
           any(m.startswith("TOP STORIES") for m in mins)
-          and any(m.startswith("TAIWAN PRESS") for m in mins)
+          and not any(m.startswith("TAIWAN PRESS") for m in mins)
           and any(m.startswith("SEA PRESS") for m in mins)
           and any(m.startswith("OFFICIAL LINE") for m in mins)
           and not any("INDIA" in m or "EDITORIALS" in m for m in mins), str(mins))
@@ -1136,8 +1151,9 @@ def test_run_postprocess_and_validate():
     v = d["prc_visits"]
     check("visits: both entries pass the gate with direction, status and first_reported",
           [(x["direction"], x["status"], x["first_reported"]) for x in v]
-          == [("to_region", "announced", TODAY.isoformat()),
-              ("to_china", "concluded", TODAY.isoformat())], str(v))
+          == [("to_region", "announced", TODAY.isoformat())], str(v))
+    check("visits: a trip to China is not listed (Dec 8 2026: Chinese visits to the region only)",
+          not any(x.get("direction") == "to_china" for x in v))
     check("visits: a PRC government article is an allowed source",
           v[0]["url"] == U["prc_visit"])
 
@@ -1185,7 +1201,9 @@ def test_run_postprocess_and_validate():
     bad["india_government"] = []
     crit = [f for f in run.validate_digest(bad, payload=payload, today=TODAY, check_links=False)
             if "CRITICAL" in f]
-    for label in ("TOP STORIES CRITICAL", "TAIWAN PRESS CRITICAL", "SEA PRESS CRITICAL",
+    check("an empty Taiwan press list does not block (minimum 0 while the brief is ASEAN only)",
+          not any("TAIWAN PRESS CRITICAL" in f for f in crit), str(crit))
+    for label in ("TOP STORIES CRITICAL", "SEA PRESS CRITICAL",
                   "OFFICIAL LINE CRITICAL", "DATE MISMATCH", "MORNING MEMO CRITICAL"):
         check(f"{label} blocks the send", any(label in f for f in crit), str(crit))
     check("an empty India day does not block (minimum 0), it is reported",
@@ -1449,10 +1467,10 @@ def test_length_trim_and_caps():
     import run, wordcount
     check("caps are the contract's",
           run.SECTION_CAPS == {"top_stories": (3, 5), "morning_memo": (3, 3),
-                               "taiwan_government": (0, 4), "taiwan_press": (1, 5),
+                               "taiwan_government": (0, 4), "taiwan_press": (0, 5),
                                "india_government": (0, 4), "india_press": (0, 5),
-                               "sea_government": (0, 8), "sea_press": (2, 14),
-                               "editorials": (0, 6), "official_line": (1, 5),
+                               "sea_government": (0, 10), "sea_press": (2, 16),
+                               "sea_business": (0, 6), "editorials": (0, 8), "official_line": (1, 5),
                                "prc_visits": (0, 8), "calendar_watch": (0, 5)},
           str(run.SECTION_CAPS))
     check("Southeast Asia's lists are the longest",
@@ -1461,7 +1479,7 @@ def test_length_trim_and_caps():
     check("coverage is capped at 0 to 4 per story", wordcount.COVERAGE_CAP == (0, 4)
           and run.COVERAGE_MAX == 4)
     check("trim order is the contract's: press, Local Analysis to two, governments",
-          run._TRIM_ORDER == (("sea_press", 4), ("india_press", 1), ("taiwan_press", 2),
+          run._TRIM_ORDER == (("sea_press", 4), ("sea_business", 0), ("india_press", 1), ("taiwan_press", 2),
                               ("editorials", 2), ("sea_government", 1),
                               ("india_government", 0), ("taiwan_government", 0)),
           str(run._TRIM_ORDER))
@@ -1534,7 +1552,7 @@ def test_length_trim_and_caps():
     check("coverage is trimmed last and never below one for a story that has any",
           all(len(ts["coverage"]) == 1 for ts in big["top_stories"]))
     check("the first cut comes from the list with the most above its floor",
-          order[0] == "sea_press" and "taiwan_press" in order[:12] and "india_press" in order[:12],
+          order[0] == "sea_press" and "sea_business" in order[:12],
           str(order[:12]))
 
     # The size trim: same order, driven by rendered bytes instead of words.
@@ -2591,9 +2609,11 @@ def test_visits_tracker():
         base.update(kw)
         return base
 
-    inbound = v(direction="to_china", official="Pham Minh Chinh", title="Prime Minister",
-                destination="Beijing", dates="Dec 12-14", url=U_HOST, source="Viet Nam News",
-                detail="The prime minister will pay an official visit.", **{"from": "Vietnam"})
+    # Dec 8 2026: the panel lists only Chinese visits to the region, so the
+    # host-country report is now of a Chinese delegation arriving.
+    inbound = v(direction="to_region", official="Liu Haixing", title="Head of the CPC International Department",
+                destination="Vietnam", dates="Dec 12-14", url=U_HOST, source="Viet Nam News",
+                detail="The ILD head will visit Hanoi and meet party leaders.")
     d = {"prc_visits": [
         v(), inbound,
         v(official="Li Qiang", destination="Indonesia", url=U_WIRE, source="Reuters"),
@@ -2613,7 +2633,7 @@ def test_visits_tracker():
     run._gate_visits(d, payload, [], today)
     names = [x["official"] for x in d["prc_visits"]]
     check("visits: a PRC notice and a host-country report both pass, one entry per trip",
-          names == ["Wang Yi", "Pham Minh Chinh"], str(names))
+          names == ["Wang Yi", "Liu Haixing"], str(names))
     check("visits: a wire article is not a source", "Li Qiang" not in names)
     check("visits: Beijing is never the destination of a visit to the region", "Zhao Leji" not in names)
     tw = {"prc_visits": [{"direction": "to_region", "official": "Hua Yuan", "title": "Shanghai deputy mayor",
@@ -2633,19 +2653,18 @@ def test_visits_tracker():
          "destination": "Xiamen", "from": "Thailand", "dates": "Dec 3", "status": "concluded",
          "url": "https://x.example/c", "detail": "Sihasak joined Thailand's PM in Xiamen."}]}
     run._gate_visits(x9, {"tier1": []}, [], today)
-    check("visits: one Xiamen meeting is one entry, the head of government's",
-          [x["official"] for x in x9["prc_visits"]] == ["Anutin Charnvirakul"],
+    check("visits: the Xiamen host is not a visit to Thailand, and the trips to China are not listed",
+          [x["official"] for x in x9["prc_visits"]] == [],
           str([x["official"] for x in x9["prc_visits"]]))
     check("visits: an unknown status or direction is deleted",
           "Ding Xuexiang" not in names and "He Lifeng" not in names)
-    check("visits: a visit to China without `from` is deleted", "Anwar Ibrahim" not in names)
+    check("visits: a visit to China is deleted", "Anwar Ibrahim" not in names)
     check("visits: an entry with no detail is deleted", "Han Zheng" not in names)
-    check("visits: first_reported is set by code and `from` kept only for to_china",
-          all(x["first_reported"] == today.isoformat() for x in d["prc_visits"])
-          and "from" not in d["prc_visits"][0] and d["prc_visits"][1]["from"] == "Vietnam")
+    check("visits: first_reported is set by code and no entry carries `from`",
+          all(x["first_reported"] == today.isoformat() and "from" not in x for x in d["prc_visits"]))
     dropped = " ".join(str(x) for x in run._PP_STATS.get("dropped_log") or [])
     check("visits: the deletions are logged with a reason", "wire article" in dropped
-          and "needs the visitor's country" in dropped, dropped[:300])
+          and "trip to China" in dropped, dropped[:300])
     check("visits: only `detail` is counted as words",
           wordcount.count_words({"prc_visits": [v()]}) == len(v()["detail"].split()),
           str(wordcount.count_words({"prc_visits": [v()]})))
@@ -2697,7 +2716,7 @@ def test_visits_tracker():
         d6 = {"prc_visits": []}
         run._gate_visits(d6, {"tier1": []}, stored, date(2026, 12, 11))
         check("visits: a visit drops off the day after its end date",
-              [x["official"] for x in d6["prc_visits"]] == ["Pham Minh Chinh"],
+              [x["official"] for x in d6["prc_visits"]] == ["Liu Haixing"],
               str([x["official"] for x in d6["prc_visits"]]))
         check("visits: a visit is still shown on its last day",
               any(x["official"] == "Wang Yi" for x in
@@ -3285,8 +3304,8 @@ def test_round3_generation():
           "WHO SPOKE" in sysp)
     check("prompt: state-linked means tied to a government, its own or the PRC's",
           "its own or the PRC's" in sysp)
-    check("prompt: visits are asked for in both directions, with calendar dates only",
-          "LOOK FOR BOTH DIRECTIONS" in frame and '"Dec 8-10"' in frame)
+    check("prompt: Chinese visits to the region are looked for every day, with calendar dates only",
+          "LOOK EVERY DAY" in frame and '"Dec 8-10"' in frame)
     check("prompt: visit-feed articles reach the frame request, and all of them the visits request",
           dg.SPLIT_CAPS["frame"]["visits"] >= 8 and dg.VISITS_CANDIDATES >= 30)
     for name, text in (("system", sysp), ("shared reference", dg.shared_reference(TODAY_STR)),
@@ -3781,9 +3800,9 @@ def test_round3_gates():
         {"direction": "to_region", "official": "Wang Yi", "title": "Foreign Minister",
          "destination": "India", "dates": "two days after the election", "status": "announced",
          "detail": "He will meet S. Jaishankar.", "source": "India MEA", "url": VURL},
-        {"direction": "to_china", "official": "Anwar Ibrahim", "title": "Prime Minister",
-         "destination": "Beijing", "from": "Malaysia", "dates": "December 8 to 10",
-         "status": "announced", "detail": "He will meet Xi Jinping.", "source": "India MEA",
+        {"direction": "to_region", "official": "Liu Haixing", "title": "ILD head",
+         "destination": "Malaysia", "dates": "December 8 to 10",
+         "status": "announced", "detail": "He will meet party leaders.", "source": "India MEA",
          "url": VURL}]}
     stored = [{"direction": "to_region", "official": "Dong Jun", "title": "Defense Minister",
                "destination": "Vietnam", "dates": "5-7 September", "status": "announced",
@@ -3793,7 +3812,7 @@ def test_round3_gates():
     run._gate_visits(vd, vp, stored, TODAY)
     dates = {v["official"]: v.get("dates") for v in vd["prc_visits"]}
     check("visits: a phrase is not a date; a range is written the one way",
-          dates == {"Wang Yi": "", "Anwar Ibrahim": "Dec 8-10", "Dong Jun": "Sep 5-7"}, str(dates))
+          dates == {"Wang Yi": "", "Liu Haixing": "Dec 8-10", "Dong Jun": "Sep 5-7"}, str(dates))
     check("visits: an entry with no calendar date is kept, not invented or dropped",
           len(vd["prc_visits"]) == 3)
 
@@ -3884,10 +3903,24 @@ def test_round3b_after_test3():
     run._gate_visits(dd, {"tier1": []}, [], today)
     who = [x["official"] for x in dd["prc_visits"]]
     check("visits: Poland's prime minister in Beijing is out of scope", "Donald Tusk" not in who, str(who))
-    check("visits: two officials at one Xiamen meeting are one visit",
-          who.count("Zhao Long") + who.count("Sihasak Phuangketkeow") == 1, str(who))
-    check("visits: two trips that share a date and a city stay two visits",
-          "Chang Jung-kung" in who and "Chen Yu-jen" in who, str(who))
+    check("visits: trips to China are not listed (Dec 8 2026)",
+          not any(n in who for n in ("Zhao Long", "Sihasak Phuangketkeow", "Chang Jung-kung", "Chen Yu-jen")),
+          str(who))
+    dm = {"prc_visits": [
+        v(direction="to_region", official="Wang Yi", destination="Philippines", dates="Dec 3",
+          url="https://example.com/m1", detail="Wang Yi met Philippine officials in Manila."),
+        v(direction="to_region", official="Sun Weidong", destination="Philippines", dates="Dec 3",
+          url="https://example.com/m2", detail="Sun Weidong accompanied Wang Yi to the talks."),
+        v(direction="to_region", official="Dong Jun", destination="Vietnam", dates="Dec 3",
+          url="https://example.com/m3", detail="Dong Jun held border defense talks."),
+        v(direction="to_region", official="Liu Haixing", destination="Vietnam", dates="Dec 3",
+          url="https://example.com/m4", detail="Liu Haixing met party leaders.")]}
+    run._gate_visits(dm, {"tier1": []}, [], today)
+    whom = [x["official"] for x in dm["prc_visits"]]
+    check("visits: two Chinese officials at one meeting are one visit",
+          (("Wang Yi" in whom) + ("Sun Weidong" in whom)) == 1, str(whom))
+    check("visits: two Chinese trips to one country on one day stay two",
+          "Dong Jun" in whom and "Liu Haixing" in whom, str(whom))
     check("visits: Wang Yi to New Delhi stays, to Berlin goes",
           who.count("Wang Yi") == 1 and any(x["destination"] == "New Delhi" for x in dd["prc_visits"]))
 
@@ -4086,7 +4119,7 @@ def test_round3b_after_test3():
     check("visits: the visits request sees travel stories from any feed, and only those",
           [a["url"] for a in vcands] == ["https://www.pna.gov.ph/vc"])
     check("visits: the visits request asks for every visit and lists what is already listed",
-          "Your only job is to find EVERY official visit" in dg.build_visits_prompt(
+          "Your only job is to find EVERY visit to the region" in dg.build_visits_prompt(
               {"tier1": VC}, "Dec 4", [{"official": "Anutin", "direction": "to_china", "destination": "Xiamen"}])
           and "Anutin (to_china, Xiamen)" in dg.build_visits_prompt({"tier1": VC}, "Dec 4",
               [{"official": "Anutin", "direction": "to_china", "destination": "Xiamen"}]))

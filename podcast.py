@@ -725,7 +725,11 @@ REGION_SECTIONS = (("taiwan_gov", "taiwan_government", CUE_TAIWAN_GOV, True, Fal
                    ("india_gov", "india_government", CUE_INDIA_GOV, True, False),
                    ("india_press", "india_press", CUE_INDIA_PRESS, False, False),
                    ("sea_gov", "sea_government", CUE_SEA_GOV, True, True),
-                   ("sea_press", "sea_press", CUE_SEA_PRESS, False, True))
+                   ("sea_press", "sea_press", CUE_SEA_PRESS, False, True),
+                   ("sea_biz", "sea_business", CUE_SEA, False, True))
+# The order a country's lines are read in, as the page prints its four
+# perspectives: government, press (with the editorials), scholars, business.
+SEA_RANK = {"sea_gov": 0, "sea_press": 1, "sea_eds": 2, "sea_biz": 3}
 
 # The episode's length. About eleven minutes at the voice's pace: the leading
 # daily briefs run ten to twelve, and past that a listener on a commute stops.
@@ -758,6 +762,12 @@ ROUNDUP_TRIM = (
     ("sea_press", 3), ("india_press", 1), ("sea_gov", 2), ("india_gov", 1), ("taiwan_gov", 1),
     ("ahead", 1), ("sea_press", 2), ("taiwan_press", 1), ("editorials", 1), ("visits", 1),
     ("sea_press", 1), ("sea_gov", 1))
+# The business and analysis lines of a country go with the press lists.
+ROUNDUP_TRIM = tuple(x for key, floor in ROUNDUP_TRIM
+                     for x in (((key, floor), ("sea_biz", max(floor - 2, 0)))
+                               if key == "sea_press" else
+                               ((key, floor), ("sea_eds", floor)) if key == "editorials"
+                               else ((key, floor),)))
 _LOWER_FIRST = {"The", "A", "An", "This", "That", "These", "Those", "Its", "Their", "Any",
                 "Each", "Both", "Despite", "While", "Without", "With", "Amid", "As", "After"}
 
@@ -980,7 +990,7 @@ def build_script(digest: dict) -> str:
     if visits:
         sections.append(("visits", CUE_VISITS, visits))
 
-    sea: dict[str, list] = {"sea_gov": [], "sea_press": []}     # (country, spoken item)
+    sea: dict[str, list] = {"sea_gov": [], "sea_press": [], "sea_eds": [], "sea_biz": []}  # (country, spoken item)
     for key, name, cue, government, by_country in REGION_SECTIONS:
         kept = []
         for it in _items(digest, name):
@@ -995,7 +1005,7 @@ def build_script(digest: dict) -> str:
         if kept:
             sections.append((key, cue, kept))
     # Southeast Asia's two lists are trimmed apart and read together, by country.
-    for key in ("sea_gov", "sea_press"):
+    for key in ("sea_gov", "sea_press", "sea_biz"):
         sections.append((key, "", sea[key]))
 
     # Local analysis: one printed line each, in English, with who wrote it and
@@ -1016,10 +1026,15 @@ def build_script(digest: dict) -> str:
             who = f"{src} writes in an editorial"
         else:
             who = f"{src} writes"
-        if where and country.lower() not in src.lower():
+        line = f'{who[0].upper() + who[1:]}: "{quote}"'
+        if country.lower() in SEA_ORDER:
+            # Read inside its country, as the page prints it.
+            sea["sea_eds"].append((country, line))
+        elif where and country.lower() not in src.lower():
             eds.append(f'In {where}, {who}: "{quote}"')
         else:
-            eds.append(f'{who[0].upper() + who[1:]}: "{quote}"')
+            eds.append(line)
+    sections.append(("sea_eds", "", sea["sea_eds"]))
     if eds:
         sections.append(("editorials", CUE_ANALYSIS, eds))
 
@@ -1072,7 +1087,7 @@ def build_script(digest: dict) -> str:
         if key in sea:
             # From the country with the most left, its last item.
             count: dict[str, int] = {}
-            for c, _ in sea["sea_gov"] + sea["sea_press"]:
+            for c, _ in (x for lst in sea.values() for x in lst):
                 count[c] = count.get(c, 0) + 1
             worst = max((c for c, _ in items), key=lambda c: count[c])
             idx = max(i for i, (c, _) in enumerate(items) if c == worst)
@@ -1091,7 +1106,7 @@ def build_script(digest: dict) -> str:
                 drop(k, items)
 
     def sea_segment() -> list[str]:
-        both = [(c, t, 0) for c, t in sea["sea_gov"]] + [(c, t, 1) for c, t in sea["sea_press"]]
+        both = [(c, t, SEA_RANK[k]) for k, lst in sea.items() for c, t in lst]
         names = []
         for c, _, _ in both:
             if c not in names:

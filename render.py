@@ -1041,13 +1041,58 @@ def render(digest: dict) -> str:
         </div>
         """)
 
-    # Southeast Asia: by country first. One block per country in a fixed
-    # order; inside it the government's words, marked, then the press. The
-    # country is said once, in the heading, never again inside an item.
-    _sea = {}
-    for _suffix, _gov in (("_government", True), ("_press", False)):
-        for item in _cn_items("sea" + _suffix):
-            _sea.setdefault(_place_name(item.get("country")) or "Region", []).append((_gov, item))
+    # Southeast Asia, by country, then by perspective (Dec 8 2026): inside each
+    # country block, up to four labelled groups in a fixed order. Government is
+    # sea_government; Press is sea_press and a paper's own editorials; Scholars
+    # is think tanks and signed columns from `editorials`; Business is
+    # sea_business. The country is said once, in the heading, never again inside
+    # an item. A perspective with nothing that day takes no space.
+    _PERSPECTIVES = ("Government", "Press", "Scholars", "Business")
+
+    def _ed_row(e) -> str:
+        _q = _emphasis(_esc(_str(e.get("quote"))))
+        _quote = (f'<div style="{_V2_QUOTE_STYLE}">&ldquo;{_q}&rdquo;</div>' if _q else "")
+        _kind = _str(e.get("kind")).lower() or "editorial"
+        _author = _str(e.get("author"))
+        _what = {"editorial": "Editorial", "column": "Column", "think tank": "Think tank"}.get(_kind, _kind.capitalize())
+        if _author:
+            _what += (", " if _kind == "think tank" else " by ") + _author
+        _k = ", ".join(_esc(x) for x in (_v2_outlet(_str(e.get("source"))), _what) if x)
+        return (f'<div class="v2-it" style="padding:11px 0 12px;border-top:1px solid {_V2_HAIR};">'
+                f'<div style="{_V2_KICK}">{_k}</div>'
+                + _v2_headline(_emphasis(_esc(e.get("headline", ""))), e.get("url", ""))
+                + _quote + _cn_orig(e.get("original_quote"), e.get("quote")) + '</div>')
+
+    def _item_row(item, gov: bool) -> str:
+        _src, _kick = _str(item.get("source")), _str(item.get("kicker"))
+        if gov:
+            # The ministry, then the paper that carried it when one did.
+            _parts = [_kick] + ([_v2_outlet(_src)] if _src and not _same_text(_src, _kick) else [])
+        else:
+            _parts = [_v2_outlet(_src), _kick]
+        _k = ", ".join(_esc(x) for x in _parts if x)
+        return _v2_row(f'<div style="{_V2_KICK}">{_k}</div>',
+                       _emphasis(_esc(item.get("headline", ""))), item.get("url", ""),
+                       _emphasis(_esc(item.get("body_text", "")))
+                       + _cn_orig(item.get("original_headline"), item.get("headline")))
+
+    _sea: dict = {}
+    def _put(country, persp, row):
+        _sea.setdefault(_place_name(country) or "Region", {}).setdefault(persp, []).append(row)
+    for item in _cn_items("sea_government"):
+        _put(item.get("country"), "Government", _item_row(item, True))
+    for item in _cn_items("sea_press"):
+        _put(item.get("country"), "Press", _item_row(item, False))
+    _eds_left = []
+    for e in [e for e in (digest.get("editorials") or []) if isinstance(e, dict)]:
+        _place = _place_name(e.get("country"))
+        if _place in _V2_PLACES[2:]:      # an ASEAN country or ASEAN itself
+            _kind = _str(e.get("kind")).lower() or "editorial"
+            _put(e.get("country"), "Press" if _kind == "editorial" else "Scholars", _ed_row(e))
+        else:
+            _eds_left.append(e)
+    for item in _cn_items("sea_business"):
+        _put(item.get("country"), "Business", _item_row(item, False))
     if _sea:
         _names = sorted(_sea, key=_place_rank)
         _shtml = ""
@@ -1058,45 +1103,30 @@ def render(digest: dict) -> str:
                                         f'white-space:nowrap;">{_esc(n)}</a>' for n in _names) + '</div>')
         for _n in _names:
             _shtml += f'<a name="sea-{_place_slug(_n)}" id="sea-{_place_slug(_n)}"></a>' + _subhead(_esc(_n))
-            for _gov, item in _sea[_n]:
-                _src, _kick = _str(item.get("source")), _str(item.get("kicker"))
-                if _gov:
-                    # The ministry, then the paper that carried it when one did.
-                    _parts = ["Government", _kick] + ([_v2_outlet(_src)] if _src and not _same_text(_src, _kick) else [])
-                else:
-                    _parts = [_v2_outlet(_src), _kick]
-                _k = ", ".join(_esc(x) for x in _parts if x)
-                _shtml += _v2_row(f'<div style="{_V2_KICK}">{_k}</div>',
-                                  _emphasis(_esc(item.get("headline", ""))), item.get("url", ""),
-                                  _emphasis(_esc(item.get("body_text", "")))
-                                  + _cn_orig(item.get("original_headline"), item.get("headline")))
+            for _p in _PERSPECTIVES:
+                _rows = _sea[_n].get(_p)
+                if not _rows:
+                    continue
+                _shtml += (f'<div class="v2-persp" style="font-size:11px;font-weight:700;letter-spacing:.5px;'
+                           f'text-transform:uppercase;color:{_V2_INK};margin:10px 0 0;">{_p}</div>')
+                _shtml += "".join(_rows)
         sections.append(f"""
         <div {_SEC}>
-          <a name="sea" id="sea"></a>{_sec_label("Southeast Asia")}
+          <a name="sea" id="sea"></a>{_sec_label("Southeast Asia by country")}
           {_shtml}
         </div>
         """)
 
-    # Local analysis: the region's own editorials, columns and think tanks,
-    # one quoted line each. The country leads; then the outlet, what kind of
-    # piece it is and who signed it.
-    _eds = [e for e in (digest.get("editorials") or []) if isinstance(e, dict)]
-    if _eds:
+    # Analysis from outside Southeast Asia, if any reaches the digest: its own
+    # short section, as before.
+    if _eds_left:
         _ehtml = ""
-        for e in _eds:
-            _q = _emphasis(_esc(_str(e.get("quote"))))
-            _quote = (f'<div style="{_V2_QUOTE_STYLE}">&ldquo;{_q}&rdquo;</div>' if _q else "")
-            _kind = _str(e.get("kind")).lower() or "editorial"
-            _author = _str(e.get("author"))
-            _what = {"editorial": "Editorial", "column": "Column", "think tank": "Think tank"}.get(_kind, _kind.capitalize())
-            if _author:
-                _what += (", " if _kind == "think tank" else " by ") + _author
-            _k = ", ".join(_esc(x) for x in (_v2_outlet(_str(e.get("source"))), _what) if x)
+        for e in _eds_left:
             _place = _place_name(e.get("country"))
-            _ehtml += (f'<div class="v2-it" style="padding:11px 0 12px;border-top:1px solid {_V2_HAIR};">'
-                       f'<div style="{_V2_KICK}">{_v2_place(_place) if _place else ""}{_k}</div>'
-                       + _v2_headline(_emphasis(_esc(e.get("headline", ""))), e.get("url", ""))
-                       + _quote + _cn_orig(e.get("original_quote"), e.get("quote")) + '</div>')
+            _row = _ed_row(e)
+            if _place:
+                _row = _row.replace(f'<div style="{_V2_KICK}">', f'<div style="{_V2_KICK}">{_v2_place(_place)}', 1)
+            _ehtml += _row
         sections.append(f"""
         <div {_SEC}>
           <a name="editorials" id="editorials"></a>{_sec_label("Local analysis")}

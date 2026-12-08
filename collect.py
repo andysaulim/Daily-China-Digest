@@ -1547,6 +1547,86 @@ PRC_VISIT_FEEDS = {
 # tag ahead of the paper's general feed, and a regional paper beats a wire.
 # The analysis and visit groups are kind "press": the contract has two kinds,
 # and the `editorial` and `visit` flags are what set those articles apart.
+# Dec 8 2026: the brief covers the ASEAN states only, by country, from four
+# perspectives (government, press, scholars, business). Taiwan and India feeds
+# stay in the registry but are not collected; add a region here to bring it back.
+ACTIVE_REGIONS = ("sea", "wire")
+
+
+def _business(country: str, lang: str, *queries: str) -> dict:
+    """A search of the country's own press for its business community on
+    China: chambers, federations, investment bodies, company groups. Feeds the
+    Business perspective; a headline must still carry a China term."""
+    spec = _topic(country, lang, *queries)
+    spec["business"] = True
+    return spec
+
+
+_BIZ_EN = ('("chamber of commerce" OR "business federation" OR "business council" OR '
+           '"business groups" OR "business community" OR investors OR manufacturers OR exporters) '
+           '(China OR Chinese OR Beijing)')
+SEA_BUSINESS_FEEDS = {
+    "Philippine business on China": _business("Philippines", "EN",
+        '(FFCCCII OR PCCI OR "Makati Business Club" OR "Philippine Exporters" OR PEZA) (China OR Chinese)', _BIZ_EN),
+    "Vietnamese business on China": _business("Vietnam", "VI",
+        '(VCCI OR "hiệp hội doanh nghiệp" OR "doanh nghiệp") ("Trung Quốc")', _BIZ_EN),
+    "Indonesian business on China": _business("Indonesia", "ID",
+        '(KADIN OR Apindo OR HIPMI OR pengusaha OR investor) (China OR Tiongkok)', _BIZ_EN),
+    "Malaysian business on China": _business("Malaysia", "EN",
+        '(ACCCIM OR FMM OR MCCC OR "Malaysia-China Chamber" OR SMI OR investors) (China OR Chinese)', _BIZ_EN),
+    "马来西亚华商与中国 (Malaysia, Chinese press)": _business("Malaysia", "ZH",
+        '(中华总商会 OR 商联会 OR 厂商公会 OR 商会 OR 中资) 中国'),
+    "Singapore business on China": _business("Singapore", "EN",
+        '(SBF OR SCCCI OR "Singapore Business Federation" OR "Enterprise Singapore" OR investors) (China OR Chinese)', _BIZ_EN),
+    "Thai business on China": _business("Thailand", "TH",
+        '(สภาหอการค้า OR สภาอุตสาหกรรม OR หอการค้าไทย-จีน OR ผู้ประกอบการ OR นักลงทุน) จีน', _BIZ_EN),
+    "Cambodian business on China": _business("Cambodia", "EN",
+        '("Cambodia Chamber of Commerce" OR "Chinese Chamber" OR CDC OR investors OR "special economic zone") (China OR Chinese)'),
+    "Myanmar business on China": _business("Myanmar", "EN",
+        '(UMFCCI OR "Myanmar-China" OR investors OR "economic corridor" OR CMEC) (China OR Chinese)'),
+    "Lao business on China": _business("Laos", "EN",
+        '("Lao National Chamber" OR LNCCI OR investors OR "Laos-China Railway" OR "special economic zone") (China OR Chinese)'),
+    "Brunei business on China": _business("Brunei", "EN",
+        '("Hengyi" OR "Chinese Chamber" OR investors OR "Muara Besar" OR BEDB) (China OR Chinese)'),
+}
+
+# Native Chinese-language press across ASEAN (Dec 8 2026, Andy: "wherever there's
+# chinese press in those countries that's native"). Each domain was confirmed only by
+# indexed 2026 article pages found through web search; no feed was fetched from the
+# build container, so every native feed below is unverified. Lingua Sinica's outlet
+# dispatches are the basis for most state_linked calls. Left out for want of a working
+# site: Overseas Chinese Daily News (Sabah), Harian Indonesia, Tong Hua Daily, Kia Hua
+# Tong Nguan, Asia News Times, Sin Chew Cambodia, Commercial News (Cambodia), the
+# Chinese Times (Laos, Facebook only). World Journal Thailand closed Jan 1 2025.
+# Brunei and Timor-Leste have no native Chinese-language outlet.
+SEA_CHINESE_PRESS_FEEDS = {
+    "光明日報 Guang Ming Daily":   _press("Malaysia", "ZH", "guangming.com.my"),
+    "光華日報 Kwong Wah Yit Poh":  _press("Malaysia", "ZH", "kwongwah.com.my",
+                                          "https://www.kwongwah.com.my/feed/"),  # unverified
+    "詩華日報 See Hua Daily News": _press("Malaysia", "ZH", "news.seehua.com"),
+    "新明日報 Shin Min Daily News": _press("Singapore", "ZH", "shinmin.sg"),  # SPH Media, tagged as Zaobao is
+    "印尼商報 Indonesia Shang Bao": _press("Indonesia", "ZH", "shangbaoindonesia.com"),
+    "國際日報 Guoji Ribao":        _press("Indonesia", "ZH", "guojiribao.com",
+                                          "https://guojiribao.com/feed/"),  # unverified; Jawa Pos Group, editorially pro-Beijing, no state ownership found
+    "千島日報 Harian Nusantara":   _press("Indonesia", "ZH", "qiandaoribao.com",
+                                          "https://qiandaoribao.com/feed/"),  # unverified
+    "印華日報 Harian InHua":       _press("Indonesia", "ZH", "harianinhuaonline.com"),  # Lingua Sinica: Taiwan and Hong Kong coverage follows CCP lines; ownership not shown, so not tagged
+    "商報 Chinese Commercial News": _press("Philippines", "ZH", "shangbao.com.ph", state_linked=True),  # PRC: China News Service is a key partner; the site republishes CNS copy
+    "世界日報 World News (PH)":    _press("Philippines", "ZH", "worldnews.net.ph", state_linked=True),  # PRC: member of the CNS-run Global Chinese Media Cooperative Union; unverified, no indexed pages found
+    "聯合日報 United Daily News (PH)": _press("Philippines", "ZH", "unitednews.net.ph"),
+    "泰國頭條新聞 Thailand Headlines": _press("Thailand", "ZH", "thaiheadlines.com",
+                                          "https://www.thaiheadlines.com/feed/",  # unverified
+                                          state_linked=True),  # PRC: Thai Jiaranai Group, linked by Lingua Sinica to CITIC
+    "泰國網 Taiguo.com":           _press("Thailand", "ZH", "taiguo.com",
+                                          "https://www.taiguo.com/feed/"),  # unverified; Xin Tai Daily's site
+    "柬華日報 Jian Hua Daily":     _press("Cambodia", "ZH", "jianhuadaily.com"),  # organ of the Federation of Khmer Chinese in Cambodia, close to the PRC embassy; a community body, not tagged
+    "柬中時報 Cambodia China Times": _press("Cambodia", "ZH", "cc-times.com"),
+    "金鳳凰 Golden Phoenix":       _press("Myanmar", "ZH", "mmgpmedia.com"),  # licensed by Myanmar's Ministry of Information; no PRC ownership shown
+    "西貢解放日報 SGGP Chinese":   _press("Vietnam", "ZH", "cn.sggp.org.vn", state_linked=True),  # Vietnam: Ho Chi Minh City party committee paper
+    "越通社 VietnamPlus Chinese":  _press("Vietnam", "ZH", "zh.vietnamplus.vn", state_linked=True),  # Vietnam: Vietnam News Agency
+    "人民報 Nhan Dan Chinese":     _press("Vietnam", "ZH", "cn.nhandan.vn", state_linked=True),  # Vietnam: Communist Party organ
+}
+
 FEED_GROUPS = [
     ("taiwan", "government", TAIWAN_GOV_FEEDS,      48),
     ("india",  "government", INDIA_GOV_FEEDS,       48),
@@ -1558,6 +1638,8 @@ FEED_GROUPS = [
     ("india",  "press",      INDIA_PRESS_FEEDS,     24),
     ("india",  "press",      INDIA_TOPIC_FEEDS,     24),
     ("sea",    "press",      SEA_PRESS_FEEDS,       24),
+    ("sea",    "press",      SEA_BUSINESS_FEEDS,    48),
+    ("sea",    "press",      SEA_CHINESE_PRESS_FEEDS, 24),
     ("taiwan", "press",      TAIWAN_VISIT_FEEDS,    72),
     ("india",  "press",      INDIA_VISIT_FEEDS,     72),
     ("sea",    "press",      SEA_VISIT_FEEDS,       72),
@@ -3040,6 +3122,8 @@ def _collect_feeds(feeds: dict) -> list:
                 extra["analysis_kind"] = _analysis_kind(_t, spec)
             if spec["visit"]:
                 extra["visit"] = True
+            if spec.get("business"):
+                extra["business"] = True
             if spec["kind"] == "government":
                 if relayed:
                     # A press report of what the ministry said, not its own page.
@@ -3070,7 +3154,8 @@ def _feeds_where(pred) -> dict:
 
 def _collect_tier1() -> list:
     """Taiwan, India and Southeast Asia (government, then press), then the wires."""
-    articles = _collect_feeds(_feeds_where(lambda s: s["region"] != "prc"))
+    articles = _collect_feeds(_feeds_where(
+        lambda s: s["region"] != "prc" and s["region"] in ACTIVE_REGIONS))
     return _cap_zh(_dedup(articles))
 
 

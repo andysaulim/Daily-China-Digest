@@ -11,6 +11,16 @@ Mission, in Andy's words: a daily newsletter showing how India, Southeast Asia a
 are reporting and looking at China, through local reporting, local analysis, and
 government statements and words. The brief quotes local analysis; it writes none.
 
+- **ASEAN only, four perspectives (Dec 8 2026).** Andy: "SE Asia first remove india,
+  Taiwan for now." `collect.ACTIVE_REGIONS = ("sea", "wire")` stops collecting Taiwan and
+  India; their feeds stay registered (publisher lookups need them) and their lists have a
+  minimum of 0, so an empty Taiwan or India day blocks nothing and takes no space. To bring a
+  region back, add it to `ACTIVE_REGIONS`. The Southeast Asia section renders each country
+  under four labeled perspectives: Government (`sea_government`), Press (`sea_press` plus
+  editorials of kind editorial), Scholars (editorials of kind column or think tank) and
+  Business (`sea_business`, 0-6, fed by `collect.SEA_BUSINESS_FEEDS`, articles tagged
+  `business`). An empty perspective prints nothing. Editorials from outside ASEAN keep the
+  old Local analysis block. The audio reads the same four perspectives country by country.
 - **Page order.** Today at a glance, What China did, Stat of the day, Visits, Taiwan,
   India, Southeast Asia, Local analysis, What Beijing said, Upcoming. No market strip and
   no wire: both were dropped Dec 4 2026 (`market_indicators` stays in the prompt as
@@ -25,9 +35,11 @@ government statements and words. The brief quotes local analysis; it writes none
   Myanmar, Laos, Brunei, Timor-Leste, ASEAN), government items first. The code takes each
   item's country from the article's feed tag, not from the model.
 - **Visits** (`prc_visits`, 0-8), the one dark card, ported from the Korea brief's DPRK
-  panel. Two directions: `to_region` (Chinese officials in India or Southeast Asia) and
-  `to_china` (regional officials in China; for Taiwan, opposition leaders, mayors and
-  legislators crossing the strait). `visits_tracker.json` carries an announced or
+  panel. Since Dec 8 2026 it lists ONLY Chinese officials and delegations coming to the
+  region (`to_region`): ministries, the ILD, provinces, agencies, PLA, and official
+  think-tank and business delegations. `_gate_visits` drops any `to_china` trip, but
+  keeps it long enough to recognize a host (a provincial secretary meeting a visiting
+  prime minister at home is not a visit to that country). `visits_tracker.json` carries an announced or
   under-way visit forward until it ends. A Chinese city delegation to Taiwan counts.
   `run._merge_one_meeting` keeps one entry per meeting (the head of government's) and
   drops a host listed as visiting the region. This is not the tracker chapter removed on
@@ -38,8 +50,8 @@ government statements and words. The brief quotes local analysis; it writes none
   and `original_quote`. Fed by 122 feeds tagged `editorial: true` with `analysis_kind`.
 - **What Beijing said** (`official_line`, 1-5). Verbatim, with `original_zh`. A
   paraphrase is no item.
-- **Feeds.** 532 in `collect.FEEDS`, tagged `region`, `kind`, `country`, `lang`,
-  `state_linked`, `editorial`/`analysis_kind`, `visit`. 257 are not in English. Native RSS
+- **Feeds.** 562 in `collect.FEEDS`, tagged `region`, `kind`, `country`, `lang`,
+  `state_linked`, `editorial`/`analysis_kind`, `visit`, `business`. 280 are not in English, among them 29 Chinese-language press feeds in eight ASEAN countries (`SEA_CHINESE_PRESS_FEEDS` plus the Malaysian, Singapore and Thai titles already in `SEA_PRESS_FEEDS`; Laos, Brunei and Timor-Leste have no native Chinese site). Native RSS
   first, Google News as fallback, about 700 Google News requests a run. State news agencies and ministry newspapers (`collect.STATE_MEDIA_HOSTS`) are press with `state_linked`, never government. A government relay item must name both China (`collect.CHINA_TERMS`, per language) and the ministry or minister in its headline. A ministry
   "relay" search is limited to that country's own papers; `collect.publisher_region`
   says which region an outlet belongs to. Many native URLs and several think-tank domains
@@ -107,8 +119,8 @@ government statements and words. The brief quotes local analysis; it writes none
 
 ```
 collect.py  ->  resolve.py  ->  fulltext.py  ->  digest.py  ->  run.py post-process
-532 feeds       Google News     article body     Sonnet 5,       URL gate, dedup,
-(257 non-EN)    -> real URLs    for the model    Opus 5 retry    ledger, style
+562 feeds       Google News     article body     Sonnet 5,       URL gate, dedup,
+(280 non-EN)    -> real URLs    for the model    Opus 5 retry    ledger, style
      -> validate (CRITICAL blocks) -> podcast.py (live only) -> render.py -> web_page.py archive -> send_email.py
                                                                        -> ledger, last_sent.txt, metrics.jsonl
 ```
