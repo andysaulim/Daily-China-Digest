@@ -1280,7 +1280,7 @@ SPLIT_CAPS = {
     # to 2; about $1 an issue is acceptable (Dec 4 2026), so it stays at 44.
     "taiwan": {"government": 18, "press": 44, "editorial": 12},
     "india": {"government": 18, "press": 56, "editorial": 12},
-    "sea": {"government": 28, "press": 66, "editorial": 16},
+    "sea": {"government": 28, "press": 66, "editorial": 16, "business": 24},
 }
 # Summary lengths in the split prompts: (head of the group, lower-ranked half).
 _FRAME_CHARS = (800, 450)        # the frame writes 2-3 sentences and one-line coverage
@@ -1399,13 +1399,16 @@ def select_for_split(payload: dict, scale: float = 1.0, filtered: bool | None = 
         mine = [a for a in rest if region_of(a) == region and usable_for_region(a, enriched)]
         by_country = region == "sea"
         gov = [a for a in mine if kind_of(a) == "government" and not a.get("editorial")]
-        press = [a for a in mine if kind_of(a) == "press" and not a.get("editorial")]
+        press = [a for a in mine if kind_of(a) == "press" and not a.get("editorial")
+                 and not a.get("business")]
+        business = [a for a in mine if a.get("business") and not a.get("editorial")]
         analysis = [a for a in mine if a.get("editorial")]
         rc = SPLIT_CAPS[region]
         out["regions"][region] = {
             "government": rank_for_prompt(gov, cap(rc["government"]), by_country, groups),
             "press": rank_for_prompt(press, cap(rc["press"]), by_country, groups),
             "editorial": rank_for_prompt(analysis, cap(rc["editorial"]), by_country),
+            "business": rank_for_prompt(business, cap(rc.get("business", 0)), by_country, groups),
         }
         out["frame"]["government"][region] = rank_for_prompt(
             gov, cap(fc["government"][region]), by_country, groups)
@@ -1429,7 +1432,7 @@ def _split_groups(sel: dict) -> list:
     groups += [f["press"][r] for r in REGIONAL_REGIONS]
     groups += [f["wire"], f["beijing_media"]]
     for r in REGIONAL_REGIONS:
-        groups += [sel["regions"][r][k] for k in ("government", "press", "editorial")]
+        groups += [sel["regions"][r].get(k) or [] for k in ("government", "press", "editorial", "business")]
     return groups
 
 
@@ -1798,6 +1801,7 @@ Return a digest object with:
 - india_press: {_rng("india_press")} items from BLOCK B / INDIA. Different outlets; include vernacular outlets when the block has them. No outlet more than twice.
 - sea_government: {_rng("sea_government")} items from BLOCK A / SOUTHEAST ASIA. As many countries as the block has statements on China from.
 - sea_press: {_rng("sea_press")} items from BLOCK B / SOUTHEAST ASIA. Breadth first: at least five countries across the two sea lists when the blocks have them, no more than three items from one country when other countries have qualifying items; include vernacular outlets when the block has them. No outlet more than twice.
+- sea_business: {_rng("sea_business")} items from BLOCK B / SOUTHEAST ASIA. How a country's business community sees China: a chamber, federation, ethnic Chinese business association, investment body or company group saying or doing something about China, as that country's press reports it. Same fields as sea_press; country REQUIRED. Never a story used in sea_press.
 
 {_spec_editorials()}
 
@@ -1850,7 +1854,7 @@ FRAME_KEYS = ("digest_date", "re_line", "morning_memo", "key_stat", "top_stories
 # How many Local Analysis items each regional request may return. The merge
 # interleaves the three regions and the section cap (6) is applied after the
 # gates, so a surplus here is what survives a failed quote check.
-REGION_ANALYSIS_MAX = 3
+REGION_ANALYSIS_MAX = 8   # Dec 8 2026: one region, so its analysis list is the whole section
 REGION_VISITS_MAX = 3
 
 
@@ -2200,7 +2204,18 @@ def build_region_prompt(payload: dict, date_str: str, sel: dict, region: str,
     visits_listed = "\n".join(
         f"- {v.get('official')} ({v.get('direction')}, {v.get('destination')})"
         for v in (taken.get("visits") or []) if isinstance(v, dict)) or "(none)"
-    return f"""THIS REQUEST: THE {title} PART of today's brief. Return ONE JSON object with exactly these keys: {gov_key}, {press_key}, editorials, prc_visits. Use ONLY the articles in this request; every one of them is tagged region "{region}".
+    biz = region == "sea"
+    biz_key = ", sea_business" if biz else ""
+    biz_block = (f"""
+{_RULE}
+BLOCK B3: {title} / BUSINESS (press reports on the country's chambers, federations, investors and company groups; the main input for sea_business)
+{_RULE}
+{_block("business", head, tail)}
+""" if biz else "")
+    biz_spec = ("""
+- sea_business: {_rng("sea_business")} items. HOW THE COUNTRY'S BUSINESS COMMUNITY SEES CHINA: a chamber of commerce, an industry federation, an ethnic Chinese business association, an investment promotion body, a company group or investors saying or doing something about China, Chinese investment, Chinese competition or Chinese firms, as that country's press reports it. Mostly from BLOCK B3, also from BLOCK B. Same fields as sea_press (kicker: the business body or sector, 1-4 words; country REQUIRED). Never a government statement (that is sea_government) and never a story already used in sea_press.""" if biz else "")
+    return f"""THIS REQUEST: THE {title} PART of today's brief. Return ONE JSON object with exactly these keys: {gov_key}, {press_key}{biz_key}, editorials, prc_visits. Use ONLY the articles in this request; every one of them is tagged region "{region}".
+{"THE BRIEF IS ORGANIZED BY COUNTRY AND BY FOUR PERSPECTIVES: GOVERNMENT (sea_government), PRESS (sea_press, and editorials of kind editorial), SCHOLARS (editorials of kind think tank or column: think tanks and signed analysis by experts) and BUSINESS (sea_business). Fill each perspective for as many countries as the blocks allow." if biz else ""}
 {_covered_block(payload)}
 {_RULE}
 TOP STORIES ALREADY CHOSEN (written by the frame request; they lead the brief)
@@ -2228,6 +2243,7 @@ One article per outlet before any outlet gets a second. Articles that share a
 BLOCK B2: {title} / LOCAL ANALYSIS ("editorial": true; the only input for editorials)
 {_RULE}
 {_block("editorial", _ANALYSIS_CHARS, None)}
+{biz_block}
 {_feedback_block(feedback, previous, (gov_key, press_key, "editorials"))}
 {_RULE}
 WHAT TO RETURN
@@ -2248,7 +2264,7 @@ the lists, return shorter lists: a short list is acceptable, a padded one is not
 {_spec_shape()}
 
 - {gov_key}: {_rng(gov_key)} items from BLOCK A. What this place's ministries, agencies and named officials said or released about China today. Every government statement on China in BLOCK A makes it, unless it duplicates one you placed, repeats a top story or is not about China. In a parliament, only a minister's reply, a government statement or a committee report is a government item; an opposition member's speech is not, and a speech that only compares something domestic to China ("our parliament will look like China's") is not about China.
-- {press_key}: {_rng(press_key)} items from BLOCK B. Different outlets; include vernacular outlets when the block has them. No outlet more than twice.
+- {press_key}: {_rng(press_key)} items from BLOCK B. Different outlets; include vernacular outlets when the block has them. No outlet more than twice.{biz_spec}
 - prc_visits: 0-{REGION_VISITS_MAX} items. CHINESE VISITS TO THIS PLACE that the articles above report and the frame has not listed: a Chinese official (vice-minister or above, provincial leader or delegation, ILD, envoy, PLA delegation or port call) or an official Chinese think-tank or business delegation in this place. A Chinese minister co-chairing a meeting held here counts. Never a trip by an official of this place to China. Not ambassadors' routine calls. Fields: direction (always "to_region"), official, title, destination (this country), dates ("Dec 8" or "Dec 8-10", or "" when the article gives no date), status ("announced", "under way" or "concluded"), detail (one sentence, at most 30 words), source, url. An article used here may also be used in a list. An empty array when there are none.
   Visits the frame already listed (do not repeat them):
 {visits_listed}
@@ -2279,7 +2295,7 @@ def merge_parts(frame: dict, regions: dict, payload: dict, date_str: str) -> dic
     per_region = []
     for region in REGIONAL_REGIONS:
         part = regions.get(region) or {}
-        for key in (f"{region}_government", f"{region}_press"):
+        for key in (f"{region}_government", f"{region}_press") + (("sea_business",) if region == "sea" else ()):
             items = part.get(key)
             digest[key] = [it for it in items if isinstance(it, dict)] if isinstance(items, list) else []
         eds = part.get("editorials")
@@ -2443,7 +2459,7 @@ FAST_MAX_OUTPUT_TOKENS = 40000
 # at "low" with room to spare.
 FRAME_MAX_TOKENS = 20000
 FRAME_EFFORT = "low"
-REGION_MAX_TOKENS = {"taiwan": 12000, "india": 12000, "sea": 16000}
+REGION_MAX_TOKENS = {"taiwan": 12000, "india": 12000, "sea": 20000}
 STRONG_PART_MAX_TOKENS = 24000
 
 # The run's spending limit for ESCALATION. Once the calls made so far, failed
@@ -2832,6 +2848,10 @@ def _generate_split(client, payload: dict, date_str: str, db_context: str = "",
     taken = frame_taken(frame)
 
     def _region(region: str) -> dict:
+        # A region with no articles (Taiwan and India since Dec 8 2026: the
+        # collector no longer reads them) costs no request.
+        if not any(sel["regions"][region].get(k) for k in ("government", "press", "editorial", "business")):
+            return {}
         try:
             return _run_part(
                 client, region, shared,

@@ -30,18 +30,21 @@ one-line entries showing how a government or outlet in the region reported it.
 # The six regional lists. Every item in them has the same shape:
 # {headline, body_text, source, url, kicker, country, lang, original_headline}.
 GOVERNMENT_SECTIONS = ("taiwan_government", "india_government", "sea_government")
-PRESS_SECTIONS = ("taiwan_press", "india_press", "sea_press")
+PRESS_SECTIONS = ("taiwan_press", "india_press", "sea_press", "sea_business")
+# `sea_business` (Dec 8 2026): the Business perspective, a press article about a
+# country's chambers, federations, investors or company groups on China. Same
+# item shape as the other regional lists; the renderer files it by country.
 REGION_SECTIONS = (
     "taiwan_government", "taiwan_press",
     "india_government", "india_press",
-    "sea_government", "sea_press",
+    "sea_government", "sea_press", "sea_business",
 )
 
 # section -> the collector's `region` tag for the articles that belong in it.
 SECTION_REGION = {
     "taiwan_government": "taiwan", "taiwan_press": "taiwan",
     "india_government": "india", "india_press": "india",
-    "sea_government": "sea", "sea_press": "sea",
+    "sea_government": "sea", "sea_press": "sea", "sea_business": "sea",
 }
 
 # Every section rendered as a list of items, in reading order.
@@ -49,7 +52,7 @@ ITEM_SECTIONS = (
     "top_stories",
     "taiwan_government", "taiwan_press",
     "india_government", "india_press",
-    "sea_government", "sea_press",
+    "sea_government", "sea_press", "sea_business",
     "editorials", "official_line", "prc_visits", "calendar_watch",
 )
 
@@ -59,20 +62,24 @@ ITEM_SECTIONS = (
 SECTION_CAPS = {
     "top_stories":       (3, 5),
     "morning_memo":      (3, 3),
+    # Dec 8 2026: ASEAN only. Taiwan and India stay in the schema, with no
+    # minimum, but collect.ACTIVE_REGIONS stops their feeds and digest.py sends
+    # no request for them, so their lists stay empty.
     "taiwan_government": (0, 4),
     # Taiwan and India press were 6 until the byte budget was worked out (Dec 4
     # 2026): about 21 KB of fixed chrome, 1.1 KB a regional item, 0.75 KB a
     # coverage row. At 5 and 5 a normal full issue lands near 85 KB of Gmail's
     # 102 KB; an issue at every cap does not fit and run._trim_to_bytes cuts it.
-    "taiwan_press":      (1, 5),
+    "taiwan_press":      (0, 5),
     "india_government":  (0, 4),
     "india_press":       (0, 5),
     # Southeast Asia is ten-plus countries, so its lists are the longest.
-    "sea_government":    (0, 8),
-    "sea_press":         (2, 14),
+    "sea_government":    (0, 10),
+    "sea_press":         (2, 16),
+    "sea_business":      (0, 6),
     # `editorials` is the Local Analysis section: a paper's editorial, a signed
     # column or a regional think tank's paper. The key name did not change.
-    "editorials":        (0, 6),
+    "editorials":        (0, 8),
     "official_line":     (1, 5),
     # Official travel in both directions: PRC officials in India or Southeast
     # Asia ("to_region") and regional leaders, and Taiwan's opposition and

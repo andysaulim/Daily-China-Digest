@@ -11,6 +11,16 @@ Mission, in Andy's words: a daily newsletter showing how India, Southeast Asia a
 are reporting and looking at China, through local reporting, local analysis, and
 government statements and words. The brief quotes local analysis; it writes none.
 
+- **ASEAN only, four perspectives (Dec 8 2026).** Andy: "SE Asia first remove india,
+  Taiwan for now." `collect.ACTIVE_REGIONS = ("sea", "wire")` stops collecting Taiwan and
+  India; their feeds stay registered (publisher lookups need them) and their lists have a
+  minimum of 0, so an empty Taiwan or India day blocks nothing and takes no space. To bring a
+  region back, add it to `ACTIVE_REGIONS`. The Southeast Asia section renders each country
+  under four labeled perspectives: Government (`sea_government`), Press (`sea_press` plus
+  editorials of kind editorial), Scholars (editorials of kind column or think tank) and
+  Business (`sea_business`, 0-6, fed by `collect.SEA_BUSINESS_FEEDS`, articles tagged
+  `business`). An empty perspective prints nothing. Editorials from outside ASEAN keep the
+  old Local analysis block. The audio reads the same four perspectives country by country.
 - **Page order.** Today at a glance, What China did, Stat of the day, Visits, Taiwan,
   India, Southeast Asia, Local analysis, What Beijing said, Upcoming. No market strip and
   no wire: both were dropped Dec 4 2026 (`market_indicators` stays in the prompt as

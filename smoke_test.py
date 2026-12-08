@@ -76,6 +76,7 @@ U = {
     "id_press": "https://www.kompas.id/artikel/kapal-china-natuna-utara",
     "kh_press": "https://www.khmertimeskh.com/501800001/ream-joint-exercise/",
     "my_press": "https://www.thestar.com.my/news/nation/2026/09/04/wisma-putra-weekly-briefing",
+    "my_biz": "https://www.sinchew.com.my/news/20260904/finance/7000001",
     "ph_editorial": "https://www.inquirer.net/opinion/editorial/450002",
     "in_column": "https://www.thehindu.com/opinion/lead/border-talks-column/article70000002.ece",
     "sg_thinktank": "https://www.example-institute.sg/commentary/scarborough-2026-09",
@@ -179,6 +180,11 @@ def make_payload():
             _art("China, Cambodia begin joint naval exercise at Ream", U["kh_press"],
                  "The exercise at Ream Naval Base will run for five days.", "Khmer Times", "sea",
                  "press", "Cambodia", state_linked=True),
+            _art("Chinese chamber urges Putrajaya to court Chinese EV makers in Kedah", U["my_biz"],
+                 "The Associated Chinese Chambers of Commerce and Industry of Malaysia said Chinese "
+                 "electric vehicle makers had shortlisted three sites in Kedah and asked the "
+                 "government to speed up approvals.", "星洲日報 Sin Chew Daily", "sea", "press",
+                 "Malaysia", "ZH", business=True),
             _art("Wisma Putra holds weekly briefing", U["my_press"],
                  "The foreign ministry held its weekly briefing.", "The Star", "sea", "press",
                  "Malaysia"),
@@ -400,6 +406,15 @@ def make_digest():
              "country": "Malaysia", "headline": "Wisma Putra holds weekly briefing",
              "body_text": "The ministry held its regular press briefing; specific details were "
                           "not provided."},
+        ],
+        "sea_business": [
+            {"url": U["my_biz"], "source": "星洲日報 Sin Chew Daily", "kicker": "ACCCIM",
+             "country": "Malaysia", "lang": "ZH",
+             "original_headline": "中华总商会促政府吸引中国电动车厂落户吉打",
+             "headline": "Chinese chamber urges Putrajaya to court Chinese EV makers in Kedah",
+             "body_text": "The paper reported the Associated Chinese Chambers of Commerce and "
+                          "Industry of Malaysia saying Chinese electric vehicle makers had "
+                          "shortlisted three sites in Kedah."},
         ],
         "editorials": [
             {"source": "Philippine Daily Inquirer", "country": "Philippines",
@@ -821,7 +836,7 @@ def test_digest_module():
     mins = digest._check_content_minimums({"morning_memo": ["a", "b", "c"]})
     check("content minimums come from the schema",
           any(m.startswith("TOP STORIES") for m in mins)
-          and any(m.startswith("TAIWAN PRESS") for m in mins)
+          and not any(m.startswith("TAIWAN PRESS") for m in mins)
           and any(m.startswith("SEA PRESS") for m in mins)
           and any(m.startswith("OFFICIAL LINE") for m in mins)
           and not any("INDIA" in m or "EDITORIALS" in m for m in mins), str(mins))
@@ -1186,7 +1201,9 @@ def test_run_postprocess_and_validate():
     bad["india_government"] = []
     crit = [f for f in run.validate_digest(bad, payload=payload, today=TODAY, check_links=False)
             if "CRITICAL" in f]
-    for label in ("TOP STORIES CRITICAL", "TAIWAN PRESS CRITICAL", "SEA PRESS CRITICAL",
+    check("an empty Taiwan press list does not block (minimum 0 while the brief is ASEAN only)",
+          not any("TAIWAN PRESS CRITICAL" in f for f in crit), str(crit))
+    for label in ("TOP STORIES CRITICAL", "SEA PRESS CRITICAL",
                   "OFFICIAL LINE CRITICAL", "DATE MISMATCH", "MORNING MEMO CRITICAL"):
         check(f"{label} blocks the send", any(label in f for f in crit), str(crit))
     check("an empty India day does not block (minimum 0), it is reported",
@@ -1450,10 +1467,10 @@ def test_length_trim_and_caps():
     import run, wordcount
     check("caps are the contract's",
           run.SECTION_CAPS == {"top_stories": (3, 5), "morning_memo": (3, 3),
-                               "taiwan_government": (0, 4), "taiwan_press": (1, 5),
+                               "taiwan_government": (0, 4), "taiwan_press": (0, 5),
                                "india_government": (0, 4), "india_press": (0, 5),
-                               "sea_government": (0, 8), "sea_press": (2, 14),
-                               "editorials": (0, 6), "official_line": (1, 5),
+                               "sea_government": (0, 10), "sea_press": (2, 16),
+                               "sea_business": (0, 6), "editorials": (0, 8), "official_line": (1, 5),
                                "prc_visits": (0, 8), "calendar_watch": (0, 5)},
           str(run.SECTION_CAPS))
     check("Southeast Asia's lists are the longest",
@@ -1462,7 +1479,7 @@ def test_length_trim_and_caps():
     check("coverage is capped at 0 to 4 per story", wordcount.COVERAGE_CAP == (0, 4)
           and run.COVERAGE_MAX == 4)
     check("trim order is the contract's: press, Local Analysis to two, governments",
-          run._TRIM_ORDER == (("sea_press", 4), ("india_press", 1), ("taiwan_press", 2),
+          run._TRIM_ORDER == (("sea_press", 4), ("sea_business", 0), ("india_press", 1), ("taiwan_press", 2),
                               ("editorials", 2), ("sea_government", 1),
                               ("india_government", 0), ("taiwan_government", 0)),
           str(run._TRIM_ORDER))
@@ -1535,7 +1552,7 @@ def test_length_trim_and_caps():
     check("coverage is trimmed last and never below one for a story that has any",
           all(len(ts["coverage"]) == 1 for ts in big["top_stories"]))
     check("the first cut comes from the list with the most above its floor",
-          order[0] == "sea_press" and "taiwan_press" in order[:12] and "india_press" in order[:12],
+          order[0] == "sea_press" and "sea_business" in order[:12],
           str(order[:12]))
 
     # The size trim: same order, driven by rendered bytes instead of words.

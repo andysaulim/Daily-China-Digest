@@ -75,7 +75,7 @@ _SECTION_REGION = wordcount.SECTION_REGION
 _DEDUPE_ORDER = (
     "top_stories",
     "taiwan_government", "india_government", "sea_government",
-    "taiwan_press", "india_press", "sea_press",
+    "taiwan_press", "india_press", "sea_press", "sea_business",
     "editorials", "official_line",
 )
 _ALL_ITEM_SECTIONS = _DEDUPE_ORDER
@@ -149,6 +149,7 @@ WORD_CEILING = 3600
 # visit because it happened to be listed after a Volvo sales story.
 _TRIM_ORDER = (
     ("sea_press", 4),
+    ("sea_business", 0),
     ("india_press", 1),
     ("taiwan_press", 2),
     ("editorials", 2),
@@ -157,7 +158,7 @@ _TRIM_ORDER = (
     ("taiwan_government", 0),
 )
 _TRIM_STAGES = (
-    ("sea_press", "india_press", "taiwan_press"),
+    ("sea_press", "sea_business", "india_press", "taiwan_press"),
     ("editorials",),
     ("sea_government", "india_government", "taiwan_government"),
 )
@@ -796,6 +797,8 @@ def _enforce_tags(digest: dict, payload: dict) -> list[str]:
                 right_kind = "government" if (is_gov and gov_ok) or \
                     (not is_gov and kind == "government") else "press"
                 target = f"{region}_{right_kind}"
+                if section == "sea_business" and right_kind == "press" and region == "sea":
+                    target = section          # a press article on business stays here
                 if target == section:
                     kept.append(item)
                     continue
