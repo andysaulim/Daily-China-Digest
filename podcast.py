@@ -1001,6 +1001,8 @@ def build_script(digest: dict) -> str:
                 continue
             lead = _attribution(it, story, government)
             if by_country:
+                if str(it.get("country") or "").strip().upper() == "ASEAN":
+                    continue            # the 11 member states only, as printed
                 sea[key].append((str(it.get("country") or "").strip(), lead + story))
             else:
                 kept.append(lead + story)
@@ -1029,6 +1031,8 @@ def build_script(digest: dict) -> str:
         else:
             who = f"{src} writes"
         line = f'{who[0].upper() + who[1:]}: "{quote}"'
+        if country.upper() == "ASEAN":
+            continue                    # not printed, not read
         if country.lower() in SEA_ORDER:
             # Read inside its country, as the page prints it.
             sea["sea_eds"].append((country, line))

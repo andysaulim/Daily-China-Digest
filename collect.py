@@ -1557,6 +1557,10 @@ PRC_VISIT_FEEDS = {
 # perspectives (government, party, press, scholars, business). Taiwan and India feeds
 # stay in the registry but are not collected; add a region here to bring it back.
 ACTIVE_REGIONS = ("sea", "wire")
+# Dec 8 2026, Andy: "just the 11 countries in ASEAN". Feeds tagged ASEAN (the
+# Secretariat, Asia News Network) are not collected; the two ASEAN-wide visit
+# searches still feed the Visits panel.
+INACTIVE_COUNTRIES = ("ASEAN",)
 
 
 def _business(country: str, lang: str, *queries: str) -> dict:
@@ -3696,10 +3700,17 @@ def _feeds_where(pred) -> dict:
     return {n: s for n, s in FEEDS.items() if pred(s)}
 
 
+def _is_tier1(s: dict) -> bool:
+    """Collected as a regional source today: an active region, and not a paused
+    country unless it feeds the Visits panel."""
+    return (s["region"] != "prc" and s["region"] in ACTIVE_REGIONS
+            and not (s["country"] in INACTIVE_COUNTRIES and not s["visit"]))
+
+
 def _collect_tier1() -> list:
     """Taiwan, India and Southeast Asia (government, then press), then the wires."""
     articles = _collect_feeds(_feeds_where(
-        lambda s: s["region"] != "prc" and s["region"] in ACTIVE_REGIONS))
+_is_tier1))
     return _cap_zh(_dedup(articles))
 
 

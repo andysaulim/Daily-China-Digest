@@ -593,6 +593,10 @@ def test_collect_registry():
                 and region != "prc" for n, sp in group.items() if "relay" not in sp]
     check("feeds: every feed in a government group is a _gov spec, never press", not misfiled,
           ", ".join(misfiled[:5]))
+    tier1 = collect._feeds_where(collect._is_tier1)
+    check("feeds: the 11 member states only; an ASEAN-tagged feed is collected only for visits",
+          all(sp["visit"] for sp in tier1.values() if sp["country"] == "ASEAN")
+          and "ASEAN Secretariat" not in tier1, "")
     for flag in ("party", "business"):
         wrong = [n for n, sp in feeds.items() if sp.get(flag) and sp["kind"] != "press"]
         check(f"feeds: {flag} feeds are collected as press", not wrong, ", ".join(wrong[:5]))
@@ -1344,6 +1348,19 @@ def _visible(html_text: str) -> str:
 
 def _squash(text: str) -> str:
     return re.sub(r"[\W_]+", "", re.sub(r"\*+", "", str(text)).lower())
+
+
+def test_render_asean_dropped():
+    section("render: the 11 member states, no ASEAN block")
+    import render
+    d, _, _ = _processed()
+    d["sea_press"] = list(d.get("sea_press") or []) + [{
+        "country": "ASEAN", "source": "Asia News Network", "kicker": "Summit",
+        "headline": "Unique ASEAN block headline zq7", "body_text": "Body.",
+        "url": "https://asianews.network/x"}]
+    html = render.render_html(d)
+    check("an item tagged ASEAN does not print", "zq7" not in html)
+    check("the member-state blocks still print", "Vietnam" in html or "Indonesia" in html)
 
 
 def test_render():
@@ -4192,7 +4209,7 @@ def test_round3b_after_test3():
 
 if __name__ == "__main__":
     for t in (test_resolve, test_fulltext, test_collect_registry, test_digest_module, test_ranker,
-              test_run_postprocess_and_validate, test_ledger_roundtrip, test_render,
+              test_run_postprocess_and_validate, test_ledger_roundtrip, test_render, test_render_asean_dropped,
               test_length_trim_and_caps, test_word_count_is_one_definition, test_state_merge,
               test_email_size_guard, test_archive_and_pdf, test_health, test_cost_report,
               test_workflow_and_docs, test_subject_line, test_cost_is_recorded,
