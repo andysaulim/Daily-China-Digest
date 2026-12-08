@@ -45,7 +45,7 @@ government statements and words. The brief quotes local analysis; it writes none
   `india_press` (0-5), `sea_government` (0-8) / `sea_press` (2-14). Taiwan and India render
   as Government and Press. Southeast Asia renders BY COUNTRY: one block per country in a
   fixed order (Philippines, Vietnam, Indonesia, Malaysia, Singapore, Thailand, Cambodia,
-  Myanmar, Laos, Brunei, Timor-Leste, ASEAN), government items first. The code takes each
+  Myanmar, Laos, Brunei, Timor-Leste; since Dec 8 2026 no ASEAN block: `collect.INACTIVE_COUNTRIES` stops the ASEAN-tagged feeds except the two visit searches, and the renderer skips an item tagged ASEAN), government items first. The code takes each
   item's country from the article's feed tag, not from the model.
 - **Visits** (`prc_visits`, 0-8), the one dark card, ported from the Korea brief's DPRK
   panel. Since Dec 8 2026 it lists ONLY Chinese officials and delegations coming to the

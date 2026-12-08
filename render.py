@@ -1078,6 +1078,8 @@ def render(digest: dict) -> str:
 
     _sea: dict = {}
     def _put(country, persp, row):
+        if _place_name(country) == "ASEAN":
+            return                    # the brief prints the 11 member states only (Dec 8 2026)
         _sea.setdefault(_place_name(country) or "Region", {}).setdefault(persp, []).append(row)
     for item in _cn_items("sea_government"):
         _put(item.get("country"), "Government", _item_row(item, True))
@@ -1086,10 +1088,10 @@ def render(digest: dict) -> str:
     _eds_left = []
     for e in [e for e in (digest.get("editorials") or []) if isinstance(e, dict)]:
         _place = _place_name(e.get("country"))
-        if _place in _V2_PLACES[2:]:      # an ASEAN country or ASEAN itself
+        if _place in _V2_PLACES[2:-1]:    # one of the 11 ASEAN member states
             _kind = _str(e.get("kind")).lower() or "editorial"
             _put(e.get("country"), "Press" if _kind == "editorial" else "Scholars", _ed_row(e))
-        else:
+        elif _place != "ASEAN":
             _eds_left.append(e)
     for item in _cn_items("sea_party"):
         _put(item.get("country"), "Party", _item_row(item, False))
