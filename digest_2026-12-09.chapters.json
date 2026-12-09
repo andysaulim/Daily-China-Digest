@@ -1,0 +1,63 @@
+{
+ "version": "1.2.0",
+ "chapters": [
+  {
+   "startTime": 0.0,
+   "title": "Today's headlines",
+   "endTime": 32.26
+  },
+  {
+   "startTime": 32.26,
+   "title": "The morning memo",
+   "endTime": 76.46
+  },
+  {
+   "startTime": 76.46,
+   "title": "Philippine council condemns China's water cannon attack on coast…",
+   "url": "https://tribune.net.ph/2026/12/09/maritime-council-condemns-chinas-water-cannon-attack-on-pcg-vessel",
+   "endTime": 136.23
+  },
+  {
+   "startTime": 136.23,
+   "title": "TAO calls Taiwan legislator a 'pawn planted by external forces'",
+   "url": "https://www.epochtimes.com/gb/26/12/9/n14903924.htm",
+   "endTime": 166.0
+  },
+  {
+   "startTime": 166.0,
+   "title": "Chinese battery maker CATL joins $670 million EV plant launch in…",
+   "url": "https://investortrust.id/business/125070/prabowo-resmikan-pabrik-baterai-kendaraan-listrik-di-karawang-investasi-rp-12-33-triliun",
+   "endTime": 193.27
+  },
+  {
+   "startTime": 193.27,
+   "title": "Number of the day",
+   "endTime": 214.95
+  },
+  {
+   "startTime": 214.95,
+   "title": "Visits",
+   "endTime": 260.26
+  },
+  {
+   "startTime": 260.26,
+   "title": "Southeast Asia",
+   "endTime": 631.99
+  },
+  {
+   "startTime": 631.99,
+   "title": "What Beijing said",
+   "endTime": 677.7
+  },
+  {
+   "startTime": 677.7,
+   "title": "Coming up",
+   "endTime": 689.76
+  },
+  {
+   "startTime": 689.76,
+   "title": "Close",
+   "endTime": 701.57
+  }
+ ]
+}
