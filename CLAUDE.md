@@ -34,10 +34,34 @@ government statements and words. The brief quotes local analysis; it writes none
   source. Business papers are plain press; only chambers, associations and investment
   agencies are tagged `business`. Myanmar's National Unity Government is a party site, never
   Myanmar's government.
-- **Page order.** Today at a glance, What China did, Stat of the day, Visits, Taiwan,
-  India, Southeast Asia, Local analysis, What Beijing said, Upcoming. No market strip and
-  no wire: both were dropped Dec 4 2026 (`market_indicators` stays in the prompt as
-  background; `also_today` is stripped if a reply carries it).
+- **Dec 10 2026, from the Freeman Chair's feedback** (the lead and the visits repeated
+  Dec 9; the issue felt thin; give dollar figures; add a number bar and Chinese investment):
+  - **Number bar** (`render._v2_numbers`, ported from the Korea brief): STI, Hang Seng,
+    Shanghai, TAIEX, KLCI, USD/CNY, after Today at a glance. `collect._collect_markets`
+    fetches `^STI`, `^TWII`, `^KLSE` and the `FX_CURRENCIES` rates from Yahoo; a missing
+    figure shows "No data".
+  - **Dollar figures** (`fx.py`, `run._add_usd`): the model writes money as the source gives
+    it and never converts; code adds "($X)" from the morning's rates, outside quotations
+    only. The stat of the day carries it as `number_usd`.
+  - **Chinese investment** (`cn_investment`, 0-6, its own card after Visits): investor,
+    project, amount, sector, status, from the Southeast Asia request; fed by
+    `collect.SEA_INVESTMENT_FEEDS`; `run._gate_investment` keeps only regional articles that
+    name a Chinese investor. `_dedupe_within` gives it first claim over Business and Press.
+  - **Repeat leads** (`run._demote_repeat_leads`): the ledger now records each entry's
+    `section`; a top story that matches a lead or visit of the last two issues, or rests on
+    an article over 36 hours old, goes to the back and is cut unless needed for the minimum
+    of three. The frame sees the same list (`digest._leads_block`).
+  - **Visits carried forward** must pass the same tests as new ones (to the region, not
+    concluded, one per person and place); an undated one is carried 4 days; carried visits
+    print as one line under "Reported earlier".
+  - **`run._ARTICLE_SECTIONS` is built from the schema.** `sea_party` and `sea_business` had
+    been left out on Dec 8, so they skipped the URL gate, the cross-day check and the ledger.
+  - **Fill.** The Southeast Asia request reads more (`SPLIT_CAPS["sea"]` raised) and is told
+    to place at least 12 press items when the blocks have them: Dec 9 and 10 ran 1,762 and
+    1,658 words with only five items dropped by gates, so the model, not the filter, was thin.
+- **Page order.** Today at a glance, number bar, What China did, Stat of the day, Visits,
+  Chinese investment, Southeast Asia by country, Local analysis, What Beijing said,
+  Upcoming. No wire (`also_today` is stripped if a reply carries it).
 - **What China did** (`top_stories`, 3-5). Each story carries `coverage` (0-4): one line
   per capital on how a government or outlet there reported the same action. Several
   outlets on ONE story live here, not in the regional lists.

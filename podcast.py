@@ -705,6 +705,7 @@ CUE_TAIWAN_PRESS = "From Taiwan's press."
 CUE_INDIA_GOV = "From India's government."
 CUE_INDIA_PRESS = "From India's press."
 CUE_VISITS = "Visits."
+CUE_INVEST = "Chinese investment."
 VISITS_TO_REGION = "Chinese officials in the region:"
 VISITS_TO_CHINA = "Regional officials in China:"
 # Southeast Asia is read country by country, each country's government
@@ -755,13 +756,13 @@ COVERAGE_WORDS = 32
 VISIT_LINES = 4
 # (section, keep at least): trimmed in this order, one item at a time.
 ROUNDUP_TRIM = (
-    ("ahead", 3), ("sea_press", 8), ("india_press", 4), ("taiwan_press", 4), ("editorials", 4),
+    ("invest", 3), ("ahead", 3), ("sea_press", 8), ("india_press", 4), ("taiwan_press", 4), ("editorials", 4),
     ("sea_gov", 4), ("india_gov", 3), ("taiwan_gov", 3), ("visits", 3),
     ("sea_press", 6), ("india_press", 3), ("taiwan_press", 3), ("editorials", 3), ("ahead", 2),
     ("sea_press", 4), ("india_press", 2), ("taiwan_press", 2), ("sea_gov", 3), ("india_gov", 2),
     ("taiwan_gov", 2), ("visits", 2), ("coverage", 1), ("editorials", 2),
     ("sea_press", 3), ("india_press", 1), ("sea_gov", 2), ("india_gov", 1), ("taiwan_gov", 1),
-    ("ahead", 1), ("sea_press", 2), ("taiwan_press", 1), ("editorials", 1), ("visits", 1),
+    ("ahead", 1), ("sea_press", 2), ("taiwan_press", 1), ("editorials", 1), ("visits", 1), ("invest", 1),
     ("sea_press", 1), ("sea_gov", 1))
 # The business and analysis lines of a country go with the press lists.
 ROUNDUP_TRIM = tuple(x for key, floor in ROUNDUP_TRIM
@@ -991,6 +992,18 @@ def build_script(digest: dict) -> str:
     visits = _visit_lines(digest)
     if visits:
         sections.append(("visits", CUE_VISITS, visits))
+
+    # Chinese investment (Dec 10 2026): each deal's one sentence, which
+    # already carries the dollar figure fx.py added. Trimmed with the press.
+    invest = []
+    for it in _items(digest, "cn_investment"):
+        story = _story(it, "body_text", ITEM_WORDS)
+        if story and fresh(story):
+            country = speakable(it.get("country") or "").rstrip(".")
+            where = (("the " if country == "Philippines" else "") + country) if country else ""
+            invest.append((f"In {where}, " + _lower_first(story)) if where and country.lower() not in story.lower() else story)
+    if invest:
+        sections.append(("invest", CUE_INVEST, invest))
 
     sea: dict[str, list] = {"sea_gov": [], "sea_party": [], "sea_press": [], "sea_eds": [], "sea_biz": []}  # (country, spoken item)
     for key, name, cue, government, by_country in REGION_SECTIONS:

@@ -205,6 +205,20 @@
       "original_headline": "示例标题：报纸原标题"
     }
   ],
+  "cn_investment": [
+    {
+      "headline": "Example headline 1: placeholder for the outlet's own headline",
+      "body_text": "Illustrative placeholder. A real item states who will invest what, where, and who said so.",
+      "source": "Example Business Daily",
+      "url": "https://example.org/demo/cn_investment-1",
+      "country": "Indonesia",
+      "investor": "Example Chinese company",
+      "project": "Example plant in an example province",
+      "amount": "Rp10 trillion",
+      "sector": "Example",
+      "status": "announced"
+    }
+  ],
   "editorials": [
     {
       "source": "Example Daily",

@@ -2130,6 +2130,44 @@ SEA_PRESS_EXTRA_FEEDS = {
     'Diligente': _press('Timor-Leste', 'PT', 'diligenteonline.com'),
 }
 
+# Chinese investment announced in the region (Dec 10 2026, for cn_investment):
+# a search of each country's own press, in its language, for a Chinese firm
+# investing, signing or building. Tagged business, so the articles reach the
+# Southeast Asia request's business block, from which cn_investment draws first.
+def _investment(country: str, lang: str, *queries: str) -> dict:
+    spec = _topic(country, lang, *queries)
+    spec["business"] = True
+    spec["investment"] = True
+    return spec
+
+
+SEA_INVESTMENT_FEEDS = {
+    "Chinese investment in the Philippines": _investment("Philippines", "EN",
+        '(Chinese OR China) (investment OR invest OR plant OR factory OR "joint venture" OR MOU) (billion OR million OR pesos)'),
+    "Đầu tư Trung Quốc tại Việt Nam": _investment("Vietnam", "VI",
+        '("nhà đầu tư Trung Quốc" OR "doanh nghiệp Trung Quốc" OR "vốn Trung Quốc" OR "tập đoàn Trung Quốc") ("đầu tư" OR "nhà máy" OR "dự án")'),
+    "Investasi China di Indonesia": _investment("Indonesia", "ID",
+        '("investasi China" OR "investasi Tiongkok" OR "perusahaan China" OR "investor China") (pabrik OR smelter OR proyek OR triliun)'),
+    "Chinese investment in Malaysia": _investment("Malaysia", "EN",
+        '(Chinese OR China) (investment OR plant OR factory OR "data centre" OR "joint venture") (billion OR million OR RM)'),
+    "中资在马来西亚 (Malaysia, Chinese press)": _investment("Malaysia", "ZH",
+        '(中资 OR 中国企业 OR 中企) (投资 OR 设厂 OR 工厂 OR 签约) 马来西亚'),
+    "Chinese investment in Singapore": _investment("Singapore", "EN",
+        '("Chinese firm" OR "Chinese company" OR "Chinese companies") (invest OR investment OR headquarters OR plant) Singapore'),
+    "ทุนจีนลงทุนในไทย": _investment("Thailand", "TH",
+        '(ทุนจีน OR นักลงทุนจีน OR บริษัทจีน) (ลงทุน OR โรงงาน OR BOI)'),
+    "Chinese investment in Cambodia": _investment("Cambodia", "EN",
+        'Chinese (investment OR factory OR "special economic zone" OR CDC OR project) (million OR billion) Cambodia'),
+    "Chinese investment in Myanmar": _investment("Myanmar", "EN",
+        'Chinese (investment OR project OR "economic corridor" OR factory OR mine) Myanmar'),
+    "Chinese investment in Laos": _investment("Laos", "EN",
+        'Chinese (investment OR concession OR project OR factory OR "special economic zone") Laos'),
+    "Chinese investment in Brunei": _investment("Brunei", "EN",
+        '(Chinese OR China) (investment OR Hengyi OR project OR "joint venture") Brunei'),
+    "Chinese investment in Timor-Leste": _investment("Timor-Leste", "EN",
+        '(Chinese OR China) (investment OR project OR loan OR contract) Timor-Leste'),
+}
+
 # Native Chinese-language press across ASEAN (Dec 8 2026, Andy: "wherever there's
 # chinese press in those countries that's native"). Each domain was confirmed only by
 # indexed 2026 article pages found through web search; no feed was fetched from the
@@ -2180,6 +2218,7 @@ FEED_GROUPS = [
     ("sea",    "press",      SEA_PRESS_FEEDS,       24),
     ("sea",    "press",      SEA_BUSINESS_FEEDS,    48),
     ("sea",    "press",      SEA_CHINESE_PRESS_FEEDS, 24),
+    ("sea",    "press",      SEA_INVESTMENT_FEEDS,  48),
     ("sea",    "press",      SEA_PARTY_FEEDS,       48),
     ("sea",    "press",      SEA_PARTY_SITES,       48),
     ("sea",    "press",      SEA_BUSINESS_SITES,    48),
@@ -3794,6 +3833,16 @@ def _build_xinhua_summary(tier4_articles: list) -> dict:
 # MARKET DATA
 # ─────────────────────────────────────────────────────────────────────────────
 
+# Currencies the brief converts to US dollars (fx.add_usd), with a sane band
+# for units per dollar. Brunei's dollar is pegged to Singapore's.
+FX_CURRENCIES = {
+    "CNY": (5.5, 9.0), "HKD": (7.6, 8.0), "TWD": (25, 40), "SGD": (1.0, 2.0),
+    "MYR": (3.0, 6.0), "IDR": (12000, 20000), "THB": (25, 45), "PHP": (45, 70),
+    "VND": (20000, 32000), "KHR": (3500, 4600), "LAK": (15000, 30000),
+    "MMK": (1800, 5000), "BND": (1.0, 2.0),
+}
+
+
 def _collect_markets() -> dict:
     """Fetch China market strip with Yahoo primary + Stooq fallback.
 
@@ -3815,6 +3864,13 @@ def _collect_markets() -> dict:
         "usd_cny":       "CNY=X",
         "usd_cnh":       "CNH=X",
         "brent":         "BZ=F",
+        # The number bar (Dec 10 2026): Singapore, Taipei and Kuala Lumpur
+        # beside Shanghai and Hong Kong.
+        "sti":           "^STI",
+        "taiex":         "^TWII",
+        "klci":          "^KLSE",
+        # Exchange rates for fx.add_usd, units of each currency per US dollar.
+        **{f"usd_{c.lower()}": f"{c}=X" for c in FX_CURRENCIES if c != "CNY"},
     }
     STOOQ_SYMBOLS = {
         "sse_composite": "^shc",
@@ -3826,13 +3882,17 @@ def _collect_markets() -> dict:
     _SANITY_RANGES = {
         "sse_composite": (1500, 6500),
         "hang_seng":     (10000, 35000),
+        "sti":           (2000, 7000),
+        "taiex":         (8000, 45000),
+        "klci":          (1000, 2500),
+        **{f"usd_{c.lower()}": r for c, r in FX_CURRENCIES.items()},
         "usd_cny":       (5.5, 9.0),
         "usd_cnh":       (5.5, 9.0),
         "brent":         (40, 200),
     }
 
     def _format_value(key, price):
-        if key in ("sse_composite", "hang_seng"):
+        if key in ("sse_composite", "hang_seng", "sti", "taiex", "klci"):
             return f"{price:,.2f}"
         return f"{price:.4f}" if "usd_" in key else f"{price:.2f}"
 
@@ -3885,7 +3945,9 @@ def _collect_markets() -> dict:
     def _fetch_stooq(key):
         import csv as _csv
         import io as _io
-        symbol = STOOQ_SYMBOLS[key]
+        symbol = STOOQ_SYMBOLS.get(key)
+        if not symbol:
+            return None
         try:
             url = f"https://stooq.com/q/d/l/?s={symbol}&i=d"
             resp = requests.get(url, timeout=10,

@@ -78,6 +78,7 @@ U = {
     "my_press": "https://www.thestar.com.my/news/nation/2026/09/04/wisma-putra-weekly-briefing",
     "my_biz": "https://www.sinchew.com.my/news/20260904/finance/7000001",
     "vn_party": "https://dangcongsan.vn/thoi-su/doan-dai-bieu-dang-tham-trung-quoc-700001.html",
+    "id_invest": "https://www.kontan.co.id/news/catl-pabrik-baterai-karawang-700001",
     "ph_editorial": "https://www.inquirer.net/opinion/editorial/450002",
     "in_column": "https://www.thehindu.com/opinion/lead/border-talks-column/article70000002.ece",
     "sg_thinktank": "https://www.example-institute.sg/commentary/scarborough-2026-09",
@@ -181,6 +182,10 @@ def make_payload():
             _art("China, Cambodia begin joint naval exercise at Ream", U["kh_press"],
                  "The exercise at Ream Naval Base will run for five days.", "Khmer Times", "sea",
                  "press", "Cambodia", state_linked=True),
+            _art("CATL dan IBC teken investasi pabrik baterai Rp 96 triliun di Karawang", U["id_invest"],
+                 "CATL, perusahaan baterai asal China, dan Indonesia Battery Corporation meneken "
+                 "investasi pabrik baterai senilai Rp 96 triliun di Karawang, kata Menteri Investasi.",
+                 "Kontan", "sea", "press", "Indonesia", "ID", business=True),
             _art("Party delegation visits China, signs cadre training plan with CPC", U["vn_party"],
                  "A delegation of the Communist Party of Vietnam's Central Commission for External "
                  "Relations held talks with the CPC International Department in Beijing and signed a "
@@ -412,6 +417,15 @@ def make_digest():
              "country": "Malaysia", "headline": "Wisma Putra holds weekly briefing",
              "body_text": "The ministry held its regular press briefing; specific details were "
                           "not provided."},
+        ],
+        "cn_investment": [
+            {"url": U["id_invest"], "source": "Kontan", "country": "Malaysia", "lang": "ID",
+             "investor": "CATL", "project": "Battery plant in Karawang, West Java",
+             "amount": "Rp96 trillion", "sector": "Batteries", "status": "signed",
+             "original_headline": "CATL dan IBC teken investasi pabrik baterai Rp 96 triliun di Karawang",
+             "headline": "CATL and IBC sign Rp 96 trillion battery plant investment in Karawang",
+             "body_text": "Kontan reported CATL and Indonesia Battery Corporation signing a Rp96 trillion "
+                          "battery plant investment in Karawang, the investment minister said."},
         ],
         "sea_party": [
             {"url": U["vn_party"], "source": "Đảng Cộng sản Việt Nam",
@@ -1430,10 +1444,11 @@ def test_render():
     check("render: sea items show their country", "vietnam" in seen and "indonesia" in seen)
     check("render: no placeholder links",
           'href="#"' not in html.replace('href="#top"', "") and 'href=""' not in html)
-    # The market strip was removed from the page (contract v2): the figures stay
-    # in the payload and the prompt, and nothing renders them.
-    check("render: the market strip is not rendered",
-          "1.75%" not in html and "3,450.12" not in html)
+    # The number bar (Dec 10 2026): six markets, a figure the data lacks as
+    # "No data"; the old strip's bond yield and LPR are still not rendered.
+    check("render: the number bar shows the regional markets and the yuan",
+          all(l in html for l in (">STI<", ">Hang Seng<", ">Shanghai<", ">TAIEX<", ">KLCI<", ">USD/CNY<"))
+          and "3,450.12" in html and "1.75%" not in html)
     check("render: utility links present",
           all(u in links for u in (d["web_url"], d["archive_url"])))
 
@@ -1501,6 +1516,9 @@ def _long_digest(seed=3):
         d[sec] = [{"headline": u(9), "body_text": u(80), "source": f"Outlet {i}",
                    "kicker": "Topic", "country": "Vietnam",
                    "url": f"https://ex.com/{sec}/{i}"} for i in range(cap + 2)]
+    d["cn_investment"] = [{"headline": u(9), "body_text": u(30), "source": f"Biz {i}", "country": "Vietnam",
+                           "investor": "Chinese firm", "project": u(5), "status": "announced",
+                           "url": f"https://ex.com/inv/{i}"} for i in range(8)]
     d["editorials"] = [{"headline": u(9), "quote": u(40), "source": f"Paper {i}",
                         "country": "India", "url": f"https://ex.com/e/{i}"} for i in range(8)]
     for i, ts in enumerate(d["top_stories"]):
@@ -1517,7 +1535,7 @@ def test_length_trim_and_caps():
                                "taiwan_government": (0, 4), "taiwan_press": (0, 5),
                                "india_government": (0, 4), "india_press": (0, 5),
                                "sea_government": (0, 10), "sea_press": (2, 16),
-                               "sea_party": (0, 6), "sea_business": (0, 6), "editorials": (0, 8), "official_line": (1, 5),
+                               "sea_party": (0, 6), "sea_business": (0, 6), "cn_investment": (0, 6), "editorials": (0, 8), "official_line": (1, 5),
                                "prc_visits": (0, 8), "calendar_watch": (0, 5)},
           str(run.SECTION_CAPS))
     check("Southeast Asia's lists are the longest",
@@ -1527,7 +1545,7 @@ def test_length_trim_and_caps():
           and run.COVERAGE_MAX == 4)
     check("trim order is the contract's: press, Local Analysis to two, governments",
           run._TRIM_ORDER == (("sea_press", 4), ("sea_business", 0), ("sea_party", 0), ("india_press", 1), ("taiwan_press", 2),
-                              ("editorials", 2), ("sea_government", 1),
+                              ("editorials", 2), ("cn_investment", 2), ("sea_government", 1),
                               ("india_government", 0), ("taiwan_government", 0)),
           str(run._TRIM_ORDER))
     check("the stages are the trim order, grouped",

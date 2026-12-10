@@ -189,6 +189,9 @@ def build_digest(payload: dict, date_str: str = "") -> dict:
     digest["prc_visits"] = []
 
     digest["calendar_watch"] = []
+    # Chinese investment needs an investor and a project the model reads out
+    # of the article; without a model the list stays empty.
+    digest["cn_investment"] = []
 
     # The memo and the subject line are the lead headlines, attributed. Nothing
     # is summarized or joined that an outlet did not write.

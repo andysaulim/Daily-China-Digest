@@ -75,6 +75,7 @@ _SECTION_REGION = wordcount.SECTION_REGION
 _DEDUPE_ORDER = (
     "top_stories",
     "taiwan_government", "india_government", "sea_government",
+    "cn_investment",
     "taiwan_press", "india_press", "sea_press", "sea_party", "sea_business",
     "editorials", "official_line",
 )
@@ -154,13 +155,14 @@ _TRIM_ORDER = (
     ("india_press", 1),
     ("taiwan_press", 2),
     ("editorials", 2),
+    ("cn_investment", 2),
     ("sea_government", 1),
     ("india_government", 0),
     ("taiwan_government", 0),
 )
 _TRIM_STAGES = (
     ("sea_press", "sea_business", "sea_party", "india_press", "taiwan_press"),
-    ("editorials",),
+    ("editorials", "cn_investment"),
     ("sea_government", "india_government", "taiwan_government"),
 )
 _TRIM_FLOOR = dict(_TRIM_ORDER)
@@ -2012,6 +2014,66 @@ def _ledger_recent_leads(entries: list, today, issues: int = 2) -> list[str]:
 LEAD_MAX_AGE_HOURS = 36
 
 
+INVESTMENT_SECTION = "cn_investment"
+INVESTMENT_STATUSES = ("announced", "signed", "approved", "construction", "opened")
+
+
+def _gate_investment(digest: dict, payload: dict) -> list[str]:
+    """Chinese investment announced in the region (Dec 10 2026). An item is a
+    Southeast Asian article (a wire or PRC article never fills it), its
+    country is the article's own tag, it names a Chinese investor or China,
+    and its status is one the renderer knows. The same article is not also
+    printed under Business or Press: _dedupe_within gives this list first
+    claim."""
+    log = []
+    items = digest.get(INVESTMENT_SECTION)
+    if not isinstance(items, list):
+        return log
+    arts = _article_index(payload)
+    kept = []
+    for it in items:
+        if not isinstance(it, dict):
+            continue
+        art = arts.get(_item_url(it)) or {}
+        reason = ""
+        if not art:
+            reason = "no collected article"
+        elif art.get("region") and _region_of(art) != "sea":
+            reason = f"not the region's own reporting (tagged {_region_of(art)})"
+        else:
+            text = " ".join(str(x or "") for x in (it.get("investor"), it.get("headline"), it.get("body_text"),
+                                                     art.get("title"), (art.get("summary") or "")[:600]))
+            if not _china_in(text, str(art.get("lang") or "EN")):
+                reason = "names no Chinese investor"
+            elif not (str(it.get("investor") or "").strip() or str(it.get("project") or "").strip()):
+                reason = "no investor or project"
+        if reason:
+            log.append(f"    - {INVESTMENT_SECTION}: dropped '{_primary_title(it)[:50]}' ({reason})")
+            _note_drop(INVESTMENT_SECTION, it, reason)
+            continue
+        if art.get("country"):
+            it["country"] = str(art["country"])
+        st = str(it.get("status") or "").strip().lower()
+        it["status"] = st if st in INVESTMENT_STATUSES else "announced"
+        kept.append(it)
+    digest[INVESTMENT_SECTION] = kept
+    return log
+
+
+def _add_usd(digest: dict, payload: dict) -> list[str]:
+    """A US dollar figure after each local-currency amount, from the morning's
+    rates (fx.py). Dec 10 2026, from the Freeman Chair: local currency first,
+    dollars beside it."""
+    import fx
+    rates = fx.rates_from_markets(payload.get("market_indicators") or digest.get("market_indicators"))
+    n = fx.apply(digest, rates)
+    _PP_STATS["usd_added"] = n
+    if rates:
+        digest["fx_as_of"] = next((v.get("as_of") for k, v in (payload.get("market_indicators") or {}).items()
+                                   if k.startswith("usd_") and isinstance(v, dict) and v.get("as_of")), "")
+    return [f"    - money: a dollar figure added in {n} field(s) ({len(rates)} rates)"] if n else []
+
+
 def _demote_repeat_leads(digest: dict, payload: dict, now: datetime | None = None) -> list[str]:
     """A top story is a NEW action by China. One that is the same story as a
     lead or a visit of the last two issues, or that rests on an article
@@ -3360,8 +3422,10 @@ def _postprocess_digest(digest: dict, payload: dict, prev_urls: set, prev_titles
     log += _gate_key_stat(digest)
     log += _enforce_source_diversity(digest)
     log += _gate_visits(digest, payload, visits, today)
+    log += _gate_investment(digest, payload)
     log += _verify_inline_quotes(digest, payload)
     log += _label_lean(digest, payload)
+    log += _add_usd(digest, payload)
     # Caps first (a slice), then the Southeast Asia lists into country order,
     # then length (drops the weakest items). All three run after the filters
     # above so they measure what will actually ship.

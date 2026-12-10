@@ -55,6 +55,7 @@ ITEM_SECTIONS = (
     "taiwan_government", "taiwan_press",
     "india_government", "india_press",
     "sea_government", "sea_party", "sea_press", "sea_business",
+    "cn_investment",
     "editorials", "official_line", "prc_visits", "calendar_watch",
 )
 
@@ -80,6 +81,9 @@ SECTION_CAPS = {
     "sea_press":         (2, 16),
     "sea_party":         (0, 6),
     "sea_business":      (0, 6),
+    # Chinese investment announced in the region (Dec 10 2026): investor,
+    # project, amount, sector, status. Its own card, after Visits.
+    "cn_investment":     (0, 6),
     # `editorials` is the Local Analysis section: a paper's editorial, a signed
     # column or a regional think tank's paper. The key name did not change.
     "editorials":        (0, 8),
