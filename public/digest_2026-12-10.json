@@ -1,0 +1,488 @@
+{
+  "digest_date": "Thursday, December 10, 2026",
+  "re_line": "RE: CCG water cannons PH ship off Ilocos Norte · Zhuhai airshow flexes PLA arsenal · Zhao Leji to visit Indonesia Dec 12-18",
+  "morning_memo": [
+    "The Philippines' National Maritime Council condemned a China Coast Guard water cannon strike on the BRP Teresa Magbanua on Dec 5 off Ilocos Norte, calling it a \"dangerous maneuver,\" per BusinessWorld.",
+    "Foreign Ministry spokesperson **Mao Ning** defended the water cannon strike, saying the Philippine vessel was disrupting \"normal scientific research,\" per Daily Tribune.",
+    "NPC Standing Committee Chairman **Zhao Leji** will visit Indonesia and Algeria from *Dec 12 to 18* at the invitation of their legislative speakers, Chinanews reported."
+  ],
+  "key_stat": {
+    "number": "¥8.52 trillion",
+    "label": "China-ASEAN two-way trade, Jan-Nov 2026",
+    "context": "Customs data cited by Jian Hua Daily show China-ASEAN trade grew 24.8% year-on-year over the first eleven months of 2026.",
+    "source": "Jian Hua Daily",
+    "url": "https://www.jianhuadaily.com/20261210/381758"
+  },
+  "top_stories": [
+    {
+      "url": "https://tribune.net.ph/2026/12/08/beijing-pushes-back-vs-diplomatic-protest",
+      "source": "Daily Tribune",
+      "category_tag": "Philippines",
+      "headline": "China Coast Guard water cannons Philippine ship, Beijing defends action",
+      "body": "A China Coast Guard vessel used a water cannon against the Philippine Coast Guard's BRP Teresa Magbanua off Ilocos Norte on Dec 5, after the PCG ship challenged what the Philippines calls \"unauthorized marine scientific research\" by a Chinese vessel. Foreign Ministry spokesperson **Mao Ning** defended the action, accusing the Philippine ship of disrupting \"normal scientific research,\" Daily Tribune reported.",
+      "src_line": "Daily Tribune",
+      "so_what": null,
+      "coverage": [
+        {
+          "place": "Philippines",
+          "kind": "government",
+          "source": "PH Coast Guard, via BusinessWorld",
+          "line": "The Philippines' National Maritime Council \"condemned\" the China Coast Guard's \"use of water cannons and dangerous maneuvers\" against the PCG vessel.",
+          "url": "https://bworldonline.com/the-nation/2026/12/09/799909/nmc-condemns-china-coast-guards-actions-in-philippine-waters-china-blasts-water-cannon-at-pcg-vessel-off-ilocos-norte/"
+        }
+      ]
+    },
+    {
+      "url": "https://www.rappler.com/world/asia-pacific/china-flexes-military-muscle-at-air-show-as-us-rivalry-intensifies/",
+      "source": "Rappler",
+      "category_tag": "South China Sea",
+      "headline": "Zhuhai air show buildup complicates US plans for Taiwan, South China Sea",
+      "body": "China displayed its expanding arsenal at Airshow China in Zhuhai, with Rappler reporting analysts say the buildup is \"complicating US military planning for any potential conflict over Taiwan and the hotly disputed South China Sea.\" The report cited China's integration of new systems as a factor in regional contingency planning.",
+      "src_line": "Rappler",
+      "so_what": null,
+      "coverage": []
+    },
+    {
+      "url": "https://www.chinanews.com.cn/gn/2026/12-09/10745461.shtml",
+      "source": "中国新闻网",
+      "category_tag": "Southeast Asia",
+      "headline": "China's top legislator Zhao Leji to visit Indonesia, Algeria Dec 12-18",
+      "body": "NPC Standing Committee Chairman **Zhao Leji** will make official visits to Algeria and Indonesia from Dec 12 to 18, at the invitation of the two countries' legislative speakers, Chinanews reported. The Indonesian leg comes at the invitation of the House of Representatives speaker, per the report.",
+      "src_line": "中国新闻网 (Chinanews)",
+      "so_what": "Zhao Leji is due in Indonesia as part of a trip running Dec 12-18.",
+      "coverage": [
+        {
+          "place": "Thailand",
+          "kind": "government",
+          "source": "กระทรวงการต่างประเทศ",
+          "line": "Deputy PM and Foreign Minister Sihasak Phuangketkeow joined the Prime Minister to meet Fujian party secretary Zhao Long, agreeing to promote cooperation in agricultural trade, clean energy R&D and tourism.",
+          "url": "https://www.mfa.go.th/en/content/thxiamen-eng?page=5d5bd3cb15e39c306002a9ac&menu=5d5bd3cb15e39c306002a9ae"
+        }
+      ],
+      "lang": "ZH",
+      "original_headline": "赵乐际将访问阿尔及利亚、印度尼西亚"
+    }
+  ],
+  "official_line": [
+    {
+      "speaker": "Mao Ning",
+      "role": "Foreign Ministry spokesperson",
+      "topic": "South Africa's \"Taiwan, China\" listing",
+      "statement": "It is absolutely right for South Africa to list the Taiwan region as \"Taiwan, China,\" which once again shows international commitment to the one-China principle.",
+      "original_zh": null,
+      "addressed_to": "Taiwan",
+      "context": "South Africa listed the Taiwan region as \"Taiwan, China\" on its official government websites.",
+      "source": "CGTN",
+      "url": "https://news.cgtn.com/news/2026-12-09/Foreign-Ministry-applauds-South-Africa-s-Taiwan-China-listing-1SJQciDxrLa/p.html"
+    },
+    {
+      "speaker": "毛宁 (Mao Ning)",
+      "role": "Foreign Ministry spokesperson",
+      "topic": "Taiwan's non-invitation to APEC",
+      "statement": "China's Taiwan region's participation in APEC-related activities must be handled in accordance with the one-China principle.",
+      "original_zh": "中国台湾地区参与APEC的有关活动，必须按照一个中国原则处理。",
+      "addressed_to": "Taiwan",
+      "context": "Taiwan authorities said they had not received a formal invitation to the APEC meeting in Shenzhen.",
+      "source": "新浪网 (Sina)",
+      "url": "https://www.sina.cn/news/detail/5374612184498570.html"
+    },
+    {
+      "speaker": "朱凤莲 (Zhu Fenglian)",
+      "role": "Taiwan Affairs Office spokesperson",
+      "topic": "\"Hellscape\" defense concept",
+      "statement": "Taiwan belongs to the entire Chinese people, and compatriots on both sides of the strait should join hands to oppose \"Taiwan independence\" separatist activities and external interference, and never allow the DPP authorities to collude with external forces to turn Taiwan into \"hell,\" and never allow Taiwan compatriots to become \"cannon fodder for war.\"",
+      "original_zh": "台湾是全体中国人民的台湾，两岸同胞应当携手反对“台独”分裂活动和外部势力干涉，决不允许民进党当局勾连外部势力把台湾变成“地狱”，决不允许把台湾同胞变成“战争炮灰”。",
+      "addressed_to": "Taiwan",
+      "context": "A reporter asked about a Wall Street Journal report on Taiwan's unmanned-vehicle-centered \"hellscape\" defense concept.",
+      "source": "旅日侨网 (citing TAO briefing)",
+      "url": "https://www.jpchinapress.com/static/content/SS/2026-12-09/1580275558930061018.html"
+    }
+  ],
+  "prc_visits": [
+    {
+      "direction": "to_region",
+      "official": "Zhao Leji",
+      "title": "NPC Standing Committee Chairman",
+      "destination": "Indonesia",
+      "dates": "Dec 12-18",
+      "status": "announced",
+      "detail": "Zhao Leji will visit Indonesia at the invitation of the House of Representatives speaker, as part of a trip that also includes Algeria, Chinanews reported.",
+      "source": "中国新闻网 (Chinanews)",
+      "url": "https://www.chinanews.com.cn/gn/2026/12-09/10745461.shtml",
+      "first_reported": "2026-12-09"
+    },
+    {
+      "direction": "to_region",
+      "official": "Chung Phuc Hung",
+      "title": "Deputy Director, Information and Procuratorial Technology Center, Supreme People's Procuratorate of China",
+      "destination": "Vietnam",
+      "status": "concluded",
+      "detail": "Led a Chinese Supreme People's Procuratorate delegation to meet Dong Thap's People's Procuracy for a working visit and exchange of experience.",
+      "source": "dangcongsan.vn (state-linked)",
+      "url": "https://dangcongsan.vn/dongthap/xay-dung-dang/vksnd-tinh-dong-thap-tiep-lam-viec-va-trao-doi-kinh-nghiem-voi-doan-dai-bieu-vksnd-toi-cao-trung-quoc.html",
+      "first_reported": "2026-12-08",
+      "carried": true
+    },
+    {
+      "direction": "to_china",
+      "official": "To Lam",
+      "title": "General Secretary and State President",
+      "destination": "China",
+      "from": "Vietnam",
+      "status": "announced",
+      "detail": "Vietnam's General Secretary and President To Lam will make a state visit to China with his spouse, Deputy Foreign Minister Nguyen Minh Vu said.",
+      "source": "Bộ Ngoại giao Việt Nam",
+      "url": "https://vnembassy-beijing.mofa.gov.vn/vi/web/guest/tin-chi-tiet/chi-tiet/uy-vien-trung-uong-dang-pho-bi-thu-dang-uy-bo-thu-truong-thuong-truc-bo-ngoai-giao-nguyen-minh-vu-tra-loi-phong-van-truoc-chuyen-tham-cap-nha-nuoc-den-trung-quoc-cua-tong-bi-thu-chu-tich-nuoc-to-lam-va-phu-nhan-59410-140.html",
+      "first_reported": "2026-12-06",
+      "carried": true
+    },
+    {
+      "direction": "to_china",
+      "official": "Chen Yu-jen",
+      "title": "Kinmen County Magistrate-elect and Legislator",
+      "destination": "Beijing",
+      "from": "Taiwan",
+      "status": "concluded",
+      "detail": "Met Taiwan Affairs Office Director Song Tao in Beijing shortly after winning the Kinmen magistrate race, PTS reported.",
+      "source": "PTS",
+      "url": "https://news.pts.org.tw/article/838919",
+      "first_reported": "2026-12-07",
+      "carried": true
+    },
+    {
+      "direction": "to_china",
+      "official": "To Lam, General Secretary and State President of Vietnam",
+      "title": "Vietnam's Deputy Foreign Minister Nguyen Minh Vu gives interview ahead of state visit to China by To Lam and his spouse",
+      "destination": "China",
+      "from": "Vietnam",
+      "status": "announced",
+      "detail": "Deputy Foreign Minister Nguyen Minh Vu answered an interview ahead of the state-level visit to China by General Secretary and State President To Lam and his spouse.",
+      "source": "Đại sứ quán Việt Nam tại Trung Quốc (Bộ Ngoại giao Việt Nam)",
+      "url": "https://vnembassy-beijing.mofa.gov.vn/vi/web/guest/tin-chi-tiet/chi-tiet/uy-vien-trung-uong-dang-pho-bi-thu-dang-uy-bo-thu-truong-thuong-truc-bo-ngoai-giao-nguyen-minh-vu-tra-loi-phong-van-truoc-chuyen-tham-cap-nha-nuoc-den-trung-quoc-cua-tong-bi-thu-chu-tich-nuoc-to-lam-va-phu-nhan-59410-140.html",
+      "first_reported": "2026-12-07",
+      "carried": true
+    },
+    {
+      "direction": "to_region",
+      "official": "Lu Shan",
+      "title": "Shanghai Vice Mayor",
+      "destination": "Taiwan",
+      "status": "announced",
+      "detail": "Shanghai is expected to send Vice Mayor Lu Shan to lead its delegation to the Taipei-Shanghai Forum, with MAC Chairman Chiu Chui-cheng noting Shanghai sent a vice mayor in 2024 as well.",
+      "source": "中央社 CNA",
+      "url": "https://www.cna.com.tw/news/acn/202612070087.aspx",
+      "first_reported": "2026-12-07",
+      "carried": true
+    },
+    {
+      "direction": "to_china",
+      "official": "Chen Yu-chen",
+      "title": "Kinmen County Magistrate-elect",
+      "destination": "Beijing",
+      "from": "Taiwan",
+      "status": "concluded",
+      "detail": "Chen Yu-chen and KMT deputy chairman Chang Jung-kung met Taiwan Affairs Office director Song Tao in Beijing after the Nov 28 local elections, ETtoday reported.",
+      "source": "ETtoday新聞雲",
+      "url": "https://www.ettoday.net/news/20261205/3283777.htm",
+      "first_reported": "2026-12-05",
+      "carried": true
+    }
+  ],
+  "calendar_watch": [
+    {
+      "month": "Dec",
+      "day": 12,
+      "headline": "Zhao Leji begins Indonesia, Algeria trip",
+      "detail": "China's NPC Standing Committee Chairman visits Indonesia at the invitation of its legislative speaker, through Dec 18."
+    },
+    {
+      "month": "Jan",
+      "day": 1,
+      "headline": "Singapore takes ASEAN chair from the Philippines",
+      "detail": "Singapore assumes the 2027 ASEAN chair and is set to host ASEAN-China meetings and South China Sea Code of Conduct talks."
+    }
+  ],
+  "taiwan_government": [],
+  "taiwan_press": [],
+  "india_government": [],
+  "india_press": [],
+  "sea_government": [
+    {
+      "url": "https://babel.antaranews.com/berita/601067/prabowo-tekankan-kemitraan-saling-menguntungkan-ri-china",
+      "source": "ANTARA News Bangka Belitung (state-linked)",
+      "kicker": "Indonesia Cabinet Secretariat",
+      "headline": "Prabowo stresses mutually beneficial RI-China partnership",
+      "body_text": "President Prabowo Subianto said Indonesia-China battery industry cooperation must be based on principles of \"mutual support and mutual benefit\" as he inaugurated a CATL-linked battery plant in Karawang.",
+      "country": "Indonesia",
+      "lang": "ID",
+      "original_headline": "Prabowo tekankan kemitraan saling menguntungkan RI-China",
+      "relayed": true,
+      "state_linked": true
+    },
+    {
+      "url": "https://www.kemendag.go.id/berita/foto/pertemuan-wamendag-dengan-secretary-for-commerce-and-economic-development-hong-kong-special-administrative-region",
+      "source": "Kemendag.go.id",
+      "kicker": "Kementerian Perdagangan Ministry of Trade",
+      "headline": "Deputy Trade Minister meets Hong Kong Secretary for Commerce",
+      "body_text": "Deputy Trade Minister Dyah Roro Esti met HKSAR Secretary for Commerce Algernon Yau Ying-wah in Jakarta to discuss strengthening trade and investment ties and inviting Hong Kong firms to Trade Expo Indonesia 2027.",
+      "country": "Indonesia",
+      "lang": "ID",
+      "original_headline": "Pertemuan Wamendag dengan Secretary for Commerce and Economic Development Hong Kong Special Administrative Region"
+    },
+    {
+      "url": "https://thestandard.co/sihasak-curbs-kok-sai-river-pollution/",
+      "source": "thestandard.co",
+      "kicker": "Thai MFA",
+      "headline": "'Sihasak' presses on against Kok-Sai river pollution, gives China satellite images to pinpoint mining sources",
+      "body_text": "Deputy PM and Foreign Minister Sihasak Phuangketkeow said China agreed to help test river water quality using a lab at Mae Fah Luang University, and that satellite images were sent to China to identify mining sites behind toxic runoff.",
+      "country": "Thailand",
+      "lang": "TH",
+      "original_headline": "'สีหศักดิ์' เดินหน้าสกัดมลพิษแม่น้ำกก-สาย ผนึกจีนคุมเข้มทุนเหมือง ส่งภาพดาวเทียมจี้ตรวจสอบต้นตอ",
+      "relayed": true
+    }
+  ],
+  "sea_press": [
+    {
+      "url": "https://www.philstar.com/nation/2026/12/10/2575783/p5396-million-vapes-china-seized-manila-port",
+      "source": "Philstar.com",
+      "kicker": "Customs",
+      "headline": "P539.6 million vapes from China seized at Manila port",
+      "body_text": "Customs agents seized *724,716* undeclared vape products from China worth P301.3 million at Manila International Container Port, Commissioner Charlito Mendoza said.",
+      "country": "Philippines"
+    },
+    {
+      "url": "https://www.sinarharian.com.my/article/808207/global/rasuah-22-bilion-yuan-bekas-pegawai-kerajaan-china-dihukum-mati",
+      "source": "Sinar Harian",
+      "kicker": "Corruption case",
+      "headline": "Corruption of 2.2 billion yuan: former Chinese government official sentenced to death",
+      "body_text": "China executed former Nanjing development zone official Yang Youlin, convicted of accepting over 2.2 billion yuan in bribes between 1993 and 2023, a rare death sentence for a graft case.",
+      "country": "Malaysia",
+      "lang": "MS",
+      "original_headline": "Rasuah 2.2 bilion yuan: Bekas pegawai kerajaan China dihukum mati"
+    },
+    {
+      "url": "https://www.thestar.com.my/business/business-news/2026/12/09/malaysia-said-to-grant-us-request-on-ai-project-to-counter-china?ref=explainx",
+      "source": "The Star",
+      "kicker": "AI policy",
+      "headline": "Malaysia said to grant US request on AI project to counter China",
+      "body_text": "Malaysia is preparing two separate sovereign AI systems, one using American technology and one using Chinese technology, after Washington pressed PM Anwar Ibrahim for a role in the national AI project.",
+      "country": "Malaysia"
+    },
+    {
+      "url": "https://www.utusan.com.my/nasional/2026/12/tnb-syarikat-china-bekerjasama-laksana-empat-projek-pemodenan-grid/?utm_source=rss&utm_medium=rss&utm_campaign=tnb-syarikat-china-bekerjasama-laksana-empat-projek-pemodenan-grid",
+      "source": "Utusan Malaysia",
+      "kicker": "Power grid",
+      "headline": "TNB, Chinese company cooperate on four grid modernization projects",
+      "body_text": "Tenaga Nasional Berhad partnered with China Electric Power Equipment and Technology, a State Grid Corporation of China subsidiary, on four projects covering HVDC technology and grid modernization.",
+      "country": "Malaysia",
+      "lang": "MS",
+      "original_headline": "TNB, syarikat China bekerjasama laksana empat projek pemodenan grid"
+    },
+    {
+      "url": "https://web26.bernama.com/man/news.php?id=2646370",
+      "source": "bernama (state-linked)",
+      "kicker": "Border security",
+      "headline": "Anwar concerned about southern Thai and Sabah border security, orders National Security Council briefing",
+      "body_text": "PM Anwar Ibrahim said Philippine President Marcos assured him that a Philippine air and sea base upgrade near Sabah \"aims to respond to China's growing military capability.\"",
+      "country": "Malaysia",
+      "lang": "ZH",
+      "original_headline": "安华关注泰南及沙菲边境安全 · 下令国安会向数州汇报与监控",
+      "state_linked": true
+    },
+    {
+      "url": "https://www.businesstimes.com.sg/companies-markets/singaporean-nominee-director-firm-linked-chinese-ceo-us-chips-case-resign-role",
+      "source": "The Business Times",
+      "kicker": "Nvidia chip case",
+      "headline": "Singaporean nominee director of firm linked to Chinese CEO in US chips case to resign from role",
+      "body_text": "A Singaporean nominee director of Lettall Holding, linked to Chinese businessman Shuwei Shao who was indicted in the US, said he will resign under ACRA know-your-customer compliance rules.",
+      "country": "Singapore"
+    },
+    {
+      "url": "https://www.gnlm.com.mm/215-chinese-nationals-transferred-to-thailand/",
+      "source": "Global New Light of Myanmar (state-linked)",
+      "kicker": "Scam crackdown",
+      "headline": "215 Chinese nationals transferred to Thailand",
+      "body_text": "Myanmar authorities handed over 215 Chinese nationals involved in online scams and other crimes to Thailand via the Myawady-Thailand Friendship Bridge II, part of a wider crackdown that has processed over *16,000* detainees since January 2025.",
+      "country": "Myanmar",
+      "state_linked": true
+    },
+    {
+      "url": "https://id.tatoli.tl/2026/12/10/perusahaan-mazhongxin-real-estate-dari-china-jajaki-prospek-investasi-di-timor-leste/",
+      "source": "TATOLI Agência Noticiosa de Timor-Leste (state-linked)",
+      "kicker": "Investment",
+      "headline": "Chinese firm Mazhongxin Real Estate explores investment prospects in Timor-Leste",
+      "body_text": "Foreign Minister Bendito Freitas received a delegation from Shanghai-based Mazhongxin Real Estate Development, which is exploring investment prospects as Timor-Leste prepares for its 2029 ASEAN chairmanship.",
+      "country": "Timor-Leste",
+      "lang": "ID",
+      "original_headline": "Perusahaan Mazhongxin Real Estate dari China jajaki prospek investasi di Timor-Leste",
+      "state_linked": true
+    }
+  ],
+  "sea_party": [
+    {
+      "url": "https://www.ptp.or.th/archives/59120",
+      "source": "พรรคเพื่อไทย",
+      "kicker": "Pheu Thai Party",
+      "headline": "Deputy PM points to 50 suspected mining sites in Myanmar, prepares to submit evidence to Chinese ambassador",
+      "body_text": "Deputy PM Yosapon Wongsawat said evidence on cross-border toxic pollution linked to mines near the Kok and Sai rivers will be submitted to the Chinese ambassador to press for international talks.",
+      "country": "Thailand",
+      "lang": "TH",
+      "original_headline": "'ศ.ดร.ยศชนัน' ชี้เป้า 50 พิกัดเหมืองต้องสงสัยในเมียนมา รวบหลักฐาน GISTDA-สกสว. ประสาน สมช. เตรียมยื่นทูตจีน ถกนานาชาติ กดดันต้นตอสารพิษข้ามแดน"
+    },
+    {
+      "url": "http://mca.org.my/1/Content/SinglePage?_param1=09-122026-183778-12-202609&_param2=TS",
+      "source": "mca.org.my",
+      "kicker": "MCA",
+      "headline": "Mahathir's second term as PM dropped Malaysia-Singapore ties to a new low, no Pakatan leader spoke up",
+      "body_text": "MCA youth deputy chief Chua Hock Kuang said Mahathir's government also severely strained diplomatic relations with China and India, directly hurting palm oil exports.",
+      "country": "Malaysia",
+      "lang": "ZH",
+      "original_headline": "马哈迪二度任相马新关系掉入新冰点，希盟领袖当时没有人出声"
+    },
+    {
+      "url": "https://www.cpp.org.kh/en/details/492097",
+      "source": "គណបក្សប្រជាជនកម្ពុជា (state-linked)",
+      "kicker": "Cambodian People's Party",
+      "headline": "Cambodia-China Golden Dragon 2026 joint military exercise concludes",
+      "body_text": "PM Hun Manet and Chinese Ambassador Wang Wenbin presided over the closing of the 15-day joint exercise, which Hun Manet said would strengthen \"strategic trust\" and the comprehensive strategic partnership.",
+      "country": "Cambodia",
+      "state_linked": true
+    }
+  ],
+  "sea_business": [
+    {
+      "url": "https://www.straitstimes.com/world/united-states/us-charges-person-working-on-behalf-of-megaspeed-with-diverting-nvidia-technology-to-china",
+      "source": "The Straits Times",
+      "kicker": "Megaspeed",
+      "headline": "US alleges Chinese CEO worked with Singapore-based Megaspeed to divert Nvidia technology to China",
+      "body_text": "US prosecutors accused a Chinese businessman of working with Singapore-based cloud firm Megaspeed to divert Nvidia-powered servers to China in violation of export laws.",
+      "country": "Singapore"
+    },
+    {
+      "url": "https://www.thaipbs.or.th/news/content/573958",
+      "source": "Thai PBS",
+      "kicker": "Cross-border mining",
+      "headline": "MP points to upstream Kok-Sai mines, links to Chinese capital and US-sanctioned firm",
+      "body_text": "People's Party MP Patcharapong Leelapat presented a security report linking gold and rare-earth mines in Myanmar's Kok and Sai river headwaters to Chinese capital and the US-sanctioned Hong Pang company.",
+      "country": "Thailand",
+      "lang": "TH",
+      "original_headline": "\"ภัทรพงษ์\" เปิดข้อมูลเหมืองต้นน้ำกก-สาย เชื่อมโยงทุนจีน-บริษัทถูกสหรัฐฯ คว่ำบาตร"
+    },
+    {
+      "url": "https://vnexpress.net/viet-nam-vuot-thai-lan-trong-hut-khach-trung-quoc-5154193.html",
+      "source": "VnExpress",
+      "kicker": "Tourism",
+      "headline": "Vietnam overtakes Thailand in attracting Chinese tourists",
+      "body_text": "Vietnam drew *4.82 million* Chinese visitors over 11 months, surpassing Thailand's 4.51 million, with Thailand's tourist agency association citing safety concerns and fewer flights.",
+      "country": "Vietnam",
+      "lang": "VI",
+      "original_headline": "Việt Nam vượt Thái Lan trong hút khách Trung Quốc"
+    },
+    {
+      "url": "https://www.posttoday.com/smart-sme/753113",
+      "source": "posttoday",
+      "kicker": "Thai Chamber of Commerce",
+      "headline": "Thai Chamber of Commerce pushes SMEs into China via Luosiwan market, plans Thai Pavilion in 2027",
+      "body_text": "Thai Chamber of Commerce chairman Poj Aramwattananont visited Kunming's Junfa New Luosiwan International Trade City to push Thai goods and SMEs into southwest China markets.",
+      "country": "Thailand",
+      "lang": "TH",
+      "original_headline": "หอการค้าไทยดัน SME บุกจีน ผ่านตลาดหลัวซือวาน เตรียมเปิด Thai Pavilion ปี 2570"
+    },
+    {
+      "url": "https://money.kompas.com/read/2026/12/09/104344926/atasi-kepadatan-penumpang-krl-impor-kereta-baru-dari-china-jadi-solusi",
+      "source": "Kompas.com",
+      "kicker": "Rail imports",
+      "headline": "Imported trains from China a solution to KRL commuter overcrowding?",
+      "body_text": "State railway operator KAI is accelerating import of *8* new trainsets from China, due to arrive by July 2027, to ease overcrowding on Jakarta's commuter rail.",
+      "country": "Indonesia",
+      "lang": "ID",
+      "original_headline": "Atasi Kepadatan Penumpang KRL, Impor Kereta Baru dari China Jadi Solusi?"
+    }
+  ],
+  "editorials": [
+    {
+      "source": "LAB 45",
+      "country": "Indonesia",
+      "kind": "think tank",
+      "author": null,
+      "headline": "Critical Minerals: Assessing Indonesia's Bargaining Power in AI Geopolitics",
+      "quote": "China needs chips from the US, while the US needs rare earth metals from China, and as a result the two AI ecosystems are gradually separating without fully severing ties.",
+      "original_quote": "Tiongkok membutuhkan cip dari AS, sedangkan AS membutuhkan logam tanah jarang dari Tiongkok. Akibatnya, kedua ekosistem AI ini terpisah secara bertahap tanpa benar-benar putus.",
+      "lang": "ID",
+      "url": "http://www.lab45.id/event/74/mineral-kritis"
+    },
+    {
+      "source": "CELIOS — Center of Economic and Law Studies",
+      "country": "Indonesia",
+      "kind": "think tank",
+      "author": "Muhammad Zulfikar Rakhmat, Yeta Purnama",
+      "headline": "Indonesia Plans Three New Cities With China's Help. Who Will Pay?",
+      "quote": "To ensure these projects do not repeat the costly problems of the Whoosh fast train, the government must prioritize transparent financing, open bidding, and shared investment risks.",
+      "url": "https://celios.co.id/publications/indonesia-china-new-cities-java"
+    }
+  ],
+  "market_indicators": {
+    "hang_seng": {
+      "value": "22,424.43",
+      "change_pct": -0.5,
+      "as_of": "Dec 10"
+    },
+    "sse_composite": {
+      "value": "3,652.71",
+      "change_pct": 0.94,
+      "as_of": "Dec 10"
+    },
+    "usd_cny": {
+      "value": "6.6615",
+      "change_pct": 0.02,
+      "as_of": "Dec 10"
+    },
+    "brent": {
+      "value": "90.04",
+      "change_pct": 0.17,
+      "as_of": "Dec 10"
+    },
+    "usd_cnh": {
+      "value": "6.6729",
+      "change_pct": -0.02,
+      "as_of": "Dec 10"
+    },
+    "cgb_10y": {
+      "value": "—",
+      "change_pct": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "pboc_lpr": {
+      "lpr_1y": "—",
+      "lpr_5y": "—",
+      "as_of": "",
+      "unavailable": true
+    },
+    "china_cds": {
+      "value": "—",
+      "change_bps": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "gdp_yoy": {
+      "value": "—",
+      "period": "",
+      "source": "",
+      "unavailable": true
+    },
+    "china_macro": {
+      "ppi_yoy": "+5.3%",
+      "pmi_mfg": "49.4"
+    }
+  },
+  "story_count": 147,
+  "source_count": 239,
+  "web_url": "https://andysaulim.github.io/Daily-China-Digest/2026-12-10.html",
+  "pdf_url": "https://andysaulim.github.io/Daily-China-Digest/2026-12-10.pdf",
+  "archive_url": "https://andysaulim.github.io/Daily-China-Digest/archive.html",
+  "_word_count": 2142,
+  "audio_url": "https://andysaulim.github.io/Daily-China-Digest/digest_2026-12-10.mp3",
+  "audio_minutes": 11,
+  "listen_url": "https://andysaulim.github.io/Daily-China-Digest/listen/2026-12-10.html?utm_source=email&utm_medium=email&utm_campaign=china-daily-brief&utm_content=listen-bar"
+}
