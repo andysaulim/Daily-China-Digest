@@ -1,0 +1,63 @@
+{
+ "version": "1.2.0",
+ "chapters": [
+  {
+   "startTime": 0.0,
+   "title": "Today's headlines",
+   "endTime": 27.07
+  },
+  {
+   "startTime": 27.07,
+   "title": "The morning memo",
+   "endTime": 64.46
+  },
+  {
+   "startTime": 64.46,
+   "title": "China Coast Guard water cannons Philippine ship, Beijing defends…",
+   "url": "https://tribune.net.ph/2026/12/08/beijing-pushes-back-vs-diplomatic-protest",
+   "endTime": 104.87
+  },
+  {
+   "startTime": 104.87,
+   "title": "Zhuhai air show buildup complicates US plans for Taiwan, South China…",
+   "url": "https://www.rappler.com/world/asia-pacific/china-flexes-military-muscle-at-air-show-as-us-rivalry-intensifies/",
+   "endTime": 127.3
+  },
+  {
+   "startTime": 127.3,
+   "title": "China's top legislator Zhao Leji to visit Indonesia, Algeria Dec 12-18",
+   "url": "https://www.chinanews.com.cn/gn/2026/12-09/10745461.shtml",
+   "endTime": 167.24
+  },
+  {
+   "startTime": 167.24,
+   "title": "Number of the day",
+   "endTime": 187.39
+  },
+  {
+   "startTime": 187.39,
+   "title": "Visits",
+   "endTime": 234.3
+  },
+  {
+   "startTime": 234.3,
+   "title": "Southeast Asia",
+   "endTime": 587.76
+  },
+  {
+   "startTime": 587.76,
+   "title": "What Beijing said",
+   "endTime": 639.01
+  },
+  {
+   "startTime": 639.01,
+   "title": "Coming up",
+   "endTime": 650.73
+  },
+  {
+   "startTime": 650.73,
+   "title": "Close",
+   "endTime": 662.54
+  }
+ ]
+}

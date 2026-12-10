@@ -58,5 +58,35 @@
     "transcript": "digest_2026-12-09.vtt",
     "chapters": "digest_2026-12-09.chapters.json",
     "page": "listen/2026-12-09.html"
+  },
+  {
+    "date": "2026-12-10",
+    "title": "China Daily Brief | Thursday, December 10",
+    "summary": "RE: the China Coast Guard water cannons PH ship off Ilocos Norte, Zhuhai airshow flexes People's Liberation Army arsenal, Zhao Leji to visit Indonesia December 12 to 18.",
+    "file": "digest_2026-12-10.mp3",
+    "bytes": 5301492,
+    "seconds": 662,
+    "script": "assembled",
+    "transcript_text": "digest_2026-12-10.txt",
+    "notes": [
+      {
+        "headline": "China Coast Guard water cannons Philippine ship, Beijing defends action",
+        "source": "Daily Tribune",
+        "url": "https://tribune.net.ph/2026/12/08/beijing-pushes-back-vs-diplomatic-protest"
+      },
+      {
+        "headline": "Zhuhai air show buildup complicates US plans for Taiwan, South China Sea",
+        "source": "Rappler",
+        "url": "https://www.rappler.com/world/asia-pacific/china-flexes-military-muscle-at-air-show-as-us-rivalry-intensifies/"
+      },
+      {
+        "headline": "China's top legislator Zhao Leji to visit Indonesia, Algeria Dec 12-18",
+        "source": "中国新闻网",
+        "url": "https://www.chinanews.com.cn/gn/2026/12-09/10745461.shtml"
+      }
+    ],
+    "transcript": "digest_2026-12-10.vtt",
+    "chapters": "digest_2026-12-10.chapters.json",
+    "page": "listen/2026-12-10.html"
   }
 ]
