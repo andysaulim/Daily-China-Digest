@@ -25,7 +25,7 @@ import sys
 import time
 import traceback
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -84,12 +84,12 @@ _ALL_ITEM_SECTIONS = _DEDUPE_ORDER
 # corpus: everything except official_line, which may quote a PRC statement
 # reported inside an article that is used elsewhere. A Local Analysis item is
 # an article: a quoted line with no collected source behind it is deleted.
-_ARTICLE_SECTIONS = (
-    "top_stories",
-    "taiwan_government", "india_government", "sea_government",
-    "taiwan_press", "india_press", "sea_press",
-    "editorials",
-)
+# Built from the schema (Dec 10 2026): the hand-kept tuple never gained
+# sea_party and sea_business when they were added on Dec 8, so their items
+# skipped the URL gate, the cross-day check and the ledger, and the Dec 9
+# Megaspeed business item ran again on Dec 10 from the same link.
+_ARTICLE_SECTIONS = ("top_stories",) + tuple(wordcount.REGION_SECTIONS) + (
+    "editorials",) + tuple(s for s in wordcount.ITEM_SECTIONS if s == "cn_investment")
 
 # The visits tracker. Its entries are gated like articles (URL in today's
 # corpus, or a URL already in visits_tracker.json for an entry carried
@@ -97,7 +97,7 @@ _ARTICLE_SECTIONS = (
 # never trimmed: a visit stays on the page until it ends.
 VISITS_SECTION = "prc_visits"
 VISIT_STATUSES = ("announced", "under way", "concluded")
-VISIT_NO_DATE_EXPIRY_DAYS = 10
+VISIT_NO_DATE_EXPIRY_DAYS = 4      # an undated announcement, carried this long (was 10 until Dec 10 2026)
 
 COVERAGE_MAX = wordcount.COVERAGE_CAP[1]
 COVERAGE_LINE_WORDS = 30
@@ -1994,6 +1994,72 @@ def _ledger_recent(entries: list, today, window: int = _LEDGER_WINDOW_DAYS):
     return urls, titles, headlines
 
 
+def _ledger_recent_leads(entries: list, today, issues: int = 2) -> list[str]:
+    """Headlines that led the last `issues` issues: top stories and visits.
+    Entries written before Dec 10 2026 carry no section; for those days every
+    entry counts, which errs toward a fresher lead."""
+    days = sorted({str(e.get("date")) for e in entries
+                   if str(e.get("date") or "") < today.isoformat()}, reverse=True)[:issues]
+    out = []
+    for e in entries:
+        if str(e.get("date")) not in days or not e.get("headline"):
+            continue
+        if e.get("section") in (None, "top_stories", VISITS_SECTION):
+            out.append(str(e["headline"]))
+    return list(dict.fromkeys(out))
+
+
+LEAD_MAX_AGE_HOURS = 36
+
+
+def _demote_repeat_leads(digest: dict, payload: dict, now: datetime | None = None) -> list[str]:
+    """A top story is a NEW action by China. One that is the same story as a
+    lead or a visit of the last two issues, or that rests on an article
+    published more than LEAD_MAX_AGE_HOURS before the run, goes to the back of
+    the list and is cut unless the list would fall below its minimum. Dec 10
+    2026 led with a Dec 8 article on the water-cannon incident that led Dec 9."""
+    log = []
+    tops = [t for t in (digest.get("top_stories") or []) if isinstance(t, dict)]
+    if not tops:
+        return log
+    if now is None:
+        # The collection time, not the clock: a rerun from cache, or a test
+        # fixture, is judged against the morning its articles were gathered.
+        try:
+            now = datetime.fromisoformat(str(payload.get("collected_at")).replace("Z", "+00:00"))
+        except ValueError:
+            now = None
+    arts = _article_index(payload)
+    leads = [_story_sig({"headline": h}) for h in (payload.get("recent_leads") or [])]
+    fresh, stale = [], []
+    for ts in tops:
+        why = ""
+        art = arts.get(_item_url(ts)) or {}
+        pub = str(art.get("pub_date") or "")
+        try:
+            if now is not None and pub:
+                age = (now - datetime.fromisoformat(pub.replace("Z", "+00:00"))).total_seconds() / 3600
+                if age > LEAD_MAX_AGE_HOURS:
+                    why = f"article {age:.0f}h old"
+        except (ValueError, TypeError):
+            pass
+        if not why and leads:
+            sig = _story_sig(ts, art or None)
+            if any(_same_story(sig, l) or _same_story(l, sig) for l in leads):
+                why = "led a recent issue"
+        (stale if why else fresh).append((ts, why))
+    floor = SECTION_CAPS["top_stories"][0]
+    keep = [t for t, _ in fresh] + [t for t, _ in stale][:max(0, floor - len(fresh))]
+    for ts, why in stale:
+        state = "moved to the back" if ts in keep else "cut"
+        log.append(f"    - top_stories: '{_primary_title(ts)[:50]}' {state} ({why})")
+        if ts not in keep:
+            _note_drop("top_stories", ts, why)
+    digest["top_stories"] = keep
+    _PP_STATS["repeat_leads"] = len(stale)
+    return log
+
+
 def _dedupe_cross_day(digest: dict, prev_urls: set, prev_titles: set) -> list[str]:
     """Drop items already published in a recent edition (same URL or identical
     headline). Follow-up coverage with a new article still comes through."""
@@ -2034,7 +2100,16 @@ def _record_ledger(digest: dict, today_iso: str) -> None:
             u, t = _item_url(it), _primary_title(it)
             if u or t:
                 entries.append({"date": today_iso, "url": u, "title": _norm_title(t),
-                                "headline": t[:120]})
+                                "headline": t[:120], "section": section})
+    # A visit printed in full today is a lead tomorrow's frame must not repeat.
+    for v in (digest.get(VISITS_SECTION) or []):
+        if isinstance(v, dict) and not v.get("carried"):
+            t = " ".join(x for x in (str(v.get("official") or ""), "to",
+                                     str(v.get("destination") or ""), str(v.get("dates") or "")) if x)
+            # No URL: the visit's article must stay usable, so a visit stays
+            # on the page; the entry only tells tomorrow's frame what led.
+            entries.append({"date": today_iso, "url": "", "title": "visit " + _norm_title(t),
+                            "headline": t[:120], "section": VISITS_SECTION})
     # A coverage entry is an article that ran: tomorrow's brief must not run
     # it again. Its ledger title is its original headline, or its line.
     for _ts, cov in _coverage_entries(digest):
@@ -2042,7 +2117,7 @@ def _record_ledger(digest: dict, today_iso: str) -> None:
             if isinstance(entry, dict) and _item_url(entry):
                 t = str(entry.get("original_headline") or entry.get("line") or "")
                 entries.append({"date": today_iso, "url": _item_url(entry),
-                                "title": _norm_title(t), "headline": t[:120]})
+                                "title": _norm_title(t), "headline": t[:120], "section": "coverage"})
     cutoff = datetime.strptime(today_iso, "%Y-%m-%d").date() - timedelta(days=_LEDGER_WINDOW_DAYS)
     pruned = []
     for e in entries:
@@ -2262,6 +2337,18 @@ def _visit_end_date(dates: str, ref):
     return best
 
 
+def _str_l(x) -> str:
+    return str(x or "").strip().lower()
+
+
+def _same_official(a: dict, b: dict) -> bool:
+    """One person, one destination: "To Lam" and "To Lam, General Secretary
+    and State President of Vietnam" to China were stored as two visits."""
+    na = re.sub(r",.*$", "", _str_l(a.get("official")))
+    nb = re.sub(r",.*$", "", _str_l(b.get("official")))
+    return bool(na) and na == nb and _str_l(a.get("destination")) == _str_l(b.get("destination"))
+
+
 def _visit_expired(v: dict, today) -> bool:
     end = _visit_end_date(v.get("dates"), today)
     if end is not None:
@@ -2364,7 +2451,23 @@ def _gate_visits(digest: dict, payload: dict, stored: list | None, today) -> lis
         key = _visit_key(v)
         if key in seen or _visit_expired(v, today) or not _item_url(v):
             continue
+        # Dec 10 2026: the Dec 9 and 10 panels were six of seven carried
+        # entries, among them trips TO China, a concluded visit and one visit
+        # listed twice, because nothing below re-checked what the tracker held
+        # from before the panel became Chinese visits only. A carried entry
+        # passes the same tests as a new one.
+        if _str_l(v.get("direction")) != "to_region" or not _visit_in_scope(v, "to_region"):
+            continue
+        if _str_l(v.get("status")) == "concluded":
+            continue
+        event = _visit_event(v)
+        if event and event in events and _same_meeting(v, events[event]):
+            continue
+        if any(_same_official(v, k) for k in kept):
+            continue
         seen.add(key)
+        if event:
+            events.setdefault(event, []).append(v)
         entry = {k: v[k] for k in ("direction", "official", "title", "destination", "from",
                                    "dates", "status", "detail", "source", "url",
                                    "first_reported") if v.get(k)}
@@ -2399,7 +2502,10 @@ def _update_visits_tracker(digest: dict, today, path: Path | None = None) -> int
             or v.get("first_reported") or today_iso
         rec["last_reported"] = today_iso
         stored[key] = rec
-    live = [v for v in stored.values() if not _visit_expired(v, today)]
+    # Only Chinese visits to the region are tracked (Dec 8 2026); a concluded
+    # visit has nothing left to carry.
+    live = [v for v in stored.values() if not _visit_expired(v, today)
+            and _str_l(v.get("direction")) == "to_region" and _str_l(v.get("status")) != "concluded"]
     live.sort(key=lambda v: (str(v.get("first_reported") or ""), _visit_key(v)))
     path.write_text(json.dumps({"visits": live}, ensure_ascii=False, indent=1) + "\n",
                     encoding="utf-8")
@@ -3245,6 +3351,7 @@ def _postprocess_digest(digest: dict, payload: dict, prev_urls: set, prev_titles
     log += _drop_coverage_url_repeats(digest)
     log += _gate_local_analysis(digest, payload)
     log += _dedupe_cross_day(digest, prev_urls, prev_titles)
+    log += _demote_repeat_leads(digest, payload)
     log += _dedupe_within(digest)
     log += _collapse_same_story(digest, payload)
     log += _drop_hollow_items(digest)
@@ -3713,6 +3820,7 @@ def run_pipeline(args: argparse.Namespace) -> int:
     # the model, so it is not worth a fetch either.
     prev_urls, prev_titles, prev_headlines = _ledger_recent(_load_ledger(), today)
     payload["recent_coverage"] = prev_headlines
+    payload["recent_leads"] = _ledger_recent_leads(_load_ledger(), today)
     for a in corpus:
         if (a.get("url") in prev_urls) or (_norm_title(a.get("title", "")) in prev_titles):
             a["seen_before"] = True

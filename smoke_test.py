@@ -1310,10 +1310,15 @@ def test_ledger_roundtrip(tmp_name="published_ledger.smoke.json"):
         d, _, _ = _processed()
         run._record_ledger(d, "2026-09-03")
         entries = run._load_ledger()
+        n_visits = sum(1 for v in d.get("prc_visits") or [] if not v.get("carried"))
         n_articles = sum(len(d.get(s) or []) for s in run._ARTICLE_SECTIONS) + len(_coverage(d))
-        check("ledger records every article section and every coverage entry",
-              len(entries) == n_articles and len(_coverage(d)) == 3,
-              f"{len(entries)} vs {n_articles}")
+        check("ledger records every article section, every coverage entry and today's visits",
+              len(entries) == n_articles + n_visits and len(_coverage(d)) == 3,
+              f"{len(entries)} vs {n_articles} + {n_visits}")
+        check("a ledgered visit carries no URL, so its article stays usable",
+              all(not e["url"] for e in entries if e.get("section") == "prc_visits"))
+        check("every ledger entry names its section",
+              all(e.get("section") for e in entries))
         check("a coverage article is not run again tomorrow",
               U["ph_press2"] in run._ledger_recent(entries, TODAY)[0])
         check("the visits tracker is not ledgered: a visit must be able to stay on the page",
@@ -2624,6 +2629,165 @@ def test_same_story_on_dec4_issue():
           str(run._PP_STATS.get("dropped_log")))
 
 
+# The tracker as it stood before the Dec 10 2026 issue, whose Visits panel
+# repeated six carried entries: trips to China, a concluded visit, and one
+# visit stored twice.
+DEC10_TRACKER = json.loads(r'''[
+ {
+  "direction": "to_china",
+  "official": "Chen Yu-chen",
+  "title": "Kinmen County Magistrate-elect",
+  "destination": "Beijing",
+  "from": "Taiwan",
+  "status": "concluded",
+  "detail": "Chen Yu-chen and KMT deputy chairman Chang Jung-kung met Taiwan Affairs Office director Song Tao in Beijing after the Nov 28 local elections, ETtoday reported.",
+  "source": "ETtoday新聞雲",
+  "url": "https://www.ettoday.net/news/20261205/3283777.htm",
+  "first_reported": "2026-12-05",
+  "last_reported": "2026-12-06"
+ },
+ {
+  "direction": "to_china",
+  "official": "To Lam",
+  "title": "General Secretary and State President",
+  "destination": "China",
+  "from": "Vietnam",
+  "status": "announced",
+  "detail": "Vietnam's General Secretary and President To Lam will make a state visit to China with his spouse, Deputy Foreign Minister Nguyen Minh Vu said.",
+  "source": "Bộ Ngoại giao Việt Nam",
+  "url": "https://vnembassy-beijing.mofa.gov.vn/vi/web/guest/tin-chi-tiet/chi-tiet/uy-vien-trung-uong-dang-pho-bi-thu-dang-uy-bo-thu-truong-thuong-truc-bo-ngoai-giao-nguyen-minh-vu-tra-loi-phong-van-truoc-chuyen-tham-cap-nha-nuoc-den-trung-quoc-cua-tong-bi-thu-chu-tich-nuoc-to-lam-va-phu-nhan-59410-140.html",
+  "first_reported": "2026-12-06",
+  "last_reported": "2026-12-07"
+ },
+ {
+  "direction": "to_china",
+  "official": "Chen Yu-jen",
+  "title": "Kinmen County Magistrate-elect and Legislator",
+  "destination": "Beijing",
+  "from": "Taiwan",
+  "status": "concluded",
+  "detail": "Met Taiwan Affairs Office Director Song Tao in Beijing shortly after winning the Kinmen magistrate race, PTS reported.",
+  "source": "PTS",
+  "url": "https://news.pts.org.tw/article/838919",
+  "first_reported": "2026-12-07",
+  "last_reported": "2026-12-07"
+ },
+ {
+  "direction": "to_china",
+  "official": "To Lam, General Secretary and State President of Vietnam",
+  "title": "Vietnam's Deputy Foreign Minister Nguyen Minh Vu gives interview ahead of state visit to China by To Lam and his spouse",
+  "destination": "China",
+  "from": "Vietnam",
+  "status": "announced",
+  "detail": "Deputy Foreign Minister Nguyen Minh Vu answered an interview ahead of the state-level visit to China by General Secretary and State President To Lam and his spouse.",
+  "source": "Đại sứ quán Việt Nam tại Trung Quốc (Bộ Ngoại giao Việt Nam)",
+  "url": "https://vnembassy-beijing.mofa.gov.vn/vi/web/guest/tin-chi-tiet/chi-tiet/uy-vien-trung-uong-dang-pho-bi-thu-dang-uy-bo-thu-truong-thuong-truc-bo-ngoai-giao-nguyen-minh-vu-tra-loi-phong-van-truoc-chuyen-tham-cap-nha-nuoc-den-trung-quoc-cua-tong-bi-thu-chu-tich-nuoc-to-lam-va-phu-nhan-59410-140.html",
+  "first_reported": "2026-12-07",
+  "last_reported": "2026-12-07"
+ },
+ {
+  "direction": "to_region",
+  "official": "Lu Shan",
+  "title": "Shanghai Vice Mayor",
+  "destination": "Taiwan",
+  "status": "announced",
+  "detail": "Shanghai is expected to send Vice Mayor Lu Shan to lead its delegation to the Taipei-Shanghai Forum, with MAC Chairman Chiu Chui-cheng noting Shanghai sent a vice mayor in 2024 as well.",
+  "source": "中央社 CNA",
+  "url": "https://www.cna.com.tw/news/acn/202612070087.aspx",
+  "first_reported": "2026-12-07",
+  "last_reported": "2026-12-07"
+ },
+ {
+  "direction": "to_region",
+  "official": "Chung Phuc Hung",
+  "title": "Deputy Director, Information and Procuratorial Technology Center, Supreme People's Procuratorate of China",
+  "destination": "Vietnam",
+  "status": "concluded",
+  "detail": "Led a Chinese Supreme People's Procuratorate delegation to meet Dong Thap's People's Procuracy for a working visit and exchange of experience.",
+  "source": "dangcongsan.vn (state-linked)",
+  "url": "https://dangcongsan.vn/dongthap/xay-dung-dang/vksnd-tinh-dong-thap-tiep-lam-viec-va-trao-doi-kinh-nghiem-voi-doan-dai-bieu-vksnd-toi-cao-trung-quoc.html",
+  "first_reported": "2026-12-08",
+  "last_reported": "2026-12-08"
+ },
+ {
+  "direction": "to_region",
+  "official": "Zhao Leji",
+  "title": "NPC Standing Committee Chairman",
+  "destination": "Indonesia",
+  "dates": "Dec 12-18",
+  "status": "announced",
+  "detail": "Zhao Leji will visit Indonesia at the invitation of the House of Representatives speaker, as part of a trip that also includes Algeria, Chinanews reported.",
+  "source": "中国新闻网 (Chinanews)",
+  "url": "https://www.chinanews.com.cn/gn/2026/12-09/10745461.shtml",
+  "first_reported": "2026-12-09",
+  "last_reported": "2026-12-10"
+ }
+]''')
+
+
+def test_repeat_leads_dec10():
+    section("top stories: no repeat leads (Dec 10 2026)")
+    import run
+    from datetime import datetime, timezone
+    entries = [
+        {"date": "2026-12-09", "url": "u1", "title": "x", "section": "top_stories",
+         "headline": "Philippine council condemns China's water cannon attack on coast guard ship"},
+        {"date": "2026-12-09", "url": "", "title": "visit z", "section": "prc_visits",
+         "headline": "Zhao Leji to Indonesia Dec 12-18"},
+        {"date": "2026-12-09", "url": "u2", "title": "y", "section": "sea_press",
+         "headline": "Vietnam overtakes Thailand in attracting Chinese tourists"},
+        {"date": "2026-12-05", "url": "u3", "title": "w", "section": "top_stories",
+         "headline": "Old lead from five days ago about a different reef"},
+    ]
+    leads = run._ledger_recent_leads(entries, date(2026, 12, 10))
+    check("recent leads are the last two issues' top stories and visits, not their lists",
+          any("water cannon" in h for h in leads) and any("Zhao Leji" in h for h in leads)
+          and not any("tourists" in h for h in leads), str(leads))
+    now = datetime(2026, 12, 10, 11, 0, tzinfo=timezone.utc)
+    arts = [{"url": "https://t/1", "title": "a", "pub_date": "2026-12-08T03:00:00+00:00", "region": "sea"},
+            {"url": "https://t/2", "title": "b", "pub_date": "2026-12-10T02:00:00+00:00", "region": "sea"},
+            {"url": "https://t/3", "title": "c", "pub_date": "2026-12-10T01:00:00+00:00", "region": "sea"},
+            {"url": "https://t/4", "title": "d", "pub_date": "2026-12-10T01:00:00+00:00", "region": "sea"},
+            {"url": "https://t/5", "title": "e", "pub_date": "2026-12-10T01:00:00+00:00", "region": "sea"}]
+    d = {"top_stories": [
+        {"headline": "China Coast Guard water cannons Philippine ship, Beijing defends action", "url": "https://t/1"},
+        {"headline": "China's top legislator Zhao Leji to visit Indonesia, Algeria Dec 12-18", "url": "https://t/2"},
+        {"headline": "PLA Navy task group docks at Sihanoukville for first time", "url": "https://t/3"},
+        {"headline": "China halts durian imports from two Thai provinces", "url": "https://t/4"},
+        {"headline": "Chinese survey ship enters Malaysia's EEZ off Sarawak", "url": "https://t/5"}]}
+    run._demote_repeat_leads(d, {"tier1": arts, "recent_leads": leads}, now=now)
+    heads = [t["headline"] for t in d["top_stories"]]
+    check("the Dec 10 repeat leads are cut when three new stories remain",
+          len(heads) == 3 and not any("water cannon" in h or "Zhao Leji" in h for h in heads), str(heads))
+    d2 = {"top_stories": [dict(x) for x in [
+        {"headline": "China Coast Guard water cannons Philippine ship, Beijing defends action", "url": "https://t/1"},
+        {"headline": "PLA Navy task group docks at Sihanoukville for first time", "url": "https://t/3"},
+        {"headline": "China halts durian imports from two Thai provinces", "url": "https://t/4"}]]}
+    run._demote_repeat_leads(d2, {"tier1": arts, "recent_leads": leads}, now=now)
+    heads2 = [t["headline"] for t in d2["top_stories"]]
+    check("a repeat is kept only to reach the minimum of three, and never leads",
+          len(heads2) == 3 and "water cannon" in heads2[-1], str(heads2))
+
+
+def test_visits_carry_forward_dec10():
+    section("visits: what the tracker may carry (the Dec 10 repeats)")
+    import run
+    d = {"prc_visits": []}
+    run._gate_visits(d, {"tier1": []}, DEC10_TRACKER, date(2026, 12, 10))
+    names = [v["official"] for v in d["prc_visits"]]
+    check("a carried visit is a Chinese visit to the region, announced or under way",
+          all(v["direction"] == "to_region" and v["status"] != "concluded" for v in d["prc_visits"]),
+          str(names))
+    check("To Lam, the Kinmen officials and the concluded procuratorate visit are not carried",
+          not any(n.startswith(("To Lam", "Chen Yu", "Chung Phuc")) for n in names), str(names))
+    check("Zhao Leji's dated visit to Indonesia is carried, marked as carried",
+          any(v["official"] == "Zhao Leji" and v.get("carried") for v in d["prc_visits"]), str(names))
+    import render
+    html = render._v2_visits(d["prc_visits"])
+    check("a carried visit prints as a one-line reminder under 'Reported earlier'",
+          "Reported earlier" in html and "will visit Indonesia at the invitation" not in html)
+
+
 def test_visits_tracker():
     import copy
     import run
@@ -2769,12 +2933,12 @@ def test_visits_tracker():
               and run._visit_end_date("8-10 December", today) == date(2026, 12, 10)
               and run._visit_end_date("Dec 30 to Jan 2", today) == date(2027, 1, 2)
               and run._visit_end_date("next week", today) is None)
-        # Expiry with no parseable date: ten days after the last report.
+        # Expiry with no parseable date: four days after the last report (ten until Dec 10 2026).
         undated = dict(v(official="Zhao Leji", destination="Cambodia", dates="later this month"),
                        first_reported=today.isoformat(), last_reported=today.isoformat())
-        check("visits: an undated visit is kept for ten days after its last report, not eleven",
-              not run._visit_expired(undated, today + timedelta(days=10))
-              and run._visit_expired(undated, today + timedelta(days=11)))
+        check("visits: an undated visit is kept for four days after its last report, not five",
+              not run._visit_expired(undated, today + timedelta(days=4))
+              and run._visit_expired(undated, today + timedelta(days=5)))
         run._update_visits_tracker({"prc_visits": []}, date(2026, 12, 20), path=tmp)
         check("visits: expired visits are pruned from the tracker file",
               run._load_visits(tmp) == [], str(run._load_visits(tmp)))
@@ -4209,7 +4373,7 @@ def test_round3b_after_test3():
 
 if __name__ == "__main__":
     for t in (test_resolve, test_fulltext, test_collect_registry, test_digest_module, test_ranker,
-              test_run_postprocess_and_validate, test_ledger_roundtrip, test_render, test_render_asean_dropped,
+              test_run_postprocess_and_validate, test_ledger_roundtrip, test_render, test_render_asean_dropped, test_visits_carry_forward_dec10, test_repeat_leads_dec10,
               test_length_trim_and_caps, test_word_count_is_one_definition, test_state_merge,
               test_email_size_guard, test_archive_and_pdf, test_health, test_cost_report,
               test_workflow_and_docs, test_subject_line, test_cost_is_recorded,

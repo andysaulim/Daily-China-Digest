@@ -1891,6 +1891,27 @@ ALREADY COVERED IN RECENT EDITIONS (do not repeat without a new development)
 """
 
 
+def _leads_block(payload: dict) -> str:
+    """What led the last two issues (top stories and visits). Dec 10 2026:
+    the lead was the Dec 9 water-cannon incident again, now as a second
+    Philippine body's protest, and Zhao Leji's visit led a day after the panel
+    carried it. The frame is told; run._demote_repeat_leads enforces it."""
+    leads = payload.get("recent_leads") or []
+    if not leads:
+        return ""
+    lines = "\n".join(f"  • {c}" for c in leads[:20])
+    return f"""
+{_RULE}
+LED THE LAST TWO ISSUES (top stories and visits). NOT A TOP STORY TODAY.
+{_RULE}
+{lines}
+A top story must be a NEW action by China since the last issue. Another government's
+protest, a second statement, a reaction or an analysis of one of these incidents is not
+new and is not a top story; it may go in that country's list. Prefer an action no issue
+has carried. An article published more than a day before this issue is not a top story.
+"""
+
+
 def _feedback_block(feedback, previous: dict | None, keys) -> str:
     """Validator findings for a regeneration, with the part of the previous
     digest this request owns."""
@@ -2064,7 +2085,7 @@ VERIFIED HISTORICAL DATES
 VERIFIED UPCOMING DATES (past dates already removed; today is {date_str})
 {_RULE}
 {upcoming_block}
-{market_block}{db_block}{_covered_block(payload)}
+{market_block}{db_block}{_covered_block(payload)}{_leads_block(payload)}
 {_multi_capital_block(sel)}
 {_RULE}
 BLOCK A: REGIONAL GOVERNMENTS (kind "government"; the head of each region's block)

@@ -2388,6 +2388,11 @@ def _v2_visits(visits) -> str:
             continue
         out += (f'<div class="v2-sub" style="font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;'
                 f'color:{c["accent"]};margin:14px 0 0;padding-bottom:5px;border-bottom:2px solid {c["accent"]};">{label}</div>')
+        # Dec 10 2026: a visit already printed in an earlier issue is a
+        # one-line reminder, not a second full entry. Kagan read the Dec 10
+        # panel as yesterday's repeated.
+        earlier = [v for v in group if v.get("carried")]
+        group = [v for v in group if not v.get("carried")]
         for n, v in enumerate(group):
             dest, dates = _place_name(v.get("destination")), _str(v.get("dates"))
             if want:
@@ -2414,6 +2419,19 @@ def _v2_visits(visits) -> str:
                     + (f'<div style="font-size:14px;line-height:1.5;color:{c["body"]};margin-top:2px;">{detail}</div>' if detail else "")
                     + (f'<div style="font-size:12px;line-height:1.4;color:{c["meta"]};margin-top:3px;">{src}</div>' if src else "")
                     + '</div>')
+        if earlier:
+            lines = []
+            for v in earlier:
+                url = _str(v.get("url"))
+                who = _esc(_str(v.get("official")))
+                if url.startswith("http") and who:
+                    who = f'<a href="{_esc(url)}" style="color:{c["body"]};text-decoration:underline;">{who}</a>'
+                bits = [x for x in (_esc(_place_name(v.get("destination"))), _esc(_str(v.get("dates")))) if x]
+                lines.append(f'{" ".join(bits)}: {who}' if bits else who)
+            out += (f'<div class="v2-it" style="padding:8px 0 10px;{"border-top:1px solid " + c["hair"] + ";" if group else ""}'
+                    f'font-size:13px;line-height:1.5;color:{c["body"]};">'
+                    f'<span style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:{c["meta"]};">'
+                    f'Reported earlier</span>&ensp;' + "; ".join(lines) + '</div>')
     if not out:
         return ""
     return ('<!--v2--><div class="v2-gap" style="padding:0 16px 12px;"><a name="visits" id="visits"></a>'
