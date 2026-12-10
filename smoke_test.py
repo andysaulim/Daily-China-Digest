@@ -2743,6 +2743,38 @@ DEC10_TRACKER = json.loads(r'''[
 ]''')
 
 
+def test_fx():
+    section("fx.py: dollar figures beside local currency (Dec 10 2026)")
+    import fx
+    r = {"CNY": 6.66, "MYR": 4.2, "IDR": 16300, "THB": 32.5, "VND": 25400, "TWD": 31.5}
+    check("yuan in trillions, local first",
+          fx.add_usd("trade reached ¥8.52 trillion", r) == "trade reached ¥8.52 trillion ($1.28 trillion)")
+    check("ringgit, rupiah, baht and dong",
+          fx.add_usd("RM2.1 billion", r) == "RM2.1 billion ($500 million)"
+          and fx.add_usd("Rp15 trillion", r) == "Rp15 trillion ($920 million)"
+          and fx.add_usd("12 billion baht", r) == "12 billion baht ($369 million)"
+          and fx.add_usd("VND3.5 trillion", r) == "VND3.5 trillion ($138 million)")
+    check("an amount already given in dollars is left alone",
+          fx.add_usd("Rp11 trillion (US$675 million)", r) == "Rp11 trillion (US$675 million)")
+    check("a quotation is never changed",
+          fx.add_usd('He said "we will invest RM5 billion" in Johor.', r)
+          == 'He said "we will invest RM5 billion" in Johor.')
+    check("yen is not yuan", fx.add_usd("Japan pledged ¥300 billion yen", r) == "Japan pledged ¥300 billion yen")
+    check("a currency with no rate is left alone", fx.add_usd("5 billion pesos", r) == "5 billion pesos")
+    check("rates come from the market block; Brunei follows Singapore",
+          fx.rates_from_markets({"usd_sgd": {"value": "1.2900"}, "usd_cny": {"value": "6.6615"},
+                                 "usd_myr": {"value": "—", "unavailable": True}})
+          == {"SGD": 1.29, "CNY": 6.6615, "BND": 1.29})
+    d = {"key_stat": {"number": "¥8.52 trillion", "label": "China-ASEAN trade"},
+         "sea_press": [{"body_text": "Exports rose to RM40 billion.", "headline": "h"}],
+         "official_line": [{"statement": "trade of ¥8 trillion"}]}
+    fx.apply(d, r)
+    check("the stat keeps its figure and gains number_usd; statements are untouched",
+          d["key_stat"]["number"] == "¥8.52 trillion" and d["key_stat"]["number_usd"] == "$1.28 trillion"
+          and "($9.52 billion)" in d["sea_press"][0]["body_text"]
+          and d["official_line"][0]["statement"] == "trade of ¥8 trillion", str(d))
+
+
 def test_repeat_leads_dec10():
     section("top stories: no repeat leads (Dec 10 2026)")
     import run
@@ -4391,7 +4423,7 @@ def test_round3b_after_test3():
 
 if __name__ == "__main__":
     for t in (test_resolve, test_fulltext, test_collect_registry, test_digest_module, test_ranker,
-              test_run_postprocess_and_validate, test_ledger_roundtrip, test_render, test_render_asean_dropped, test_visits_carry_forward_dec10, test_repeat_leads_dec10,
+              test_run_postprocess_and_validate, test_ledger_roundtrip, test_render, test_render_asean_dropped, test_visits_carry_forward_dec10, test_repeat_leads_dec10, test_fx,
               test_length_trim_and_caps, test_word_count_is_one_definition, test_state_merge,
               test_email_size_guard, test_archive_and_pdf, test_health, test_cost_report,
               test_workflow_and_docs, test_subject_line, test_cost_is_recorded,
