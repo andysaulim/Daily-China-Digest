@@ -1414,7 +1414,7 @@
  },
  "Media Indonesia": {
   "empty_runs": 0,
-  "last_count": 86,
+  "last_count": 87,
   "last_ok": "2026-12-10",
   "last_seen": "2026-12-10"
  },
@@ -1538,7 +1538,7 @@
  },
  "NST Leader": {
   "empty_runs": 0,
-  "last_count": 77,
+  "last_count": 76,
   "last_ok": "2026-12-10",
   "last_seen": "2026-12-10"
  },
@@ -2529,7 +2529,7 @@
  },
  "VietNamNet (Tiếng Việt)": {
   "empty_runs": 0,
-  "fallback": "2026-12-10",
+  "fallback": "2026-12-09",
   "last_count": 1000,
   "last_ok": "2026-12-10",
   "last_seen": "2026-12-10"
@@ -2851,7 +2851,7 @@
  },
  "อินโฟเควสท์ InfoQuest": {
   "empty_runs": 0,
-  "last_count": 53,
+  "last_count": 52,
   "last_ok": "2026-12-10",
   "last_seen": "2026-12-10"
  },
@@ -2882,7 +2882,7 @@
  "ไทยรัฐ Thairath": {
   "empty_runs": 0,
   "fallback": "2026-12-10",
-  "last_count": 20,
+  "last_count": 100,
   "last_ok": "2026-12-10",
   "last_seen": "2026-12-10"
  },
@@ -3332,7 +3332,7 @@
  },
  "東方日報 名家": {
   "empty_runs": 0,
-  "last_count": 4,
+  "last_count": 5,
   "last_ok": "2026-12-10",
   "last_seen": "2026-12-10"
  },
