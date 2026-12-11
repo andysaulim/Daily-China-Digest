@@ -1,0 +1,57 @@
+{
+ "version": "1.2.0",
+ "chapters": [
+  {
+   "startTime": 0.0,
+   "title": "Today's headlines",
+   "endTime": 27.16
+  },
+  {
+   "startTime": 27.16,
+   "title": "The morning memo",
+   "endTime": 74.94
+  },
+  {
+   "startTime": 74.94,
+   "title": "TAO Calls Lai Ching-te 'Taiwan Independence Golden Grandson' After…",
+   "url": "https://www.thepaper.cn/newsDetail_forward_34670856",
+   "endTime": 114.72
+  },
+  {
+   "startTime": 114.72,
+   "title": "China Coast Guard Fires Water Cannon, Chases PH Survey Ship Off…",
+   "url": "https://www.163.com/dy/article/LDR4MA7A0556CHBN.html",
+   "endTime": 146.93
+  },
+  {
+   "startTime": 146.93,
+   "title": "Visits",
+   "endTime": 191.58
+  },
+  {
+   "startTime": 191.58,
+   "title": "Chinese investment. China's ambassador and Cambodia's…",
+   "endTime": 229.12
+  },
+  {
+   "startTime": 229.12,
+   "title": "Southeast Asia",
+   "endTime": 494.13
+  },
+  {
+   "startTime": 494.13,
+   "title": "What Beijing said",
+   "endTime": 535.0
+  },
+  {
+   "startTime": 535.0,
+   "title": "Coming up",
+   "endTime": 548.21
+  },
+  {
+   "startTime": 548.21,
+   "title": "Close",
+   "endTime": 560.09
+  }
+ ]
+}

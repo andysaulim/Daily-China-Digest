@@ -88,5 +88,30 @@
     "transcript": "digest_2026-12-10.vtt",
     "chapters": "digest_2026-12-10.chapters.json",
     "page": "listen/2026-12-10.html"
+  },
+  {
+    "date": "2026-12-11",
+    "title": "China Daily Brief | Friday, December 11",
+    "summary": "China Coast Guard chases, water-cannons PH research vessel off Ilocos Norte, Taiwan Affairs Office blasts Lai as 'Taiwan independence golden grandson', Xi confirmed for Miami G20.",
+    "file": "digest_2026-12-11.mp3",
+    "bytes": 4481842,
+    "seconds": 560,
+    "script": "assembled",
+    "transcript_text": "digest_2026-12-11.txt",
+    "notes": [
+      {
+        "headline": "TAO Calls Lai Ching-te 'Taiwan Independence Golden Grandson' After Elections",
+        "source": "国台办 (TAO)",
+        "url": "https://www.thepaper.cn/newsDetail_forward_34670856"
+      },
+      {
+        "headline": "China Coast Guard Fires Water Cannon, Chases PH Survey Ship Off Ilocos Norte",
+        "source": "手机网易网",
+        "url": "https://www.163.com/dy/article/LDR4MA7A0556CHBN.html"
+      }
+    ],
+    "transcript": "digest_2026-12-11.vtt",
+    "chapters": "digest_2026-12-11.chapters.json",
+    "page": "listen/2026-12-11.html"
   }
 ]
