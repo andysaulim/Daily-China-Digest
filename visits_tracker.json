@@ -1,58 +1,6 @@
 {
  "visits": [
   {
-   "direction": "to_china",
-   "official": "Chen Yu-chen",
-   "title": "Kinmen County Magistrate-elect",
-   "destination": "Beijing",
-   "from": "Taiwan",
-   "status": "concluded",
-   "detail": "Chen Yu-chen and KMT deputy chairman Chang Jung-kung met Taiwan Affairs Office director Song Tao in Beijing after the Nov 28 local elections, ETtoday reported.",
-   "source": "ETtoday新聞雲",
-   "url": "https://www.ettoday.net/news/20261205/3283777.htm",
-   "first_reported": "2026-12-05",
-   "last_reported": "2026-12-06"
-  },
-  {
-   "direction": "to_china",
-   "official": "To Lam",
-   "title": "General Secretary and State President",
-   "destination": "China",
-   "from": "Vietnam",
-   "status": "announced",
-   "detail": "Vietnam's General Secretary and President To Lam will make a state visit to China with his spouse, Deputy Foreign Minister Nguyen Minh Vu said.",
-   "source": "Bộ Ngoại giao Việt Nam",
-   "url": "https://vnembassy-beijing.mofa.gov.vn/vi/web/guest/tin-chi-tiet/chi-tiet/uy-vien-trung-uong-dang-pho-bi-thu-dang-uy-bo-thu-truong-thuong-truc-bo-ngoai-giao-nguyen-minh-vu-tra-loi-phong-van-truoc-chuyen-tham-cap-nha-nuoc-den-trung-quoc-cua-tong-bi-thu-chu-tich-nuoc-to-lam-va-phu-nhan-59410-140.html",
-   "first_reported": "2026-12-06",
-   "last_reported": "2026-12-07"
-  },
-  {
-   "direction": "to_china",
-   "official": "Chen Yu-jen",
-   "title": "Kinmen County Magistrate-elect and Legislator",
-   "destination": "Beijing",
-   "from": "Taiwan",
-   "status": "concluded",
-   "detail": "Met Taiwan Affairs Office Director Song Tao in Beijing shortly after winning the Kinmen magistrate race, PTS reported.",
-   "source": "PTS",
-   "url": "https://news.pts.org.tw/article/838919",
-   "first_reported": "2026-12-07",
-   "last_reported": "2026-12-07"
-  },
-  {
-   "direction": "to_china",
-   "official": "To Lam, General Secretary and State President of Vietnam",
-   "title": "Vietnam's Deputy Foreign Minister Nguyen Minh Vu gives interview ahead of state visit to China by To Lam and his spouse",
-   "destination": "China",
-   "from": "Vietnam",
-   "status": "announced",
-   "detail": "Deputy Foreign Minister Nguyen Minh Vu answered an interview ahead of the state-level visit to China by General Secretary and State President To Lam and his spouse.",
-   "source": "Đại sứ quán Việt Nam tại Trung Quốc (Bộ Ngoại giao Việt Nam)",
-   "url": "https://vnembassy-beijing.mofa.gov.vn/vi/web/guest/tin-chi-tiet/chi-tiet/uy-vien-trung-uong-dang-pho-bi-thu-dang-uy-bo-thu-truong-thuong-truc-bo-ngoai-giao-nguyen-minh-vu-tra-loi-phong-van-truoc-chuyen-tham-cap-nha-nuoc-den-trung-quoc-cua-tong-bi-thu-chu-tich-nuoc-to-lam-va-phu-nhan-59410-140.html",
-   "first_reported": "2026-12-07",
-   "last_reported": "2026-12-07"
-  },
-  {
    "direction": "to_region",
    "official": "Lu Shan",
    "title": "Shanghai Vice Mayor",
@@ -66,18 +14,6 @@
   },
   {
    "direction": "to_region",
-   "official": "Chung Phuc Hung",
-   "title": "Deputy Director, Information and Procuratorial Technology Center, Supreme People's Procuratorate of China",
-   "destination": "Vietnam",
-   "status": "concluded",
-   "detail": "Led a Chinese Supreme People's Procuratorate delegation to meet Dong Thap's People's Procuracy for a working visit and exchange of experience.",
-   "source": "dangcongsan.vn (state-linked)",
-   "url": "https://dangcongsan.vn/dongthap/xay-dung-dang/vksnd-tinh-dong-thap-tiep-lam-viec-va-trao-doi-kinh-nghiem-voi-doan-dai-bieu-vksnd-toi-cao-trung-quoc.html",
-   "first_reported": "2026-12-08",
-   "last_reported": "2026-12-08"
-  },
-  {
-   "direction": "to_region",
    "official": "Zhao Leji",
    "title": "NPC Standing Committee Chairman",
    "destination": "Indonesia",
@@ -88,6 +24,32 @@
    "url": "https://www.chinanews.com.cn/gn/2026/12-09/10745461.shtml",
    "first_reported": "2026-12-09",
    "last_reported": "2026-12-10"
+  },
+  {
+   "direction": "to_region",
+   "official": "Russian Pacific Fleet flotilla (frigate Marshal Shaposhnikov, large anti-submarine ship Marshal Tributs, tanker Pechenga)",
+   "title": "Russian Navy Pacific Fleet detachment",
+   "destination": "Vietnam",
+   "dates": "Dec 10-13",
+   "status": "under way",
+   "detail": "The Russian flotilla arrived at Tien Sa port in Da Nang for a friendly visit, welcomed by Vietnamese naval and Russian embassy officials.",
+   "source": "cn.baochinhphu.vn",
+   "url": "https://cn.baochinhphu.vn/%E4%BF%84%E7%BD%97%E6%96%AF%E6%B5%B7%E5%86%9B%E5%86%9B%E8%88%B0%E8%AE%BF%E9%97%AE%E5%B2%98%E6%B8%AF-116261210172811104.htm",
+   "first_reported": "2026-12-11",
+   "last_reported": "2026-12-11"
+  },
+  {
+   "direction": "to_region",
+   "official": "Xiao Jie",
+   "title": "Vice Chairman of the Standing Committee of the National People's Congress",
+   "destination": "Malaysia",
+   "dates": "Dec 11-14",
+   "status": "under way",
+   "detail": "Xiao Jie arrived in Kuala Lumpur on Air China flight CA773 for a four-day working visit and is set to attend the ECRL launch ceremony.",
+   "source": "The Edge Malaysia",
+   "url": "https://theedgemalaysia.com/node/829379",
+   "first_reported": "2026-12-11",
+   "last_reported": "2026-12-11"
   }
  ]
 }
