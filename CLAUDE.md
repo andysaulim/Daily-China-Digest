@@ -50,7 +50,8 @@ government statements and words. The brief quotes local analysis; it writes none
   - **Repeat leads** (`run._demote_repeat_leads`): the ledger now records each entry's
     `section`; a top story that matches a lead or visit of the last two issues, or rests on
     an article over 36 hours old, goes to the back and is cut unless needed for the minimum
-    of three. The frame sees the same list (`digest._leads_block`).
+    of two (`top_stories` is 2-5 since Dec 10: in the test send a forced third story cost a
+    $0.70 rewrite). The frame sees the same list (`digest._leads_block`).
   - **Visits carried forward** must pass the same tests as new ones (to the region, not
     concluded, one per person and place); an undated one is carried 4 days; carried visits
     print as one line under "Reported earlier".

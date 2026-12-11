@@ -1531,7 +1531,7 @@ def test_length_trim_and_caps():
     section("length trim + section caps")
     import run, wordcount
     check("caps are the contract's",
-          run.SECTION_CAPS == {"top_stories": (3, 5), "morning_memo": (3, 3),
+          run.SECTION_CAPS == {"top_stories": (2, 5), "morning_memo": (3, 3),
                                "taiwan_government": (0, 4), "taiwan_press": (0, 5),
                                "india_government": (0, 4), "india_press": (0, 5),
                                "sea_government": (0, 10), "sea_press": (2, 16),
@@ -2807,16 +2807,15 @@ def test_repeat_leads_dec10():
         {"headline": "Chinese survey ship enters Malaysia's EEZ off Sarawak", "url": "https://t/5"}]}
     run._demote_repeat_leads(d, {"tier1": arts, "recent_leads": leads}, now=now)
     heads = [t["headline"] for t in d["top_stories"]]
-    check("the Dec 10 repeat leads are cut when three new stories remain",
+    check("the Dec 10 repeat leads are cut when new stories remain",
           len(heads) == 3 and not any("water cannon" in h or "Zhao Leji" in h for h in heads), str(heads))
     d2 = {"top_stories": [dict(x) for x in [
         {"headline": "China Coast Guard water cannons Philippine ship, Beijing defends action", "url": "https://t/1"},
-        {"headline": "PLA Navy task group docks at Sihanoukville for first time", "url": "https://t/3"},
-        {"headline": "China halts durian imports from two Thai provinces", "url": "https://t/4"}]]}
+        {"headline": "PLA Navy task group docks at Sihanoukville for first time", "url": "https://t/3"}]]}
     run._demote_repeat_leads(d2, {"tier1": arts, "recent_leads": leads}, now=now)
     heads2 = [t["headline"] for t in d2["top_stories"]]
-    check("a repeat is kept only to reach the minimum of three, and never leads",
-          len(heads2) == 3 and "water cannon" in heads2[-1], str(heads2))
+    check("a repeat is kept only to reach the minimum of two, and never leads",
+          len(heads2) == 2 and "water cannon" in heads2[-1], str(heads2))
 
 
 def test_visits_carry_forward_dec10():
@@ -3932,7 +3931,8 @@ def test_round3_gates():
     check("relevance: every drop is logged for DROPPED BY GATES",
           all(by[u]["title"][:30] in drops for u in (NV, KIM, ABBY, JP))
           and run._PP_STATS["relevance_gate"]["dropped"] == 5, drops)
-    d = {"top_stories": [ts(SCS), ts(NV), ts(KIM), ts(LAC)],
+    # The top-story floor is 2 since Dec 10 2026.
+    d = {"top_stories": [ts(SCS), ts(NV), ts(KIM)],
          "sea_press": [pr(ABBY), pr(JP)]}
     run._PP_STATS.clear()
     log = run._gate_relevance(d, payload)
@@ -3943,7 +3943,7 @@ def test_round3_gates():
           and any("at the section floor" in l for l in log),
           str(run._PP_STATS.get("relevance_gate")))
     check("relevance: when only one can go, the later one goes",
-          [t["url"] for t in d["top_stories"]] == [SCS, NV, LAC])
+          [t["url"] for t in d["top_stories"]] == [SCS, NV])
     hi = _art("चीन सीमा पर भारत की नई चौकी", "https://www.jagran.com/r3/1",
               "भारत ने लद्दाख में चीन सीमा के पास नई चौकी बनाई है, रक्षा मंत्रालय ने कहा।",
               "दैनिक जागरण", "india", "press", "India", "HI", fulltext=True)

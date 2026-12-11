@@ -2393,7 +2393,7 @@ def _check_content_minimums(digest: dict) -> list[str]:
 def _shape(digest: dict) -> str:
     """One-line item count per section, for the run log."""
     return ", ".join(f"{len(digest.get(s) or [])} {s}" for s in
-                     ("top_stories",) + wordcount.REGION_SECTIONS + ("official_line",))
+                     ("top_stories",) + wordcount.REGION_SECTIONS + ("cn_investment", "official_line"))
 
 
 def _strip_fences(raw: str) -> str:
