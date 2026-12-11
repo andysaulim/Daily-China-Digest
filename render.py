@@ -843,6 +843,12 @@ def render(digest: dict) -> str:
         """)
         if DESIGN == "v2":
             sections[-1] = _v2_glance(digest, memo_items)
+    if DESIGN == "v2":
+        # The memo first, so it is on a phone's first screen; then the
+        # number bar, as in the Korea brief.
+        _nb = _v2_numbers(digest)
+        if _nb:
+            sections.append(_nb)
 
     # ── 4. Top Stories ────────────────────────────────────────────────────
     top_stories = digest.get("top_stories") or []
@@ -954,6 +960,9 @@ def render(digest: dict) -> str:
         _vis = _v2_visits(digest.get("prc_visits"))
         if _vis:
             sections.append(_vis)
+        _inv = _v2_investment(digest.get("cn_investment"))
+        if _inv:
+            sections.append(_inv)
 
     # ── 9. Calendar ──────────────────────────────────────────────────────
     # Fixed observances are arithmetic, not recall, so they are computed and
@@ -1746,7 +1755,7 @@ _V2_DARK_EXEMPT |= {_V2_NUM, _V2_STAT_BG, _V2_BLACK, _V2_ON_BLACK}
 # Reading order. A policymaker at 6 a.m. wants what happened, then each
 # region, then what Beijing said; the forward look closes. The
 # stat of the day follows the top stories, on the first screens.
-_V2_ORDER = ("top-stories", "key-stat", "visits", "taiwan", "india", "sea", "editorials", "beijing", "upcoming",
+_V2_ORDER = ("top-stories", "key-stat", "visits", "investment", "taiwan", "india", "sea", "editorials", "beijing", "upcoming",
              "overnight", "business", "analysis")
 
 # Bar labels in sentence case; the bar sets them in capitals, the contents line as written.
@@ -1755,7 +1764,7 @@ _V2_LABELS = {
     "what beijing said": "What Beijing said", "local analysis": "Local analysis",
     "today at a glance": "Today at a glance", "top stories": "Top stories",
     "business & economy": "Business &amp; economy",
-    "stat of the day": "Stat of the day",
+    "stat of the day": "Stat of the day", "chinese investment": "Chinese investment",
 }
 # Contents entries, by anchor: a word or two each, so the line of links
 # wraps to three or four lines on a phone where a grid of bar labels took
@@ -1766,6 +1775,7 @@ _V2_TOC_SHORT = {
     "top-stories": "Top stories", "overnight": "Overnight",
     "business": "Business", "upcoming": "Upcoming",
     "analysis": "Analysis", "key-stat": "Stat of the day", "visits": "Visits",
+    "investment": "Investment",
 }
 
 
@@ -2326,7 +2336,10 @@ def _v2_stat(key_stat: dict, href: str = "") -> str:
     label = _esc(key_stat.get("label", ""))
     ctx = _emphasis(_esc(key_stat.get("context", "")))
     src = _esc(key_stat.get("source", ""))
-    inner = (f'<div style="font-family:{_V2_SERIF};font-size:26px;font-weight:700;line-height:1.1;color:#FFFFFF;">{num}</div>'
+    usd = _esc(_str(key_stat.get("number_usd")))
+    inner = (f'<div style="font-family:{_V2_SERIF};font-size:26px;font-weight:700;line-height:1.1;color:#FFFFFF;">{num}'
+             + (f'<span style="font-family:{_V2_SANS};font-size:15px;font-weight:400;color:{_V2_FOOT};">&ensp;{usd}</span>' if usd else "")
+             + '</div>'
              + (f'<div style="font-size:14px;font-weight:700;line-height:1.4;color:#FFFFFF;margin-top:4px;">{label}</div>' if label else "")
              + (f'<div style="font-size:13px;line-height:1.5;color:{_V2_FOOT};margin-top:4px;">{ctx}</div>' if ctx else "")
              + (f'<div style="font-size:12px;line-height:1.4;color:{_V2_FOOT};margin-top:6px;">{src}</div>' if src else ""))
@@ -2388,6 +2401,11 @@ def _v2_visits(visits) -> str:
             continue
         out += (f'<div class="v2-sub" style="font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;'
                 f'color:{c["accent"]};margin:14px 0 0;padding-bottom:5px;border-bottom:2px solid {c["accent"]};">{label}</div>')
+        # Dec 10 2026: a visit already printed in an earlier issue is a
+        # one-line reminder, not a second full entry. Kagan read the Dec 10
+        # panel as yesterday's repeated.
+        earlier = [v for v in group if v.get("carried")]
+        group = [v for v in group if not v.get("carried")]
         for n, v in enumerate(group):
             dest, dates = _place_name(v.get("destination")), _str(v.get("dates"))
             if want:
@@ -2414,6 +2432,19 @@ def _v2_visits(visits) -> str:
                     + (f'<div style="font-size:14px;line-height:1.5;color:{c["body"]};margin-top:2px;">{detail}</div>' if detail else "")
                     + (f'<div style="font-size:12px;line-height:1.4;color:{c["meta"]};margin-top:3px;">{src}</div>' if src else "")
                     + '</div>')
+        if earlier:
+            lines = []
+            for v in earlier:
+                url = _str(v.get("url"))
+                who = _esc(_str(v.get("official")))
+                if url.startswith("http") and who:
+                    who = f'<a href="{_esc(url)}" style="color:{c["body"]};text-decoration:underline;">{who}</a>'
+                bits = [x for x in (_esc(_place_name(v.get("destination"))), _esc(_str(v.get("dates")))) if x]
+                lines.append(f'{" ".join(bits)}: {who}' if bits else who)
+            out += (f'<div class="v2-it" style="padding:8px 0 10px;{"border-top:1px solid " + c["hair"] + ";" if group else ""}'
+                    f'font-size:13px;line-height:1.5;color:{c["body"]};">'
+                    f'<span style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:{c["meta"]};">'
+                    f'Reported earlier</span>&ensp;' + "; ".join(lines) + '</div>')
     if not out:
         return ""
     return ('<!--v2--><div class="v2-gap" style="padding:0 16px 12px;"><a name="visits" id="visits"></a>'
@@ -2421,6 +2452,51 @@ def _v2_visits(visits) -> str:
             f'<tr><td style="padding:0;">{_v2_bar("Visits")}</td></tr>'
             f'<tr><td class="v2-in v2-pw" style="padding:0 20px 8px;background:{bg};font-family:{_V2_SANS};">'
             f'{out}</td></tr></table></div>')
+
+
+# ── Chinese investment ──────────────────────────────────────────────────────
+# Dec 10 2026, at the Freeman Chair's request: announced Chinese investment
+# into the region, one row a deal. Where and how far along first, then who is
+# investing in what and for how much (the dollar figure is fx.py's), then the
+# outlet's headline, linked, and one sentence.
+
+def _v2_investment(items) -> str:
+    rows = [i for i in (items or []) if isinstance(i, dict) and _str(i.get("headline"))][:6]
+    if not rows:
+        return ""
+    rows = sorted(rows, key=_place_rank_item)
+    out = ""
+    for n, it in enumerate(rows):
+        where = " &middot; ".join(_esc(x) for x in (_place_name(it.get("country")), _str(it.get("sector")).title() if _str(it.get("sector")) else "",
+                                                     _str(it.get("status")).capitalize()) if x)
+        kick = (f'<div style="font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:{_V2_NAVY};">{where}</div>'
+                if where else "")
+        deal = ", ".join(x for x in (_esc(_str(it.get("investor"))), _esc(_str(it.get("project")))) if x)
+        amt = _esc(_str(it.get("amount")))
+        fig = (f'<div style="font-size:14px;font-weight:700;line-height:1.4;color:{_V2_INK};margin-top:2px;">{deal}'
+               + (f'<span style="font-weight:400;color:{_V2_BODY};">&ensp;{amt}</span>' if amt else "") + '</div>'
+               if deal or amt else "")
+        src = _esc(_v2_outlet(_str(it.get("source"))))
+        body = _emphasis(_esc(_str(it.get("body_text"))))
+        orig = _str(it.get("original_headline"))
+        orig_html = (f'<div style="{_V2_ORIG}">{_esc(orig)}</div>'
+                     if orig and not _same_text(orig, _str(it.get("headline"))) else "")
+        out += (f'<div class="v2-it" style="padding:10px 0 11px;{"" if n == 0 else "border-top:1px solid " + _V2_HAIR + ";"}">'
+                + kick + fig
+                + _v2_headline(_emphasis(_esc(_str(it.get("headline")))), _str(it.get("url")), 14)
+                + (f'<div style="font-size:13px;line-height:1.5;color:{_V2_BODY};margin-top:2px;">{body}</div>' if body else "")
+                + orig_html
+                + (f'<div style="font-size:12px;line-height:1.4;color:{_V2_META};margin-top:3px;">{src}</div>' if src else "")
+                + '</div>')
+    return ('<!--v2--><div class="v2-gap" style="padding:0 16px 12px;"><a name="investment" id="investment"></a>'
+            '<table width="100%" cellpadding="0" cellspacing="0" border="0" class="v2-card" style="background:#FFFFFF;">'
+            f'<tr><td style="padding:0;">{_v2_bar("Chinese investment")}</td></tr>'
+            f'<tr><td class="v2-in" style="padding:0 20px 8px;font-family:{_V2_SANS};">'
+            f'{out}</td></tr></table></div>')
+
+
+def _place_rank_item(it: dict) -> int:
+    return _place_rank(_str(it.get("country")))
 
 
 # ── Brand assets ────────────────────────────────────────────────────────────
@@ -2586,6 +2662,83 @@ def _v2_masthead(digest: dict, now, listen_bar: str) -> str:
     # every card under it.
     band = f'<div class="v2-gap" style="padding:0 16px;">{band}</div>'
     return f'<!--v2--><a name="top" id="top"></a>{strip}{band}{listen}{date_card}'
+
+
+UP_GREEN = "#2E7D4F"      # semantic up (white ground)
+DOWN_RED = "#A93226"      # semantic down (white ground)
+
+# The number bar (Dec 10 2026, ported from the Korea brief's _v2_numbers):
+# the five regional markets the Freeman Chair asked for, then the yuan, so
+# the row has the Korea brief's six cells.
+_V2_NUMBERS = (("STI", "sti", "Singapore"), ("Hang Seng", "hang_seng", "Hong Kong"),
+               ("Shanghai", "sse_composite", "SSE Composite"), ("TAIEX", "taiex", "Taipei"),
+               ("KLCI", "klci", "Kuala Lumpur"), ("USD/CNY", "usd_cny", "yuan per dollar"))
+
+
+def _v2_numbers(digest: dict) -> str:
+    """Hard numbers on a white card: red figures, signed changes in green and red.
+
+    Fixed-width blocks that wrap by themselves: one row of six on a desktop,
+    two rows of three on a phone, with or without the stylesheet. Outlook,
+    which cannot wrap blocks, gets a table of its own in conditional comments.
+    A figure the data lacks shows as a muted "No data" rather than dropping
+    its box, so the strip has the same six boxes every day; with no figure at
+    all there is no strip.
+    """
+    m = digest.get("market_indicators") or {}
+    cells, missing = [], []
+
+    def delta(pct):
+        try:
+            v = float(pct)
+        except (TypeError, ValueError):
+            return ""
+        if v > 0:
+            return f'<span style="color:{UP_GREEN};">+{v:.1f}%</span>'
+        if v < 0:
+            return f'<span style="color:{DOWN_RED};">&minus;{abs(v):.1f}%</span>'
+        return f'<span style="color:{_V2_META};">flat</span>'
+
+    for label, key, where in _V2_NUMBERS:
+        x = m.get(key) or {}
+        value = _str(x.get("value"))
+        if key == "usd_cny" and value:
+            try:
+                value = f"{float(value.replace(',', '')):.4f}"
+            except ValueError:
+                pass
+        sub = delta(x.get("change_pct")) if value and value != "—" else ""
+        if not value or value == "—" or x.get("unavailable"):
+            missing.append(label)
+            value = f'<span style="font-size:13px;font-weight:400;color:{_V2_META};">No data</span>'
+        n = len(cells)
+        rule = "border-left:1px solid #E2E6EC;" if n else ""
+        cls = "v2-cell v2-c4" if n == 3 else "v2-cell"
+        cells.append(
+            '<!--[if mso]><td width="94" valign="top"><![endif]-->'
+            f'<div class="{cls}" title="{_esc(where)}" style="display:inline-block;vertical-align:top;width:94px;box-sizing:border-box;'
+            f'padding:10px 0 9px;{rule}text-align:center;font-family:{_V2_SANS};">'
+            f'<div style="font-size:11px;font-weight:700;'
+            f'text-transform:uppercase;color:{_V2_META};white-space:nowrap;">{_esc(label)}</div>'
+            f'<div style="font-size:16px;font-weight:700;color:{_V2_NAVY};'
+            f'margin-top:3px;line-height:1.15;white-space:nowrap;">{value if "No data" in value else _esc(value)}</div>'
+            f'<div style="font-size:11px;line-height:1.35;color:{_V2_META};'
+            f'margin-top:2px;">{sub or "&nbsp;"}</div></div>'
+            '<!--[if mso]></td><![endif]-->')
+    if len(missing) == len(cells):
+        return ""
+    as_of = next((_str((m.get(k) or {}).get("as_of")) for _, k, _w in _V2_NUMBERS if _str((m.get(k) or {}).get("as_of"))), "")
+    note = ("Closing levels" + (f", {_esc(as_of)}" if as_of else "")
+            + ". Dollar figures in this issue use the same day's exchange rates.")
+    return ('<!--v2--><!--c--><a name="markets" id="markets"></a>'
+            + _v2_gap('<table width="100%" cellpadding="0" cellspacing="0" border="0" class="v2-card v2-hn" '
+                      'style="background:#FFFFFF;"><tr><td align="center" style="padding:4px 8px;text-align:center;font-size:12px;">'
+                      '<!--[if mso]><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><![endif]-->'
+                      + " ".join(cells)
+                      + '<!--[if mso]></tr></table><![endif]-->'
+                      + f'<div style="font-family:{_V2_SANS};font-size:11px;color:{_V2_META};padding:2px 0 6px;">{note}</div>'
+                      + '</td></tr></table>')
+            + '<!--/c-->')
 
 
 def _v2_glance(digest: dict, memo_items: list) -> str:
@@ -3059,6 +3212,10 @@ _V2_CSS = """
     }
     @media only screen and (max-width: 620px) {
       .wrapper .v2-gap { padding-left:8px !important; padding-right:8px !important; }
+      .v2-hn > tbody > tr > td { padding:2px 0 !important; }
+      .v2-cell { width:32% !important; min-width:96px; padding:7px 0 6px !important; }
+      .wrapper .v2-c4 { border-left:0 !important; }
+      .v2-cell div[style*="font-size:16px"] { font-size:15px !important; }
       .wrapper .v2-strip td { padding-left:8px !important; padding-right:8px !important; }
       .wrapper .v2-in { padding-left:14px !important; padding-right:14px !important; }
       .wrapper .sec-bar td { padding:9px 14px !important; }

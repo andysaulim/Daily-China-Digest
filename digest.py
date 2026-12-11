@@ -187,6 +187,7 @@ VOICE: FACTS FIRST, NO INTERPRETATION.
 - Do NOT use hedging phrases: "notably", "importantly", "significantly", "it is worth noting", "interestingly".
 - Do NOT start sentences with "This comes as...", "The move comes amid...", "This is significant because...".
 - Prefer active voice. Lead with the actor and the verb.
+- MONEY: write an amount in the currency the source uses, with its symbol or name and a scale word: "¥8.52 trillion", "RM2.1 billion", "Rp15 trillion", "12 billion baht", "VND3.5 trillion". Do NOT convert it to US dollars and do not add a dollar figure: the program adds one from today's exchange rates. An amount the source gives only in US dollars stays in dollars.
 - so_what exists ONLY on top_stories, and only when it can name a specific decision, meeting, vote or deadline that appears in today's articles. One sentence. If today's articles name no such decision or date for that story, set so_what to null. No other section carries a forward-looking line.
 
 EMPHASIS: the only markup you may use, and only inside body, body_text and morning_memo, never in a headline, original_headline, quote, statement, context, kicker, src_line, so_what or any other field (post-processing strips it there):
@@ -1280,7 +1281,12 @@ SPLIT_CAPS = {
     # to 2; about $1 an issue is acceptable (Dec 4 2026), so it stays at 44.
     "taiwan": {"government": 18, "press": 44, "editorial": 12},
     "india": {"government": 18, "press": 56, "editorial": 12},
-    "sea": {"government": 28, "press": 66, "editorial": 16, "business": 24, "party": 20},
+    # Dec 10 2026: with Taiwan and India paused the Dec 9 and 10 issues ran
+    # 1,762 and 1,658 words at $0.63 and $0.65, sea_press 8 of 16 and
+    # sea_government 3 of 10, and the Freeman Chair found them thin. The
+    # region gets the budget the paused requests left: more to read, and a
+    # fill rule below.
+    "sea": {"government": 40, "press": 96, "editorial": 24, "business": 36, "party": 24},
 }
 # Summary lengths in the split prompts: (head of the group, lower-ranked half).
 _FRAME_CHARS = (800, 450)        # the frame writes 2-3 sentences and one-line coverage
@@ -1804,6 +1810,7 @@ Return a digest object with:
 - sea_government: {_rng("sea_government")} items from BLOCK A / SOUTHEAST ASIA. As many countries as the block has statements on China from.
 - sea_press: {_rng("sea_press")} items from BLOCK B / SOUTHEAST ASIA. Breadth first: at least five countries across the two sea lists when the blocks have them, no more than three items from one country when other countries have qualifying items; include vernacular outlets when the block has them. No outlet more than twice.
 - sea_party: {_rng("sea_party")} items from BLOCK B / SOUTHEAST ASIA. How a country's political parties see China: a party, its leader speaking for it, or its paper on China; party delegations and exchanges with the Communist Party of China. Same fields as sea_press; country REQUIRED; kicker names the party. Never a story used in sea_press.
+- cn_investment: {_rng("cn_investment")} items. Chinese investment announced, signed, approved, begun or opened in a Southeast Asian country, from any Southeast Asian block: investor, project, amount (as the source gives it, never converted), sector, status, country, url, source, headline, body_text (one sentence). Hard announcements only.
 - sea_business: {_rng("sea_business")} items from BLOCK B / SOUTHEAST ASIA. How a country's business community sees China: a chamber, federation, ethnic Chinese business association, investment body or company group saying or doing something about China, as that country's press reports it. Same fields as sea_press; country REQUIRED. Never a story used in sea_press.
 
 {_spec_editorials()}
@@ -1888,6 +1895,27 @@ def _covered_block(payload: dict) -> str:
 ALREADY COVERED IN RECENT EDITIONS (do not repeat without a new development)
 {_RULE}
 {lines}
+"""
+
+
+def _leads_block(payload: dict) -> str:
+    """What led the last two issues (top stories and visits). Dec 10 2026:
+    the lead was the Dec 9 water-cannon incident again, now as a second
+    Philippine body's protest, and Zhao Leji's visit led a day after the panel
+    carried it. The frame is told; run._demote_repeat_leads enforces it."""
+    leads = payload.get("recent_leads") or []
+    if not leads:
+        return ""
+    lines = "\n".join(f"  • {c}" for c in leads[:20])
+    return f"""
+{_RULE}
+LED THE LAST TWO ISSUES (top stories and visits). NOT A TOP STORY TODAY.
+{_RULE}
+{lines}
+A top story must be a NEW action by China since the last issue. Another government's
+protest, a second statement, a reaction or an analysis of one of these incidents is not
+new and is not a top story; it may go in that country's list. Prefer an action no issue
+has carried. An article published more than a day before this issue is not a top story.
 """
 
 
@@ -2064,7 +2092,7 @@ VERIFIED HISTORICAL DATES
 VERIFIED UPCOMING DATES (past dates already removed; today is {date_str})
 {_RULE}
 {upcoming_block}
-{market_block}{db_block}{_covered_block(payload)}
+{market_block}{db_block}{_covered_block(payload)}{_leads_block(payload)}
 {_multi_capital_block(sel)}
 {_RULE}
 BLOCK A: REGIONAL GOVERNMENTS (kind "government"; the head of each region's block)
@@ -2208,7 +2236,11 @@ def build_region_prompt(payload: dict, date_str: str, sel: dict, region: str,
         f"- {v.get('official')} ({v.get('direction')}, {v.get('destination')})"
         for v in (taken.get("visits") or []) if isinstance(v, dict)) or "(none)"
     biz = region == "sea"
-    biz_key = ", sea_party, sea_business" if biz else ""
+    biz_key = ", sea_party, sea_business, cn_investment" if biz else ""
+    fill_rule = (" FILL THE LISTS: the brief runs on new items, and a thin issue is the commonest complaint."
+                 " Place at least 12 sea_press items and every government statement on China in BLOCK A"
+                 " whenever the blocks have that many qualifying articles not already used, spread across"
+                 " as many countries as possible. Prefer something no recent issue carried.") if biz else ""
     biz_block = (f"""
 {_RULE}
 BLOCK B3: {title} / BUSINESS (press reports on the country's chambers, federations, investors and company groups; the main input for sea_business)
@@ -2221,9 +2253,10 @@ BLOCK B4: {title} / PARTIES (press reports and party sites on the country's poli
 """ if biz else "")
     biz_spec = (f"""
 - sea_party: {_rng("sea_party")} items. HOW THE COUNTRY'S POLITICAL PARTIES SEE CHINA: a ruling or opposition party, its leader speaking for the party, its youth or women's wing, or its paper saying or doing something about China; a party delegation to China or a CPC delegation received by the party; party-to-party agreements and training. Mostly from BLOCK B4, also from BLOCK B. Same fields as sea_press (kicker: the party, 1-4 words, e.g. "MCA", "Communist Party of Vietnam"; country REQUIRED). A minister speaking for the government is sea_government, not this; a story already used in sea_press is never repeated here.
-- sea_business: {_rng("sea_business")} items. HOW THE COUNTRY'S BUSINESS COMMUNITY SEES CHINA: a chamber of commerce, an industry federation, an ethnic Chinese business association, an investment promotion body, a company group or investors saying or doing something about China, Chinese investment, Chinese competition or Chinese firms, as that country's press reports it. Mostly from BLOCK B3, also from BLOCK B. Same fields as sea_press (kicker: the business body or sector, 1-4 words; country REQUIRED). Never a government statement (that is sea_government) and never a story already used in sea_press.""" if biz else "")
+- sea_business: {_rng("sea_business")} items. HOW THE COUNTRY'S BUSINESS COMMUNITY SEES CHINA: a chamber of commerce, an industry federation, an ethnic Chinese business association, an investment promotion body, a company group or investors saying or doing something about China, Chinese investment, Chinese competition or Chinese firms, as that country's press reports it. Mostly from BLOCK B3, also from BLOCK B. Same fields as sea_press (kicker: the business body or sector, 1-4 words; country REQUIRED). Never a government statement (that is sea_government) and never a story already used in sea_press.
+- cn_investment: {_rng("cn_investment")} items. CHINESE INVESTMENT ANNOUNCED IN THE REGION: a Chinese company, bank, state firm or province announcing, signing, winning approval for, breaking ground on or opening an investment in one of these countries (a plant, smelter, data center, port, rail line, industrial park, mine, joint venture, stake or loan), from any block. Hard announcements only: a named investor and a named project, with an amount when the article gives one. NOT trade figures, tourism, a forum's general pledges, or Chinese imports. Each: url (verbatim), source, country (REQUIRED, from the article's country tag), investor (the Chinese company or body, as named), project (under 80 chars: what is being built or bought, and where), amount (the amount as the source gives it, in its currency, e.g. "RM2.1 billion" or "Rp15 trillion"; null when none is given; never convert), sector (one or two words), status (one of "announced", "signed", "approved", "construction", "opened"), headline (under 110 chars, the outlet's own headline or its translation), body_text (one sentence, at most 30 words, who will invest what, where, and who said so), lang and original_headline as in sea_press. An investment story here is NOT repeated in sea_business or sea_press; this list takes it first.""" if biz else "")
     return f"""THIS REQUEST: THE {title} PART of today's brief. Return ONE JSON object with exactly these keys: {gov_key}, {press_key}{biz_key}, editorials, prc_visits. Use ONLY the articles in this request; every one of them is tagged region "{region}".
-{"THE BRIEF IS ORGANIZED BY COUNTRY AND BY FIVE PERSPECTIVES: GOVERNMENT (sea_government), PARTY (sea_party), PRESS (sea_press, and editorials of kind editorial), SCHOLARS (editorials of kind think tank or column: think tanks and signed analysis by experts) and BUSINESS (sea_business). Fill each perspective for as many countries as the blocks allow." if biz else ""}
+{"THE BRIEF IS ORGANIZED BY COUNTRY AND BY FIVE PERSPECTIVES: GOVERNMENT (sea_government), PARTY (sea_party), PRESS (sea_press, and editorials of kind editorial), SCHOLARS (editorials of kind think tank or column: think tanks and signed analysis by experts) and BUSINESS (sea_business). Fill each perspective for as many countries as the blocks allow. Chinese investment announcements go in cn_investment, across all countries." if biz else ""}
 {_covered_block(payload)}
 {_RULE}
 TOP STORIES ALREADY CHOSEN (written by the frame request; they lead the brief)
@@ -2272,7 +2305,7 @@ the lists, return shorter lists: a short list is acceptable, a padded one is not
 {_spec_shape()}
 
 - {gov_key}: {_rng(gov_key)} items from BLOCK A. What this place's ministries, agencies and named officials said or released about China today. Every government statement on China in BLOCK A makes it, unless it duplicates one you placed, repeats a top story or is not about China. In a parliament, only a minister's reply, a government statement or a committee report is a government item; an opposition member's speech is not, and a speech that only compares something domestic to China ("our parliament will look like China's") is not about China.
-- {press_key}: {_rng(press_key)} items from BLOCK B. Different outlets; include vernacular outlets when the block has them. No outlet more than twice.{biz_spec}
+- {press_key}: {_rng(press_key)} items from BLOCK B. Different outlets; include vernacular outlets when the block has them. No outlet more than twice.{fill_rule}{biz_spec}
 - prc_visits: 0-{REGION_VISITS_MAX} items. CHINESE VISITS TO THIS PLACE that the articles above report and the frame has not listed: a Chinese official (vice-minister or above, provincial leader or delegation, ILD, envoy, PLA delegation or port call) or an official Chinese think-tank or business delegation in this place. A Chinese minister co-chairing a meeting held here counts. Never a trip by an official of this place to China. Not ambassadors' routine calls. Fields: direction (always "to_region"), official, title, destination (this country), dates ("Dec 8" or "Dec 8-10", or "" when the article gives no date), status ("announced", "under way" or "concluded"), detail (one sentence, at most 30 words), source, url. An article used here may also be used in a list. An empty array when there are none.
   Visits the frame already listed (do not repeat them):
 {visits_listed}
@@ -2303,7 +2336,7 @@ def merge_parts(frame: dict, regions: dict, payload: dict, date_str: str) -> dic
     per_region = []
     for region in REGIONAL_REGIONS:
         part = regions.get(region) or {}
-        for key in (f"{region}_government", f"{region}_press") + (("sea_party", "sea_business") if region == "sea" else ()):
+        for key in (f"{region}_government", f"{region}_press") + (("sea_party", "sea_business", "cn_investment") if region == "sea" else ()):
             items = part.get(key)
             digest[key] = [it for it in items if isinstance(it, dict)] if isinstance(items, list) else []
         eds = part.get("editorials")
@@ -2360,7 +2393,7 @@ def _check_content_minimums(digest: dict) -> list[str]:
 def _shape(digest: dict) -> str:
     """One-line item count per section, for the run log."""
     return ", ".join(f"{len(digest.get(s) or [])} {s}" for s in
-                     ("top_stories",) + wordcount.REGION_SECTIONS + ("official_line",))
+                     ("top_stories",) + wordcount.REGION_SECTIONS + ("cn_investment", "official_line"))
 
 
 def _strip_fences(raw: str) -> str:

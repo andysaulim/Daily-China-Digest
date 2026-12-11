@@ -25,11 +25,24 @@ DIGEST = {
     "pdf_url": "https://andysaulim.github.io/Daily-China-Digest/2026-12-04.pdf",
     "archive_url": "https://andysaulim.github.io/Daily-China-Digest/archive.html",
     "digest_date": "2026-12-04",
-    # Kept in the digest as background; nothing renders it.
+    # The number bar (Dec 10 2026). STI, TAIEX and KLCI were not in the
+    # Dec 4 payload, so the preview shows them as "No data".
     "market_indicators": {"sse_composite": {"value": "3,629.79", "change_pct": -1.2},
                           "usd_cny": {"value": "6.6672", "change_pct": 0.1},
                           "brent": {"value": "89.27", "change_pct": -6.7},
                           "hang_seng": {"value": "22,368.24", "change_pct": -1.4}},
+    # Chinese investment (Dec 10 2026): a real item from the Dec 9 issue.
+    "cn_investment": [
+        {"country": "Indonesia", "source": "InvestorTrust", "lang": "ID",
+         "investor": "CATL, with Antam and Indonesia Battery Corporation",
+         "project": "EV battery plant, Karawang, West Java", "amount": "Rp12.33 trillion",
+         "sector": "Batteries", "status": "opened",
+         "headline": "Prabowo opens EV battery plant in Karawang, Rp 12.33 trillion investment",
+         "original_headline": "Prabowo Resmikan Pabrik Baterai Kendaraan Listrik di Karawang, Investasi Rp 12,33 Triliun",
+         "body_text": "InvestorTrust reported President Prabowo opening the plant, a joint venture involving "
+                      "Chinese battery maker CATL, with an initial investment of Rp12.33 trillion.",
+         "url": "https://investortrust.id/business/125070/prabowo-resmikan-pabrik-baterai-kendaraan-listrik-di-karawang-investasi-rp-12-33-triliun"},
+    ],
     "morning_memo": [
         "Taiwan's **Ministry of National Defense** said it detected 11 PLA aircraft, 7 navy ships and one "
         "official vessel around Taiwan in the 24 hours to 6am, with 10 aircraft crossing the median line "
@@ -389,6 +402,9 @@ if __name__ == "__main__":
         d["audio_url"] = "https://andysaulim.github.io/Daily-China-Digest/digest_2026-12-04.mp3"
         d["listen_url"] = "https://andysaulim.github.io/Daily-China-Digest/listen/2026-12-04.html"
         d["audio_minutes"] = 11
+    import fx                                  # the dollar figures, as run.py adds them
+    fx.apply(d, fx.rates_from_markets({**d.get("market_indicators", {}),
+                                       "usd_idr": {"value": "16250.0"}}))
     html = render.render_html(dict(d))
     pathlib.Path("preview.html").write_text(html, encoding="utf-8")
     page = web_page.build(dict(d), html, d["digest_date"])

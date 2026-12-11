@@ -55,6 +55,7 @@ ITEM_SECTIONS = (
     "taiwan_government", "taiwan_press",
     "india_government", "india_press",
     "sea_government", "sea_party", "sea_press", "sea_business",
+    "cn_investment",
     "editorials", "official_line", "prc_visits", "calendar_watch",
 )
 
@@ -62,7 +63,10 @@ ITEM_SECTIONS = (
 # regeneration, so they are low on purpose: a quiet day in New Delhi must not
 # cost a second model call or block the send. The maximums are sliced in code.
 SECTION_CAPS = {
-    "top_stories":       (3, 5),
+    # Minimum 2 since Dec 10 2026: with repeat leads cut, a quiet day can have
+    # two new actions, and a third forced by the minimum cost a $0.70 rewrite
+    # in the Dec 10 test send.
+    "top_stories":       (2, 5),
     "morning_memo":      (3, 3),
     # Dec 8 2026: ASEAN only. Taiwan and India stay in the schema, with no
     # minimum, but collect.ACTIVE_REGIONS stops their feeds and digest.py sends
@@ -80,6 +84,9 @@ SECTION_CAPS = {
     "sea_press":         (2, 16),
     "sea_party":         (0, 6),
     "sea_business":      (0, 6),
+    # Chinese investment announced in the region (Dec 10 2026): investor,
+    # project, amount, sector, status. Its own card, after Visits.
+    "cn_investment":     (0, 6),
     # `editorials` is the Local Analysis section: a paper's editorial, a signed
     # column or a regional think tank's paper. The key name did not change.
     "editorials":        (0, 8),

@@ -78,6 +78,7 @@ U = {
     "my_press": "https://www.thestar.com.my/news/nation/2026/09/04/wisma-putra-weekly-briefing",
     "my_biz": "https://www.sinchew.com.my/news/20260904/finance/7000001",
     "vn_party": "https://dangcongsan.vn/thoi-su/doan-dai-bieu-dang-tham-trung-quoc-700001.html",
+    "id_invest": "https://www.kontan.co.id/news/catl-pabrik-baterai-karawang-700001",
     "ph_editorial": "https://www.inquirer.net/opinion/editorial/450002",
     "in_column": "https://www.thehindu.com/opinion/lead/border-talks-column/article70000002.ece",
     "sg_thinktank": "https://www.example-institute.sg/commentary/scarborough-2026-09",
@@ -181,6 +182,10 @@ def make_payload():
             _art("China, Cambodia begin joint naval exercise at Ream", U["kh_press"],
                  "The exercise at Ream Naval Base will run for five days.", "Khmer Times", "sea",
                  "press", "Cambodia", state_linked=True),
+            _art("CATL dan IBC teken investasi pabrik baterai Rp 96 triliun di Karawang", U["id_invest"],
+                 "CATL, perusahaan baterai asal China, dan Indonesia Battery Corporation meneken "
+                 "investasi pabrik baterai senilai Rp 96 triliun di Karawang, kata Menteri Investasi.",
+                 "Kontan", "sea", "press", "Indonesia", "ID", business=True),
             _art("Party delegation visits China, signs cadre training plan with CPC", U["vn_party"],
                  "A delegation of the Communist Party of Vietnam's Central Commission for External "
                  "Relations held talks with the CPC International Department in Beijing and signed a "
@@ -412,6 +417,15 @@ def make_digest():
              "country": "Malaysia", "headline": "Wisma Putra holds weekly briefing",
              "body_text": "The ministry held its regular press briefing; specific details were "
                           "not provided."},
+        ],
+        "cn_investment": [
+            {"url": U["id_invest"], "source": "Kontan", "country": "Malaysia", "lang": "ID",
+             "investor": "CATL", "project": "Battery plant in Karawang, West Java",
+             "amount": "Rp96 trillion", "sector": "Batteries", "status": "signed",
+             "original_headline": "CATL dan IBC teken investasi pabrik baterai Rp 96 triliun di Karawang",
+             "headline": "CATL and IBC sign Rp 96 trillion battery plant investment in Karawang",
+             "body_text": "Kontan reported CATL and Indonesia Battery Corporation signing a Rp96 trillion "
+                          "battery plant investment in Karawang, the investment minister said."},
         ],
         "sea_party": [
             {"url": U["vn_party"], "source": "Đảng Cộng sản Việt Nam",
@@ -1310,10 +1324,15 @@ def test_ledger_roundtrip(tmp_name="published_ledger.smoke.json"):
         d, _, _ = _processed()
         run._record_ledger(d, "2026-09-03")
         entries = run._load_ledger()
+        n_visits = sum(1 for v in d.get("prc_visits") or [] if not v.get("carried"))
         n_articles = sum(len(d.get(s) or []) for s in run._ARTICLE_SECTIONS) + len(_coverage(d))
-        check("ledger records every article section and every coverage entry",
-              len(entries) == n_articles and len(_coverage(d)) == 3,
-              f"{len(entries)} vs {n_articles}")
+        check("ledger records every article section, every coverage entry and today's visits",
+              len(entries) == n_articles + n_visits and len(_coverage(d)) == 3,
+              f"{len(entries)} vs {n_articles} + {n_visits}")
+        check("a ledgered visit carries no URL, so its article stays usable",
+              all(not e["url"] for e in entries if e.get("section") == "prc_visits"))
+        check("every ledger entry names its section",
+              all(e.get("section") for e in entries))
         check("a coverage article is not run again tomorrow",
               U["ph_press2"] in run._ledger_recent(entries, TODAY)[0])
         check("the visits tracker is not ledgered: a visit must be able to stay on the page",
@@ -1425,10 +1444,11 @@ def test_render():
     check("render: sea items show their country", "vietnam" in seen and "indonesia" in seen)
     check("render: no placeholder links",
           'href="#"' not in html.replace('href="#top"', "") and 'href=""' not in html)
-    # The market strip was removed from the page (contract v2): the figures stay
-    # in the payload and the prompt, and nothing renders them.
-    check("render: the market strip is not rendered",
-          "1.75%" not in html and "3,450.12" not in html)
+    # The number bar (Dec 10 2026): six markets, a figure the data lacks as
+    # "No data"; the old strip's bond yield and LPR are still not rendered.
+    check("render: the number bar shows the regional markets and the yuan",
+          all(l in html for l in (">STI<", ">Hang Seng<", ">Shanghai<", ">TAIEX<", ">KLCI<", ">USD/CNY<"))
+          and "3,450.12" in html and "1.75%" not in html)
     check("render: utility links present",
           all(u in links for u in (d["web_url"], d["archive_url"])))
 
@@ -1496,6 +1516,9 @@ def _long_digest(seed=3):
         d[sec] = [{"headline": u(9), "body_text": u(80), "source": f"Outlet {i}",
                    "kicker": "Topic", "country": "Vietnam",
                    "url": f"https://ex.com/{sec}/{i}"} for i in range(cap + 2)]
+    d["cn_investment"] = [{"headline": u(9), "body_text": u(30), "source": f"Biz {i}", "country": "Vietnam",
+                           "investor": "Chinese firm", "project": u(5), "status": "announced",
+                           "url": f"https://ex.com/inv/{i}"} for i in range(8)]
     d["editorials"] = [{"headline": u(9), "quote": u(40), "source": f"Paper {i}",
                         "country": "India", "url": f"https://ex.com/e/{i}"} for i in range(8)]
     for i, ts in enumerate(d["top_stories"]):
@@ -1508,11 +1531,11 @@ def test_length_trim_and_caps():
     section("length trim + section caps")
     import run, wordcount
     check("caps are the contract's",
-          run.SECTION_CAPS == {"top_stories": (3, 5), "morning_memo": (3, 3),
+          run.SECTION_CAPS == {"top_stories": (2, 5), "morning_memo": (3, 3),
                                "taiwan_government": (0, 4), "taiwan_press": (0, 5),
                                "india_government": (0, 4), "india_press": (0, 5),
                                "sea_government": (0, 10), "sea_press": (2, 16),
-                               "sea_party": (0, 6), "sea_business": (0, 6), "editorials": (0, 8), "official_line": (1, 5),
+                               "sea_party": (0, 6), "sea_business": (0, 6), "cn_investment": (0, 6), "editorials": (0, 8), "official_line": (1, 5),
                                "prc_visits": (0, 8), "calendar_watch": (0, 5)},
           str(run.SECTION_CAPS))
     check("Southeast Asia's lists are the longest",
@@ -1522,7 +1545,7 @@ def test_length_trim_and_caps():
           and run.COVERAGE_MAX == 4)
     check("trim order is the contract's: press, Local Analysis to two, governments",
           run._TRIM_ORDER == (("sea_press", 4), ("sea_business", 0), ("sea_party", 0), ("india_press", 1), ("taiwan_press", 2),
-                              ("editorials", 2), ("sea_government", 1),
+                              ("editorials", 2), ("cn_investment", 2), ("sea_government", 1),
                               ("india_government", 0), ("taiwan_government", 0)),
           str(run._TRIM_ORDER))
     check("the stages are the trim order, grouped",
@@ -2624,6 +2647,196 @@ def test_same_story_on_dec4_issue():
           str(run._PP_STATS.get("dropped_log")))
 
 
+# The tracker as it stood before the Dec 10 2026 issue, whose Visits panel
+# repeated six carried entries: trips to China, a concluded visit, and one
+# visit stored twice.
+DEC10_TRACKER = json.loads(r'''[
+ {
+  "direction": "to_china",
+  "official": "Chen Yu-chen",
+  "title": "Kinmen County Magistrate-elect",
+  "destination": "Beijing",
+  "from": "Taiwan",
+  "status": "concluded",
+  "detail": "Chen Yu-chen and KMT deputy chairman Chang Jung-kung met Taiwan Affairs Office director Song Tao in Beijing after the Nov 28 local elections, ETtoday reported.",
+  "source": "ETtoday新聞雲",
+  "url": "https://www.ettoday.net/news/20261205/3283777.htm",
+  "first_reported": "2026-12-05",
+  "last_reported": "2026-12-06"
+ },
+ {
+  "direction": "to_china",
+  "official": "To Lam",
+  "title": "General Secretary and State President",
+  "destination": "China",
+  "from": "Vietnam",
+  "status": "announced",
+  "detail": "Vietnam's General Secretary and President To Lam will make a state visit to China with his spouse, Deputy Foreign Minister Nguyen Minh Vu said.",
+  "source": "Bộ Ngoại giao Việt Nam",
+  "url": "https://vnembassy-beijing.mofa.gov.vn/vi/web/guest/tin-chi-tiet/chi-tiet/uy-vien-trung-uong-dang-pho-bi-thu-dang-uy-bo-thu-truong-thuong-truc-bo-ngoai-giao-nguyen-minh-vu-tra-loi-phong-van-truoc-chuyen-tham-cap-nha-nuoc-den-trung-quoc-cua-tong-bi-thu-chu-tich-nuoc-to-lam-va-phu-nhan-59410-140.html",
+  "first_reported": "2026-12-06",
+  "last_reported": "2026-12-07"
+ },
+ {
+  "direction": "to_china",
+  "official": "Chen Yu-jen",
+  "title": "Kinmen County Magistrate-elect and Legislator",
+  "destination": "Beijing",
+  "from": "Taiwan",
+  "status": "concluded",
+  "detail": "Met Taiwan Affairs Office Director Song Tao in Beijing shortly after winning the Kinmen magistrate race, PTS reported.",
+  "source": "PTS",
+  "url": "https://news.pts.org.tw/article/838919",
+  "first_reported": "2026-12-07",
+  "last_reported": "2026-12-07"
+ },
+ {
+  "direction": "to_china",
+  "official": "To Lam, General Secretary and State President of Vietnam",
+  "title": "Vietnam's Deputy Foreign Minister Nguyen Minh Vu gives interview ahead of state visit to China by To Lam and his spouse",
+  "destination": "China",
+  "from": "Vietnam",
+  "status": "announced",
+  "detail": "Deputy Foreign Minister Nguyen Minh Vu answered an interview ahead of the state-level visit to China by General Secretary and State President To Lam and his spouse.",
+  "source": "Đại sứ quán Việt Nam tại Trung Quốc (Bộ Ngoại giao Việt Nam)",
+  "url": "https://vnembassy-beijing.mofa.gov.vn/vi/web/guest/tin-chi-tiet/chi-tiet/uy-vien-trung-uong-dang-pho-bi-thu-dang-uy-bo-thu-truong-thuong-truc-bo-ngoai-giao-nguyen-minh-vu-tra-loi-phong-van-truoc-chuyen-tham-cap-nha-nuoc-den-trung-quoc-cua-tong-bi-thu-chu-tich-nuoc-to-lam-va-phu-nhan-59410-140.html",
+  "first_reported": "2026-12-07",
+  "last_reported": "2026-12-07"
+ },
+ {
+  "direction": "to_region",
+  "official": "Lu Shan",
+  "title": "Shanghai Vice Mayor",
+  "destination": "Taiwan",
+  "status": "announced",
+  "detail": "Shanghai is expected to send Vice Mayor Lu Shan to lead its delegation to the Taipei-Shanghai Forum, with MAC Chairman Chiu Chui-cheng noting Shanghai sent a vice mayor in 2024 as well.",
+  "source": "中央社 CNA",
+  "url": "https://www.cna.com.tw/news/acn/202612070087.aspx",
+  "first_reported": "2026-12-07",
+  "last_reported": "2026-12-07"
+ },
+ {
+  "direction": "to_region",
+  "official": "Chung Phuc Hung",
+  "title": "Deputy Director, Information and Procuratorial Technology Center, Supreme People's Procuratorate of China",
+  "destination": "Vietnam",
+  "status": "concluded",
+  "detail": "Led a Chinese Supreme People's Procuratorate delegation to meet Dong Thap's People's Procuracy for a working visit and exchange of experience.",
+  "source": "dangcongsan.vn (state-linked)",
+  "url": "https://dangcongsan.vn/dongthap/xay-dung-dang/vksnd-tinh-dong-thap-tiep-lam-viec-va-trao-doi-kinh-nghiem-voi-doan-dai-bieu-vksnd-toi-cao-trung-quoc.html",
+  "first_reported": "2026-12-08",
+  "last_reported": "2026-12-08"
+ },
+ {
+  "direction": "to_region",
+  "official": "Zhao Leji",
+  "title": "NPC Standing Committee Chairman",
+  "destination": "Indonesia",
+  "dates": "Dec 12-18",
+  "status": "announced",
+  "detail": "Zhao Leji will visit Indonesia at the invitation of the House of Representatives speaker, as part of a trip that also includes Algeria, Chinanews reported.",
+  "source": "中国新闻网 (Chinanews)",
+  "url": "https://www.chinanews.com.cn/gn/2026/12-09/10745461.shtml",
+  "first_reported": "2026-12-09",
+  "last_reported": "2026-12-10"
+ }
+]''')
+
+
+def test_fx():
+    section("fx.py: dollar figures beside local currency (Dec 10 2026)")
+    import fx
+    r = {"CNY": 6.66, "MYR": 4.2, "IDR": 16300, "THB": 32.5, "VND": 25400, "TWD": 31.5}
+    check("yuan in trillions, local first",
+          fx.add_usd("trade reached ¥8.52 trillion", r) == "trade reached ¥8.52 trillion ($1.28 trillion)")
+    check("ringgit, rupiah, baht and dong",
+          fx.add_usd("RM2.1 billion", r) == "RM2.1 billion ($500 million)"
+          and fx.add_usd("Rp15 trillion", r) == "Rp15 trillion ($920 million)"
+          and fx.add_usd("12 billion baht", r) == "12 billion baht ($369 million)"
+          and fx.add_usd("VND3.5 trillion", r) == "VND3.5 trillion ($138 million)")
+    check("an amount already given in dollars is left alone",
+          fx.add_usd("Rp11 trillion (US$675 million)", r) == "Rp11 trillion (US$675 million)")
+    check("a quotation is never changed",
+          fx.add_usd('He said "we will invest RM5 billion" in Johor.', r)
+          == 'He said "we will invest RM5 billion" in Johor.')
+    check("yen is not yuan", fx.add_usd("Japan pledged ¥300 billion yen", r) == "Japan pledged ¥300 billion yen")
+    check("a currency with no rate is left alone", fx.add_usd("5 billion pesos", r) == "5 billion pesos")
+    check("rates come from the market block; Brunei follows Singapore",
+          fx.rates_from_markets({"usd_sgd": {"value": "1.2900"}, "usd_cny": {"value": "6.6615"},
+                                 "usd_myr": {"value": "—", "unavailable": True}})
+          == {"SGD": 1.29, "CNY": 6.6615, "BND": 1.29})
+    d = {"key_stat": {"number": "¥8.52 trillion", "label": "China-ASEAN trade"},
+         "sea_press": [{"body_text": "Exports rose to RM40 billion.", "headline": "h"}],
+         "official_line": [{"statement": "trade of ¥8 trillion"}]}
+    fx.apply(d, r)
+    check("the stat keeps its figure and gains number_usd; statements are untouched",
+          d["key_stat"]["number"] == "¥8.52 trillion" and d["key_stat"]["number_usd"] == "$1.28 trillion"
+          and "($9.52 billion)" in d["sea_press"][0]["body_text"]
+          and d["official_line"][0]["statement"] == "trade of ¥8 trillion", str(d))
+
+
+def test_repeat_leads_dec10():
+    section("top stories: no repeat leads (Dec 10 2026)")
+    import run
+    from datetime import datetime, timezone
+    entries = [
+        {"date": "2026-12-09", "url": "u1", "title": "x", "section": "top_stories",
+         "headline": "Philippine council condemns China's water cannon attack on coast guard ship"},
+        {"date": "2026-12-09", "url": "", "title": "visit z", "section": "prc_visits",
+         "headline": "Zhao Leji to Indonesia Dec 12-18"},
+        {"date": "2026-12-09", "url": "u2", "title": "y", "section": "sea_press",
+         "headline": "Vietnam overtakes Thailand in attracting Chinese tourists"},
+        {"date": "2026-12-05", "url": "u3", "title": "w", "section": "top_stories",
+         "headline": "Old lead from five days ago about a different reef"},
+    ]
+    leads = run._ledger_recent_leads(entries, date(2026, 12, 10))
+    check("recent leads are the last two issues' top stories and visits, not their lists",
+          any("water cannon" in h for h in leads) and any("Zhao Leji" in h for h in leads)
+          and not any("tourists" in h for h in leads), str(leads))
+    now = datetime(2026, 12, 10, 11, 0, tzinfo=timezone.utc)
+    arts = [{"url": "https://t/1", "title": "a", "pub_date": "2026-12-08T03:00:00+00:00", "region": "sea"},
+            {"url": "https://t/2", "title": "b", "pub_date": "2026-12-10T02:00:00+00:00", "region": "sea"},
+            {"url": "https://t/3", "title": "c", "pub_date": "2026-12-10T01:00:00+00:00", "region": "sea"},
+            {"url": "https://t/4", "title": "d", "pub_date": "2026-12-10T01:00:00+00:00", "region": "sea"},
+            {"url": "https://t/5", "title": "e", "pub_date": "2026-12-10T01:00:00+00:00", "region": "sea"}]
+    d = {"top_stories": [
+        {"headline": "China Coast Guard water cannons Philippine ship, Beijing defends action", "url": "https://t/1"},
+        {"headline": "China's top legislator Zhao Leji to visit Indonesia, Algeria Dec 12-18", "url": "https://t/2"},
+        {"headline": "PLA Navy task group docks at Sihanoukville for first time", "url": "https://t/3"},
+        {"headline": "China halts durian imports from two Thai provinces", "url": "https://t/4"},
+        {"headline": "Chinese survey ship enters Malaysia's EEZ off Sarawak", "url": "https://t/5"}]}
+    run._demote_repeat_leads(d, {"tier1": arts, "recent_leads": leads}, now=now)
+    heads = [t["headline"] for t in d["top_stories"]]
+    check("the Dec 10 repeat leads are cut when new stories remain",
+          len(heads) == 3 and not any("water cannon" in h or "Zhao Leji" in h for h in heads), str(heads))
+    d2 = {"top_stories": [dict(x) for x in [
+        {"headline": "China Coast Guard water cannons Philippine ship, Beijing defends action", "url": "https://t/1"},
+        {"headline": "PLA Navy task group docks at Sihanoukville for first time", "url": "https://t/3"}]]}
+    run._demote_repeat_leads(d2, {"tier1": arts, "recent_leads": leads}, now=now)
+    heads2 = [t["headline"] for t in d2["top_stories"]]
+    check("a repeat is kept only to reach the minimum of two, and never leads",
+          len(heads2) == 2 and "water cannon" in heads2[-1], str(heads2))
+
+
+def test_visits_carry_forward_dec10():
+    section("visits: what the tracker may carry (the Dec 10 repeats)")
+    import run
+    d = {"prc_visits": []}
+    run._gate_visits(d, {"tier1": []}, DEC10_TRACKER, date(2026, 12, 10))
+    names = [v["official"] for v in d["prc_visits"]]
+    check("a carried visit is a Chinese visit to the region, announced or under way",
+          all(v["direction"] == "to_region" and v["status"] != "concluded" for v in d["prc_visits"]),
+          str(names))
+    check("To Lam, the Kinmen officials and the concluded procuratorate visit are not carried",
+          not any(n.startswith(("To Lam", "Chen Yu", "Chung Phuc")) for n in names), str(names))
+    check("Zhao Leji's dated visit to Indonesia is carried, marked as carried",
+          any(v["official"] == "Zhao Leji" and v.get("carried") for v in d["prc_visits"]), str(names))
+    import render
+    html = render._v2_visits(d["prc_visits"])
+    check("a carried visit prints as a one-line reminder under 'Reported earlier'",
+          "Reported earlier" in html and "will visit Indonesia at the invitation" not in html)
+
+
 def test_visits_tracker():
     import copy
     import run
@@ -2769,12 +2982,12 @@ def test_visits_tracker():
               and run._visit_end_date("8-10 December", today) == date(2026, 12, 10)
               and run._visit_end_date("Dec 30 to Jan 2", today) == date(2027, 1, 2)
               and run._visit_end_date("next week", today) is None)
-        # Expiry with no parseable date: ten days after the last report.
+        # Expiry with no parseable date: four days after the last report (ten until Dec 10 2026).
         undated = dict(v(official="Zhao Leji", destination="Cambodia", dates="later this month"),
                        first_reported=today.isoformat(), last_reported=today.isoformat())
-        check("visits: an undated visit is kept for ten days after its last report, not eleven",
-              not run._visit_expired(undated, today + timedelta(days=10))
-              and run._visit_expired(undated, today + timedelta(days=11)))
+        check("visits: an undated visit is kept for four days after its last report, not five",
+              not run._visit_expired(undated, today + timedelta(days=4))
+              and run._visit_expired(undated, today + timedelta(days=5)))
         run._update_visits_tracker({"prc_visits": []}, date(2026, 12, 20), path=tmp)
         check("visits: expired visits are pruned from the tracker file",
               run._load_visits(tmp) == [], str(run._load_visits(tmp)))
@@ -3718,7 +3931,8 @@ def test_round3_gates():
     check("relevance: every drop is logged for DROPPED BY GATES",
           all(by[u]["title"][:30] in drops for u in (NV, KIM, ABBY, JP))
           and run._PP_STATS["relevance_gate"]["dropped"] == 5, drops)
-    d = {"top_stories": [ts(SCS), ts(NV), ts(KIM), ts(LAC)],
+    # The top-story floor is 2 since Dec 10 2026.
+    d = {"top_stories": [ts(SCS), ts(NV), ts(KIM)],
          "sea_press": [pr(ABBY), pr(JP)]}
     run._PP_STATS.clear()
     log = run._gate_relevance(d, payload)
@@ -3729,7 +3943,7 @@ def test_round3_gates():
           and any("at the section floor" in l for l in log),
           str(run._PP_STATS.get("relevance_gate")))
     check("relevance: when only one can go, the later one goes",
-          [t["url"] for t in d["top_stories"]] == [SCS, NV, LAC])
+          [t["url"] for t in d["top_stories"]] == [SCS, NV])
     hi = _art("चीन सीमा पर भारत की नई चौकी", "https://www.jagran.com/r3/1",
               "भारत ने लद्दाख में चीन सीमा के पास नई चौकी बनाई है, रक्षा मंत्रालय ने कहा।",
               "दैनिक जागरण", "india", "press", "India", "HI", fulltext=True)
@@ -4209,7 +4423,7 @@ def test_round3b_after_test3():
 
 if __name__ == "__main__":
     for t in (test_resolve, test_fulltext, test_collect_registry, test_digest_module, test_ranker,
-              test_run_postprocess_and_validate, test_ledger_roundtrip, test_render, test_render_asean_dropped,
+              test_run_postprocess_and_validate, test_ledger_roundtrip, test_render, test_render_asean_dropped, test_visits_carry_forward_dec10, test_repeat_leads_dec10, test_fx,
               test_length_trim_and_caps, test_word_count_is_one_definition, test_state_merge,
               test_email_size_guard, test_archive_and_pdf, test_health, test_cost_report,
               test_workflow_and_docs, test_subject_line, test_cost_is_recorded,
