@@ -2,28 +2,16 @@
  "visits": [
   {
    "direction": "to_region",
-   "official": "Lu Shan",
-   "title": "Shanghai Vice Mayor",
-   "destination": "Taiwan",
-   "status": "announced",
-   "detail": "Shanghai is expected to send Vice Mayor Lu Shan to lead its delegation to the Taipei-Shanghai Forum, with MAC Chairman Chiu Chui-cheng noting Shanghai sent a vice mayor in 2024 as well.",
-   "source": "中央社 CNA",
-   "url": "https://www.cna.com.tw/news/acn/202612070087.aspx",
-   "first_reported": "2026-12-07",
-   "last_reported": "2026-12-07"
-  },
-  {
-   "direction": "to_region",
    "official": "Zhao Leji",
-   "title": "NPC Standing Committee Chairman",
+   "title": "Chairman of the NPC Standing Committee",
    "destination": "Indonesia",
    "dates": "Dec 12-18",
    "status": "announced",
-   "detail": "Zhao Leji will visit Indonesia at the invitation of the House of Representatives speaker, as part of a trip that also includes Algeria, Chinanews reported.",
-   "source": "中国新闻网 (Chinanews)",
-   "url": "https://www.chinanews.com.cn/gn/2026/12-09/10745461.shtml",
+   "detail": "Zhao Leji will pay an official goodwill visit to Indonesia at the invitation of House Speaker Puan Maharani, alongside a visit to Algeria.",
+   "source": "People's Daily",
+   "url": "http://paper.people.com.cn/rmrbhwb/pc/content/202612/10/content_30195753.html",
    "first_reported": "2026-12-09",
-   "last_reported": "2026-12-10"
+   "last_reported": "2026-12-12"
   },
   {
    "direction": "to_region",
@@ -41,15 +29,14 @@
   {
    "direction": "to_region",
    "official": "Xiao Jie",
-   "title": "Vice Chairman of the Standing Committee of the National People's Congress",
+   "title": "Vice Chairman, NPC Standing Committee",
    "destination": "Malaysia",
-   "dates": "Dec 11-14",
    "status": "under way",
-   "detail": "Xiao Jie arrived in Kuala Lumpur on Air China flight CA773 for a four-day working visit and is set to attend the ECRL launch ceremony.",
-   "source": "The Edge Malaysia",
-   "url": "https://theedgemalaysia.com/node/829379",
+   "detail": "Xiao Jie called on Dewan Rakyat Speaker Tan Sri Johari Abdul at Parliament during a four-day working visit to Malaysia.",
+   "source": "Bernama (state-linked)",
+   "url": "https://www.bernama.com/bm/am/news.php?id=2646984",
    "first_reported": "2026-12-11",
-   "last_reported": "2026-12-11"
+   "last_reported": "2026-12-12"
   }
  ]
 }
