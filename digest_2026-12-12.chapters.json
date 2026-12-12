@@ -1,0 +1,63 @@
+{
+ "version": "1.2.0",
+ "chapters": [
+  {
+   "startTime": 0.0,
+   "title": "Today's headlines",
+   "endTime": 23.93
+  },
+  {
+   "startTime": 23.93,
+   "title": "The morning memo",
+   "endTime": 66.34
+  },
+  {
+   "startTime": 66.34,
+   "title": "Beijing claims right to survey anywhere within nine-dash line",
+   "url": "https://amti.csis.org/historic-right-beijings-surveys-may-be-clarifying-its-claims/",
+   "endTime": 121.68
+  },
+  {
+   "startTime": 121.68,
+   "title": "Anwar hails China's 'fairer' trade as Beijing-backed rail link opens",
+   "url": "https://english.dvb.no/malaysia-hails-chinas-fairer-trade-as-major-beijing-backed-rail-link-op/",
+   "endTime": 153.13
+  },
+  {
+   "startTime": 153.13,
+   "title": "TAO says Taipei's tourism curbs forfeit mainland visitor 'dividend'",
+   "url": "https://www.fj.chinanews.com.cn/news/2026/2026-12-11/595176.html",
+   "endTime": 185.19
+  },
+  {
+   "startTime": 185.19,
+   "title": "Visits",
+   "endTime": 213.57
+  },
+  {
+   "startTime": 213.57,
+   "title": "Chinese investment. A RM5 billion, 1.2…",
+   "endTime": 228.1
+  },
+  {
+   "startTime": 228.1,
+   "title": "Southeast Asia",
+   "endTime": 554.76
+  },
+  {
+   "startTime": 554.76,
+   "title": "What Beijing said",
+   "endTime": 577.53
+  },
+  {
+   "startTime": 577.53,
+   "title": "Coming up",
+   "endTime": 590.85
+  },
+  {
+   "startTime": 590.85,
+   "title": "Close",
+   "endTime": 602.59
+  }
+ ]
+}

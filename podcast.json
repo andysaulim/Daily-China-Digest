@@ -113,5 +113,35 @@
     "transcript": "digest_2026-12-11.vtt",
     "chapters": "digest_2026-12-11.chapters.json",
     "page": "listen/2026-12-11.html"
+  },
+  {
+    "date": "2026-12-12",
+    "title": "China Daily Brief | Saturday, December 12",
+    "summary": "Beijing defends South China Sea survey rights, Malaysia opens China-backed rail link, Taiwan Affairs Office blames Taipei for lost tourism revenue.",
+    "file": "digest_2026-12-12.mp3",
+    "bytes": 4821800,
+    "seconds": 602,
+    "script": "assembled",
+    "transcript_text": "digest_2026-12-12.txt",
+    "notes": [
+      {
+        "headline": "Beijing claims right to survey anywhere within nine-dash line",
+        "source": "PRC Embassy Manila",
+        "url": "https://amti.csis.org/historic-right-beijings-surveys-may-be-clarifying-its-claims/"
+      },
+      {
+        "headline": "Anwar hails China's 'fairer' trade as Beijing-backed rail link opens",
+        "source": "DVB English",
+        "url": "https://english.dvb.no/malaysia-hails-chinas-fairer-trade-as-major-beijing-backed-rail-link-op/"
+      },
+      {
+        "headline": "TAO says Taipei's tourism curbs forfeit mainland visitor 'dividend'",
+        "source": "China News Service Fujian (TAO)",
+        "url": "https://www.fj.chinanews.com.cn/news/2026/2026-12-11/595176.html"
+      }
+    ],
+    "transcript": "digest_2026-12-12.vtt",
+    "chapters": "digest_2026-12-12.chapters.json",
+    "page": "listen/2026-12-12.html"
   }
 ]
