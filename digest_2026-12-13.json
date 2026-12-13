@@ -1,0 +1,488 @@
+{
+  "digest_date": "Sunday, December 13, 2026",
+  "re_line": "China Coast Guard holds Nanjing memorial off Scarborough Shoal · Malaysia's China-backed rail link opens · Manila DFA defends dialogue with Beijing",
+  "morning_memo": [
+    "China Coast Guard vessels held a mourning ceremony in the waters off Scarborough Shoal on Nanjing Massacre Memorial Day, with crew observing a minute of silence, according to **联合早报** (Lianhe Zaobao).",
+    "Malaysia's *$18 billion* China-backed East Coast Rail Link, built by China Communications Construction, made its maiden trip connecting Port Klang to Kota Bharu, according to the Jakarta Post.",
+    "Philippine Foreign Affairs Secretary **Ma. Theresa Lazaro** said her department is mandated to keep engaging China in dialogue amid rising West Philippine Sea tensions, according to the Manila Times."
+  ],
+  "key_stat": {
+    "number": "RMB 593.24 billion",
+    "label": "Qianhai bonded zone trade in first three quarters of 2026",
+    "context": "Shenzhen's Qianhai comprehensive bonded zone recorded total imports and exports of RMB 593.24 billion ($88.9 billion) in the first three quarters of 2026, up 109.1% year on year, keeping it first among China's comprehensive bonded zones.",
+    "source": "Laotian Times",
+    "url": "https://laotiantimes.com/2026/12/12/from-tidal-flats-to-the-special-zone-within-a-special-zone-shenzhens-qianhai-grows-into-a-model-of-regional-cooperation/",
+    "number_usd": "$88.9 billion"
+  },
+  "top_stories": [
+    {
+      "url": "https://www.zaobao.com.sg/news/china/story20261213-10148299",
+      "source": "联合早报 (Lianhe Zaobao)",
+      "category_tag": "South China Sea",
+      "headline": "China Coast Guard Holds Sea Memorial at Scarborough Shoal on Nanjing Massacre Day",
+      "body": "A China Coast Guard flotilla of three vessels, the Dahao, Nanyu and Wanshan, held a maritime memorial ceremony in the waters of Huangyan Dao (Scarborough Shoal) marking the 89th anniversary of the Nanjing Massacre, Lianhe Zaobao reported. Crew stood bareheaded on deck for a minute of silence as ship horns sounded; one officer said “remembering history is not to perpetuate hatred, but to ensure the tragedy does not repeat, so that peace carries more weight.” The ceremony came as Politburo member and Vice Premier Liu Guozhong spoke at Nanjing's national memorial, warning that “the poison of Japanese militarism has not been cleared.”",
+      "src_line": "联合早报 (Lianhe Zaobao)",
+      "so_what": null,
+      "coverage": [],
+      "lang": "ZH",
+      "original_headline": "中国海警编队在黄岩岛海域公祭南京大屠杀死难者"
+    },
+    {
+      "url": "https://www.thejakartapost.com/business/2026/12/12/once-cancelled-malaysias-18b-china-backed-rail-link-takes-maiden-trip?utm_source=(direct)&utm_medium=single_latest",
+      "source": "Jakarta Post",
+      "category_tag": "Southeast Asia",
+      "headline": "Once Cancelled, Malaysia's $18b China-Backed Rail Link Takes Maiden Trip",
+      "body": "Malaysia's East Coast Rail Link, built by China Communications Construction and once cancelled by a previous government, began its first run connecting Port Klang on the west coast with Kota Bharu in Kelantan, the Jakarta Post reported. The *$18 billion* project links Malaysia's west and east coasts under China's Belt and Road infrastructure programme.",
+      "src_line": "Jakarta Post",
+      "so_what": null,
+      "coverage": []
+    }
+  ],
+  "official_line": [
+    {
+      "speaker": "Jiang Chunlei",
+      "role": "China Coast Guard law enforcement officer aboard the Dahao",
+      "topic": "Nanjing memorial held at Scarborough Shoal",
+      "statement": "Remembering history is not to perpetuate hatred, it is to ensure the tragedy does not repeat itself, so that peace carries more weight.",
+      "original_zh": "铭记历史，不是为了延续仇恨，是为了让悲剧不再重演，让和平更有分量。",
+      "addressed_to": "South China Sea claimants",
+      "context": "A China Coast Guard flotilla held a sea-borne memorial for Nanjing Massacre victims in the waters of Scarborough Shoal on the 89th anniversary of the massacre.",
+      "source": "中华网 (China.com)",
+      "url": "https://news.china.com/socialgd/10000169/20261213/50037013.html"
+    }
+  ],
+  "prc_visits": [
+    {
+      "direction": "to_region",
+      "official": "Cai Jianfeng (蔡剑峰)",
+      "title": "Mayor (of Wuxi)",
+      "destination": "Cambodia",
+      "dates": "Dec 7-10",
+      "status": "concluded",
+      "detail": "Delegation toured the Sihanoukville Special Economic Zone, visited BYD's Cambodia factory and a tire plant, and met Sihanoukville's provincial governor.",
+      "source": "ThePaper.cn",
+      "url": "https://www.thepaper.cn/newsDetail_forward_34671647",
+      "first_reported": "2026-12-13"
+    },
+    {
+      "direction": "to_region",
+      "official": "Chinese business delegation (30 representatives)",
+      "title": "Chinese company and financial institution representatives",
+      "destination": "Malaysia",
+      "dates": "Dec 13",
+      "status": "under way",
+      "detail": "A 30-member delegation of Chinese firms and banks, led by the Malaysia-China Business Council, toured Kelantan via the ECRL to explore “investment opportunities.”",
+      "source": "东方日报 Oriental Daily",
+      "url": "https://www.orientaldaily.com.my/news/nation/2026/12/13/870232",
+      "first_reported": "2026-12-13"
+    },
+    {
+      "direction": "to_region",
+      "official": "Zhao Leji",
+      "title": "Chairman of the NPC Standing Committee",
+      "destination": "Indonesia",
+      "dates": "Dec 12-18",
+      "status": "announced",
+      "detail": "Zhao Leji will pay an official goodwill visit to Indonesia at the invitation of House Speaker Puan Maharani, alongside a visit to Algeria.",
+      "source": "People's Daily",
+      "url": "http://paper.people.com.cn/rmrbhwb/pc/content/202612/10/content_30195753.html",
+      "first_reported": "2026-12-09",
+      "carried": true
+    },
+    {
+      "direction": "to_region",
+      "official": "Xiao Jie",
+      "title": "Vice Chairman, NPC Standing Committee",
+      "destination": "Malaysia",
+      "status": "under way",
+      "detail": "Xiao Jie called on Dewan Rakyat Speaker Tan Sri Johari Abdul at Parliament during a four-day working visit to Malaysia.",
+      "source": "Bernama (state-linked)",
+      "url": "https://www.bernama.com/bm/am/news.php?id=2646984",
+      "first_reported": "2026-12-11",
+      "carried": true
+    },
+    {
+      "direction": "to_region",
+      "official": "Russian Pacific Fleet flotilla (frigate Marshal Shaposhnikov, large anti-submarine ship Marshal Tributs, tanker Pechenga)",
+      "title": "Russian Navy Pacific Fleet detachment",
+      "destination": "Vietnam",
+      "dates": "Dec 10-13",
+      "status": "under way",
+      "detail": "The Russian flotilla arrived at Tien Sa port in Da Nang for a friendly visit, welcomed by Vietnamese naval and Russian embassy officials.",
+      "source": "cn.baochinhphu.vn",
+      "url": "https://cn.baochinhphu.vn/%E4%BF%84%E7%BD%97%E6%96%AF%E6%B5%B7%E5%86%9B%E5%86%9B%E8%88%B0%E8%AE%BF%E9%97%AE%E5%B2%98%E6%B8%AF-116261210172811104.htm",
+      "first_reported": "2026-12-11",
+      "carried": true
+    }
+  ],
+  "calendar_watch": [
+    {
+      "month": "Dec",
+      "day": 18,
+      "headline": "Thai government to raise Myanmar mining pollution with Chinese envoy",
+      "detail": "Thailand's government said it will discuss cross-border pollution from Myanmar mining with the Chinese ambassador on Dec 18, before raising the issue at the Mekong-Lancang forum, per Khaosod."
+    },
+    {
+      "month": "Jan",
+      "day": 1,
+      "headline": "Singapore takes over the ASEAN chair from the Philippines",
+      "detail": "Singapore assumes the ASEAN chair for 2027 and will host ASEAN-China meetings including South China Sea Code of Conduct talks."
+    }
+  ],
+  "taiwan_government": [],
+  "taiwan_press": [],
+  "india_government": [],
+  "india_press": [],
+  "sea_government": [
+    {
+      "url": "https://vnembassy-bern.mofa.gov.vn/web/guest/tin-chi-tiet/chi-tiet/pho-thu-tuong-thuong-truc-chinh-phu-pham-gia-tuc-hoi-dam-pho-thu-tuong-thuong-truc-quoc-vu-vien-trung-quoc-62111-139.html",
+      "source": "Ministry of Foreign Affairs (Vietnam)",
+      "kicker": "Vietnam MOFA",
+      "headline": "Standing Deputy PM Pham Gia Tuc Holds Talks With China's Standing Vice Premier",
+      "original_headline": "Phó Thủ tướng Thường trực Chính phủ Phạm Gia Túc hội đàm Phó Thủ tướng Thường trực Quốc vụ viện Trung Quốc",
+      "lang": "VI",
+      "body_text": "Vietnam's Ministry of Foreign Affairs said **Pham Gia Tuc** held talks with China's standing vice premier in Nanning on the sidelines of the “China-ASEAN Expo” (CAEXPO) and CABIS.",
+      "country": "Vietnam"
+    },
+    {
+      "url": "https://isc.mfa.go.th/en/content/%E0%B9%81%E0%B8%9C%E0%B8%99%E0%B8%9E%E0%B8%B1%E0%B8%92%E0%B8%99%E0%B8%B2-5-%E0%B8%9B%E0%B8%B5-%E0%B8%89%E0%B8%9A%E0%B8%B1%E0%B8%9A%E0%B8%97%E0%B8%B5%E0%B9%88-15-%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%88%E0%B8%B5%E0%B8%99-2026-2030?cate=5f204a870ec8e35b8b42fc17",
+      "source": "Thai MFA International Studies Center",
+      "kicker": "Thai MFA",
+      "headline": "China's 15th Five-Year Plan (2026-2030): A Shift in Direction and Implications for Thailand",
+      "original_headline": "แผนพัฒนา 5 ปี ฉบับที่ 15 ของจีน (ค.ศ. 2026-2030): จีนเปลี่ยนทิศ และนัยต่อไทย | อักษรศรี พานิชสาส์น",
+      "lang": "TH",
+      "body_text": "The Thai Foreign Ministry's International Studies Center published a study arguing China is shifting from “quantity-focused” growth to “quality development,” with consequences for the region.",
+      "country": "Thailand"
+    }
+  ],
+  "sea_press": [
+    {
+      "url": "https://tribune.net.ph/2026/12/13/afp-chief-inspects-military-detachments-in-west-philippine-sea",
+      "source": "Daily Tribune",
+      "kicker": "Military posture",
+      "headline": "AFP Chief Inspects Military Detachments in West Philippine Sea",
+      "body_text": "Daily Tribune reports Gen. **Antonio Nafarrete** inspected detachments on Lawak, Likas and Patag islands in the Kalayaan Island Group, assessing troop welfare and “operational readiness.”",
+      "country": "Philippines"
+    },
+    {
+      "url": "http://vov.vn/quan-su-quoc-phong/viet-nam/kham-pha-the-gioi-vu-khi-thu-nho-ben-trong-trien-lam-quoc-phong-2026-post1358113.vov",
+      "source": "VOV.VN (state-linked)",
+      "kicker": "Defense exhibition",
+      "headline": "Exploring the Miniature Weapons World Inside the 2026 Defense Expo",
+      "original_headline": "Khám phá thế giới vũ khí thu nhỏ bên trong Triển lãm Quốc phòng 2026",
+      "lang": "VI",
+      "body_text": "VOV describes China's NORINCO displaying scale models of its “CS/VN11” armored vehicles painted in UN peacekeeping colors at Vietnam's international defense exhibition.",
+      "country": "Vietnam",
+      "state_linked": true
+    },
+    {
+      "url": "https://www.kompas.id/artikel/bagaimana-asia-tenggara-bisa-menjadi-jalur-penyelundupan-cip-as-ke-china",
+      "source": "Kompas.id",
+      "kicker": "Chip smuggling",
+      "headline": "How Could Southeast Asia Become a Smuggling Route for US Chips to China?",
+      "original_headline": "Bagaimana Asia Tenggara Bisa Menjadi Jalur Penyelundupan Cip AS ke China?",
+      "lang": "ID",
+      "body_text": "Kompas.id reports a US Justice Department indictment increasingly points to Southeast Asia as a “smuggling route” for Nvidia AI chips into China, following the Jensen Huang-Alice Huang affair.",
+      "country": "Indonesia"
+    },
+    {
+      "url": "https://www.orientaldaily.com.my/news/nation/2026/12/13/870120",
+      "source": "马来西亚东方日报",
+      "kicker": "",
+      "headline": "Minister Nga Kor Ming Tours Beijing's Xiongan New Area, Deepens Malaysia-China City Planning Cooperation",
+      "original_headline": "倪可敏考察北京雄安新区 深化马中城市规划合作",
+      "lang": "ZH",
+      "body_text": "Housing Minister **Nga Kor Ming**, on an invitation from China's government, toured Xiongan New Area and said he hoped to send more Malaysian planning officials to study China's “smart city” and transit-oriented development models.",
+      "country": "Malaysia"
+    },
+    {
+      "url": "https://www.nationthailand.com/news/general/40074591",
+      "source": "Nation Thailand",
+      "kicker": "Investment screening",
+      "headline": "Two Chinese Among Three Arrested in 'Fathers for Hire' and Nominee Probe",
+      "body_text": "Nation Thailand reports police arrested two Chinese nationals after DNA tests exposed a fraudulent paternity claim, part of a probe into five companies suspected of using “Thai nominees” to bypass foreign ownership laws.",
+      "country": "Thailand"
+    },
+    {
+      "url": "https://www.khaosodenglish.com/news/asean/2026/12/13/thailand-laos-and-china-push-second-nong-khai-vientiane-rail-bridge/amp/",
+      "source": "Khaosod English",
+      "kicker": "Rail connectivity",
+      "headline": "Thailand, Laos and China Push Second Nong Khai-Vientiane Rail Bridge",
+      "body_text": "Khaosod English reports officials from the three countries met in Vientiane to advance a new “railway bridge” linking the Thai and Laos-China high-speed rail networks.",
+      "country": "Thailand"
+    },
+    {
+      "url": "https://www.posttoday.com/business/753273",
+      "source": "posttoday",
+      "kicker": "",
+      "headline": "Commerce Ministry Discusses With Chinese Ambassador, Pushes G2G Rice Sales Toward 500,000-Tonne Goal",
+      "original_headline": "กระทรวงพาณิชย์หารือทูตจีน ดันขายข้าวรัฐต่อรัฐสู่เป้า 5 แสนตัน",
+      "lang": "TH",
+      "body_text": "Permanent Secretary **Poonpong Naiyanapakorn** said Thailand and China agreed to an additional *30,000-tonne* rice purchase, part of a government-to-government push toward the 500,000-tonne target.",
+      "country": "Thailand"
+    },
+    {
+      "url": "https://www.jianhuadaily.com/20261213/382396",
+      "source": "柬華日報 Jian Hua Daily",
+      "kicker": "Air route",
+      "headline": "Hainan Airlines Formally Launches Haikou-Phnom Penh Direct Flight",
+      "original_headline": "海南航空正式开通“海口—金边”直飞航线",
+      "lang": "ZH",
+      "body_text": "Jian Hua Daily reports Techo International Airport welcomed Hainan Airlines' new direct route, which it said would inject “new impetus” into economic growth and tourism between Cambodia and China's Hainan free trade port.",
+      "country": "Cambodia"
+    },
+    {
+      "url": "https://www.pelitabrunei.gov.bn/berita/nasional/memperkukuh-kerjasama-antara-pelabuhan-organisasi-maritim",
+      "source": "Pelita Brunei (state-linked)",
+      "kicker": "Port cooperation",
+      "headline": "Strengthening Cooperation Between Ports, Maritime Organizations",
+      "original_headline": "Memperkukuh kerjasama antara pelabuhan, organisasi maritim",
+      "lang": "MS",
+      "body_text": "Pelita Brunei reports Brunei's Maritime and Port Authority hosted the signing of a memorandum of understanding between the ASEAN Ports Association and the “China Ports and Harbours Association.”",
+      "country": "Brunei",
+      "state_linked": true
+    }
+  ],
+  "sea_party": [
+    {
+      "url": "https://dangcongsan.org.vn/boxaydung/tin-tuc-hoat-dong/tap-trung-nguon-luc-trien-khai-tuyen-duong-sat-chien-luoc-phia-bac.html",
+      "source": "dangcongsan.vn (state-linked)",
+      "kicker": "Communist Party of Vietnam",
+      "headline": "Focusing Resources to Implement the Strategic Northern Railway Line",
+      "original_headline": "Tập trung nguồn lực triển khai tuyến đường sắt chiến lược phía Bắc",
+      "lang": "VI",
+      "body_text": "The party's online paper reports the Ministry of Construction is resolving legal procedures with China to sign a “cross-border railway bridge agreement” for the Lao Cai-Hanoi-Haiphong line.",
+      "country": "Vietnam",
+      "state_linked": true
+    },
+    {
+      "url": "https://dangcongsan.vn/lamdong/tin-tuc-hoat-dong/apec-2027-co-hoi-de-viet-nam-dinh-hinh-cac-uu-tien-hop-tac-kinh-te-khu-vuc.html",
+      "source": "dangcongsan.vn (state-linked)",
+      "kicker": "Communist Party of Vietnam",
+      "headline": "APEC 2027: An Opportunity for Vietnam to Shape Regional Economic Priorities",
+      "original_headline": "APEC 2027: Cơ hội để Việt Nam định hình các ưu tiên hợp tác kinh tế khu vực",
+      "lang": "VI",
+      "body_text": "The party paper reports General Secretary and President **To Lam** received APEC 2027 host duties at the APEC summit held in China on Nov 19.",
+      "country": "Vietnam",
+      "state_linked": true
+    }
+  ],
+  "sea_business": [
+    {
+      "url": "https://thestandard.co/chinese-enterprises-csr-report-thailand/",
+      "source": "thestandard.co",
+      "kicker": "Chinese Chamber of Commerce",
+      "headline": "Launching the 2026 CSR Report of Chinese Enterprises in Thailand, Marking the 'Golden 50 Years' Milestone",
+      "original_headline": "ชูแนวคิด \"อยู่ในไทย ทำประโยชน์เพื่อไทย\" เปิดตัวรายงานความรับผิดชอบต่อสังคมของวิสาหกิจจีนปี 2026",
+      "lang": "TH",
+      "body_text": "The Chinese Enterprises Chamber of Commerce in Thailand and China's ambassador launched a CSR report under the theme “living in Thailand, benefiting Thailand,” urging compliance with local law and tax rules.",
+      "country": "Thailand"
+    },
+    {
+      "url": "https://tuoitre.vn/ong-lon-nganh-dieu-the-gioi-nhung-doanh-nghiep-viet-van-lo-voi-thi-truong-my-trung-quoc-100261212220815675.htm",
+      "source": "Báo Tuổi Trẻ",
+      "kicker": "Cashew industry",
+      "headline": "Vietnam Leads World Cashew Supply but Firms Still Worry About US, China Markets",
+      "original_headline": "Ông lớn ngành điều thế giới nhưng doanh nghiệp Việt vẫn lo với thị trường Mỹ, Trung Quốc",
+      "lang": "VI",
+      "body_text": "The Dong Nai Cashew Association's chairman **Vu Thai Son** said a weakening Chinese economy, alongside US tariff risk, threatens the sector's *$5.5 billion* export forecast for 2027.",
+      "country": "Vietnam"
+    },
+    {
+      "url": "https://wartaekonomi.co.id/read654374/prospek-penjualan-mobil-listrik-di-2027-cerah-atau-suram",
+      "source": "Warta Ekonomi",
+      "kicker": "EV sales",
+      "headline": "Prospects for Electric Car Sales in 2027: Bright or Gloomy?",
+      "original_headline": "Prospek Penjualan Mobil Listrik di 2027, Cerah atau Suram?",
+      "lang": "ID",
+      "body_text": "Warta Ekonomi reports sales of Chinese-brand cars in Indonesia jumped *76.43%* to 170,683 units through November, though analysts flag purchasing-power challenges for 2027.",
+      "country": "Indonesia"
+    },
+    {
+      "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/11/thailand-faces-weaker-tourism-in-2027-as-chinese-arrivals-shrink",
+      "source": "The Star",
+      "kicker": "Tourism",
+      "headline": "Thailand Faces Weaker Tourism in 2027 as Chinese Arrivals Shrink",
+      "body_text": "The Star reports Thai Hotels Association President **Thienprasit Chaiyapatranun** said daily Chinese arrivals fell to “8,000-9,000” from 15,000-20,000 after Beijing issued a travel warning.",
+      "country": "Malaysia"
+    }
+  ],
+  "cn_investment": [
+    {
+      "url": "https://www.shangbaoindonesia.com/read/2026/12/13/economy-1797149085",
+      "source": "印尼商報 Indonesia Shang Bao",
+      "country": "Indonesia",
+      "investor": "北汽福田 (BAIC Foton)",
+      "project": "New-energy heavy truck factory with Qingshan and Guangxin, Indonesia",
+      "amount": null,
+      "sector": "automotive",
+      "status": "opened",
+      "headline": "BAIC Foton Builds 'Local Manufacturing Plus Terminal Service' Lifecycle Ecosystem in Indonesia",
+      "original_headline": "北汽福田构建印尼“属地制造+终端服务”全生命周期生态",
+      "lang": "ZH",
+      "body_text": "BAIC Foton's new-energy truck factory with Tsingshan and Guangxin Group completed and rolled out its first electric heavy truck in Indonesia, alongside a new 4S dealership."
+    }
+  ],
+  "editorials": [
+    {
+      "source": "Manila Times",
+      "country": "Philippines",
+      "kind": "column",
+      "author": null,
+      "headline": "China's Environmental Impact Spills Over Into Southeast Asia",
+      "quote": "It extends to a transboundary environmental impact that exposes Southeast Asian nations to marine habitat destruction and declining fish stocks.",
+      "original_quote": null,
+      "url": "https://www.manilatimes.net/2026/12/13/opinion/columns/chinas-environmental-impact-spills-over-into-southeast-asia/2488965"
+    },
+    {
+      "source": "PhilStar",
+      "country": "Philippines",
+      "kind": "column",
+      "author": null,
+      "headline": "The President: Chief Architect of Philippine Foreign Policy",
+      "quote": "It found that China had no legal basis to claim historic rights to resources within its self-proclaimed nine-dash line beyond the limits provided by the convention.",
+      "original_quote": null,
+      "url": "https://www.philstar.com/opinion/2026/12/13/2576447/president-chief-architect-philippine-foreign-policy"
+    }
+  ],
+  "market_indicators": {
+    "hang_seng": {
+      "value": "22,227.41",
+      "change_pct": -0.2,
+      "as_of": "Dec 11"
+    },
+    "brent": {
+      "value": "83.04",
+      "change_pct": -8.5,
+      "as_of": "Dec 11"
+    },
+    "usd_cnh": {
+      "value": "6.6841",
+      "change_pct": 0.03,
+      "as_of": "Dec 11"
+    },
+    "sse_composite": {
+      "value": "3,629.10",
+      "change_pct": 0.79,
+      "as_of": "Dec 11"
+    },
+    "sti": {
+      "value": "4,777.29",
+      "change_pct": -4.61,
+      "as_of": "Dec 11"
+    },
+    "usd_cny": {
+      "value": "6.6762",
+      "change_pct": 0.09,
+      "as_of": "Dec 13"
+    },
+    "klci": {
+      "value": "1,531.84",
+      "change_pct": -2.14,
+      "as_of": "Dec 11"
+    },
+    "taiex": {
+      "value": "36,814.39",
+      "change_pct": -5.33,
+      "as_of": "Dec 11"
+    },
+    "usd_hkd": {
+      "value": "7.8300",
+      "change_pct": -0.04,
+      "as_of": "Dec 13"
+    },
+    "usd_twd": {
+      "value": "33.0430",
+      "change_pct": 0.01,
+      "as_of": "Dec 11"
+    },
+    "usd_sgd": {
+      "value": "1.2967",
+      "change_pct": 0.06,
+      "as_of": "Dec 13"
+    },
+    "usd_thb": {
+      "value": "33.9000",
+      "change_pct": -0.21,
+      "as_of": "Dec 11"
+    },
+    "usd_php": {
+      "value": "64.0600",
+      "change_pct": 0.2,
+      "as_of": "Dec 13"
+    },
+    "usd_idr": {
+      "value": "18400.0000",
+      "change_pct": 0.12,
+      "as_of": "Dec 13"
+    },
+    "usd_vnd": {
+      "value": "26085.0000",
+      "change_pct": 0.05,
+      "as_of": "Dec 11"
+    },
+    "usd_myr": {
+      "value": "4.1705",
+      "change_pct": -0.36,
+      "as_of": "Dec 13"
+    },
+    "usd_khr": {
+      "value": "4068.0000",
+      "change_pct": 3.45,
+      "as_of": "Dec 11"
+    },
+    "usd_mmk": {
+      "value": "2093.6800",
+      "change_pct": 0.0,
+      "as_of": "Dec 11"
+    },
+    "usd_bnd": {
+      "value": "1.2962",
+      "change_pct": 3.53,
+      "as_of": "Dec 11"
+    },
+    "usd_lak": {
+      "value": "22511.0000",
+      "change_pct": 3.07,
+      "as_of": "Dec 11"
+    },
+    "cgb_10y": {
+      "value": "—",
+      "change_pct": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "pboc_lpr": {
+      "lpr_1y": "—",
+      "lpr_5y": "—",
+      "as_of": "",
+      "unavailable": true
+    },
+    "china_cds": {
+      "value": "—",
+      "change_bps": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "gdp_yoy": {
+      "value": "—",
+      "period": "",
+      "source": "",
+      "unavailable": true
+    },
+    "china_macro": {
+      "cpi_yoy": "+0.6%",
+      "pmi_mfg": "49.4"
+    }
+  },
+  "story_count": 151,
+  "fx_as_of": "Dec 11",
+  "source_count": 204,
+  "web_url": "https://andysaulim.github.io/Daily-China-Digest/2026-12-13.html",
+  "pdf_url": "https://andysaulim.github.io/Daily-China-Digest/2026-12-13.pdf",
+  "archive_url": "https://andysaulim.github.io/Daily-China-Digest/archive.html",
+  "_word_count": 1719,
+  "audio_url": "https://andysaulim.github.io/Daily-China-Digest/digest_2026-12-13.mp3",
+  "audio_minutes": 10,
+  "listen_url": "https://andysaulim.github.io/Daily-China-Digest/listen/2026-12-13.html?utm_source=email&utm_medium=email&utm_campaign=china-daily-brief&utm_content=listen-bar"
+}

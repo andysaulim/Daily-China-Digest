@@ -143,5 +143,30 @@
     "transcript": "digest_2026-12-12.vtt",
     "chapters": "digest_2026-12-12.chapters.json",
     "page": "listen/2026-12-12.html"
+  },
+  {
+    "date": "2026-12-13",
+    "title": "China Daily Brief | Sunday, December 13",
+    "summary": "China Coast Guard holds Nanjing memorial off Scarborough Shoal, Malaysia's China-backed rail link opens, Manila Department of Foreign Affairs defends dialogue with Beijing.",
+    "file": "digest_2026-12-13.mp3",
+    "bytes": 4577196,
+    "seconds": 572,
+    "script": "assembled",
+    "transcript_text": "digest_2026-12-13.txt",
+    "notes": [
+      {
+        "headline": "China Coast Guard Holds Sea Memorial at Scarborough Shoal on Nanjing Massacre Day",
+        "source": "联合早报 (Lianhe Zaobao)",
+        "url": "https://www.zaobao.com.sg/news/china/story20261213-10148299"
+      },
+      {
+        "headline": "Once Cancelled, Malaysia's $18b China-Backed Rail Link Takes Maiden Trip",
+        "source": "Jakarta Post",
+        "url": "https://www.thejakartapost.com/business/2026/12/12/once-cancelled-malaysias-18b-china-backed-rail-link-takes-maiden-trip?utm_source=(direct)&utm_medium=single_latest"
+      }
+    ],
+    "transcript": "digest_2026-12-13.vtt",
+    "chapters": "digest_2026-12-13.chapters.json",
+    "page": "listen/2026-12-13.html"
   }
 ]

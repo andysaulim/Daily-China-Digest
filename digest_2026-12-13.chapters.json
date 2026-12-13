@@ -1,0 +1,62 @@
+{
+ "version": "1.2.0",
+ "chapters": [
+  {
+   "startTime": 0.0,
+   "title": "Today's headlines",
+   "endTime": 24.91
+  },
+  {
+   "startTime": 24.91,
+   "title": "The morning memo",
+   "endTime": 63.26
+  },
+  {
+   "startTime": 63.26,
+   "title": "China Coast Guard Holds Sea Memorial at Scarborough Shoal on Nanjing…",
+   "url": "https://www.zaobao.com.sg/news/china/story20261213-10148299",
+   "endTime": 107.25
+  },
+  {
+   "startTime": 107.25,
+   "title": "Once Cancelled, Malaysia's $18b China-Backed Rail Link Takes Maiden…",
+   "url": "https://www.thejakartapost.com/business/2026/12/12/once-cancelled-malaysias-18b-china-backed-rail-link-takes-maiden-trip?utm_source=(direct)&utm_medium=single_latest",
+   "endTime": 130.7
+  },
+  {
+   "startTime": 130.7,
+   "title": "Number of the day",
+   "endTime": 161.3
+  },
+  {
+   "startTime": 161.3,
+   "title": "Visits",
+   "endTime": 200.25
+  },
+  {
+   "startTime": 200.25,
+   "title": "Chinese investment. BAIC Foton Builds 'Local…",
+   "endTime": 221.39
+  },
+  {
+   "startTime": 221.39,
+   "title": "Southeast Asia",
+   "endTime": 530.76
+  },
+  {
+   "startTime": 530.76,
+   "title": "What Beijing said",
+   "endTime": 547.35
+  },
+  {
+   "startTime": 547.35,
+   "title": "Coming up",
+   "endTime": 560.1
+  },
+  {
+   "startTime": 560.1,
+   "title": "Close",
+   "endTime": 572.0
+  }
+ ]
+}
