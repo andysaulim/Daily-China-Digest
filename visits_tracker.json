@@ -3,28 +3,14 @@
   {
    "direction": "to_region",
    "official": "Zhao Leji",
-   "title": "Chairman of the NPC Standing Committee",
+   "title": "NPC Standing Committee Chairman",
    "destination": "Indonesia",
-   "dates": "Dec 12-18",
    "status": "announced",
-   "detail": "Zhao Leji will pay an official goodwill visit to Indonesia at the invitation of House Speaker Puan Maharani, alongside a visit to Algeria.",
-   "source": "People's Daily",
-   "url": "http://paper.people.com.cn/rmrbhwb/pc/content/202612/10/content_30195753.html",
+   "detail": "Zhao Leji will pay an official friendly visit to Indonesia at the invitation of House Speaker Puan, MOFA spokesperson Guo Jiakun confirmed.",
+   "source": "MOFA Spokesperson",
+   "url": "https://m.sohu.com/a/1114706535_656058?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334",
    "first_reported": "2026-12-09",
-   "last_reported": "2026-12-12"
-  },
-  {
-   "direction": "to_region",
-   "official": "Russian Pacific Fleet flotilla (frigate Marshal Shaposhnikov, large anti-submarine ship Marshal Tributs, tanker Pechenga)",
-   "title": "Russian Navy Pacific Fleet detachment",
-   "destination": "Vietnam",
-   "dates": "Dec 10-13",
-   "status": "under way",
-   "detail": "The Russian flotilla arrived at Tien Sa port in Da Nang for a friendly visit, welcomed by Vietnamese naval and Russian embassy officials.",
-   "source": "cn.baochinhphu.vn",
-   "url": "https://cn.baochinhphu.vn/%E4%BF%84%E7%BD%97%E6%96%AF%E6%B5%B7%E5%86%9B%E5%86%9B%E8%88%B0%E8%AE%BF%E9%97%AE%E5%B2%98%E6%B8%AF-116261210172811104.htm",
-   "first_reported": "2026-12-11",
-   "last_reported": "2026-12-11"
+   "last_reported": "2026-12-14"
   },
   {
    "direction": "to_region",
@@ -40,16 +26,16 @@
   },
   {
    "direction": "to_region",
-   "official": "Chinese business delegation (30 representatives)",
-   "title": "Chinese company and financial institution representatives",
-   "destination": "Malaysia",
-   "dates": "Dec 13",
-   "status": "under way",
-   "detail": "A 30-member delegation of Chinese firms and banks, led by the Malaysia-China Business Council, toured Kelantan via the ECRL to explore “investment opportunities.”",
-   "source": "东方日报 Oriental Daily",
-   "url": "https://www.orientaldaily.com.my/news/nation/2026/12/13/870232",
-   "first_reported": "2026-12-13",
-   "last_reported": "2026-12-13"
+   "official": "Shen Yiqin",
+   "title": "President Xi Jinping's Special Envoy and State Councilor",
+   "destination": "Thailand",
+   "dates": "Dec 15-17",
+   "status": "announced",
+   "detail": "Shen Yiqin will travel to Bangkok to attend the royal cremation ceremony of Queen Sirikit the Queen Mother, MOFA spokesperson Guo Jiakun announced.",
+   "source": "MOFA Spokesperson",
+   "url": "https://www.fmprc.gov.cn/mfa_eng/xw/fyrbt/202612/t20261214_12079428.html",
+   "first_reported": "2026-12-14",
+   "last_reported": "2026-12-14"
   }
  ]
 }
