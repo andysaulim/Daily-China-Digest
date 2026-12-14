@@ -168,5 +168,30 @@
     "transcript": "digest_2026-12-13.vtt",
     "chapters": "digest_2026-12-13.chapters.json",
     "page": "listen/2026-12-13.html"
+  },
+  {
+    "date": "2026-12-14",
+    "title": "China Daily Brief | Monday, December 14",
+    "summary": "China-linked hackers target PH Coast Guard files on West Philippine Sea, People's Liberation Army Southern Theater Command revives Xisha sovereignty claim, Beijing confirms Zhao Leji, Shen Yiqin trips to Indonesia and Thailand.",
+    "file": "digest_2026-12-14.mp3",
+    "bytes": 4956140,
+    "seconds": 619,
+    "script": "assembled",
+    "transcript_text": "digest_2026-12-14.txt",
+    "notes": [
+      {
+        "headline": "China-linked hackers made Philippine Coast Guard top cyberespionage target",
+        "source": "Philstar.com",
+        "url": "https://www.philstar.com/headlines/2026/12/14/2576788/philippine-coast-guard-prime-target-china-linked-cyberespionage-ops"
+      },
+      {
+        "headline": "PLA Southern Theater Command revives 1933 claim that Xisha Islands 'belong to China'",
+        "source": "Southern Theater Command (state-linked)",
+        "url": "https://www.sina.cn/news/detail/5375920543629500.html"
+      }
+    ],
+    "transcript": "digest_2026-12-14.vtt",
+    "chapters": "digest_2026-12-14.chapters.json",
+    "page": "listen/2026-12-14.html"
   }
 ]

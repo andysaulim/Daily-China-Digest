@@ -1,0 +1,492 @@
+{
+  "digest_date": "Monday, December 14, 2026",
+  "re_line": "China-linked hackers target PH Coast Guard files on West Philippine Sea · PLA Southern Theater Command revives Xisha sovereignty claim · Beijing confirms Zhao Leji, Shen Yiqin trips to Indonesia and Thailand",
+  "morning_memo": [
+    "Philstar.com reports a China-linked cyberespionage operation directed more hacking commands at the Philippine Coast Guard than at any other identified victim, seeking files on the West Philippine Sea, per cybersecurity firm **Apiiro**.",
+    "China's Southern Theater Command, via its official account, published a historical claims post arguing a 1933 Japanese newspaper report shows the Xisha (Paracel) Islands belong to China.",
+    "MOFA spokesperson **Guo Jiakun** confirmed that NPC Standing Committee Chairman Zhao Leji will pay \"an official friendly visit\" to Indonesia at the invitation of its parliament speaker."
+  ],
+  "key_stat": {
+    "number": "17",
+    "label": "Consecutive years China ranked world's second-largest import market",
+    "context": "MOFA spokesperson Guo Jiakun said China has been the second-largest import market for 17 consecutive years and is now a major trade partner of more than 160 countries and regions.",
+    "source": "MOFA Spokesperson",
+    "url": "https://www.fmprc.gov.cn/mfa_eng/xw/fyrbt/202612/t20261214_12079428.html"
+  },
+  "top_stories": [
+    {
+      "url": "https://www.philstar.com/headlines/2026/12/14/2576788/philippine-coast-guard-prime-target-china-linked-cyberespionage-ops",
+      "source": "Philstar.com",
+      "category_tag": "Philippines",
+      "headline": "China-linked hackers made Philippine Coast Guard top cyberespionage target",
+      "body": "Philstar.com reports a China-linked cyberespionage operation targeting organizations in at least 23 countries directed more hacking commands at the Philippine Coast Guard than at any other identified victim, seeking documents on the \"West Philippine Sea\" and US military activities. Cybersecurity firm Apiiro decoded 3,696 commands directed at the Coast Guard over a year, seeking 248 distinct file names, with half of the dated documents sought no more than two days old. Other identified targets included Taiwan's three main political parties, Philstar.com reported.",
+      "src_line": "Philstar.com",
+      "so_what": null,
+      "coverage": []
+    },
+    {
+      "url": "https://www.sina.cn/news/detail/5375920543629500.html",
+      "source": "Southern Theater Command (state-linked)",
+      "category_tag": "South China Sea",
+      "headline": "PLA Southern Theater Command revives 1933 claim that Xisha Islands 'belong to China'",
+      "body": "China's Southern Theater Command published a post citing an August 1, 1933 Japanese newspaper report on the \"French occupation of nine small islands\" to argue there was \"no dispute over prior occupation between Japan and France\" regarding the Xisha (Paracel) Islands, which it says \"are clearly Chinese territory\". The post, the 348th in a \"South China Sea history\" series, also cites a 1921 phosphate mining concession as evidence.",
+      "src_line": "Southern Theater Command (state-linked)",
+      "so_what": null,
+      "coverage": [],
+      "lang": "ZH",
+      "original_headline": "1933 年的旧报纸，曾留下西沙群岛属于中国的证据"
+    }
+  ],
+  "official_line": [
+    {
+      "speaker": "Guo Jiakun",
+      "role": "Foreign Ministry Spokesperson",
+      "topic": "Malaysia's East Coast Rail Link opening",
+      "statement": "The East Coast Rail Link is a flagship project of high-quality Belt and Road cooperation between China and Malaysia. Its completion and opening is a new milestone in Malaysia's transport development history, and will inject new momentum into Malaysia's sustainable development and effectively promote regional connectivity and economic integration.",
+      "original_zh": "东海岸铁路是中国同马来西亚高质量共建\"一带一路\"的旗舰项目。项目顺利建成通车，是马来西亚交通发展史上新的里程碑，也是中马全方位高质量合作的又一重要象征，将为马来西亚可持续发展注入新动能，有力促进地区互联互通和区域经济一体化。",
+      "addressed_to": "ASEAN",
+      "context": "A reporter asked about the December 12 operational launch ceremony of Malaysia's East Coast Rail Link, attended by NPC Standing Committee Vice Chairman Xiao Jie and Prime Minister Anwar Ibrahim.",
+      "source": "MOFA Spokesperson",
+      "url": "https://m.sohu.com/a/1114706535_656058?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334"
+    },
+    {
+      "speaker": "Guo Jiakun",
+      "role": "Foreign Ministry Spokesperson",
+      "topic": "Indonesia's new Vice President Amran",
+      "statement": "China congratulates Vice President Amran on taking office and appreciates his emphasis on friendship with China, as he actively promotes mutually beneficial cooperation between the two countries in agriculture and other fields.",
+      "original_zh": "中方祝贺阿姆兰副总统就任，赞赏他重视对华友好，积极促进两国农业等领域互利合作。",
+      "addressed_to": "Indonesia",
+      "context": "A reporter from Indonesia's Antara news agency asked about Amran Sulaiman's inauguration as Indonesia's vice president, after an earlier visit to China where he met China's agriculture minister.",
+      "source": "MOFA Spokesperson",
+      "url": "https://m.sohu.com/a/1114706535_656058?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334"
+    },
+    {
+      "speaker": "Guo Jiakun",
+      "role": "Foreign Ministry Spokesperson",
+      "topic": "Zhao Leji's visit to Indonesia",
+      "statement": "At the invitation of Indonesian House Speaker Puan, NPC Standing Committee Chairman Zhao Leji will pay an official friendly visit to Indonesia. China and Indonesia are traditionally friendly neighbors and important cooperation partners, and China attaches great importance to developing friendly relations with Indonesia.",
+      "original_zh": "应印尼国会议长布安邀请，全国人大常委会委员长赵乐际将对印尼进行正式友好访问，中方已就此发布了消息。中国和印尼是传统友好邻邦和重要合作伙伴，中方高度重视发展同印尼的友好关系。",
+      "addressed_to": "Indonesia",
+      "context": "An Antara reporter asked the MOFA spokesperson to confirm Zhao Leji's trip to Indonesia and his planned meetings there.",
+      "source": "MOFA Spokesperson",
+      "url": "https://m.sohu.com/a/1114706535_656058?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334"
+    },
+    {
+      "speaker": "Southern Theater Command",
+      "role": "PLA Southern Theater Command official account",
+      "topic": "Historical sovereignty claim over the Xisha (Paracel) Islands",
+      "statement": "Paracel Islands are China's Xisha Islands, which are clearly Chinese territory; the phosphate mining concession was also obtained by He Ruinian of Guangdong from Sun Wen, under a ten-year contract beginning in the third year of Showa.",
+      "original_zh": "Paracel群岛是中国的西沙群岛，这明确是中国的领土，磷矿开采权也是广东的何瑞年从孙文处取得，有昭和三年开始十年的契约。",
+      "addressed_to": "South China Sea claimants",
+      "context": "The post cited a 1933 Japanese newspaper report on the \"French occupation of nine small islands\" dispute over the Paracels.",
+      "source": "Southern Theater Command (state-linked)",
+      "url": "https://www.sina.cn/news/detail/5375920543629500.html"
+    }
+  ],
+  "prc_visits": [
+    {
+      "direction": "to_region",
+      "official": "Shen Yiqin",
+      "title": "President Xi Jinping's Special Envoy and State Councilor",
+      "destination": "Thailand",
+      "dates": "Dec 15-17",
+      "status": "announced",
+      "detail": "Shen Yiqin will travel to Bangkok to attend the royal cremation ceremony of Queen Sirikit the Queen Mother, MOFA spokesperson Guo Jiakun announced.",
+      "source": "MOFA Spokesperson",
+      "url": "https://www.fmprc.gov.cn/mfa_eng/xw/fyrbt/202612/t20261214_12079428.html",
+      "first_reported": "2026-12-14"
+    },
+    {
+      "direction": "to_region",
+      "official": "Zhao Leji",
+      "title": "NPC Standing Committee Chairman",
+      "destination": "Indonesia",
+      "dates": "",
+      "status": "announced",
+      "detail": "Zhao Leji will pay an official friendly visit to Indonesia at the invitation of House Speaker Puan, MOFA spokesperson Guo Jiakun confirmed.",
+      "source": "MOFA Spokesperson",
+      "url": "https://m.sohu.com/a/1114706535_656058?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334",
+      "first_reported": "2026-12-09"
+    },
+    {
+      "direction": "to_region",
+      "official": "Chinese business delegation",
+      "title": "representatives of Bank of China, ICBC, China Construction Bank and other firms",
+      "destination": "Malaysia",
+      "dates": "Dec 13",
+      "status": "concluded",
+      "detail": "A 30-member Chinese company delegation led by Malaysia-China Business Council chairman Lau Tuang Chuan toured Kelantan to assess investment opportunities along the East Coast Rail Link.",
+      "source": "马来西亚东方日报",
+      "url": "https://www.orientaldaily.com.my/news/nation/2026/12/13/870232",
+      "first_reported": "2026-12-14"
+    },
+    {
+      "direction": "to_region",
+      "official": "Xiao Jie",
+      "title": "Vice Chairman, NPC Standing Committee",
+      "destination": "Malaysia",
+      "status": "under way",
+      "detail": "Xiao Jie called on Dewan Rakyat Speaker Tan Sri Johari Abdul at Parliament during a four-day working visit to Malaysia.",
+      "source": "Bernama (state-linked)",
+      "url": "https://www.bernama.com/bm/am/news.php?id=2646984",
+      "first_reported": "2026-12-11",
+      "carried": true
+    }
+  ],
+  "calendar_watch": [
+    {
+      "month": "Dec",
+      "day": 15,
+      "headline": "Shen Yiqin to attend Queen Sirikit the Queen Mother's royal cremation in Bangkok",
+      "detail": "Xi Jinping's special envoy and State Councilor Shen Yiqin travels to Thailand from December 15 to 17, per the Chinese foreign ministry."
+    },
+    {
+      "month": "Jan",
+      "day": 1,
+      "headline": "Singapore takes over the ASEAN chair from the Philippines",
+      "detail": "Singapore assumes the ASEAN chair for its 60th anniversary year and will host the ASEAN-China South China Sea Code of Conduct talks in 2027."
+    }
+  ],
+  "taiwan_government": [],
+  "taiwan_press": [],
+  "india_government": [],
+  "india_press": [],
+  "sea_government": [
+    {
+      "url": "https://www.antaranews.com/berita/5917867/dubes-ri-di-beijing-mahasiswa-jangan-khawatir-soal-lapangan-pekerjaan",
+      "source": "ANTARA News (state-linked)",
+      "kicker": "President Prabowo Subianto",
+      "headline": "Indonesian Ambassador in Beijing: Students Shouldn't Worry About Jobs",
+      "body_text": "Ambassador Djauhari Oratmangun told Indonesian students in Beijing not to worry about jobs, citing President Prabowo's $15 billion short-term and $71 billion long-term investment commitments from China.",
+      "country": "Indonesia",
+      "state_linked": true,
+      "lang": "ID",
+      "original_headline": "Dubes RI di Beijing: mahasiswa jangan khawatir soal lapangan pekerjaan"
+    },
+    {
+      "url": "https://www.thestar.com.my/news/nation/2026/12/14/china-regards-malaysia-as-a-friend-despite-geographical-size-differences-says-anwar",
+      "source": "The Star",
+      "kicker": "Malaysia PMO MINDEF",
+      "headline": "China regards Malaysia as a friend despite geographical size differences, says Anwar",
+      "body_text": "Prime Minister Anwar Ibrahim said \"we are a small country and they (China) are a big country. Yet, they regard us as friends,\" adding that Premier Li Qiang had read an early translation of his book.",
+      "country": "Malaysia",
+      "relayed": true
+    },
+    {
+      "url": "https://www.khaosod.co.th/politics/news_10501628",
+      "source": "ข่าวสด Khaosod",
+      "kicker": "Thai Government",
+      "headline": "Government Teams with Global Investigators to Trace Myanmar Mine Pollution, to Meet Chinese Envoy Dec 18",
+      "body_text": "Thailand's deputy government spokesperson said Deputy PM Yossachon Wongsawat met Global Witness and EarthRights International to link mining and export data, with talks planned with China's ambassador on \"18 ธ.ค.\" to push the issue to the Mekong-Lancang forum.",
+      "country": "Thailand",
+      "lang": "TH",
+      "original_headline": "รัฐบาล ผนึกเครือข่ายสืบสวนโลก ไล่เส้นทางเหมืองเมียนมา จ่อถกทูตจีน 18 ธ.ค.นี้",
+      "relayed": true
+    },
+    {
+      "url": "https://www.mofa.gov.mm/en/consul-general-of-myanmar-in-kunming-attends-the-2026-belt-and-road-implementation-and-international-market-development-forum-and-delivers-opening-remarks/",
+      "source": "Myanmar MOFA",
+      "kicker": "Myanmar MOFA",
+      "headline": "Myanmar Consul-General in Kunming Delivers Opening Remarks at 2026 Belt and Road Forum",
+      "body_text": "Consul-General U Zeyar Myo Myint told the Kunming forum that \"Yunnan Province is an important trading region for Myanmar,\" citing agricultural and fishery exports and the need to attract further investment into Myanmar.",
+      "country": "Myanmar"
+    }
+  ],
+  "sea_press": [
+    {
+      "url": "https://www.pna.gov.ph/article/afp-modernization-needs-more-support-to-deter-chinese-aggression-dnd-chief",
+      "source": "Philippine News Agency (state-linked)",
+      "kicker": "Defense",
+      "headline": "AFP modernization needs more support to deter Chinese aggression - DND chief",
+      "body_text": "Defense Secretary Gilberto Teodoro Jr. said Chinese \"aggressive moves\" extend beyond Scarborough Shoal to the waters of Batanes and Ilocos Norte, citing Chinese claims over the Batanes Islands.",
+      "country": "Philippines",
+      "state_linked": true
+    },
+    {
+      "url": "https://www.manilatimes.net/2026/12/14/news/business-labor-groups-back-lazaro-cite-risks-of-diplomatic-tensions/2489270",
+      "source": "Manila Times",
+      "kicker": "Diplomacy",
+      "headline": "Business, labor groups back Lazaro, cite risks of diplomatic tensions",
+      "body_text": "Thirty business, labor and civil society groups backed Foreign Secretary Ma. Theresa Lazaro, warning that \"unnecessary confrontations\" and sudden deterioration with China could disrupt trade and jobs.",
+      "country": "Philippines"
+    },
+    {
+      "url": "https://vnexpress.net/evn-dam-phan-nhap-them-3-600-mw-dien-tu-trung-quoc-5155968.html",
+      "source": "VnExpress",
+      "kicker": "Energy",
+      "headline": "EVN Negotiates to Import an Additional 3,600 MW of Electricity From China",
+      "body_text": "Vietnam's EVN is negotiating with China Southern Power Grid to import 3,600 MW more by 2030, though over 83% of that capacity may be delayed past 2030 due to investment disputes.",
+      "country": "Vietnam",
+      "lang": "VI",
+      "original_headline": "EVN đàm phán nhập thêm 3.600 MW điện từ Trung Quốc"
+    },
+    {
+      "url": "https://theedgemalaysia.com/node/829624",
+      "source": "The Edge Malaysia",
+      "kicker": "Urban Planning",
+      "headline": "Nga eyes China's urban planning model for Malaysia",
+      "body_text": "Housing Minister Nga Kor Ming said Malaysia is studying a transit-oriented development pilot drawing on China's Xiong'an New Area, after a working visit hosted by the Chinese government.",
+      "country": "Malaysia"
+    },
+    {
+      "url": "https://www.malaysiakini.com/news/916452-%E4%B8%9C%E9%93%81%E6%8F%90%E9%AB%98%E8%B4%A7%E8%BF%90%E6%95%88%E7%8E%87%E9%98%BF%E5%85%8B%E7%8E%9B%E6%89%A9%E5%A4%A7%E4%B8%B9%E4%B8%AD%E5%B0%8F%E4%BC%81%E4%B8%9A%E5%95%86%E6%9C%BA",
+      "source": "Malaysiakini",
+      "kicker": "Rail Trade",
+      "headline": "Akmal Confirms East Coast Rail Link Improves Freight Efficiency, Expands SME Opportunities in Kelantan",
+      "body_text": "Economy Minister Akmal said the East Coast Rail Link, built with Chinese technology, could create more market opportunities for Kelantan SMEs by improving freight efficiency to Port Klang.",
+      "country": "Malaysia",
+      "lang": "ZH",
+      "original_headline": "阿克玛肯定东铁提高货运效率，扩大丹州中小企业商机"
+    },
+    {
+      "url": "https://www.bangkokpost.com/business/general/3372055/huawei-launches-ai-solar-system-for-thai-homes",
+      "source": "Bangkok Post",
+      "kicker": "Energy Tech",
+      "headline": "Huawei launches AI solar system for Thai homes",
+      "body_text": "Huawei Digital Power unveiled a next-generation AI-powered home energy storage system, aiming to dominate Thailand's emerging residential solar market.",
+      "country": "Thailand"
+    },
+    {
+      "url": "https://kiripost.com/stories/cambodia-should-expect-nothing-from-section-301-public-hearing-but-be-worried-about-china",
+      "source": "Kiripost",
+      "kicker": "Trade Policy",
+      "headline": "Cambodia Should Expect 'Nothing' From Section 301 Public Hearing, But Be Worried About China",
+      "body_text": "An expert cited by Kiripost said balancing ties with the US and China is difficult as Cambodia faces pressure over \"Chinese ownership, supply chains and transhipment\" concerns.",
+      "country": "Cambodia"
+    },
+    {
+      "url": "https://www.irrawaddy.com/news/myanmars-crisis-the-world/wife-of-us-scholar-held-in-china-pins-hopes-on-trump-xi-talks.html",
+      "source": "The Irrawaddy",
+      "kicker": "Detention",
+      "headline": "Wife of US Scholar Held In China Pins Hopes On Trump-Xi Talks",
+      "body_text": "Myanmar analyst Min Zin's wife said she is \"putting all my hope in that basket\" that Trump will raise his case with Xi, after Beijing accused him of \"endangering national security.\"",
+      "country": "Myanmar"
+    }
+  ],
+  "sea_party": [
+    {
+      "url": "https://dapmalaysia.org/cn/2026/12/14/%E9%99%86%E5%85%86%E7%A6%8F%EF%BC%9A%E4%B8%9C%E9%93%81%E6%8B%9F%E8%A1%94%E6%8E%A5%E6%B3%B0%E5%9B%BD%E9%93%81%E8%B7%AF%E7%BD%91%EF%BC%8C%E5%BC%BA%E5%8C%96%E5%A4%A7%E9%A9%AC%E5%8C%BA%E5%9F%9F%E7%89%A9/",
+      "source": "DAP Malaysia",
+      "kicker": "DAP",
+      "headline": "Loke: East Coast Rail Link May Extend to Thailand's Rail Network, Strengthening Malaysia's Regional Logistics Hub Status",
+      "body_text": "Transport Minister Loke said the China-built East Coast Rail Link, equipped with trains made by China CRRC Dalian, could extend to Thailand's network to boost cross-border rail links.",
+      "country": "Malaysia",
+      "lang": "ZH",
+      "original_headline": "陆兆福：东铁拟衔接泰国铁路网， 强化大马区域物流枢纽地位"
+    }
+  ],
+  "sea_business": [
+    {
+      "url": "https://dantri.com.vn/kinh-doanh/sau-rieng-viet-nam-duoc-san-lung-gia-tai-trung-quoc-vuot-200000-dongkg-20261214082252379.htm",
+      "source": "Báo Dân trí",
+      "kicker": "Durian Exports",
+      "headline": "Vietnamese Durian in High Demand, Price in China Tops VND200,000 ($7.67)/kg",
+      "body_text": "The Vietnam Fruit and Vegetable Association's Secretary-General said off-season Vietnamese durian is fetching record prices in mainland China, where consumers \"prefer fresh durian.\"",
+      "country": "Vietnam",
+      "lang": "VI",
+      "original_headline": "Sầu riêng Việt Nam được săn lùng, giá tại Trung Quốc vượt 200.000 đồng/kg"
+    },
+    {
+      "url": "https://www.orientaldaily.com.my/news/nation/2026/12/13/870232",
+      "source": "马来西亚东方日报",
+      "kicker": "Malaysia-China Business Council",
+      "headline": "Chinese Firms Explore Investment Along East Coast Rail Link, Delegation Visits Kelantan",
+      "body_text": "Malaysia-China Business Council chairman Lau Tuang Chuan led 30 Chinese company representatives, including from Bank of China, ICBC and China Construction Bank, to Kelantan to assess investment opportunities.",
+      "country": "Malaysia",
+      "lang": "ZH",
+      "original_headline": "探索东铁沿线投资商机 中国企业代表访丹"
+    },
+    {
+      "url": "https://mediaindonesia.com/ekonomi/966982/empat-kamar-dagang-bentuk-go-global-alliance-perkuat-investasi-indonesia-hong-kong",
+      "source": "Media Indonesia",
+      "kicker": "Chambers of Commerce",
+      "headline": "Four Chambers of Commerce Form 'Go Global Alliance' to Strengthen Indonesia-Hong Kong Investment",
+      "body_text": "HKCHAM Indonesia chairman Suwito said the new alliance will give Indonesian companies access to Hong Kong's capital markets and expand trade and investment networks.",
+      "country": "Indonesia",
+      "lang": "ID",
+      "original_headline": "Empat Kamar Dagang Bentuk Go Global Alliance Perkuat Investasi Indonesia-Hong Kong"
+    },
+    {
+      "url": "https://www.posttoday.com/smart-life/753300",
+      "source": "posttoday",
+      "kicker": "Medical Tourism",
+      "headline": "Department Plans to List Thai Health Facilities on China's AMap to Attract Chinese Tourists",
+      "body_text": "Thailand's Department of Health Service Support is integrating data on Thai health facilities into China's popular AMap navigation app to expand access for Chinese tourists.",
+      "country": "Thailand",
+      "lang": "TH",
+      "original_headline": "สบส.จ่อนำข้อมูลสถานบริการสุขภาพไทยขึ้น แอป AMap หวังดึงนทท.จีน"
+    },
+    {
+      "url": "https://www.gnlm.com.mm/preliminary-contract-signed-to-export-us27m-worth-of-fruits-from-myanmar-to-china/",
+      "source": "Global New Light of Myanmar (state-linked)",
+      "kicker": "Fruit Exports",
+      "headline": "Preliminary contract signed to export US$27M worth of fruits from Myanmar to China",
+      "body_text": "The Myanmar Fruit, Flower and Vegetable Producers and Exporters Association signed a preliminary $27 million deal with Myanmar-China International Trade Promotion to export bananas, watermelons and muskmelons from December through May.",
+      "country": "Myanmar",
+      "state_linked": true
+    }
+  ],
+  "cn_investment": [],
+  "editorials": [
+    {
+      "source": "Nghiên cứu Quốc tế - Nghiencuuquocte.org",
+      "country": "Vietnam",
+      "kind": "think tank",
+      "author": "Lê Hồng Hiệp",
+      "headline": "Chips, Batteries and Rare Earths: Green Technology as Industrial Policy",
+      "quote": "China controls about 69 percent of global installed EV battery capacity and more than 80 percent of solar manufacturing capacity across many stages, from polysilicon to finished modules.",
+      "original_quote": "Trung Quốc kiểm soát khoảng 69% công suất pin EV lắp đặt toàn cầu và hơn 80% năng lực sản xuất năng lượng mặt trời ở nhiều công đoạn, từ polysilicon đến mô-đun hoàn chỉnh.",
+      "lang": "VI",
+      "url": "https://nghiencuuquocte.org/2026/12/14/cong-nghe-xanh-voi-tu-cach-chinh-sach-cong-nghiep/"
+    },
+    {
+      "source": "Fulcrum",
+      "country": "Singapore",
+      "kind": "think tank",
+      "author": null,
+      "headline": "What's at Stake for Southeast Asia in Mar-a-Lago?",
+      "quote": "The trade truce the US and China agreed to in Busan, South Korea last year was a tactical ceasefire that only paused tensions that had reached a boiling point.",
+      "url": "https://fulcrum.sg/article/commentaries/whats-at-stake-for-southeast-asia-in-mar-a-lago/"
+    }
+  ],
+  "market_indicators": {
+    "sse_composite": {
+      "value": "3,632.59",
+      "change_pct": -0.19,
+      "as_of": "Dec 14"
+    },
+    "klci": {
+      "value": "1,523.67",
+      "change_pct": -1.53,
+      "as_of": "Dec 14"
+    },
+    "hang_seng": {
+      "value": "22,332.37",
+      "change_pct": -0.09,
+      "as_of": "Dec 14"
+    },
+    "brent": {
+      "value": "85.77",
+      "change_pct": -4.38,
+      "as_of": "Dec 14"
+    },
+    "sti": {
+      "value": "4,821.84",
+      "change_pct": -2.44,
+      "as_of": "Dec 14"
+    },
+    "usd_cny": {
+      "value": "6.6811",
+      "change_pct": 0.23,
+      "as_of": "Dec 14"
+    },
+    "usd_twd": {
+      "value": "33.0560",
+      "change_pct": 0.28,
+      "as_of": "Dec 14"
+    },
+    "usd_hkd": {
+      "value": "7.8326",
+      "change_pct": -0.02,
+      "as_of": "Dec 14"
+    },
+    "usd_sgd": {
+      "value": "1.2991",
+      "change_pct": 0.5,
+      "as_of": "Dec 14"
+    },
+    "usd_thb": {
+      "value": "34.0600",
+      "change_pct": 0.62,
+      "as_of": "Dec 14"
+    },
+    "usd_cnh": {
+      "value": "6.6967",
+      "change_pct": 0.19,
+      "as_of": "Dec 14"
+    },
+    "usd_idr": {
+      "value": "18408.0000",
+      "change_pct": 0.15,
+      "as_of": "Dec 14"
+    },
+    "usd_myr": {
+      "value": "4.1715",
+      "change_pct": 0.28,
+      "as_of": "Dec 14"
+    },
+    "taiex": {
+      "value": "37,028.17",
+      "change_pct": -5.0,
+      "as_of": "Dec 14"
+    },
+    "usd_php": {
+      "value": "63.9960",
+      "change_pct": -0.06,
+      "as_of": "Dec 14"
+    },
+    "usd_vnd": {
+      "value": "26085.0000",
+      "change_pct": 0.17,
+      "as_of": "Dec 14"
+    },
+    "usd_lak": {
+      "value": "22453.3000",
+      "change_pct": -0.21,
+      "as_of": "Dec 14"
+    },
+    "usd_khr": {
+      "value": "4061.9340",
+      "change_pct": -0.2,
+      "as_of": "Dec 14"
+    },
+    "usd_bnd": {
+      "value": "1.2990",
+      "change_pct": 3.77,
+      "as_of": "Dec 14"
+    },
+    "usd_mmk": {
+      "value": "2093.6800",
+      "change_pct": 0.0,
+      "as_of": "Dec 14"
+    },
+    "cgb_10y": {
+      "value": "—",
+      "change_pct": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "pboc_lpr": {
+      "lpr_1y": "—",
+      "lpr_5y": "—",
+      "as_of": "",
+      "unavailable": true
+    },
+    "china_cds": {
+      "value": "—",
+      "change_bps": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "gdp_yoy": {
+      "value": "—",
+      "period": "",
+      "source": "",
+      "unavailable": true
+    },
+    "china_macro": {
+      "cpi_yoy": "+0.6%",
+      "pmi_mfg": "49.4"
+    }
+  },
+  "story_count": 158,
+  "fx_as_of": "Dec 14",
+  "source_count": 222,
+  "web_url": "https://andysaulim.github.io/Daily-China-Digest/2026-12-14.html",
+  "pdf_url": "https://andysaulim.github.io/Daily-China-Digest/2026-12-14.pdf",
+  "archive_url": "https://andysaulim.github.io/Daily-China-Digest/archive.html",
+  "_word_count": 1973,
+  "audio_url": "https://andysaulim.github.io/Daily-China-Digest/digest_2026-12-14.mp3",
+  "audio_minutes": 10,
+  "listen_url": "https://andysaulim.github.io/Daily-China-Digest/listen/2026-12-14.html?utm_source=email&utm_medium=email&utm_campaign=china-daily-brief&utm_content=listen-bar"
+}
