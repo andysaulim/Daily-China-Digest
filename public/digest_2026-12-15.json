@@ -1,0 +1,475 @@
+{
+  "digest_date": "Tuesday, December 15, 2026",
+  "re_line": "PRC defense ministry warns Taiwan on US support · TAO blames DPP for blocked Shanghai delegation · Philippine Coast Guard tops China-linked hacking list",
+  "morning_memo": [
+    "China's Ministry of National Defense spokesperson **Jiang Bin** said the United States \"will not sacrifice its own interests for Taiwan\" and accused Taiwan \"secessionists\" of serving as pawns for external forces, per Xinhua.",
+    "Taiwan Affairs Office spokesperson **Zhu Fenglian** said obstacles to this year's Taipei-Shanghai city forum lie solely in the DPP authorities' \"one-way blocking,\" as Shanghai's deputy mayor leads a *100*-member delegation to Taipei without Shanghai's Taiwan Affairs Office chiefs, who were denied entry, per BBC Chinese.",
+    "A cybersecurity firm's findings, reported by Inquirer and Philstar, show a China-linked hacking operation issued *3,696* commands against the Philippine Coast Guard over a year, more than any other identified victim among 23 countries."
+  ],
+  "key_stat": {
+    "number": "3,696",
+    "label": "Hacking commands aimed at Philippine Coast Guard in a year",
+    "context": "Cybersecurity firm Apiiro decoded 80,409 hacking commands issued over two years, with 3,696 of them directed at the Philippine Coast Guard seeking 248 distinct file names on the West Philippine Sea.",
+    "source": "Inquirer",
+    "url": "https://globalnation.inquirer.net/352757/philippine-coast-guard-top-target-of-china-linked-cyberespionage-report"
+  },
+  "top_stories": [
+    {
+      "url": "https://english.news.cn/20261215/d7794193722e40b4814de4404e2cbc74/c.html",
+      "source": "Xinhua",
+      "category_tag": "Taiwan",
+      "headline": "China's defense ministry says US 'will not fight for Taiwan'",
+      "body": "Ministry of National Defense spokesperson Jiang Bin said on Tuesday the United States \"will not sacrifice its own interests for Taiwan, and the American people will not fight for Taiwan,\" responding to US polls showing declining support for deploying troops in a cross-strait conflict, Xinhua reported. Jiang accused the \"Democratic Progressive Party authorities\" of \"willingly serving as pawns for external forces\" and said Taiwan's future is tied to \"reunification and rejuvenation.\"",
+      "src_line": "Xinhua",
+      "so_what": null,
+      "coverage": []
+    },
+    {
+      "url": "https://www.bbc.com/zhongwen/articles/cqp830jvvnzeo/simp",
+      "source": "BBC (Chinese)",
+      "category_tag": "Taiwan",
+      "headline": "TAO says Taipei-Shanghai forum obstacles are DPP's 'one-way blocking'",
+      "body": "Taiwan Affairs Office spokesperson Zhu Fenglian said on Dec 9 that obstacles to the 16th Taipei-Shanghai city forum, set for Dec 16, exist only because of the \"民进党当局的单向卡关\" (DPP authorities' one-way blocking), as Shanghai's TAO director and deputy director were denied entry to Taiwan for the first time in the forum's history. Taiwan's Mainland Affairs Council chair Chiu Chui-cheng cited China's 2024 \"22 measures against independence\" and cross-strait \"gray-zone harassment\" and \"cross-border repression\" as grounds for the restriction, per BBC Chinese.",
+      "src_line": "BBC Chinese",
+      "so_what": "The Taipei-Shanghai forum opens in Taipei on Dec 16, with Shanghai's delegation led by vice mayor Lu Shan.",
+      "coverage": [],
+      "lang": "ZH",
+      "original_headline": "“双城论坛”：蒋万安连任后首次在台北举行 有哪些看点？"
+    }
+  ],
+  "official_line": [
+    {
+      "speaker": "Jiang Bin",
+      "role": "Ministry of National Defense spokesperson",
+      "topic": "US support for Taiwan in a conflict",
+      "statement": "The United States will not sacrifice its own interests for Taiwan, and the American people will not fight for Taiwan. This is a reality that secessionists in Taiwan are unwilling to face.",
+      "original_zh": null,
+      "addressed_to": "Taiwan",
+      "context": "Jiang was responding to a question about US public opinion polls showing declining support for deploying US troops to Taiwan in a cross-strait conflict.",
+      "source": "Xinhua",
+      "url": "https://english.news.cn/20261215/d7794193722e40b4814de4404e2cbc74/c.html"
+    },
+    {
+      "speaker": "Zhu Fenglian",
+      "role": "Taiwan Affairs Office spokesperson",
+      "topic": "Taipei-Shanghai city forum restrictions",
+      "statement": "The only obstacle currently existing in cross-strait city exchanges lies in the DPP authorities' one-way blocking.",
+      "original_zh": "两岸城市交流目前存在的障碍，只在于民进党当局的单向卡关。",
+      "addressed_to": "Taiwan",
+      "context": "Shanghai's Taiwan Affairs Office director and deputy director were denied entry to Taiwan ahead of the Dec 16 Taipei-Shanghai forum.",
+      "source": "BBC Chinese",
+      "url": "https://www.bbc.com/zhongwen/articles/cqp830jvvnzeo/simp"
+    }
+  ],
+  "prc_visits": [
+    {
+      "direction": "to_region",
+      "official": "Lu Shan",
+      "title": "Shanghai Vice Mayor",
+      "destination": "Taiwan",
+      "dates": "Dec 15",
+      "status": "under way",
+      "detail": "Lu Shan led a Shanghai delegation to Taipei for the Taipei-Shanghai city forum, met by protests and Taipei Deputy Mayor Lin Yi-hua at the airport.",
+      "source": "The Star",
+      "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/15/chinese-delegation-makes-rare-trip-to-taiwan",
+      "first_reported": "2026-12-15"
+    },
+    {
+      "direction": "to_region",
+      "official": "Zhao Leji",
+      "title": "NPC Standing Committee Chairman",
+      "destination": "Indonesia",
+      "status": "announced",
+      "detail": "Zhao Leji will pay an official friendly visit to Indonesia at the invitation of House Speaker Puan, MOFA spokesperson Guo Jiakun confirmed.",
+      "source": "MOFA Spokesperson",
+      "url": "https://m.sohu.com/a/1114706535_656058?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334",
+      "first_reported": "2026-12-09",
+      "carried": true
+    },
+    {
+      "direction": "to_region",
+      "official": "Shen Yiqin",
+      "title": "President Xi Jinping's Special Envoy and State Councilor",
+      "destination": "Thailand",
+      "dates": "Dec 15-17",
+      "status": "announced",
+      "detail": "Shen Yiqin will travel to Bangkok to attend the royal cremation ceremony of Queen Sirikit the Queen Mother, MOFA spokesperson Guo Jiakun announced.",
+      "source": "MOFA Spokesperson",
+      "url": "https://www.fmprc.gov.cn/mfa_eng/xw/fyrbt/202612/t20261214_12079428.html",
+      "first_reported": "2026-12-14",
+      "carried": true
+    },
+    {
+      "direction": "to_region",
+      "official": "Xiao Jie",
+      "title": "Vice Chairman, NPC Standing Committee",
+      "destination": "Malaysia",
+      "status": "under way",
+      "detail": "Xiao Jie called on Dewan Rakyat Speaker Tan Sri Johari Abdul at Parliament during a four-day working visit to Malaysia.",
+      "source": "Bernama (state-linked)",
+      "url": "https://www.bernama.com/bm/am/news.php?id=2646984",
+      "first_reported": "2026-12-11",
+      "carried": true
+    }
+  ],
+  "calendar_watch": [
+    {
+      "month": "Dec",
+      "day": 16,
+      "headline": "Taipei-Shanghai city forum opens in Taipei",
+      "detail": "A 100-member Shanghai delegation led by vice mayor Lu Shan attends, without Shanghai's Taiwan Affairs Office director or deputy director, who were denied entry."
+    },
+    {
+      "month": "Jan",
+      "day": 1,
+      "headline": "Singapore takes the ASEAN chair from the Philippines",
+      "detail": "Singapore begins its 2027 ASEAN chairmanship and will host ASEAN-China meetings including South China Sea Code of Conduct talks."
+    }
+  ],
+  "taiwan_government": [],
+  "taiwan_press": [],
+  "india_government": [],
+  "india_press": [],
+  "sea_government": [],
+  "sea_press": [
+    {
+      "url": "https://bworldonline.com/opinion/2026/12/15/801329/true-partnership-begins-with-respect-for-sovereignty/",
+      "source": "BusinessWorld",
+      "kicker": "Sovereignty",
+      "headline": "True partnership begins with respect for sovereignty",
+      "body_text": "BusinessWorld recounted the China Coast Guard firing water cannons twice at the BRP Teresa Magbanua near a vessel conducting \"unauthorized marine scientific research\" in the Philippine EEZ.",
+      "country": "Philippines"
+    },
+    {
+      "url": "https://www.gmanetwork.com/news/topstories/nation/1012706/teodoro-china-s-aggressive-actions-in-wps-intensified-in-2026/story/",
+      "source": "GMA News",
+      "kicker": "West Philippine Sea",
+      "headline": "Teodoro: China's aggressive actions in WPS intensified in 2026",
+      "body_text": "Defense Secretary Gilberto Teodoro Jr. said China's actions \"intensified\" through its spokesman and ambassador, and vowed the Philippines \"would not allow itself to be bullied.\"",
+      "country": "Philippines"
+    },
+    {
+      "url": "https://tribune.net.ph/2026/12/15/gibo-seeks-stronger-afp-modernization-support-to-deter-china",
+      "source": "Daily Tribune",
+      "kicker": "Defense",
+      "headline": "Gibo seeks stronger AFP modernization support to deter China",
+      "body_text": "Defense Secretary Gilberto Teodoro Jr. said the AFP Modernization Program must strengthen the country's ability to resist and deter Chinese aggression in Philippine waters.",
+      "country": "Philippines"
+    },
+    {
+      "url": "https://www.kompas.id/artikel/rahasia-china-tahan-serangan-siber-dan-gangguan-teknologi",
+      "source": "Kompas.id",
+      "kicker": "Cybersecurity",
+      "headline": "China's secret to withstanding cyberattacks and tech disruptions",
+      "lang": "ID",
+      "original_headline": "Rahasia China Tahan Serangan Siber dan Gangguan Teknologi",
+      "body_text": "Kompas.id noted China, along with Indonesia, was a \"main target of global cyberattacks\" in 2026 but showed resilience amid a wave of worldwide tech outages.",
+      "country": "Indonesia"
+    },
+    {
+      "url": "https://www.malaymail.com/news/world/2026/12/15/burnham-king-charles-to-invite-chinas-li-qiang-to-balmoral-during-uk-visit/247293",
+      "source": "Malay Mail",
+      "kicker": "Diplomacy",
+      "headline": "Burnham: King Charles to invite China's Li Qiang to Balmoral during UK visit",
+      "body_text": "Malay Mail reported King Charles will invite Premier Li Qiang to Balmoral next month, in what would be the most senior Chinese visit to Britain since 2015.",
+      "country": "Malaysia"
+    },
+    {
+      "url": "https://www.zaobao.com.sg/news/world/story20261215-10159077",
+      "source": "联合早报",
+      "kicker": "Chip smuggling",
+      "headline": "Chinese businessman linked to Nvidia chip diversion resigns as company chairman",
+      "lang": "ZH",
+      "original_headline": "涉英伟达晶片非法转运 中国商人邵树伟辞任公司董事长",
+      "body_text": "Lianhe Zaobao reported Shao Shuwei resigned as chairman of Jiangsu Lettall Electronic after being accused of helping divert over \"$2.5 billion\" worth of Nvidia-chip servers to China.",
+      "country": "Singapore"
+    },
+    {
+      "url": "https://www.8world.com/singapore/november-visitor-arrivals-3370356",
+      "source": "8視界 8world",
+      "kicker": "Tourism",
+      "headline": "Singapore welcomed 1.2 million visitors in November, down 7% year-on-year",
+      "lang": "ZH",
+      "original_headline": "我国11月迎120万人次国际旅客 同比跌7%",
+      "body_text": "8world reported mainland Chinese arrivals, Singapore's largest source market, fell \"17%\" year-on-year in November as domestic travel promotions kept visitors at home.",
+      "country": "Singapore"
+    },
+    {
+      "url": "https://burma.irrawaddy.com/business/2026/12/15/418412.html",
+      "source": "ဧရာဝတီ Irrawaddy",
+      "kicker": "Trade expo",
+      "headline": "About 20 booths may be absent from Myanmar-China trade fair in Naypyidaw",
+      "lang": "MY",
+      "original_headline": "နေပြည်တော်က တရုတ်ကုန်စည်ပြပွဲ မြန်မာပြခန်း ၂၀ခန့် မပါနိုင်ဟုဆို",
+      "body_text": "Irrawaddy reported import licenses worth \"$60 million\" were revoked after businesses failed to bring in goods in time for the Myanmar-China Investment and Trade Fair.",
+      "country": "Myanmar"
+    },
+    {
+      "url": "https://www.gnlm.com.mm/some-exemptions-announced-for-short-term-visa-applicants-to-china/",
+      "source": "Global New Light of Myanmar (state-linked)",
+      "kicker": "Visa policy",
+      "headline": "Some exemptions announced for short-term visa applicants to China",
+      "body_text": "The Chinese Embassy in Myanmar said short-term visa applicants for stays of up to 180 days will be \"exempted from fingerprint collection and in-person photography\" through 2027.",
+      "country": "Myanmar",
+      "state_linked": true
+    }
+  ],
+  "sea_party": [
+    {
+      "url": "https://dangcongsan.org.vn/uybankiemtra/tin-tuc-hoat-dong/dong-chi-tran-sy-thanh-uy-vien-bo-chinh-tri-bi-thu-trung-uong-dang-chu-nhiem-uy-ban-kiem-tra-trung-uong-tiep-dai-su-trun.html",
+      "source": "dangcongsan.vn (state-linked)",
+      "kicker": "Communist Party of Vietnam",
+      "headline": "Central Inspection Commission chief receives Chinese ambassador",
+      "lang": "VI",
+      "original_headline": "Đồng chí Trần Sỹ Thanh, Ủy viên Bộ Chính trị, Bí thư Trung ương Đảng, Chủ nhiệm Ủy ban Kiểm tra ...",
+      "body_text": "Tran Sy Thanh praised China's \"Fifth Plenum of the 20th CPC Central Committee\" and agreed with Ambassador Ha Vi to expand party inspection cooperation between the two Communist Parties.",
+      "country": "Vietnam",
+      "state_linked": true
+    }
+  ],
+  "sea_business": [
+    {
+      "url": "https://en.antaranews.com/news/450029/ri-aims-to-boost-fresh-durian-exports-to-china-after-safety-protocol",
+      "source": "Antara English (state-linked)",
+      "kicker": "Durian exports",
+      "headline": "RI aims to boost fresh durian exports to China after safety protocol",
+      "body_text": "Indonesia's Quarantine Agency said it is working to accelerate fresh durian exports to China following a new bilateral safety protocol.",
+      "country": "Indonesia",
+      "state_linked": true
+    },
+    {
+      "url": "https://harakahdaily.net/2026/12/15/empat-sektor-berpotensi-tarik-pelaburan-china-ke-kelantan/",
+      "source": "Harakahdaily",
+      "kicker": "Malaysia-China Business Council",
+      "headline": "Four sectors could attract Chinese investment to Kelantan",
+      "lang": "MS",
+      "original_headline": "Empat sektor berpotensi tarik pelaburan China ke Kelantan",
+      "body_text": "Malaysia-China Business Council chairman Low Kian Chuan said the new East Coast Rail Link opens the door for \"more investors, especially from China,\" to explore Kelantan.",
+      "country": "Malaysia"
+    },
+    {
+      "url": "https://www.nst.com.my/news/nation/2026/12/1599864/business-group-seeks-deferment-tngs-new-transaction-fee",
+      "source": "New Straits Times",
+      "kicker": "ACCCIM",
+      "headline": "Business group seeks deferment of TNG's new transaction fee",
+      "body_text": "The Associated Chinese Chambers of Commerce and Industry of Malaysia asked the government to defer TNG Digital's 0.5% merchant transaction charge, citing added costs for small businesses.",
+      "country": "Malaysia"
+    }
+  ],
+  "cn_investment": [
+    {
+      "url": "https://www.jianhuadaily.com/20261215/382677",
+      "source": "柬華日報 Jian Hua Daily",
+      "country": "Cambodia",
+      "investor": "China (grant aid)",
+      "project": "Kampot province road link to National Road 4",
+      "amount": "approximately $40 million",
+      "sector": "Infrastructure",
+      "status": "announced",
+      "headline": "China-aided Kampot connector road to break ground next year",
+      "lang": "ZH",
+      "original_headline": "中国援建贡不省连接线公路明年开工",
+      "body_text": "Prime Minister Hun Manet said China agreed in principle to grant funding for a 20-kilometer road, with the budget trimmed to \"around $40 million\" after review."
+    },
+    {
+      "url": "https://www.cnbcindonesia.com/news/20261215142008-4-794387/china-bangun-pabrik-garmen-di-kendal-rp-46-t-buka-loker-10000-orang",
+      "source": "CNBC Indonesia",
+      "country": "Indonesia",
+      "investor": "Shenzhou Group",
+      "project": "Garment factory in Kendal Industrial Zone, Central Java",
+      "amount": "US$250 million (Rp4.6 trillion ($250 million))",
+      "sector": "Manufacturing",
+      "status": "construction",
+      "headline": "China's Shenzhou Group builds Rp4.6 trillion ($250 million) garment factory in Kendal, to hire 10,000",
+      "lang": "ID",
+      "original_headline": "China Bangun Pabrik Garmen di Kendal Rp 4,6 T, Buka Loker 10.000 Orang",
+      "body_text": "Central Java Governor Ahmad Luthfi said Shenzhou Group broke ground on the plant after a trade mission, with the project expected to employ \"10,000 workers.\""
+    },
+    {
+      "url": "https://kpl.gov.la/detail.aspx?id=112326",
+      "source": "ຂ່າວສານປະເທດລາວ (state-linked)",
+      "country": "Laos",
+      "investor": "China State Railway Group",
+      "project": "New Laos-Thailand railway bridge",
+      "amount": null,
+      "sector": "Rail infrastructure",
+      "status": "announced",
+      "headline": "Laos, China and Thailand target 2030 for new railway bridge",
+      "body_text": "China State Railway Group's Wang Lixin joined Lao and Thai officials in Vientiane to set a construction timeline for a new cross-border rail bridge under the Belt and Road Initiative.",
+      "state_linked": true
+    }
+  ],
+  "editorials": [
+    {
+      "source": "The Jakarta Post",
+      "country": "Indonesia",
+      "kind": "column",
+      "author": null,
+      "headline": "Indonesia's red lines in the South China Sea",
+      "quote": "Indonesia's choice is best judged not by its intentions but by its safeguards.",
+      "url": "https://www.thejakartapost.com/opinion/2026/12/15/indonesias-red-lines-in-the-south-china-sea"
+    },
+    {
+      "source": "Utusan Malaysia",
+      "country": "Malaysia",
+      "kind": "column",
+      "author": null,
+      "headline": "Chip restrictions expose the country's technological weakness",
+      "quote": "Malaysia cannot see this development as a temporary issue that only requires diplomatic negotiations with Washington.",
+      "original_quote": "Malaysia tidak boleh melihat perkembangan ini sebagai isu sementara yang hanya memerlukan rundingan diplomatik dengan Washington.",
+      "lang": "MS",
+      "url": "https://www.utusan.com.my/rencana/2026/12/sekatan-cip-ai-dedah-kelemahan-teknologi-negara/"
+    },
+    {
+      "source": "TDRI: Thailand Development Research Institute",
+      "country": "Thailand",
+      "kind": "think tank",
+      "author": null,
+      "headline": "When the 'chip war' spreads to Thailand... how to survive",
+      "quote": "The US-China race for AI leadership is intensifying and expanding, and has now directly affected Thailand.",
+      "original_quote": "การแข่งขันชิงความเป็นผู้นำด้าน AI ระหว่างสหรัฐฯ กับจีนกำลังทวีความเข้มข้นและขยายวงกว้างขึ้น จนล่าสุดส่งผลกระทบโดยตรงต่อไทย",
+      "lang": "TH",
+      "url": "https://tdri.or.th/2026/12/us-chip-war-thailand-response/"
+    }
+  ],
+  "market_indicators": {
+    "hang_seng": {
+      "value": "22,126.36",
+      "change_pct": -1.89,
+      "as_of": "Dec 15"
+    },
+    "usd_cnh": {
+      "value": "6.7010",
+      "change_pct": 0.06,
+      "as_of": "Dec 15"
+    },
+    "klci": {
+      "value": "1,522.60",
+      "change_pct": -1.05,
+      "as_of": "Dec 15"
+    },
+    "brent": {
+      "value": "82.60",
+      "change_pct": -8.41,
+      "as_of": "Dec 15"
+    },
+    "sti": {
+      "value": "4,759.52",
+      "change_pct": -3.66,
+      "as_of": "Dec 15"
+    },
+    "taiex": {
+      "value": "36,102.06",
+      "change_pct": -6.55,
+      "as_of": "Dec 15"
+    },
+    "usd_cny": {
+      "value": "6.6965",
+      "change_pct": 0.33,
+      "as_of": "Dec 15"
+    },
+    "sse_composite": {
+      "value": "3,627.56",
+      "change_pct": -0.21,
+      "as_of": "Dec 15"
+    },
+    "usd_hkd": {
+      "value": "7.8330",
+      "change_pct": 0.02,
+      "as_of": "Dec 15"
+    },
+    "usd_twd": {
+      "value": "33.0970",
+      "change_pct": 0.41,
+      "as_of": "Dec 15"
+    },
+    "usd_sgd": {
+      "value": "1.3008",
+      "change_pct": 0.59,
+      "as_of": "Dec 15"
+    },
+    "usd_idr": {
+      "value": "18415.0000",
+      "change_pct": 0.2,
+      "as_of": "Dec 15"
+    },
+    "usd_vnd": {
+      "value": "26040.0000",
+      "change_pct": 0.12,
+      "as_of": "Dec 15"
+    },
+    "usd_myr": {
+      "value": "4.1755",
+      "change_pct": 0.77,
+      "as_of": "Dec 15"
+    },
+    "usd_php": {
+      "value": "64.0170",
+      "change_pct": -0.08,
+      "as_of": "Dec 15"
+    },
+    "usd_thb": {
+      "value": "33.9600",
+      "change_pct": 0.38,
+      "as_of": "Dec 15"
+    },
+    "usd_khr": {
+      "value": "4061.9340",
+      "change_pct": -0.08,
+      "as_of": "Dec 15"
+    },
+    "usd_mmk": {
+      "value": "2093.6800",
+      "change_pct": 0.0,
+      "as_of": "Dec 15"
+    },
+    "usd_lak": {
+      "value": "22453.3000",
+      "change_pct": -0.12,
+      "as_of": "Dec 15"
+    },
+    "usd_bnd": {
+      "value": "1.3006",
+      "change_pct": 3.78,
+      "as_of": "Dec 15"
+    },
+    "cgb_10y": {
+      "value": "—",
+      "change_pct": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "pboc_lpr": {
+      "lpr_1y": "—",
+      "lpr_5y": "—",
+      "as_of": "",
+      "unavailable": true
+    },
+    "china_cds": {
+      "value": "—",
+      "change_bps": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "gdp_yoy": {
+      "value": "—",
+      "period": "",
+      "source": "",
+      "unavailable": true
+    },
+    "china_macro": {
+      "cpi_yoy": "+0.6%",
+      "pmi_mfg": "49.4"
+    }
+  },
+  "story_count": 166,
+  "fx_as_of": "Dec 15",
+  "source_count": 250,
+  "web_url": "https://andysaulim.github.io/Daily-China-Digest/2026-12-15.html",
+  "pdf_url": "https://andysaulim.github.io/Daily-China-Digest/2026-12-15.pdf",
+  "archive_url": "https://andysaulim.github.io/Daily-China-Digest/archive.html",
+  "_word_count": 1562,
+  "audio_url": "https://andysaulim.github.io/Daily-China-Digest/digest_2026-12-15.mp3",
+  "audio_minutes": 9,
+  "listen_url": "https://andysaulim.github.io/Daily-China-Digest/listen/2026-12-15.html?utm_source=email&utm_medium=email&utm_campaign=china-daily-brief&utm_content=listen-bar"
+}
