@@ -1,0 +1,62 @@
+{
+ "version": "1.2.0",
+ "chapters": [
+  {
+   "startTime": 0.0,
+   "title": "Today's headlines",
+   "endTime": 26.42
+  },
+  {
+   "startTime": 26.42,
+   "title": "The morning memo",
+   "endTime": 80.23
+  },
+  {
+   "startTime": 80.23,
+   "title": "China's defense ministry says US 'will not fight for Taiwan'",
+   "url": "https://english.news.cn/20261215/d7794193722e40b4814de4404e2cbc74/c.html",
+   "endTime": 113.52
+  },
+  {
+   "startTime": 113.52,
+   "title": "TAO says Taipei-Shanghai forum obstacles are DPP's 'one-way blocking'",
+   "url": "https://www.bbc.com/zhongwen/articles/cqp830jvvnzeo/simp",
+   "endTime": 160.59
+  },
+  {
+   "startTime": 160.59,
+   "title": "Number of the day",
+   "endTime": 185.99
+  },
+  {
+   "startTime": 185.99,
+   "title": "Visits",
+   "endTime": 225.36
+  },
+  {
+   "startTime": 225.36,
+   "title": "Chinese investment. In Cambodia, China-aided Kampot…",
+   "endTime": 275.31
+  },
+  {
+   "startTime": 275.31,
+   "title": "Southeast Asia",
+   "endTime": 469.07
+  },
+  {
+   "startTime": 469.07,
+   "title": "What Beijing said",
+   "endTime": 498.97
+  },
+  {
+   "startTime": 498.97,
+   "title": "Coming up",
+   "endTime": 510.77
+  },
+  {
+   "startTime": 510.77,
+   "title": "Close",
+   "endTime": 522.97
+  }
+ ]
+}

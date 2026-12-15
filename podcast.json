@@ -193,5 +193,30 @@
     "transcript": "digest_2026-12-14.vtt",
     "chapters": "digest_2026-12-14.chapters.json",
     "page": "listen/2026-12-14.html"
+  },
+  {
+    "date": "2026-12-15",
+    "title": "China Daily Brief | Tuesday, December 15",
+    "summary": "PRC defense ministry warns Taiwan on U.S. support, Taiwan Affairs Office blames DPP for blocked Shanghai delegation, Philippine Coast Guard tops China-linked hacking list.",
+    "file": "digest_2026-12-15.mp3",
+    "bytes": 4184805,
+    "seconds": 522,
+    "script": "assembled",
+    "transcript_text": "digest_2026-12-15.txt",
+    "notes": [
+      {
+        "headline": "China's defense ministry says US 'will not fight for Taiwan'",
+        "source": "Xinhua",
+        "url": "https://english.news.cn/20261215/d7794193722e40b4814de4404e2cbc74/c.html"
+      },
+      {
+        "headline": "TAO says Taipei-Shanghai forum obstacles are DPP's 'one-way blocking'",
+        "source": "BBC (Chinese)",
+        "url": "https://www.bbc.com/zhongwen/articles/cqp830jvvnzeo/simp"
+      }
+    ],
+    "transcript": "digest_2026-12-15.vtt",
+    "chapters": "digest_2026-12-15.chapters.json",
+    "page": "listen/2026-12-15.html"
   }
 ]
