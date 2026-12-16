@@ -1,0 +1,435 @@
+{
+  "digest_date": "Wednesday, December 16, 2026",
+  "re_line": "RE: MOFA confirms Trump-Xi Taiwan comments · TAO rebukes MAC over entertainers · Philippines expects more WPS activity in 2027",
+  "morning_memo": [
+    "China's Ministry of Foreign Affairs, through spokesperson **Guo Jiakun**, confirmed at Wednesday's briefing that President Trump told Xi Jinping the US \"does not support the ideas and actions of the Taiwan region leader\" during their G20 meeting.",
+    "Taiwan Affairs Office spokesperson **Chen Binhua** said Taiwan's Mainland Affairs Council threatening fines against actors who attended Beijing's literary and arts congresses \"obstructs normal cross-strait cultural exchange\" and is \"不得人心\" (unpopular).",
+    "Philippine Defense Secretary **Gilberto Teodoro Jr.** said Chinese activities in the West Philippine Sea are expected to \"persist or intensify\" in 2027, telling reporters \"more of the same.\""
+  ],
+  "key_stat": null,
+  "top_stories": [
+    {
+      "url": "https://m.sohu.com/a/1115657115_121443915?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334",
+      "source": "China's Ministry of Foreign Affairs",
+      "category_tag": "Taiwan",
+      "headline": "MOFA Confirms Trump Told Xi US Does Not Support Taiwan Leader's Actions",
+      "body": "China's Ministry of Foreign Affairs spokesperson **Guo Jiakun** said at Wednesday's briefing that President Xi Jinping \"expounded China's position on the Taiwan question\" to Trump, and that Trump said US Taiwan policy \"has not changed\" and the US \"does not support the ideas and actions of the Taiwan region leader.\" Asked by a reporter whether this named President Lai, Guo said only that the official readout had been released and he had nothing to add.",
+      "src_line": "China's Ministry of Foreign Affairs",
+      "so_what": null,
+      "coverage": [],
+      "lang": "ZH",
+      "original_headline": "特朗普表示美方对台政策不变，不支持台湾地区领导人的想法和举动，这是否代表美方作出了新的承诺，外交部回应"
+    },
+    {
+      "url": "https://m.sohu.com/a/1115722902_714642?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334",
+      "source": "Taiwan Affairs Office",
+      "category_tag": "Taiwan",
+      "headline": "TAO Says Taiwan's MAC 'Threats' Over Entertainers Block Cross-Strait Exchange",
+      "body": "Taiwan Affairs Office spokesperson **Chen Binhua** said Wednesday that Taiwan's Mainland Affairs Council threatening fines of NT$100,000 ($3,023) to NT$500,000 ($15,116) against actors Ming Dao and Wu Kequn for attending Beijing's literary and arts congresses \"obstructs normal cross-strait cultural exchange, creates tension\" and \"runs counter to the shared wish of compatriots on both sides... for exchange, cooperation and peaceful development,\" calling it \"不得人心\" (unpopular). The two actors attended the Dec 8 congresses as formal delegates.",
+      "src_line": "Taiwan Affairs Office (via Sohu)",
+      "so_what": null,
+      "coverage": [],
+      "lang": "ZH",
+      "original_headline": "明道、吴克群现身文联十二大遭陆委会处罚威胁，国台办回应：违背两岸同胞希望交流合作、和平发展的共同愿望"
+    },
+    {
+      "url": "https://www.inquirer.net/498991/teodoro-chinese-activities-to-persist-in-wps-in-27/",
+      "source": "Inquirer.net",
+      "category_tag": "Philippines",
+      "headline": "Philippines Expects Chinese Activities in West Philippine Sea to Persist in 2027",
+      "body": "Philippine Defense Secretary **Gilberto Teodoro Jr.** said Tuesday that Chinese activities in the West Philippine Sea are expected to \"persist or intensify\" in 2027, telling reporters \"more of the same,\" Inquirer.net reported. Teodoro said the Philippines would \"also increase\" its \"unilateral, bilateral, and multilateral activities\" in response.",
+      "src_line": "Inquirer.net",
+      "so_what": null,
+      "coverage": []
+    }
+  ],
+  "official_line": [
+    {
+      "speaker": "Guo Jiakun",
+      "role": "Foreign Ministry spokesperson",
+      "topic": "Readout of Trump-Xi G20 meeting on Taiwan",
+      "statement": "President Xi Jinping expounded China's position on the Taiwan question. President Trump said the US policy toward Taiwan has not changed, and the US does not support the ideas and actions of the leader of the Taiwan region.",
+      "original_zh": "习近平主席阐述了关于台湾问题的立场。特朗普总统表示美方对台政策不变，不支持台湾地区领导人的想法和举动。",
+      "addressed_to": "Taiwan",
+      "context": "A New York Times reporter asked at the Dec 16 briefing whether the official readout of the Trump-Xi G20 meeting referred to President Lai Ching-te and whether it represented a new US commitment.",
+      "source": "China's Ministry of Foreign Affairs",
+      "url": "https://m.sohu.com/a/1115657115_121443915?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334"
+    },
+    {
+      "speaker": "Chen Binhua",
+      "role": "Taiwan Affairs Office spokesperson",
+      "topic": "DPP threats against mainland-visiting Taiwan entertainers",
+      "statement": "The DPP authorities' threats and threatened penalties against Taiwan compatriots invited to attend obstruct normal cross-strait cultural exchange, create tension, and run counter to the shared wish of compatriots on both sides for exchange, cooperation and peaceful development, and are unpopular.",
+      "original_zh": "民进党当局对应邀参会的台湾同胞进行威胁、扬言处罚，阻挠两岸正常文化交流、制造紧张气氛，违背两岸同胞希望交流合作、和平发展的共同愿望，不得人心。",
+      "addressed_to": "Taiwan",
+      "context": "Taiwan's Mainland Affairs Council warned actors Ming Dao and Wu Kequn could face fines for attending mainland literary and arts congresses in Beijing as formal delegates on Dec 8.",
+      "source": "Taiwan Affairs Office",
+      "url": "https://m.sohu.com/a/1115722902_714642?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334"
+    },
+    {
+      "speaker": "Jiang Bin",
+      "role": "Spokesperson, Ministry of National Defense",
+      "topic": "US involvement over Taiwan",
+      "statement": "The United States would never sacrifice its own interests or send troops for Taiwan.",
+      "original_zh": null,
+      "addressed_to": "Taiwan",
+      "context": "Statement issued ahead of the Trump-Xi meeting on the sidelines of the G20 summit.",
+      "source": "Ministry of National Defense",
+      "url": "https://en.fnnews.com/news/202612152309464165"
+    }
+  ],
+  "prc_visits": [
+    {
+      "direction": "to_region",
+      "official": "Zhao Leji",
+      "title": "NPC Standing Committee Chairman",
+      "destination": "Indonesia",
+      "dates": "Dec 15",
+      "status": "concluded",
+      "detail": "Zhao Leji met Indonesian House Speaker Puan Maharani at the parliament complex in Jakarta to discuss legislative cooperation following up on the Prabowo-Xi meeting.",
+      "source": "Kompas.com",
+      "url": "https://nasional.kompas.com/read/2026/12/16/18464151/puan-terima-kunjungan-ketua-parlemen-china-bahas-tindak-lanjut-pertemuan",
+      "first_reported": "2026-12-09"
+    },
+    {
+      "direction": "to_region",
+      "official": "Lu Shan",
+      "title": "Shanghai Vice Mayor",
+      "destination": "Taiwan",
+      "dates": "Dec 15-16",
+      "status": "under way",
+      "detail": "Led a delegation of mainland Chinese officials to Taipei for the annual Taipei-Shanghai city forum, with Taipei barring Shanghai Taiwan Affairs Office heads from the trip.",
+      "source": "The Straits Times",
+      "url": "https://www.straitstimes.com/asia/east-asia/chinese-delegation-makes-rare-trip-to-taiwan",
+      "first_reported": "2026-12-15"
+    },
+    {
+      "direction": "to_region",
+      "official": "Sun Haiyan",
+      "title": "Vice Minister, CPC International Department",
+      "destination": "Malaysia",
+      "dates": "Dec 15",
+      "status": "concluded",
+      "detail": "Met DAP deputy chairman Nga Kor Ming at the International Department in Beijing, discussing party relations and anti-corruption cooperation.",
+      "source": "東方日報 Oriental Daily",
+      "url": "https://www.orientaldaily.com.my/news/nation/2026/12/16/870876",
+      "first_reported": "2026-12-16"
+    },
+    {
+      "direction": "to_region",
+      "official": "Xiao Jie",
+      "title": "Vice Chairman, NPC Standing Committee",
+      "destination": "Malaysia",
+      "dates": "Dec 12",
+      "status": "concluded",
+      "detail": "Attended the East Coast Rail Link launch ceremony and visited the Malaysian Chinese Assembly Hall's Chinese museum in Kuala Lumpur.",
+      "source": "Malaysiakini",
+      "url": "https://www.malaysiakini.com/news/916634-%E9%A9%AC%E6%B3%B0%E6%94%BF%E5%BA%9C%E5%8E%9F%E5%88%99%E5%90%8C%E6%84%8F%E4%B8%9C%E9%93%81%E6%8B%9F%E7%BB%8F%E5%85%B0%E6%96%97%E7%8F%AD%E8%AE%A9%E5%BB%B6%E4%BC%B8%E8%87%B3%E8%BE%B9%E5%A2%83",
+      "first_reported": "2026-12-11"
+    },
+    {
+      "direction": "to_region",
+      "official": "Shen Yiqin",
+      "title": "President Xi Jinping's Special Envoy and State Councilor",
+      "destination": "Thailand",
+      "dates": "Dec 15-17",
+      "status": "announced",
+      "detail": "Shen Yiqin will travel to Bangkok to attend the royal cremation ceremony of Queen Sirikit the Queen Mother, MOFA spokesperson Guo Jiakun announced.",
+      "source": "MOFA Spokesperson",
+      "url": "https://www.fmprc.gov.cn/mfa_eng/xw/fyrbt/202612/t20261214_12079428.html",
+      "first_reported": "2026-12-14",
+      "carried": true
+    }
+  ],
+  "calendar_watch": [
+    {
+      "month": "Jan",
+      "day": 1,
+      "headline": "Singapore takes over the ASEAN chair from the Philippines",
+      "detail": "Singapore will host ASEAN-China meetings and South China Sea Code of Conduct talks in 2027, ASEAN's 60th anniversary year."
+    },
+    {
+      "month": "Jan",
+      "day": 26,
+      "headline": "India's Republic Day",
+      "detail": "India marks Republic Day amid ongoing India-China border and diplomatic engagement."
+    }
+  ],
+  "taiwan_government": [],
+  "taiwan_press": [],
+  "india_government": [],
+  "india_press": [],
+  "sea_government": [],
+  "sea_press": [
+    {
+      "url": "https://www.gmanetwork.com/news/topstories/nation/1012809/china-expands-military-ops-to-ph-rise-northern-islands-afp/story/?top_picks&order=6",
+      "source": "GMA Network",
+      "kicker": "South China Sea",
+      "headline": "China Expands Military Ops to PH Rise, Northern Islands - AFP",
+      "body_text": "AFP spokesperson Rear Admiral Roy Vincent Trinidad said Chinese forces expanded beyond the West Philippine Sea in 2026, with a \"shift from presence by numbers to presence by capability.\"",
+      "country": "Philippines"
+    },
+    {
+      "url": "https://www.manilatimes.net/2026/12/16/news/national/teodoro-urges-faster-build-up-of-defenses/2490728",
+      "source": "Manila Times",
+      "kicker": "Defense buildup",
+      "headline": "Teodoro Urges Faster Build-Up of Defenses",
+      "body_text": "Defense Secretary **Gilberto Teodoro Jr.** called for faster military buildup, warning China's maritime activities have expanded beyond the West Philippine Sea to Batanes and waters off Ilocos.",
+      "country": "Philippines"
+    },
+    {
+      "url": "https://tribune.net.ph/2026/12/16/28-filipinos-freed-from-alleged-scam-operation-in-laoag-4-chinese-nationals-nabbed",
+      "source": "Daily Tribune",
+      "kicker": "Scam raid",
+      "headline": "28 Filipinos Freed From Alleged Scam Operation in Laoag; 4 Chinese Nationals Nabbed",
+      "body_text": "Police rescued *28* Filipino workers allegedly lured into an online fraud operation and arrested four Chinese nationals during a raid on a scam hub in Laoag City.",
+      "country": "Philippines"
+    },
+    {
+      "url": "https://www.thestar.com.my/business/business-news/2026/12/16/firms-eye-impact-of-us-probe-on-chinese-batteries",
+      "source": "The Star",
+      "kicker": "Battery probe",
+      "headline": "Firms Eye Impact of US Probe on Chinese Batteries",
+      "body_text": "Industry watchers in Malaysia said a US Section 232 probe into battery imports, aimed chiefly at China, could shield rivals or raise costs, noting \"foreign unfair trade practices and state-sponsored overproduction.\"",
+      "country": "Malaysia"
+    },
+    {
+      "url": "https://www.malaysiakini.com/news/916634-%E9%A9%AC%E6%B3%B0%E6%94%BF%E5%BA%9C%E5%8E%9F%E5%88%99%E5%90%8C%E6%84%8F%E4%B8%9C%E9%93%81%E6%8B%9F%E7%BB%8F%E5%85%B0%E6%96%97%E7%8F%AD%E8%AE%A9%E5%BB%B6%E4%BC%B8%E8%87%B3%E8%BE%B9%E5%A2%83",
+      "source": "Malaysiakini",
+      "kicker": "",
+      "headline": "Malaysia, Thailand Agree in Principle to Extend East Coast Rail Link to Border",
+      "body_text": "Government spokesperson Fahmi Fadzil said Prime Minister Anwar Ibrahim and Thai PM Anutin discussed extending the ECRL via Rantau Panjang to the Thai border, with details to follow from the transport ministry; he noted NPC Standing Committee Vice Chairman Xiao Jie attended the ECRL launch on Dec 12.",
+      "country": "Malaysia",
+      "lang": "ZH",
+      "original_headline": "马泰政府原则同意，东铁拟经兰斗班让延伸至边境"
+    },
+    {
+      "url": "https://www.businesstimes.com.sg/property/china-discount-why-onshore-funds-and-c-reits-are-no-quick-fix-asset-managers",
+      "source": "The Business Times",
+      "kicker": "China property",
+      "headline": "The China Discount: Why Onshore Funds and C-Reits Are No Quick Fix for Asset Managers",
+      "body_text": "Singapore-based CapitaLand Investment and Mapletree are using yuan funds and onshore Reits to recycle Chinese property assets amid office and logistics values down more than *30%* over three years.",
+      "country": "Singapore"
+    },
+    {
+      "url": "https://prachatai.com/journal/2026/12/119809",
+      "source": "ประชาไท Prachatai",
+      "kicker": "Tin supply chain",
+      "headline": "China Wants Myanmar Tin, Thailand Is the Transit Route, Tanintharyi-Kra Buri Communities Bear the Impact",
+      "body_text": "A joint investigation reports that tin from Myanmar's Tanintharyi region bound for China passes mainly through Thailand's Phu Nam Ron border crossing, where people are barred from crossing while cargo moves through.",
+      "country": "Thailand",
+      "lang": "TH",
+      "original_headline": "จีนต้องการดีบุกพม่า ไทยเป็นทางผ่าน ชุมชนตะนาวศรี-ลุ่มน้ำกระบุรีแบกรับผลกระทบ"
+    },
+    {
+      "url": "https://myanmar-now.org/mm/news/83090/",
+      "source": "Myanmar Now",
+      "kicker": "Scam networks",
+      "headline": "Laos Company Providing Internet to Myanmar Tiger Scam Compounds Sanctioned by US",
+      "body_text": "A Laos-based telecom firm run by a Chinese national was sanctioned for supplying internet to scam compounds on the Thai-Myanmar border targeting Americans with crypto fraud.",
+      "country": "Myanmar",
+      "lang": "MY",
+      "original_headline": "မြန်မာရှိ ကျားဖြန့်စခန်းများသို့ အင်တာနက်ပေးနေသည့် လာအိုကုမ္ပဏီကို အမေရိကန် ပိတ်ဆို့အရေးယူ"
+    }
+  ],
+  "sea_party": [
+    {
+      "url": "https://www.orientaldaily.com.my/news/nation/2026/12/16/870876",
+      "source": "東方日報 Oriental Daily",
+      "kicker": "DAP",
+      "headline": "Nga Kor Ming Visits CPC International Department, Meets Sun Haiyan",
+      "body_text": "Housing Minister and DAP deputy chairman **Nga Kor Ming** met CPC International Department Vice Minister Sun Haiyan, discussing party-to-party cooperation and anti-corruption experience.",
+      "country": "Malaysia",
+      "lang": "ZH",
+      "original_headline": "倪可敏访中联部与孙海燕会晤 大马经济表现获肯定 马中深化交流互鉴"
+    }
+  ],
+  "sea_business": [
+    {
+      "url": "https://dantri.com.vn/du-lich/lan-song-khach-trung-quoc-chuyen-tu-thai-lan-sang-viet-nam-du-lich-20261215190957373.htm",
+      "source": "Báo Dân trí",
+      "kicker": "Tourism",
+      "headline": "Chinese Tourist Wave Shifts From Thailand to Vietnam",
+      "body_text": "Vietnam drew *4.82 million* Chinese visitors in the first 11 months of 2026, surpassing Thailand's 4.5 million, as tour operators shift itineraries, per Tourism Review's analysis.",
+      "country": "Vietnam",
+      "lang": "VI",
+      "original_headline": "Làn sóng khách Trung Quốc chuyển từ Thái Lan sang Việt Nam du lịch"
+    },
+    {
+      "url": "https://www.nst.com.my/news/nation/2026/12/1600317/mho-seeks-police-action-over-alleged-investment-fraud-involving-chinese?source=widget",
+      "source": "NST Online",
+      "kicker": "MHO",
+      "headline": "MHO Seeks Police Action Over Alleged Investment Fraud Involving Chinese Victims",
+      "body_text": "The Malaysia International Humanitarian Organisation appealed to police to investigate a cross-border investment scam involving Chinese nationals, with losses reportedly reaching tens of millions of ringgit.",
+      "country": "Malaysia"
+    },
+    {
+      "url": "https://mataram.antaranews.com/berita/589279/fresh-indonesian-durian-officially-gains-access-to-chinese-market",
+      "source": "ANTARA News Mataram (state-linked)",
+      "kicker": "Durian exports",
+      "headline": "Fresh Indonesian Durian Officially Gains Access to Chinese Market",
+      "body_text": "Indonesia's Quarantine Agency head **Abdul Kadir Karding** signed a quarantine and food safety protocol in Beijing opening China's market to fresh Indonesian durian.",
+      "country": "Indonesia",
+      "state_linked": true,
+      "lang": "ID",
+      "original_headline": "Fresh Indonesian durian officially gains access to Chinese market"
+    }
+  ],
+  "cn_investment": [
+    {
+      "url": "https://www.cnbcindonesia.com/news/20261216183828-4-794887/8-krl-baru-impor-dari-china-tiba-di-ri-2027-ini-rinciannya",
+      "source": "CNBC Indonesia",
+      "country": "Indonesia",
+      "investor": "CRRC Qingdao Sifang Co., Ltd.",
+      "project": "8 new commuter rail (KRL) trainsets for Jabodetabek",
+      "amount": null,
+      "sector": "Rail",
+      "status": "signed",
+      "headline": "8 New China-Imported KRL Trainsets to Arrive in Indonesia in 2027",
+      "body_text": "Transport Minister Dudy Purwagandhi said KAI ordered eight new commuter trainsets from China's CRRC Qingdao Sifang, with the first arriving in July 2027.",
+      "lang": "ID",
+      "original_headline": "8 KRL Baru Impor dari China Tiba di RI 2027, Ini Rinciannya"
+    }
+  ],
+  "editorials": [],
+  "market_indicators": {
+    "usd_cny": {
+      "value": "6.7113",
+      "change_pct": 0.56,
+      "as_of": "Dec 16"
+    },
+    "brent": {
+      "value": "82.79",
+      "change_pct": -2.34,
+      "as_of": "Dec 16"
+    },
+    "taiex": {
+      "value": "36,866.52",
+      "change_pct": -5.18,
+      "as_of": "Dec 16"
+    },
+    "hang_seng": {
+      "value": "21,956.81",
+      "change_pct": -2.17,
+      "as_of": "Dec 16"
+    },
+    "klci": {
+      "value": "1,512.68",
+      "change_pct": -1.55,
+      "as_of": "Dec 16"
+    },
+    "usd_cnh": {
+      "value": "6.7171",
+      "change_pct": 0.19,
+      "as_of": "Dec 16"
+    },
+    "sti": {
+      "value": "4,754.80",
+      "change_pct": -3.09,
+      "as_of": "Dec 16"
+    },
+    "sse_composite": {
+      "value": "3,622.14",
+      "change_pct": -0.84,
+      "as_of": "Dec 16"
+    },
+    "usd_php": {
+      "value": "63.9690",
+      "change_pct": -0.03,
+      "as_of": "Dec 16"
+    },
+    "usd_twd": {
+      "value": "33.0780",
+      "change_pct": 0.24,
+      "as_of": "Dec 16"
+    },
+    "usd_hkd": {
+      "value": "7.8344",
+      "change_pct": 0.09,
+      "as_of": "Dec 16"
+    },
+    "usd_sgd": {
+      "value": "1.3031",
+      "change_pct": 0.91,
+      "as_of": "Dec 16"
+    },
+    "usd_idr": {
+      "value": "18390.0000",
+      "change_pct": 0.14,
+      "as_of": "Dec 16"
+    },
+    "usd_thb": {
+      "value": "33.9700",
+      "change_pct": 0.38,
+      "as_of": "Dec 16"
+    },
+    "usd_myr": {
+      "value": "4.1805",
+      "change_pct": 1.21,
+      "as_of": "Dec 16"
+    },
+    "usd_vnd": {
+      "value": "26045.0000",
+      "change_pct": 0.36,
+      "as_of": "Dec 16"
+    },
+    "usd_bnd": {
+      "value": "1.3029",
+      "change_pct": 4.02,
+      "as_of": "Dec 16"
+    },
+    "usd_khr": {
+      "value": "4057.7500",
+      "change_pct": 2.86,
+      "as_of": "Dec 16"
+    },
+    "usd_lak": {
+      "value": "22515.0000",
+      "change_pct": 2.88,
+      "as_of": "Dec 16"
+    },
+    "usd_mmk": {
+      "value": "2093.6800",
+      "change_pct": 0.0,
+      "as_of": "Dec 16"
+    },
+    "cgb_10y": {
+      "value": "—",
+      "change_pct": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "pboc_lpr": {
+      "lpr_1y": "—",
+      "lpr_5y": "—",
+      "as_of": "",
+      "unavailable": true
+    },
+    "china_cds": {
+      "value": "—",
+      "change_bps": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "gdp_yoy": {
+      "value": "—",
+      "period": "",
+      "source": "",
+      "unavailable": true
+    },
+    "china_macro": {
+      "cpi_yoy": "+0.6%",
+      "pmi_mfg": "49.4"
+    }
+  },
+  "story_count": 177,
+  "fx_as_of": "Dec 16",
+  "source_count": 256,
+  "web_url": "https://andysaulim.github.io/Daily-China-Digest/2026-12-16.html",
+  "pdf_url": "https://andysaulim.github.io/Daily-China-Digest/2026-12-16.pdf",
+  "archive_url": "https://andysaulim.github.io/Daily-China-Digest/archive.html",
+  "_word_count": 1518,
+  "audio_url": "https://andysaulim.github.io/Daily-China-Digest/digest_2026-12-16.mp3",
+  "audio_minutes": 8,
+  "listen_url": "https://andysaulim.github.io/Daily-China-Digest/listen/2026-12-16.html?utm_source=email&utm_medium=email&utm_campaign=china-daily-brief&utm_content=listen-bar"
+}

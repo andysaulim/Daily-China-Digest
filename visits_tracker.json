@@ -2,30 +2,6 @@
  "visits": [
   {
    "direction": "to_region",
-   "official": "Zhao Leji",
-   "title": "NPC Standing Committee Chairman",
-   "destination": "Indonesia",
-   "status": "announced",
-   "detail": "Zhao Leji will pay an official friendly visit to Indonesia at the invitation of House Speaker Puan, MOFA spokesperson Guo Jiakun confirmed.",
-   "source": "MOFA Spokesperson",
-   "url": "https://m.sohu.com/a/1114706535_656058?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334",
-   "first_reported": "2026-12-09",
-   "last_reported": "2026-12-14"
-  },
-  {
-   "direction": "to_region",
-   "official": "Xiao Jie",
-   "title": "Vice Chairman, NPC Standing Committee",
-   "destination": "Malaysia",
-   "status": "under way",
-   "detail": "Xiao Jie called on Dewan Rakyat Speaker Tan Sri Johari Abdul at Parliament during a four-day working visit to Malaysia.",
-   "source": "Bernama (state-linked)",
-   "url": "https://www.bernama.com/bm/am/news.php?id=2646984",
-   "first_reported": "2026-12-11",
-   "last_reported": "2026-12-12"
-  },
-  {
-   "direction": "to_region",
    "official": "Shen Yiqin",
    "title": "President Xi Jinping's Special Envoy and State Councilor",
    "destination": "Thailand",
@@ -42,13 +18,13 @@
    "official": "Lu Shan",
    "title": "Shanghai Vice Mayor",
    "destination": "Taiwan",
-   "dates": "Dec 15",
+   "dates": "Dec 15-16",
    "status": "under way",
-   "detail": "Lu Shan led a Shanghai delegation to Taipei for the Taipei-Shanghai city forum, met by protests and Taipei Deputy Mayor Lin Yi-hua at the airport.",
-   "source": "The Star",
-   "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/15/chinese-delegation-makes-rare-trip-to-taiwan",
+   "detail": "Led a delegation of mainland Chinese officials to Taipei for the annual Taipei-Shanghai city forum, with Taipei barring Shanghai Taiwan Affairs Office heads from the trip.",
+   "source": "The Straits Times",
+   "url": "https://www.straitstimes.com/asia/east-asia/chinese-delegation-makes-rare-trip-to-taiwan",
    "first_reported": "2026-12-15",
-   "last_reported": "2026-12-15"
+   "last_reported": "2026-12-16"
   }
  ]
 }
