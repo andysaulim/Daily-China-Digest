@@ -1,0 +1,63 @@
+{
+ "version": "1.2.0",
+ "chapters": [
+  {
+   "startTime": 0.0,
+   "title": "Today's headlines",
+   "endTime": 27.88
+  },
+  {
+   "startTime": 27.88,
+   "title": "The morning memo",
+   "endTime": 72.61
+  },
+  {
+   "startTime": 72.61,
+   "title": "MOFA Confirms Trump Told Xi US Does Not Support Taiwan Leader's…",
+   "url": "https://m.sohu.com/a/1115657115_121443915?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334",
+   "endTime": 103.24
+  },
+  {
+   "startTime": 103.24,
+   "title": "TAO Says Taiwan's MAC 'Threats' Over Entertainers Block Cross-Strait…",
+   "url": "https://m.sohu.com/a/1115722902_714642?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334",
+   "endTime": 145.59
+  },
+  {
+   "startTime": 145.59,
+   "title": "Philippines Expects Chinese Activities in West Philippine Sea to…",
+   "url": "https://www.inquirer.net/498991/teodoro-chinese-activities-to-persist-in-wps-in-27/",
+   "endTime": 170.85
+  },
+  {
+   "startTime": 170.85,
+   "title": "Visits",
+   "endTime": 213.58
+  },
+  {
+   "startTime": 213.58,
+   "title": "Chinese investment. In Indonesia, Transport Minister…",
+   "endTime": 229.17
+  },
+  {
+   "startTime": 229.17,
+   "title": "Southeast Asia",
+   "endTime": 417.54
+  },
+  {
+   "startTime": 417.54,
+   "title": "What Beijing said",
+   "endTime": 470.14
+  },
+  {
+   "startTime": 470.14,
+   "title": "Coming up",
+   "endTime": 480.56
+  },
+  {
+   "startTime": 480.56,
+   "title": "Close",
+   "endTime": 492.54
+  }
+ ]
+}

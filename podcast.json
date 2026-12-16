@@ -218,5 +218,35 @@
     "transcript": "digest_2026-12-15.vtt",
     "chapters": "digest_2026-12-15.chapters.json",
     "page": "listen/2026-12-15.html"
+  },
+  {
+    "date": "2026-12-16",
+    "title": "China Daily Brief | Wednesday, December 16",
+    "summary": "RE: the Foreign Ministry confirms Trump-Xi Taiwan comments, Taiwan Affairs Office rebukes Mainland Affairs Council over entertainers, Philippines expects more West Philippine Sea activity in 2027.",
+    "file": "digest_2026-12-16.mp3",
+    "bytes": 3941607,
+    "seconds": 492,
+    "script": "assembled",
+    "transcript_text": "digest_2026-12-16.txt",
+    "notes": [
+      {
+        "headline": "MOFA Confirms Trump Told Xi US Does Not Support Taiwan Leader's Actions",
+        "source": "China's Ministry of Foreign Affairs",
+        "url": "https://m.sohu.com/a/1115657115_121443915?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334"
+      },
+      {
+        "headline": "TAO Says Taiwan's MAC 'Threats' Over Entertainers Block Cross-Strait Exchange",
+        "source": "Taiwan Affairs Office",
+        "url": "https://m.sohu.com/a/1115722902_714642?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334"
+      },
+      {
+        "headline": "Philippines Expects Chinese Activities in West Philippine Sea to Persist in 2027",
+        "source": "Inquirer.net",
+        "url": "https://www.inquirer.net/498991/teodoro-chinese-activities-to-persist-in-wps-in-27/"
+      }
+    ],
+    "transcript": "digest_2026-12-16.vtt",
+    "chapters": "digest_2026-12-16.chapters.json",
+    "page": "listen/2026-12-16.html"
   }
 ]
