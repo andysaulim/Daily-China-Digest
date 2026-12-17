@@ -1,0 +1,487 @@
+{
+  "digest_date": "Thursday, December 17, 2026",
+  "re_line": "Beijing says Trump offered more chip exports at G20 dinner · NPC chairman Zhao Leji in Jakarta · China Coast Guard flags 2027 South China Sea buildup",
+  "morning_memo": [
+    "China's foreign ministry said **Donald Trump** told **Xi Jinping** at their Miami dinner that the US “is willing to export more chips to China,” according to a statement cited by The Tribune.",
+    "Philippine Defense Secretary Gilberto Teodoro said China's South China Sea activity could intensify further in 2027, with the Philippines monitoring *66* Chinese navy and coast guard vessels across four key areas in November, per aseantop.com citing the Philippine News Agency.",
+    "The Armed Forces of the Philippines confirmed China has expanded military operations to Philippine Rise, Bajo de Masinloc and the Northern Islands beyond the West Philippine Sea, The Manila Times reported."
+  ],
+  "key_stat": null,
+  "top_stories": [
+    {
+      "url": "https://www.manilatimes.net/2026/12/16/news/china-expanded-military-operations-to-philippine-rise-northern-islands-afp/2492847",
+      "source": "The Manila Times",
+      "category_tag": "Philippines",
+      "headline": "AFP says China expanded military operations to Philippine Rise, northern islands",
+      "body": "The Armed Forces of the Philippines confirmed China has expanded its military operations to the Philippine Rise (Benham Rise), Bajo de Masinloc and the Northern Islands, going beyond the West Philippine Sea, The Manila Times reported. The report describes a “broader presence” of Chinese activity across multiple Philippine maritime areas.",
+      "src_line": "The Manila Times",
+      "so_what": null,
+      "coverage": []
+    },
+    {
+      "url": "https://www.tribuneindia.com/news/usa-news/china-says-trump-offered-to-sell-more-us-chips/amp/?utm=relatedarticles",
+      "source": "The Tribune",
+      "category_tag": "Southeast Asia",
+      "headline": "China says Trump offered to export more US chips after G20 dinner",
+      "body": "China's foreign ministry said “President Trump said the United States is willing to export more chips to China” after a dinner meeting at the G20 summit in Miami, The Tribune reported. The White House has not confirmed the account, and Beijing gave no detail on chip types or volumes discussed.",
+      "src_line": "The Tribune",
+      "so_what": null,
+      "coverage": [
+        {
+          "place": "Indonesia",
+          "kind": "press",
+          "source": "Kompas.com",
+          "line": "Kompas.com reported Trump expressed willingness to increase chip exports to China during the closed-door G20 dinner meeting with Xi Jinping.",
+          "url": "https://www.kompas.com/global/read/2026/12/16/170151970/hasil-pertemuan-tertutup-trump-xi-jinping-as-siap-ekspor-chip-as-ke-china",
+          "lang": "ID",
+          "original_headline": "Hasil Pertemuan Tertutup Trump-Xi Jinping: AS Siap Ekspor Chip AS ke China"
+        },
+        {
+          "place": "Malaysia",
+          "kind": "press",
+          "source": "光明日報",
+          "line": "Trump said Xi was “open” to AI safety guardrails and that the US was willing to sell non-top-tier chips to China, with little discussion of Taiwan.",
+          "url": "https://guangming.com.my/%E7%89%B9%E4%B9%A0%E5%95%86ai%E5%AE%89%E5%85%A8%E6%8A%A4%E6%A0%8F-%E5%AF%B9%E5%8D%8E%E5%87%BA%E5%94%AE%E9%9D%9E%E9%A1%B6%E7%BA%A7%E6%99%B6%E7%89%87",
+          "lang": "ZH",
+          "original_headline": "特习商AI安全护栏对华出售非顶级晶片"
+        }
+      ]
+    },
+    {
+      "url": "https://www.aseantop.com/post/36946",
+      "source": "aseantop.com",
+      "category_tag": "South China Sea",
+      "headline": "Philippine defense chief says China's South China Sea activity likely to intensify in 2027",
+      "body": "Philippine Defense Secretary Gilberto Teodoro said China's activity in the South China Sea “may be more active” in 2027, with the Philippines vowing to strengthen unilateral, bilateral and multilateral measures, aseantop.com reported, citing the Philippine News Agency. The Philippine military had monitored *66* Chinese naval and coast guard vessels in four key areas in November, down from 80 in October.",
+      "src_line": "aseantop.com",
+      "so_what": null,
+      "coverage": [],
+      "lang": "ZH",
+      "original_headline": "菲律宾国防部长称中国2027年在南海行动可能进一步加强"
+    }
+  ],
+  "official_line": [
+    {
+      "speaker": "Chen Binhua",
+      "role": "Taiwan Affairs Office spokesperson",
+      "topic": "Taiwan entertainers threatened with penalties",
+      "statement": "The DPP authorities' threats and talk of penalties against Taiwan compatriots who attended the meetings obstruct normal cross-strait cultural exchange and run counter to the shared wish of people on both sides for peaceful exchange and cooperation.",
+      "original_zh": "民进党当局对参会的台湾同胞进行威胁和扬言处罚，阻碍了两岸正常文化交流，违背了两岸民众希望交流合作和平发展的共同愿望。",
+      "addressed_to": "Taiwan",
+      "context": "Taiwan's Mainland Affairs Council had said Taiwanese entertainers who attended mainland literary and arts congresses may face penalties under cross-strait regulations.",
+      "source": "China.com (TAO press briefing)",
+      "url": "https://news.china.com/socialgd/10000169/20261217/50052768.html"
+    }
+  ],
+  "prc_visits": [
+    {
+      "direction": "to_region",
+      "official": "Zhao Leji",
+      "title": "Chairman of the NPC Standing Committee",
+      "destination": "Indonesia",
+      "dates": "Dec 17",
+      "status": "under way",
+      "detail": "Met Indonesian Vice President Andi Amran Sulaiman at the Vice Presidential Palace in Jakarta to discuss parliamentary cooperation and bilateral treaty ratification.",
+      "source": "Kompas.com",
+      "url": "https://video.kompas.com/watch/1974710/pernyataan-wapres-amran-usai-terima-kunjungan-ketua-parlemen-china",
+      "first_reported": "2026-12-17"
+    },
+    {
+      "direction": "to_region",
+      "official": "Lu Shan",
+      "title": "Shanghai Vice Mayor",
+      "destination": "Taiwan",
+      "dates": "",
+      "status": "under way",
+      "detail": "Led a Chinese delegation to Taiwan for a rare bilateral exchange and to attend an annual city forum hosted by the Taipei city government.",
+      "source": "Daily Tribune",
+      "url": "https://tribune.net.ph/2026/12/15/china-taiwan-cross-strait-city-forum",
+      "first_reported": "2026-12-15"
+    },
+    {
+      "direction": "to_region",
+      "official": "Shen Yiqin",
+      "title": "President Xi Jinping's Special Envoy and State Councilor",
+      "destination": "Thailand",
+      "dates": "Dec 15-17",
+      "status": "announced",
+      "detail": "Shen Yiqin will travel to Bangkok to attend the royal cremation ceremony of Queen Sirikit the Queen Mother, MOFA spokesperson Guo Jiakun announced.",
+      "source": "MOFA Spokesperson",
+      "url": "https://www.fmprc.gov.cn/mfa_eng/xw/fyrbt/202612/t20261214_12079428.html",
+      "first_reported": "2026-12-14",
+      "carried": true
+    }
+  ],
+  "calendar_watch": [
+    {
+      "month": "Jan",
+      "day": 1,
+      "headline": "Singapore assumes ASEAN chair from the Philippines",
+      "detail": "Singapore takes over the ASEAN chair for 2027, hosting ASEAN-China meetings and South China Sea Code of Conduct talks."
+    }
+  ],
+  "taiwan_government": [],
+  "taiwan_press": [],
+  "india_government": [],
+  "india_press": [],
+  "sea_government": [
+    {
+      "url": "https://video.kompas.com/watch/1974614/momen-amran-sambut-ketua-parlemen-china-di-istana-wapres",
+      "source": "Kompas.com",
+      "kicker": "Indonesia Cabinet Secretariat",
+      "headline": "Moment VP Amran receives China's parliament chief at the VP Palace",
+      "body_text": "Vice President Andi Amran Sulaiman received NPC Standing Committee Chairman Zhao Leji at the VP Palace in his first state-guest reception since taking office.",
+      "country": "Indonesia",
+      "lang": "ID",
+      "original_headline": "Momen Amran Sambut Ketua Parlemen China di Istana Wapres",
+      "relayed": true
+    },
+    {
+      "url": "https://mfa.go.th/th/content/chengdu-251126",
+      "source": "กระทรวงการต่างประเทศ (Thai MFA)",
+      "kicker": "Thai MFA",
+      "headline": "Deputy House Speaker joins ASEAN-China Week 2026 in Chongqing, boosts parliamentary diplomacy",
+      "body_text": "First Deputy House Speaker Mallika Jirapanwanich joined ASEAN-China Week 2026 in Chongqing, proposing to strengthen the “strategic partnership” through parliamentary channels as ties mark 35 years.",
+      "country": "Thailand",
+      "lang": "TH",
+      "original_headline": "รองประธานสภาฯ คนที่หนึ่ง ร่วม ASEAN-China Week 2026 ที่ฉงชิ่ง เสริมบทบาทรัฐสภาไทยในกรอบอาเซียน-จีน มุ่งสู่ประชาคมที่มีอนาคตร่วมกัน"
+    },
+    {
+      "url": "https://mfa.go.th/en/content/dpm-fm-joins-pm-bliat-china-en",
+      "source": "Thai MFA",
+      "kicker": "Thai MFA",
+      "headline": "Deputy PM and FM joins PM's bilateral meeting with Xi Jinping on APEC sidelines",
+      "body_text": "Deputy Prime Minister and Foreign Minister Sihasak Phuangketkeow joined PM Anutin's meeting with Xi Jinping, with both sides committing to advance the “Comprehensive Strategic Cooperative Partnership.”",
+      "country": "Thailand"
+    },
+    {
+      "url": "https://thestandard.co/pm-china-myanmar-cross-border-pollution/",
+      "source": "thestandard.co",
+      "kicker": "Thai Government",
+      "headline": "PM to raise cross-border river pollution with China and Myanmar at Mekong-Lancang forum",
+      "body_text": "PM Anutin Charnvirakul said he will raise cross-border contamination at the Mekong-Lancang Cooperation meeting with China and Myanmar, calling government findings “evidence-based.”",
+      "country": "Thailand",
+      "lang": "TH",
+      "original_headline": "นายกฯ เตรียมถกจีน-เมียนมา แก้ปมสารพิษข้ามแดน เวทีแม่โขง-ล้านช้าง ย้ำรายงาน UN ยึดหลักฐาน ไม่ได้นั่งเทียนเขียน",
+      "relayed": true
+    },
+    {
+      "url": "https://www.mofa.gov.mm/en/myanmar-ambassador-to-china-delivered-lecture-at-china-foreign-affairs-university-cfau-in-beijing/",
+      "source": "Myanmar MOFA",
+      "kicker": "Myanmar MOFA",
+      "headline": "Myanmar ambassador delivers lecture on people-to-people diplomacy in Beijing",
+      "body_text": "Ambassador U Zaw Win Myint lectured at China Foreign Affairs University on “people-to-people diplomacy,” covering Myanmar-China culture, language and media cooperation.",
+      "country": "Myanmar"
+    }
+  ],
+  "sea_press": [
+    {
+      "url": "https://tribune.net.ph/2026/12/17/modernization-defense-alliances-and-maritime-domain-awareness-best-weapon-for-chinese-aggression-wps-spox",
+      "source": "Daily Tribune",
+      "kicker": "WPS defense strategy",
+      "headline": "Modernization and Defense Alliances: Philippines' Strategy Against Chinese Aggression in WPS",
+      "body_text": "Navy spokesperson Rear Admiral Roy Vincent Trinidad said China's military and maritime forces are “expanding their presence in the WPS in 2027,” to be countered with alliances and modernization.",
+      "country": "Philippines"
+    },
+    {
+      "url": "http://www.shangbao.com.ph/zgxw/2026/12-17/210111.shtml",
+      "source": "菲律賓商報 (state-linked)",
+      "kicker": "MOFA briefing",
+      "headline": "China's new energy and tech innovation draw attention at G20, foreign ministry responds",
+      "body_text": "Spokesperson Guo Jiakun said Xi Jinping told the G20 that China has built the “world's largest renewable energy system and most complete clean energy industrial chain.”",
+      "country": "Philippines",
+      "state_linked": true,
+      "lang": "ZH",
+      "original_headline": "G20峰会期间中国新能源发展和科技创新成果备受关注 外交部回应"
+    },
+    {
+      "url": "http://www.shangbao.com.ph/video/2026/12-17/210122.shtml",
+      "source": "菲律賓商報 (state-linked)",
+      "kicker": "Coast guard exchange",
+      "headline": "13 days aboard Sanduo: record of China Coast Guard's first visit to Penang",
+      "body_text": "CCTV footage followed the China Coast Guard ship Sanduo on its first visit to Penang, Malaysia, over 13 days and 3,000 nautical miles, described as building mutual trust.",
+      "country": "Philippines",
+      "state_linked": true,
+      "lang": "ZH",
+      "original_headline": "13天，随三都舰赴槟城:中国海警首次出访马来西亚纪实"
+    },
+    {
+      "url": "https://tuoitre.vn/trung-quoc-lao-thai-lan-chot-xay-cau-duong-sat-qua-song-mekong-mo-duong-noi-xuyen-a-den-singapore-10026121715144365.htm",
+      "source": "Tuổi Trẻ",
+      "kicker": "Mekong rail link",
+      "headline": "China, Laos, Thailand finalize plan to build Mekong rail bridge, opening route to Singapore",
+      "body_text": "China, Laos and Thailand agreed to accelerate a rail bridge over the Mekong, clearing an obstacle on a planned 3,900km trans-Southeast Asia rail line.",
+      "country": "Vietnam",
+      "lang": "VI",
+      "original_headline": "Trung Quốc, Lào, Thái Lan chốt xây cầu đường sắt qua sông Mekong, mở đường nối xuyên Á đến Singapore"
+    },
+    {
+      "url": "https://jakartaglobe.id/business/eu-lawmakers-approve-indonesia-trade-deal-to-cut-china-dependence",
+      "source": "Jakarta Globe",
+      "kicker": "EU-Indonesia CEPA",
+      "headline": "EU Lawmakers Approve Indonesia Trade Deal to Cut China Dependence",
+      "body_text": "The European Parliament approved the Indonesia-EU trade pact 471-91, framed by Brussels as a way to “break its reliance on China.”",
+      "country": "Indonesia"
+    },
+    {
+      "url": "https://en.antaranews.com/news/450347/indonesia-china-parliaments-agree-to-deepen-ties-at-global-forums",
+      "source": "Antara English (state-linked)",
+      "kicker": "Parliamentary ties",
+      "headline": "Indonesia, China parliaments agree to deepen ties at global forums",
+      "body_text": "The House of Representatives (DPR RI) and China's National People's Congress agreed to deepen cooperation during the Zhao Leji visit to Jakarta.",
+      "country": "Indonesia",
+      "state_linked": true
+    },
+    {
+      "url": "https://investortrust.id/national/125937/terima-ketua-npc-tiongkok-wapres-amran-tekankan-percepatan-ratifikasi-perjanjian-bilateral",
+      "source": "InvestorTrust",
+      "kicker": "Bilateral ratification",
+      "headline": "Receiving China's NPC chief, VP Amran urges speeding up bilateral treaty ratification",
+      "body_text": "VP Amran Sulaiman urged China's NPC to support faster ratification of bilateral agreements so benefits “reach the people of both countries sooner.”",
+      "country": "Indonesia",
+      "lang": "ID",
+      "original_headline": "Terima Ketua NPC Tiongkok, Wapres Amran Tekankan Percepatan Ratifikasi Perjanjian Bilateral"
+    },
+    {
+      "url": "https://www.malaymail.com/news/world/2026/12/16/nepal-confirms-4627-dead-or-missing-from-august-flood-after-glacier-collapse-on-china-border/247459",
+      "source": "Malay Mail",
+      "kicker": "Nepal flood",
+      "headline": "Nepal confirms 4,627 dead or missing from August flood after glacier collapse on China border",
+      "body_text": "Nepal's disaster authority revised the toll from an August flood triggered by a glacier collapse on the Nepal-China border to *4,627* dead or missing.",
+      "country": "Malaysia"
+    },
+    {
+      "url": "https://www.orientaldaily.com.my/news/international/2026/12/17/871075",
+      "source": "馬來西亞東方日報",
+      "kicker": "Space oversight centers",
+      "headline": "Overseeing and monitoring space: China's two national centers formally operational",
+      "body_text": "State media reported China's National Space Security Emergency Response Center and National Space Object Surveillance Center began operating, aiming to expand coordination with other spacefaring nations.",
+      "country": "Malaysia",
+      "lang": "ZH",
+      "original_headline": "监管与监视太空 中国2个国家级中心正式运行"
+    },
+    {
+      "url": "https://www.straitstimes.com/asia/east-asia/chinas-liaoning-aircraft-carrier-sets-record-with-over-two-months-of-far-sea-training-state-media",
+      "source": "Straits Times",
+      "kicker": "PLA Navy",
+      "headline": "China's Liaoning aircraft carrier sets record with over two months of far-sea training",
+      "body_text": "The Liaoning task group has sailed over two months with no official word the deployment has ended, an expert saying it could eventually reach “the Indian Ocean or even more distant waters.”",
+      "country": "Singapore"
+    },
+    {
+      "url": "https://www.bbc.com/burmese/articles/cmzx9l49lg69o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Burmese",
+      "kicker": "Myanmar-China trade fair",
+      "headline": "Naypyidaw trade fair: is it more about expanding China's market?",
+      "body_text": "Organizers of the Myanmar-China Investment and Trade Expo expect over *$250 million* in trade, but businesses doubt it can fix import restrictions and currency instability.",
+      "country": "Myanmar",
+      "lang": "MY",
+      "original_headline": "နေပြည်တော်ကုန်စည်ပြပွဲ- တရုတ်ဈေးကွက်ချဲ့ထွင်ရေး ပိုအားသာနေလား"
+    }
+  ],
+  "sea_party": [
+    {
+      "url": "https://dangcongsan.org.vn/co-quan-dang-trung-uong/chu-tich-uy-ban-trung-uong-mttq-viet-nam-gui-thu-tham-hoi-cac-gia-dinh-bi-anh-huong-boi-dong-dat-tai-trung-quoc.html",
+      "source": "dangcongsan.vn (state-linked)",
+      "kicker": "Vietnam Fatherland Front",
+      "headline": "Vietnam Fatherland Front chair sends condolence letter over China earthquake",
+      "body_text": "Bui Thi Minh Hoai sent condolences to Wang Huning over an earthquake in Gansu's Huining county that caused heavy casualties and damage.",
+      "country": "Vietnam",
+      "lang": "VI",
+      "original_headline": "Chủ tịch Uỷ ban Trung ương MTTQ Việt Nam gửi thư thăm hỏi các gia đình bị ảnh hưởng bởi động đất ...",
+      "state_linked": true
+    }
+  ],
+  "sea_business": [
+    {
+      "url": "https://www.manilatimes.net/2026/12/17/business/top-business/ph-china-banks-expand-cross-border-services/2492968",
+      "source": "The Manila Times",
+      "kicker": "Metrobank-ICBC",
+      "headline": "PH, China banks expand cross-border services",
+      "body_text": "Metrobank said it signed a strategic cooperation agreement with China's ICBC to strengthen cross-border banking services.",
+      "country": "Philippines"
+    },
+    {
+      "url": "https://www.gnlm.com.mm/myanmar-china-investment-trade-expo-2026-kicks-off/",
+      "source": "Global New Light Of Myanmar (state-linked)",
+      "kicker": "Investment expo",
+      "headline": "Myanmar-China Investment, Trade Expo 2026 kicks off",
+      "body_text": "President Min Aung Hlaing attended the Myanmar-China Investment and Trade Expo 2026 in Naypyidaw, joined by Chinese Ambassador Ma Jia and Chinese business chamber leaders.",
+      "country": "Myanmar",
+      "state_linked": true
+    }
+  ],
+  "cn_investment": [],
+  "editorials": [
+    {
+      "source": "Inquirer.net",
+      "country": "Philippines",
+      "kind": "editorial",
+      "author": null,
+      "headline": "China's maritime aggression is everyone's concern",
+      "quote": "The response to dangerous maneuvers and unauthorized activities should be firm, measured, and grounded in international law.",
+      "original_quote": null,
+      "url": "https://opinion.inquirer.net/197101/chinas-maritime-aggression-is-everyones-concern"
+    },
+    {
+      "source": "Manila Times",
+      "country": "Philippines",
+      "kind": "column",
+      "author": "Rafael P. Tuvera",
+      "headline": "The cost of confrontation: Lost opportunities",
+      "quote": "Prolonged political confrontation threatens trade, investment, employment and the economic interests of both countries.",
+      "original_quote": null,
+      "url": "https://www.manilatimes.net/2026/12/17/opinion/columns/the-cost-of-confrontation-lost-opportunities/2492757"
+    },
+    {
+      "source": "The Straits Times",
+      "country": "Singapore",
+      "kind": "column",
+      "author": null,
+      "headline": "Modi's trade deals won't save India from China shock",
+      "quote": "While this about-face is welcome, it won't be enough to cushion the blow from China Shock 2.0, the flooding of European and Asian markets with the mainland's excess industrial capacity.",
+      "original_quote": null,
+      "url": "https://www.straitstimes.com/opinion/modis-trade-deals-wont-save-india-from-china-shock?ref=latest"
+    }
+  ],
+  "market_indicators": {
+    "hang_seng": {
+      "value": "21,872.67",
+      "change_pct": -2.46,
+      "as_of": "Dec 17"
+    },
+    "sti": {
+      "value": "4,687.85",
+      "change_pct": -4.51,
+      "as_of": "Dec 17"
+    },
+    "klci": {
+      "value": "1,511.64",
+      "change_pct": -1.32,
+      "as_of": "Dec 17"
+    },
+    "sse_composite": {
+      "value": "3,616.04",
+      "change_pct": -0.36,
+      "as_of": "Dec 17"
+    },
+    "taiex": {
+      "value": "38,267.23",
+      "change_pct": 3.95,
+      "as_of": "Dec 17"
+    },
+    "brent": {
+      "value": "86.62",
+      "change_pct": 2.17,
+      "as_of": "Dec 17"
+    },
+    "usd_cny": {
+      "value": "6.6953",
+      "change_pct": 0.26,
+      "as_of": "Dec 17"
+    },
+    "usd_cnh": {
+      "value": "6.7115",
+      "change_pct": -0.09,
+      "as_of": "Dec 17"
+    },
+    "usd_sgd": {
+      "value": "1.3027",
+      "change_pct": 0.39,
+      "as_of": "Dec 17"
+    },
+    "usd_hkd": {
+      "value": "7.8331",
+      "change_pct": 0.0,
+      "as_of": "Dec 17"
+    },
+    "usd_myr": {
+      "value": "4.1815",
+      "change_pct": 0.9,
+      "as_of": "Dec 17"
+    },
+    "usd_twd": {
+      "value": "33.1140",
+      "change_pct": 0.23,
+      "as_of": "Dec 17"
+    },
+    "usd_thb": {
+      "value": "34.0600",
+      "change_pct": -0.03,
+      "as_of": "Dec 17"
+    },
+    "usd_php": {
+      "value": "64.0930",
+      "change_pct": -0.08,
+      "as_of": "Dec 17"
+    },
+    "usd_idr": {
+      "value": "18425.0000",
+      "change_pct": 0.28,
+      "as_of": "Dec 17"
+    },
+    "usd_vnd": {
+      "value": "26062.0000",
+      "change_pct": 0.33,
+      "as_of": "Dec 17"
+    },
+    "usd_khr": {
+      "value": "4059.9360",
+      "change_pct": -0.12,
+      "as_of": "Dec 17"
+    },
+    "usd_bnd": {
+      "value": "1.3024",
+      "change_pct": 4.13,
+      "as_of": "Dec 17"
+    },
+    "usd_mmk": {
+      "value": "2093.6800",
+      "change_pct": 0.0,
+      "as_of": "Dec 17"
+    },
+    "usd_lak": {
+      "value": "22476.8000",
+      "change_pct": -0.1,
+      "as_of": "Dec 17"
+    },
+    "cgb_10y": {
+      "value": "—",
+      "change_pct": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "pboc_lpr": {
+      "lpr_1y": "—",
+      "lpr_5y": "—",
+      "as_of": "",
+      "unavailable": true
+    },
+    "china_cds": {
+      "value": "—",
+      "change_bps": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "gdp_yoy": {
+      "value": "—",
+      "period": "",
+      "source": "",
+      "unavailable": true
+    },
+    "china_macro": {
+      "cpi_yoy": "+0.6%",
+      "pmi_mfg": "49.4"
+    }
+  },
+  "story_count": 170,
+  "fx_as_of": "Dec 17",
+  "source_count": 261,
+  "web_url": "https://andysaulim.github.io/Daily-China-Digest/2026-12-17.html",
+  "pdf_url": "https://andysaulim.github.io/Daily-China-Digest/2026-12-17.pdf",
+  "archive_url": "https://andysaulim.github.io/Daily-China-Digest/archive.html",
+  "_word_count": 1646,
+  "audio_url": "https://andysaulim.github.io/Daily-China-Digest/digest_2026-12-17.mp3",
+  "audio_minutes": 9,
+  "listen_url": "https://andysaulim.github.io/Daily-China-Digest/listen/2026-12-17.html?utm_source=email&utm_medium=email&utm_campaign=china-daily-brief&utm_content=listen-bar"
+}

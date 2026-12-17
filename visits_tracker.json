@@ -18,13 +18,25 @@
    "official": "Lu Shan",
    "title": "Shanghai Vice Mayor",
    "destination": "Taiwan",
-   "dates": "Dec 15-16",
    "status": "under way",
-   "detail": "Led a delegation of mainland Chinese officials to Taipei for the annual Taipei-Shanghai city forum, with Taipei barring Shanghai Taiwan Affairs Office heads from the trip.",
-   "source": "The Straits Times",
-   "url": "https://www.straitstimes.com/asia/east-asia/chinese-delegation-makes-rare-trip-to-taiwan",
+   "detail": "Led a Chinese delegation to Taiwan for a rare bilateral exchange and to attend an annual city forum hosted by the Taipei city government.",
+   "source": "Daily Tribune",
+   "url": "https://tribune.net.ph/2026/12/15/china-taiwan-cross-strait-city-forum",
    "first_reported": "2026-12-15",
-   "last_reported": "2026-12-16"
+   "last_reported": "2026-12-17"
+  },
+  {
+   "direction": "to_region",
+   "official": "Zhao Leji",
+   "title": "Chairman of the NPC Standing Committee",
+   "destination": "Indonesia",
+   "dates": "Dec 17",
+   "status": "under way",
+   "detail": "Met Indonesian Vice President Andi Amran Sulaiman at the Vice Presidential Palace in Jakarta to discuss parliamentary cooperation and bilateral treaty ratification.",
+   "source": "Kompas.com",
+   "url": "https://video.kompas.com/watch/1974710/pernyataan-wapres-amran-usai-terima-kunjungan-ketua-parlemen-china",
+   "first_reported": "2026-12-17",
+   "last_reported": "2026-12-17"
   }
  ]
 }
