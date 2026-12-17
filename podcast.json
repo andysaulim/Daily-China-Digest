@@ -248,5 +248,35 @@
     "transcript": "digest_2026-12-16.vtt",
     "chapters": "digest_2026-12-16.chapters.json",
     "page": "listen/2026-12-16.html"
+  },
+  {
+    "date": "2026-12-17",
+    "title": "China Daily Brief | Thursday, December 17",
+    "summary": "Beijing says Trump offered more chip exports at G20 dinner, NPC chairman Zhao Leji in Jakarta, China Coast Guard flags 2027 South China Sea buildup.",
+    "file": "digest_2026-12-17.mp3",
+    "bytes": 4214308,
+    "seconds": 526,
+    "script": "assembled",
+    "transcript_text": "digest_2026-12-17.txt",
+    "notes": [
+      {
+        "headline": "AFP says China expanded military operations to Philippine Rise, northern islands",
+        "source": "The Manila Times",
+        "url": "https://www.manilatimes.net/2026/12/16/news/china-expanded-military-operations-to-philippine-rise-northern-islands-afp/2492847"
+      },
+      {
+        "headline": "China says Trump offered to export more US chips after G20 dinner",
+        "source": "The Tribune",
+        "url": "https://www.tribuneindia.com/news/usa-news/china-says-trump-offered-to-sell-more-us-chips/amp/?utm=relatedarticles"
+      },
+      {
+        "headline": "Philippine defense chief says China's South China Sea activity likely to intensify in 2027",
+        "source": "aseantop.com",
+        "url": "https://www.aseantop.com/post/36946"
+      }
+    ],
+    "transcript": "digest_2026-12-17.vtt",
+    "chapters": "digest_2026-12-17.chapters.json",
+    "page": "listen/2026-12-17.html"
   }
 ]

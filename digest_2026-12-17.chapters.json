@@ -1,0 +1,58 @@
+{
+ "version": "1.2.0",
+ "chapters": [
+  {
+   "startTime": 0.0,
+   "title": "Today's headlines",
+   "endTime": 25.69
+  },
+  {
+   "startTime": 25.69,
+   "title": "The morning memo",
+   "endTime": 70.13
+  },
+  {
+   "startTime": 70.13,
+   "title": "AFP says China expanded military operations to Philippine Rise…",
+   "url": "https://www.manilatimes.net/2026/12/16/news/china-expanded-military-operations-to-philippine-rise-northern-islands-afp/2492847",
+   "endTime": 94.18
+  },
+  {
+   "startTime": 94.18,
+   "title": "China says Trump offered to export more US chips after G20 dinner",
+   "url": "https://www.tribuneindia.com/news/usa-news/china-says-trump-offered-to-sell-more-us-chips/amp/?utm=relatedarticles",
+   "endTime": 133.82
+  },
+  {
+   "startTime": 133.82,
+   "title": "Philippine defense chief says China's South China Sea activity likely…",
+   "url": "https://www.aseantop.com/post/36946",
+   "endTime": 162.8
+  },
+  {
+   "startTime": 162.8,
+   "title": "Visits",
+   "endTime": 195.86
+  },
+  {
+   "startTime": 195.86,
+   "title": "Southeast Asia",
+   "endTime": 486.58
+  },
+  {
+   "startTime": 486.58,
+   "title": "What Beijing said",
+   "endTime": 507.74
+  },
+  {
+   "startTime": 507.74,
+   "title": "Coming up",
+   "endTime": 514.59
+  },
+  {
+   "startTime": 514.59,
+   "title": "Close",
+   "endTime": 526.65
+  }
+ ]
+}
