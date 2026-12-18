@@ -1,0 +1,431 @@
+{
+  "digest_date": "Friday, December 18, 2026",
+  "re_line": "Wang Huning heads to Vietnam, Cambodia · Beijing touts Hainan visa-free access for Filipinos · Zhao Leji meets Indonesian VP",
+  "morning_memo": [
+    "**Wang Huning**, chairman of the CPPCC, will lead a delegation to Vietnam and Cambodia from December 20-23, Singapore's 联合早报 (Lianhe Zaobao) reports, citing Xinhua and Vietnamese and Cambodian announcements.",
+    "The Chinese Embassy in Manila said Filipinos can travel to Hainan province \"visa-free,\" telling ABS-CBN the list of eligible countries now totals *81* as China expands its Hainan Free Trade Port policy.",
+    "DVB English reports *52* shipping containers of Chinese goods for a Myanmar-China trade expo in Naypyidaw arrived by sea, as Myanmar's military \"no longer directly controls\" most border gates with China."
+  ],
+  "key_stat": null,
+  "top_stories": [
+    {
+      "url": "https://www.zaobao.com.sg/news/china/story20261218-10173669",
+      "source": "联合早报 (Lianhe Zaobao)",
+      "category_tag": "Southeast Asia",
+      "headline": "Wang Huning to Lead CCP Delegation to Vietnam and Cambodia From Sunday",
+      "body": "China's Central Committee International Liaison Department spokesperson announced Friday that **Wang Huning**, chairman of the CPPCC National Committee, will lead a CCP delegation on a \"formal friendly visit\" to Vietnam from December 20-22 and to Cambodia from December 22-23, 联合早报 (Lianhe Zaobao) reports. In Cambodia, Wang is to meet King Norodom Sihamoni, hold bilateral talks with Senate President Hun Sen, and meet the National Assembly president and the prime minister.",
+      "src_line": "联合早报 (Lianhe Zaobao)",
+      "so_what": "Wang Huning's delegation arrives in Vietnam on December 20 and departs Cambodia on December 23.",
+      "coverage": [],
+      "lang": "ZH",
+      "original_headline": "王沪宁星期天起率团访问越南柬埔寨"
+    },
+    {
+      "url": "https://www.abs-cbn.com/lifestyle/food-travel/2026/12/18/china-reminds-pinoys-visa-free-entry-hainan-1601",
+      "source": "ABS-CBN News",
+      "category_tag": "Philippines",
+      "headline": "China Embassy in Manila Reminds Filipinos of Hainan Visa-Free Entry",
+      "body": "The Chinese Embassy in Manila reiterated Friday that Filipinos can travel to Hainan province \"visa-free,\" ABS-CBN reports, as China introduced six immigration policy measures to support the Hainan Free Trade Port. The embassy said the list of countries eligible for visa-free entry to Hainan \"now totals 81, including the Philippines.\"",
+      "src_line": "ABS-CBN News",
+      "so_what": null,
+      "coverage": []
+    },
+    {
+      "url": "https://english.dvb.no/chinese-trade-expo-goods-arrive-by-sea-as-myanmar-military-loses-control-of-80-of-border-gates/",
+      "source": "DVB English",
+      "category_tag": "Myanmar",
+      "headline": "Chinese Trade Expo Goods Shipped by Sea as Myanmar Military Loses Border Control",
+      "body": "A Myanmar-China trade expo running December 16-20 in Naypyidaw received *52* shipping containers of Chinese goods transported by sea rather than overland, DVB English reports, as Myanmar's military \"no longer directly controls\" most of the border gates along its 1,323-mile frontier with China. The containers arrived at ports before being trucked to Naypyidaw on December 8-9, with regime media reporting the shipment despite ongoing conflict disrupting overland trade.",
+      "src_line": "DVB English",
+      "so_what": null,
+      "coverage": []
+    }
+  ],
+  "official_line": [
+    {
+      "speaker": "Guo Jiakun",
+      "role": "Foreign Ministry spokesperson",
+      "topic": "India's trade deals with Canada, US, EU",
+      "statement": "China consistently advocates that all parties uphold free trade and adhere to multilateralism.",
+      "original_zh": "中方一贯主张各方维护自由贸易，坚持多边主义。",
+      "addressed_to": "India",
+      "context": "A Press Trust of India reporter asked how China views India's completed trade negotiations with Canada, the US and the EU at the December 18 MOFA briefing.",
+      "source": "中华人民共和国外交部",
+      "url": "https://www.mfa.gov.cn/fyrbt_673021/202612/t20261218_12082501.shtml"
+    },
+    {
+      "speaker": "Xu Feihong",
+      "role": "Chinese Ambassador to India",
+      "topic": "Asia-Africa cooperation via AALCO",
+      "statement": "At this new historical starting point, it is important to strengthen solidarity and cooperation, jointly address challenges, make good use of and further develop AALCO, uphold international fairness and justice, and advance global governance reform.",
+      "original_zh": null,
+      "addressed_to": "India",
+      "context": "Xu spoke at a New Delhi reception marking the 70th anniversary of the Asian-African Legal Consultative Organization.",
+      "source": "The Tribune",
+      "url": "https://www.tribuneindia.com/news/world/china-supports-aalcos-role-in-global-governance-calls-for-stronger-asia-africa-cooperation-chinese-envoy-to-india-feihong/amp/?utm=relatedarticles"
+    },
+    {
+      "speaker": "Chinese Ministry of Foreign Affairs",
+      "role": "readout of the Xi-Trump dinner",
+      "topic": "US position on Taiwan's leader",
+      "statement": "The United States does not support the views and actions of the leader of the Taiwan region.",
+      "original_zh": null,
+      "addressed_to": "Taiwan",
+      "context": "Beijing's readout of the Xi-Trump dinner at the G20 summit in Miami drew a US rebuttal and a protest from Taipei.",
+      "source": "PRC Foreign Ministry readout, cited via TAG24 NEWS USA INC",
+      "url": "https://www.tag24.com/en/topic/world/china/us-accuses-china-of-inaccurately-quoting-trumps-remarks-on-taiwan-as-taipei-voices-protest-3558487"
+    }
+  ],
+  "prc_visits": [
+    {
+      "direction": "to_region",
+      "official": "Wang Huning",
+      "title": "Chairman of the CPPCC National Committee",
+      "destination": "Vietnam",
+      "dates": "Dec 20-22",
+      "status": "announced",
+      "detail": "Leads a CCP delegation on a formal friendly visit to Vietnam at the invitation of the Communist Party of Vietnam, Tuoi Tre reports.",
+      "source": "Tuổi Trẻ",
+      "url": "https://tuoitre.vn/chu-tich-chinh-hiep-toan-quoc-trung-quoc-sap-tham-viet-nam-100261218100527879.htm",
+      "first_reported": "2026-12-18"
+    },
+    {
+      "direction": "to_region",
+      "official": "Wang Huning",
+      "title": "Chairman of the CPPCC National Committee",
+      "destination": "Cambodia",
+      "dates": "Dec 22-23",
+      "status": "announced",
+      "detail": "To meet King Norodom Sihamoni, hold bilateral talks with Senate President Hun Sen, and meet the National Assembly president and prime minister, Cambodia China Times reports.",
+      "source": "柬中時報 Cambodia China Times",
+      "url": "https://cc-times.com/posts/34676",
+      "first_reported": "2026-12-18"
+    },
+    {
+      "direction": "to_region",
+      "official": "Zhao Leji",
+      "title": "Chairman of the NPC Standing Committee",
+      "destination": "Indonesia",
+      "dates": "Dec 17",
+      "status": "under way",
+      "detail": "Met Indonesian Vice President Andi Amran Sulaiman at the Vice Presidential Palace in Jakarta to strengthen bilateral strategic cooperation, Antara reports.",
+      "source": "ANTARA News (state-linked)",
+      "url": "https://ramadhan.antaranews.com/foto/5925686/wapres-andi-amran-sulaiman-terima-kunjungan-ketua-npc-china-di-istana-wakil-presiden?utm_source=antaranews&utm_medium=desktop&utm_campaign=related_news",
+      "state_linked": true,
+      "first_reported": "2026-12-17"
+    },
+    {
+      "direction": "to_region",
+      "official": "Lu Shan",
+      "title": "Shanghai Vice Mayor",
+      "destination": "Taiwan",
+      "status": "under way",
+      "detail": "Led a Chinese delegation to Taiwan for a rare bilateral exchange and to attend an annual city forum hosted by the Taipei city government.",
+      "source": "Daily Tribune",
+      "url": "https://tribune.net.ph/2026/12/15/china-taiwan-cross-strait-city-forum",
+      "first_reported": "2026-12-15",
+      "carried": true
+    }
+  ],
+  "calendar_watch": [
+    {
+      "month": "Dec",
+      "day": 20,
+      "headline": "Wang Huning begins Vietnam leg of CCP delegation visit",
+      "detail": "The CPPCC chairman arrives in Vietnam at the invitation of the Communist Party of Vietnam before continuing to Cambodia on December 22."
+    },
+    {
+      "month": "Dec",
+      "day": 22,
+      "headline": "Wang Huning arrives in Cambodia",
+      "detail": "He is scheduled to meet King Norodom Sihamoni and hold bilateral talks with Senate President Hun Sen through December 23."
+    },
+    {
+      "month": "Jan",
+      "day": 1,
+      "headline": "Singapore takes over the ASEAN chair from the Philippines",
+      "detail": "Singapore will host ASEAN-China meetings and South China Sea Code of Conduct talks during its 2027 chairmanship."
+    }
+  ],
+  "taiwan_government": [],
+  "taiwan_press": [],
+  "india_government": [],
+  "india_press": [],
+  "sea_government": [
+    {
+      "url": "https://www.inquirer.net/499499/afp-sees-china-intensifying-coordinated-sea-air-operations-in-2027/",
+      "source": "Inquirer.net",
+      "kicker": "PH AFP Navy",
+      "headline": "AFP Sees China Intensifying Coordinated Sea, Air Operations in 2027",
+      "body_text": "AFP spokesperson Rear Adm. Roy Vincent Trinidad said China's 2026 presence was defined by deployed forces' capabilities and expects \"more of the integrated approach\" combining PLA, coast guard and air force in 2027.",
+      "country": "Philippines",
+      "relayed": true
+    },
+    {
+      "url": "https://vnembassy-lahabana.mofa.gov.vn/web/ministry-of-foreign-affairs/detail/chi-tiet/spokesperson-for-the-ministry-of-foreign-affairs-of-vietnam-pham-thu-hang-response-to-a-reporter-39-s-request-for-vietnam-39-s-comment-on-the-10th-anniversary-of-the-award-in-the-arbitration-constituted-under-annex-vii-to-the-1982-united-nations-convention-on-the-law-of-the-sea-between-the-philippines-and-china-60848-178.html",
+      "source": "Vietnam MOFA",
+      "kicker": "Vietnam MOFA",
+      "headline": "Vietnam MOFA Spokesperson Comments on 10th Anniversary of South China Sea Arbitration Award",
+      "body_text": "Spokesperson Pham Thu Hang responded to a reporter's request for Vietnam's comment on the 10th anniversary of the Annex VII arbitration award between the Philippines and China.",
+      "country": "Vietnam"
+    }
+  ],
+  "sea_press": [
+    {
+      "url": "https://www.abs-cbn.com/news/regions/2026/12/18/28-filipinos-recruited-for-va-jobs-allegedly-forced-to-scam-americans-1412",
+      "source": "ABS-CBN",
+      "kicker": "Scam hub raid",
+      "headline": "VA Jobs Trap? 28 Filipinos Allegedly Forced to Scam Americans; 4 Chinese Arrested",
+      "body_text": "Police rescued 28 Filipinos and arrested four Chinese nationals suspected of running an online scam hub where a victim was found \"tied with a nylon cord and bearing visible bruises.\"",
+      "country": "Philippines"
+    },
+    {
+      "url": "https://www.khaosodenglish.com/politics/2026/12/18/china-agrees-to-review-thai-proposals-on-polluting-mines-in-myanmars-shan-state/",
+      "source": "Khaosod English",
+      "kicker": "Border pollution",
+      "headline": "China Agrees to Review Thai Proposals on Polluting Mines in Myanmar's Shan State",
+      "body_text": "China agreed to examine Thailand's proposals on cross-border pollution from mining in Myanmar's Shan State, with Thai authorities identifying \"five mines requiring urgent attention.\"",
+      "country": "Thailand"
+    },
+    {
+      "url": "https://myanmar-now.org/mm/news/83168/",
+      "source": "Myanmar Now",
+      "kicker": "Cross-border pollution",
+      "headline": "Myanmar's Military Denies Responsibility for Cross-Border River Pollution While Thailand Seeks China's Help",
+      "body_text": "Myanmar's military regime has stayed \"indifferent\" to pollution from mining waste flowing into border rivers, while Thailand seeks to resolve it \"with Chinese assistance.\"",
+      "country": "Myanmar",
+      "lang": "MY",
+      "original_headline": "မြန်မာဘက်မှ မြစ်ရေညစ်ညမ်းမှုကို စစ်အုပ်စု ဝန်မခံသော်လည်း တရုတ်အကူအညီဖြင့် ဖြေရှင်းရန် ထိုင်းကြိုးပမ်း"
+    },
+    {
+      "url": "https://myanmar-now.org/en/news/behind-military-lines-a-secret-journey-through-myanmars-northern-borderlands/",
+      "source": "Myanmar Now",
+      "kicker": "Border region",
+      "headline": "Behind Military Lines: A Secret Journey Through Myanmar's Northern Borderlands",
+      "body_text": "A returning visitor to Muse, on the Myanmar-China border, describes towns transformed by three years of war since travel between Myanmar and the Chinese city of Ruili became difficult.",
+      "country": "Myanmar"
+    },
+    {
+      "url": "https://kpl.gov.la/En/detail.aspx?id=112443",
+      "source": "KPL (Lao News Agency) (state-linked)",
+      "kicker": "Cybercrime handover",
+      "headline": "Laos Hands Over 192 Chinese Cybercrime Suspects to Chinese Authorities",
+      "body_text": "Lao authorities transferred 192 Chinese nationals suspected of cybercrime in Bokeo Province to Chinese officials at the Boten border checkpoint under the two countries' police cooperation agreement.",
+      "country": "Laos",
+      "state_linked": true
+    }
+  ],
+  "sea_party": [
+    {
+      "url": "https://bhumjaithai.com/news/128156",
+      "source": "ภูมิใจ ไทย",
+      "kicker": "Bhumjaithai Party",
+      "headline": "Deputy PM Discusses Thailand-Laos Rail Link to Open China Trade Gateway to ASEAN",
+      "body_text": "Deputy PM Phiphat pushed for the Nong Khai-Vientiane rail bridge, targeting 2030 completion to cut transport costs and open \"China's trade gateway to ASEAN.\"",
+      "country": "Thailand",
+      "lang": "TH",
+      "original_headline": "“รองนายกฯ พิพัฒน์” หารือ “เหล็กไหล” ดันไทย–ลาวเชื่อมระบบราง เปิดประตูการค้าจีนสู่อาเซียน"
+    },
+    {
+      "url": "https://umno-online.my/2026/12/18/ecrl-bukan-sekadar-infrastruktur-matlamat-bn-untuk-agenda-ekonomi-bumiputera/",
+      "source": "UMNO Online",
+      "kicker": "UMNO",
+      "headline": "ECRL Not Just Infrastructure, BN Says Project Aims to Boost Bumiputera Economic Agenda",
+      "body_text": "UMNO's Bukit Bintang chief said the China-backed East Coast Rail Link was meant to expand Bumiputera economic opportunity, recalling talks on \"One Belt, One Road\" in Beijing.",
+      "country": "Malaysia",
+      "lang": "MS",
+      "original_headline": "ECRL Bukan Sekadar Infrastruktur, Matlamat BN Untuk Agenda Ekonomi Bumiputera"
+    }
+  ],
+  "sea_business": [
+    {
+      "url": "https://www.irrawaddy.com/business/all-show-no-goods-chinese-consumer-expo-lets-myanmar-shoppers-down.html",
+      "source": "The Irrawaddy",
+      "kicker": "Trade expo",
+      "headline": "All Show, No Goods: Chinese Consumer Expo Lets Myanmar Shoppers Down",
+      "body_text": "Shoppers at the Myanmar-China Investment and Trade Expo found many goods unavailable or without price tags, with one visitor saying lesser-known brands \"cost more than 2 million kyats.\"",
+      "country": "Myanmar"
+    },
+    {
+      "url": "https://kadin.id/en/kabar/surplus-perdagangan-indonesia-tiongkok-tembus-58-miliar-dolar-as-kadin-dorong-kolaborasi-green-energy-dan-teknologi-masa-depan/?nocache=1792392376",
+      "source": "Kadin Indonesia",
+      "kicker": "Chamber of Commerce",
+      "headline": "Indonesia-China Trade Surplus Reaches US$5.8 Billion, Kadin Pushes Green Energy Collaboration",
+      "body_text": "Kadin chief Anindya Bakrie said the \"strategic comprehensive partnership\" with China keeps strengthening, citing growing trade, investment and green-energy collaboration.",
+      "country": "Indonesia",
+      "lang": "ID",
+      "original_headline": "Surplus Perdagangan Indonesia-Tiongkok Tembus 5,8 Miliar Dolar AS, Kadin Dorong Kolaborasi Green Energy dan Teknologi Masa Depan"
+    }
+  ],
+  "cn_investment": [],
+  "editorials": [
+    {
+      "source": "Fulcrum",
+      "country": "Singapore",
+      "kind": "think tank",
+      "author": null,
+      "headline": "Excess Capacity or China Exposure? The US Challenge to Malaysia",
+      "quote": "The more important issue is the growing presence of China-related supply chains in the country in the form of its exports and investments.",
+      "url": "https://fulcrum.sg/article/commentaries/excess-capacity-or-china-exposure-the-us-challenge-to-malaysia/"
+    },
+    {
+      "source": "Utusan Malaysia",
+      "country": "Malaysia",
+      "kind": "column",
+      "author": null,
+      "headline": "Cheap Chinese Products Challenge Local SMEs",
+      "quote": "This change increases competition, especially for micro, small and medium enterprises (PMKS) offering similar products.",
+      "original_quote": "Perubahan ini meningkatkan persaingan, khususnya kepada perusahaan mikro, kecil dan sederhana (PMKS) yang menawarkan produk seumpamanya.",
+      "lang": "MS",
+      "url": "https://www.utusan.com.my/rencana/forum/2026/12/produk-murah-china-cabar-pmks-tempatan/"
+    },
+    {
+      "source": "Manila Times",
+      "country": "Philippines",
+      "kind": "column",
+      "author": null,
+      "headline": "Putting the Brakes on Runaway AI",
+      "quote": "United States President Donald Trump said Washington could agree to setting up guardrails on artificial intelligence (AI) only if China agrees to do so, too.",
+      "url": "https://www.manilatimes.net/2026/12/18/opinion/editorial/putting-the-brakes-on-runaway-ai/2493649"
+    }
+  ],
+  "market_indicators": {
+    "sti": {
+      "value": "4,705.43",
+      "change_pct": -1.5,
+      "as_of": "Dec 18"
+    },
+    "sse_composite": {
+      "value": "3,619.74",
+      "change_pct": -0.35,
+      "as_of": "Dec 18"
+    },
+    "usd_cny": {
+      "value": "6.7033",
+      "change_pct": 0.38,
+      "as_of": "Dec 18"
+    },
+    "usd_cnh": {
+      "value": "6.7082",
+      "change_pct": -0.07,
+      "as_of": "Dec 18"
+    },
+    "klci": {
+      "value": "1,516.48",
+      "change_pct": -0.47,
+      "as_of": "Dec 18"
+    },
+    "brent": {
+      "value": "87.17",
+      "change_pct": 2.82,
+      "as_of": "Dec 18"
+    },
+    "taiex": {
+      "value": "38,437.38",
+      "change_pct": 3.81,
+      "as_of": "Dec 18"
+    },
+    "hang_seng": {
+      "value": "22,006.64",
+      "change_pct": -0.99,
+      "as_of": "Dec 18"
+    },
+    "usd_hkd": {
+      "value": "7.8345",
+      "change_pct": 0.05,
+      "as_of": "Dec 18"
+    },
+    "usd_sgd": {
+      "value": "1.3015",
+      "change_pct": 0.38,
+      "as_of": "Dec 18"
+    },
+    "usd_myr": {
+      "value": "4.1845",
+      "change_pct": 0.33,
+      "as_of": "Dec 18"
+    },
+    "usd_twd": {
+      "value": "33.1270",
+      "change_pct": 0.25,
+      "as_of": "Dec 18"
+    },
+    "usd_php": {
+      "value": "64.1090",
+      "change_pct": 0.15,
+      "as_of": "Dec 18"
+    },
+    "usd_idr": {
+      "value": "18405.0000",
+      "change_pct": 0.03,
+      "as_of": "Dec 18"
+    },
+    "usd_thb": {
+      "value": "34.1800",
+      "change_pct": 0.78,
+      "as_of": "Dec 18"
+    },
+    "usd_vnd": {
+      "value": "26062.0000",
+      "change_pct": -0.09,
+      "as_of": "Dec 18"
+    },
+    "usd_mmk": {
+      "value": "2093.6800",
+      "change_pct": 0.0,
+      "as_of": "Dec 18"
+    },
+    "usd_lak": {
+      "value": "22497.4000",
+      "change_pct": 2.55,
+      "as_of": "Dec 18"
+    },
+    "usd_bnd": {
+      "value": "1.3014",
+      "change_pct": 3.41,
+      "as_of": "Dec 18"
+    },
+    "usd_khr": {
+      "value": "4063.9320",
+      "change_pct": 2.77,
+      "as_of": "Dec 18"
+    },
+    "cgb_10y": {
+      "value": "—",
+      "change_pct": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "pboc_lpr": {
+      "lpr_1y": "—",
+      "lpr_5y": "—",
+      "as_of": "",
+      "unavailable": true
+    },
+    "china_cds": {
+      "value": "—",
+      "change_bps": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "gdp_yoy": {
+      "value": "—",
+      "period": "",
+      "source": "",
+      "unavailable": true
+    },
+    "china_macro": {
+      "pmi_mfg": "49.4"
+    }
+  },
+  "story_count": 186,
+  "fx_as_of": "Dec 18",
+  "source_count": 269,
+  "web_url": "https://andysaulim.github.io/Daily-China-Digest/2026-12-18.html",
+  "pdf_url": "https://andysaulim.github.io/Daily-China-Digest/2026-12-18.pdf",
+  "archive_url": "https://andysaulim.github.io/Daily-China-Digest/archive.html",
+  "_word_count": 1469,
+  "audio_url": "https://andysaulim.github.io/Daily-China-Digest/digest_2026-12-18.mp3",
+  "audio_minutes": 8,
+  "listen_url": "https://andysaulim.github.io/Daily-China-Digest/listen/2026-12-18.html?utm_source=email&utm_medium=email&utm_campaign=china-daily-brief&utm_content=listen-bar"
+}

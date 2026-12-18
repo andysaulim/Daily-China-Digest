@@ -2,19 +2,6 @@
  "visits": [
   {
    "direction": "to_region",
-   "official": "Shen Yiqin",
-   "title": "President Xi Jinping's Special Envoy and State Councilor",
-   "destination": "Thailand",
-   "dates": "Dec 15-17",
-   "status": "announced",
-   "detail": "Shen Yiqin will travel to Bangkok to attend the royal cremation ceremony of Queen Sirikit the Queen Mother, MOFA spokesperson Guo Jiakun announced.",
-   "source": "MOFA Spokesperson",
-   "url": "https://www.fmprc.gov.cn/mfa_eng/xw/fyrbt/202612/t20261214_12079428.html",
-   "first_reported": "2026-12-14",
-   "last_reported": "2026-12-14"
-  },
-  {
-   "direction": "to_region",
    "official": "Lu Shan",
    "title": "Shanghai Vice Mayor",
    "destination": "Taiwan",
@@ -27,16 +14,29 @@
   },
   {
    "direction": "to_region",
-   "official": "Zhao Leji",
-   "title": "Chairman of the NPC Standing Committee",
-   "destination": "Indonesia",
-   "dates": "Dec 17",
-   "status": "under way",
-   "detail": "Met Indonesian Vice President Andi Amran Sulaiman at the Vice Presidential Palace in Jakarta to discuss parliamentary cooperation and bilateral treaty ratification.",
-   "source": "Kompas.com",
-   "url": "https://video.kompas.com/watch/1974710/pernyataan-wapres-amran-usai-terima-kunjungan-ketua-parlemen-china",
-   "first_reported": "2026-12-17",
-   "last_reported": "2026-12-17"
+   "official": "Wang Huning",
+   "title": "Chairman of the CPPCC National Committee",
+   "destination": "Cambodia",
+   "dates": "Dec 22-23",
+   "status": "announced",
+   "detail": "To meet King Norodom Sihamoni, hold bilateral talks with Senate President Hun Sen, and meet the National Assembly president and prime minister, Cambodia China Times reports.",
+   "source": "柬中時報 Cambodia China Times",
+   "url": "https://cc-times.com/posts/34676",
+   "first_reported": "2026-12-18",
+   "last_reported": "2026-12-18"
+  },
+  {
+   "direction": "to_region",
+   "official": "Wang Huning",
+   "title": "Chairman of the CPPCC National Committee",
+   "destination": "Vietnam",
+   "dates": "Dec 20-22",
+   "status": "announced",
+   "detail": "Leads a CCP delegation on a formal friendly visit to Vietnam at the invitation of the Communist Party of Vietnam, Tuoi Tre reports.",
+   "source": "Tuổi Trẻ",
+   "url": "https://tuoitre.vn/chu-tich-chinh-hiep-toan-quoc-trung-quoc-sap-tham-viet-nam-100261218100527879.htm",
+   "first_reported": "2026-12-18",
+   "last_reported": "2026-12-18"
   }
  ]
 }
