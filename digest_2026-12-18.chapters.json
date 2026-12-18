@@ -1,0 +1,58 @@
+{
+ "version": "1.2.0",
+ "chapters": [
+  {
+   "startTime": 0.0,
+   "title": "Today's headlines",
+   "endTime": 23.5
+  },
+  {
+   "startTime": 23.5,
+   "title": "The morning memo",
+   "endTime": 68.23
+  },
+  {
+   "startTime": 68.23,
+   "title": "Wang Huning to Lead CCP Delegation to Vietnam and Cambodia From Sunday",
+   "url": "https://www.zaobao.com.sg/news/china/story20261218-10173669",
+   "endTime": 110.02
+  },
+  {
+   "startTime": 110.02,
+   "title": "China Embassy in Manila Reminds Filipinos of Hainan Visa-Free Entry",
+   "url": "https://www.abs-cbn.com/lifestyle/food-travel/2026/12/18/china-reminds-pinoys-visa-free-entry-hainan-1601",
+   "endTime": 133.44
+  },
+  {
+   "startTime": 133.44,
+   "title": "Chinese Trade Expo Goods Shipped by Sea as Myanmar Military Loses…",
+   "url": "https://english.dvb.no/chinese-trade-expo-goods-arrive-by-sea-as-myanmar-military-loses-control-of-80-of-border-gates/",
+   "endTime": 168.0
+  },
+  {
+   "startTime": 168.0,
+   "title": "Visits",
+   "endTime": 210.34
+  },
+  {
+   "startTime": 210.34,
+   "title": "Southeast Asia",
+   "endTime": 418.96
+  },
+  {
+   "startTime": 418.96,
+   "title": "What Beijing said",
+   "endTime": 461.21
+  },
+  {
+   "startTime": 461.21,
+   "title": "Coming up",
+   "endTime": 478.77
+  },
+  {
+   "startTime": 478.77,
+   "title": "Close",
+   "endTime": 490.66
+  }
+ ]
+}
