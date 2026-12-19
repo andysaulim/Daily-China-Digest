@@ -1,0 +1,57 @@
+{
+ "version": "1.2.0",
+ "chapters": [
+  {
+   "startTime": 0.0,
+   "title": "Today's headlines",
+   "endTime": 22.25
+  },
+  {
+   "startTime": 22.25,
+   "title": "The morning memo",
+   "endTime": 71.41
+  },
+  {
+   "startTime": 71.41,
+   "title": "Trump downplays Taiwan discussion with Xi after Beijing's dinner…",
+   "url": "https://www.socialnews.xyz/2026/12/18/trump-plays-down-taiwan-talks-with-xi/",
+   "endTime": 110.02
+  },
+  {
+   "startTime": 110.02,
+   "title": "NPC chief Zhao Leji completes Indonesia visit, pledges deeper…",
+   "url": "https://barcelona.china-consulate.gov.cn/zgyw/202612/t20261218_12082728.htm",
+   "endTime": 147.58
+  },
+  {
+   "startTime": 147.58,
+   "title": "Number of the day",
+   "endTime": 170.02
+  },
+  {
+   "startTime": 170.02,
+   "title": "Visits",
+   "endTime": 212.06
+  },
+  {
+   "startTime": 212.06,
+   "title": "Southeast Asia",
+   "endTime": 457.76
+  },
+  {
+   "startTime": 457.76,
+   "title": "What Beijing said",
+   "endTime": 480.81
+  },
+  {
+   "startTime": 480.81,
+   "title": "Coming up",
+   "endTime": 495.62
+  },
+  {
+   "startTime": 495.62,
+   "title": "Close",
+   "endTime": 507.74
+  }
+ ]
+}

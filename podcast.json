@@ -308,5 +308,30 @@
     "transcript": "digest_2026-12-18.vtt",
     "chapters": "digest_2026-12-18.chapters.json",
     "page": "listen/2026-12-18.html"
+  },
+  {
+    "date": "2026-12-19",
+    "title": "China Daily Brief | Saturday, December 19",
+    "summary": "Trump plays down Taiwan talks with Xi, Zhao Leji wraps Indonesia visit, Wang Huning departs for Vietnam December 20.",
+    "file": "digest_2026-12-19.mp3",
+    "bytes": 4062947,
+    "seconds": 507,
+    "script": "assembled",
+    "transcript_text": "digest_2026-12-19.txt",
+    "notes": [
+      {
+        "headline": "Trump downplays Taiwan discussion with Xi after Beijing's dinner account disputed",
+        "source": "Social News XYZ",
+        "url": "https://www.socialnews.xyz/2026/12/18/trump-plays-down-taiwan-talks-with-xi/"
+      },
+      {
+        "headline": "NPC chief Zhao Leji completes Indonesia visit, pledges deeper 'strategic mutual trust'",
+        "source": "中国驻巴塞罗那总领馆",
+        "url": "https://barcelona.china-consulate.gov.cn/zgyw/202612/t20261218_12082728.htm"
+      }
+    ],
+    "transcript": "digest_2026-12-19.vtt",
+    "chapters": "digest_2026-12-19.chapters.json",
+    "page": "listen/2026-12-19.html"
   }
 ]
