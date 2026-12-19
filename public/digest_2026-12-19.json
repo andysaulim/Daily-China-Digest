@@ -1,0 +1,453 @@
+{
+  "digest_date": "Saturday, December 19, 2026",
+  "re_line": "Trump plays down Taiwan talks with Xi · Zhao Leji wraps Indonesia visit · Wang Huning departs for Vietnam Dec 20",
+  "morning_memo": [
+    "**Donald Trump** told reporters at Mar-a-Lago that he and **Xi Jinping** “didn't really talk about Taiwan almost at all” at their G20 dinner, per Social News XYZ.",
+    "The China Coast Guard spokesperson's office (via Hong Kong 01) argued that US and Taiwanese public opinion on US defense of Taiwan has “cooled” in both directions, citing polling showing support for US military intervention fell from *60%* to *44%*.",
+    "NPC Standing Committee Chairman **Zhao Leji** completed a Dec 16-18 visit to Indonesia, telling Vice President Gibran Rakabuming (referred to as Amran in the Chinese release) that China wants to “deepen high-level strategic mutual trust” with Jakarta, according to China's consulate statement."
+  ],
+  "key_stat": {
+    "number": "44%",
+    "label": "US public support for sending troops to defend Taiwan",
+    "context": "A Chicago Council on Global Affairs-style tracking poll cited by Hong Kong 01 found support for direct US military intervention to defend Taiwan fell from 60% a year earlier to 44% in the latest survey.",
+    "source": "Hong Kong 01",
+    "url": "https://global.hk01.com/%E4%B8%AD%E5%9B%BD%E8%A7%82%E5%AF%9F/60423382/%E5%8F%B0%E6%B5%B7%E6%9C%89%E6%88%98%E4%BA%8B-%E7%BE%8E%E5%8F%B0%E6%B0%91%E6%84%8F%E5%8F%8C%E5%90%91%E8%BD%AC%E5%86%B7-%E6%89%93%E5%8E%8B-%E7%96%91%E7%BE%8E%E8%AE%BA-%E4%B8%8D%E8%BF%87%E6%98%AF%E6%8E%A9%E8%80%B3%E7%9B%97%E9%93%83"
+  },
+  "top_stories": [
+    {
+      "url": "https://www.socialnews.xyz/2026/12/18/trump-plays-down-taiwan-talks-with-xi/",
+      "source": "Social News XYZ",
+      "category_tag": "Taiwan",
+      "headline": "Trump downplays Taiwan discussion with Xi after Beijing's dinner account disputed",
+      "body": "US President **Donald Trump** said he and Xi Jinping “didn't really talk about Taiwan almost at all” during their G20 dinner in Miami, after Beijing's official account suggested Washington had distanced itself from Taiwan's leadership. The remarks came after the US State Department disputed China's version and Taiwan accused Beijing of “deliberately distorting” Washington's position, Social News XYZ reported.",
+      "src_line": "Social News XYZ",
+      "so_what": null,
+      "coverage": [
+        {
+          "place": "Malaysia",
+          "kind": "press",
+          "source": "Malay Mail",
+          "line": "Malay Mail reported Trump separately called Taiwan-made chips “made in China” amid the export control row, on the same day as his Taiwan remarks.",
+          "url": "https://www.malaymail.com/news/world/2026/12/19/trump-calls-taiwan-made-chips-made-in-china-amid-export-control-row/247747"
+        }
+      ]
+    },
+    {
+      "url": "https://barcelona.china-consulate.gov.cn/zgyw/202612/t20261218_12082728.htm",
+      "source": "中国驻巴塞罗那总领馆",
+      "category_tag": "Southeast Asia",
+      "headline": "NPC chief Zhao Leji completes Indonesia visit, pledges deeper 'strategic mutual trust'",
+      "body": "NPC Standing Committee Chairman **Zhao Leji** visited Indonesia Dec 16-18 at the invitation of House Speaker Puan Maharani, meeting the vice president and parliamentary leaders in Jakarta. China's consulate statement said Zhao pledged to “deepen high-level strategic mutual trust” and accelerate talks on a comprehensive economic partnership agreement.",
+      "src_line": "中国驻巴塞罗那总领馆 (PRC consulate statement)",
+      "so_what": null,
+      "coverage": [
+        {
+          "place": "Indonesia",
+          "kind": "press",
+          "source": "CNN Indonesia",
+          "line": "KADIN's China committee chief Garibaldi Thohir told Zhao Leji that the Indonesia-China Business Forum in Shenzhen produced \"35 cooperation agreements worth US$15 billion.",
+          "url": "https://www.cnnindonesia.com/ekonomi/20261218083454-92-1440293/boy-thohir-sambut-zhao-leji-perkuat-kerja-sama-ri-china",
+          "lang": "ID",
+          "original_headline": "Boy Thohir Sambut Zhao Leji, Perkuat Kerja Sama RI-China"
+        }
+      ],
+      "lang": "ZH",
+      "original_headline": "赵乐际对印度尼西亚进行正式友好访问"
+    }
+  ],
+  "official_line": [
+    {
+      "speaker": "Guo Jiakun",
+      "role": "Foreign Ministry spokesperson",
+      "topic": "Japan's revised security documents on nuclear weapons",
+      "statement": "China has reiterated multiple times that as a non-nuclear-weapon state party to the Non-Proliferation Treaty, not accepting, not producing, not possessing and not proliferating nuclear weapons is Japan's indisputable and unshirkable obligation under international law.",
+      "original_zh": "中方已经多次重申，日本作为《不扩散核武器条约》无核武器缔约国，不接受、不制造、不拥有、不扩散核武器是日方不容辩驳、不可推卸的国际法义务。",
+      "addressed_to": "other",
+      "context": "Japan's government finalized revised national security documents on Dec 18 that dropped an explicit exception principle on not bringing in nuclear weapons.",
+      "source": "外交部发言人 (MOFA presser)",
+      "url": "https://www.aseantop.com/post/37086"
+    }
+  ],
+  "prc_visits": [
+    {
+      "direction": "to_region",
+      "official": "Zhao Leji",
+      "title": "NPC Standing Committee Chairman",
+      "destination": "Indonesia",
+      "dates": "Dec 16-18",
+      "status": "concluded",
+      "detail": "Zhao met Indonesia's vice president, People's Consultative Assembly chair and Regional Representative Council chair, and held talks with House Speaker Puan Maharani.",
+      "source": "中国驻巴塞罗那总领馆",
+      "url": "https://barcelona.china-consulate.gov.cn/zgyw/202612/t20261218_12082728.htm",
+      "first_reported": "2026-12-19"
+    },
+    {
+      "direction": "to_region",
+      "official": "Wang Huning",
+      "title": "CPPCC Chairman",
+      "destination": "Vietnam",
+      "dates": "Dec 20-22",
+      "status": "announced",
+      "detail": "Wang Huning will visit Vietnam for a working visit at the invitation of the Communist Party of Vietnam's Central Committee, Vietnam's foreign ministry announced.",
+      "source": "cn.baochinhphu.vn",
+      "url": "https://cn.baochinhphu.vn/%E4%B8%AD%E5%9B%BD%E5%85%A8%E5%9B%BD%E6%94%BF%E5%8D%8F%E4%B8%BB%E5%B8%AD%E7%8E%8B%E6%B2%AA%E5%AE%81%E5%B0%86%E8%AE%BF%E9%97%AE%E8%B6%8A%E5%8D%97-116261218161124721.htm",
+      "first_reported": "2026-12-18"
+    },
+    {
+      "direction": "to_region",
+      "official": "Li Qiang",
+      "title": "Premier of the State Council",
+      "destination": "Thailand",
+      "dates": "Nov 13-15",
+      "status": "concluded",
+      "detail": "Li Qiang paid an official visit to Thailand as a guest of the Royal Thai Government at Prime Minister Anutin Charnvirakul's invitation.",
+      "source": "Thai MFA",
+      "url": "https://www.mfa.go.th/en/content/cpm?page=5d5bd3da15e39c306002aaf9&menu=5d5bd3dd15e39c306002ab1d",
+      "first_reported": "2026-12-19"
+    },
+    {
+      "direction": "to_region",
+      "official": "Wang Huning",
+      "title": "Chairman of the CPPCC National Committee",
+      "destination": "Cambodia",
+      "dates": "Dec 22-23",
+      "status": "announced",
+      "detail": "To meet King Norodom Sihamoni, hold bilateral talks with Senate President Hun Sen, and meet the National Assembly president and prime minister, Cambodia China Times reports.",
+      "source": "柬中時報 Cambodia China Times",
+      "url": "https://cc-times.com/posts/34676",
+      "first_reported": "2026-12-18",
+      "carried": true
+    },
+    {
+      "direction": "to_region",
+      "official": "Lu Shan",
+      "title": "Shanghai Vice Mayor",
+      "destination": "Taiwan",
+      "status": "under way",
+      "detail": "Led a Chinese delegation to Taiwan for a rare bilateral exchange and to attend an annual city forum hosted by the Taipei city government.",
+      "source": "Daily Tribune",
+      "url": "https://tribune.net.ph/2026/12/15/china-taiwan-cross-strait-city-forum",
+      "first_reported": "2026-12-15",
+      "carried": true
+    }
+  ],
+  "calendar_watch": [
+    {
+      "month": "Dec",
+      "day": 20,
+      "headline": "Wang Huning begins Vietnam visit",
+      "detail": "CPPCC Chairman Wang Huning visits Vietnam Dec 20-22 at the invitation of the Communist Party of Vietnam's Central Committee."
+    },
+    {
+      "month": "Dec",
+      "day": 22,
+      "headline": "Wang Huning travels to Cambodia",
+      "detail": "Wang Huning's delegation is scheduled to continue to Cambodia Dec 22-23 after the Vietnam leg."
+    },
+    {
+      "month": "Jan",
+      "day": 1,
+      "headline": "Singapore takes ASEAN chair from the Philippines",
+      "detail": "Singapore assumes the ASEAN chairmanship for 2027, hosting ASEAN-China meetings and South China Sea Code of Conduct talks."
+    }
+  ],
+  "taiwan_government": [],
+  "taiwan_press": [],
+  "india_government": [],
+  "india_press": [],
+  "sea_government": [
+    {
+      "url": "https://vnembassy-buenosaires.mofa.gov.vn/vi/web/guest/tin-chi-tiet/chi-tiet/chu-tich-quoc-hoi-tran-thanh-man-hoi-kien-thu-tuong-trung-quoc-ly-cuong-62773-138.html",
+      "source": "Cổng thông tin Bộ Ngoại Giao",
+      "kicker": "Vietnam MOFA",
+      "headline": "National Assembly Chairman Tran Thanh Man meets Chinese Premier Li Qiang",
+      "body_text": "Vietnam's MOFA said National Assembly Chairman Tran Thanh Man met Premier Li Qiang in Beijing during a visit co-chairing the Vietnam-NPC legislative cooperation committee's second session.",
+      "lang": "VI",
+      "original_headline": "Chủ tịch Quốc hội Trần Thanh Mẫn hội kiến Thủ tướng Trung Quốc Lý Cường",
+      "country": "Vietnam"
+    },
+    {
+      "url": "https://mfa.go.th/en/content/fm-joins-pm-asean-summits-with-dialogue-partners-e?page=5d5bd3da15e39c306002aaf9&menu=5d5bd3cb15e39c306002a9b0",
+      "source": "กระทรวงการต่างประเทศ",
+      "kicker": "Thai MFA",
+      "headline": "Deputy PM and Foreign Minister joins PM at ASEAN Summits with Dialogue Partners including China",
+      "body_text": "Deputy PM and Foreign Minister Sihasak Phuangketkeow joined PM Anutin Charnvirakul at ASEAN summits with dialogue partners including China, the statement said, \"reinforcing ASEAN Centrality in maintaining regional peace, stability, and security.\"",
+      "country": "Thailand"
+    },
+    {
+      "url": "https://www.mfa.go.th/en/content/cpm?page=5d5bd3da15e39c306002aaf9&menu=5d5bd3dd15e39c306002ab1d",
+      "source": "กระทรวงการต่างประเทศ",
+      "kicker": "Thai MFA",
+      "headline": "Premier of China to pay official visit to Thailand",
+      "body_text": "Thailand's MFA said Premier Li Qiang would make an \"Official Visit to Thailand\" to advance the two countries' Comprehensive Strategic Cooperative Partnership \"across all areas.\"",
+      "country": "Thailand"
+    },
+    {
+      "url": "https://www.mofa.gov.mm/en/consul-general-of-myanmar-in-kunming-pays-a-call-on-director-general-of-the-yunnan-general-station-of-immigration-inspection-of-the-peoples-republic-of-china/",
+      "source": "Myanmar MOFA",
+      "kicker": "Myanmar MOFA",
+      "headline": "Myanmar consul-general in Kunming meets China's Yunnan immigration inspection chief",
+      "body_text": "Myanmar's MOFA said Consul-General U Zeyar Myo Myint met the Director-General of Yunnan's immigration inspection station to discuss \"the interests and welfare of Myanmar nationals residing in Yunnan Province.\"",
+      "country": "Myanmar"
+    },
+    {
+      "url": "https://en.tatoli.tl/2026/12/18/pm-gusmao-trade-office-serves-as-strategic-bridge-between-asean-hong-kong-and-mainland-china/10/",
+      "source": "TATOLI Agência Noticiosa de Timor-Leste (state-linked)",
+      "kicker": "Prime Minister Xanana Gusmão",
+      "headline": "PM Gusmao: Trade office serves as strategic bridge between ASEAN, Hong Kong and mainland China",
+      "body_text": "Prime Minister Xanana Gusmao called the new ASEAN-Hong Kong Economic and Trade Centre \"a strategic bridge\" connecting ASEAN, Hong Kong and mainland China, citing opportunities for Timorese coffee exports.",
+      "country": "Timor-Leste",
+      "state_linked": true
+    }
+  ],
+  "sea_press": [
+    {
+      "url": "https://www.philstar.com/headlines/2026/12/19/2577797/new-paf-chief-vows-defend-philippine-sovereignty",
+      "source": "PhilStar",
+      "kicker": "West Philippine Sea",
+      "headline": "New PAF chief vows to defend Philippine sovereignty",
+      "body_text": "Newly installed Air Force chief Maj. Gen. Alvin Hate vowed to keep defending the country's rights amid \"China's continuing aggressive and deceptive activities in the West Philippine Sea.\"",
+      "country": "Philippines"
+    },
+    {
+      "url": "https://cafef.vn/khong-phai-sau-rieng-trung-quoc-boi-thu-voi-loai-qua-viet-nam-dang-trong-cuc-nhieu-san-luong-hon-2-trieu-tan-co-the-ban-quanh-nam-188261219172152755.chn",
+      "source": "CafeF",
+      "kicker": "Trade",
+      "headline": "Not durian: China booms on Vietnamese fruit grown in huge quantities, output over 2 million tonnes",
+      "body_text": "CafeF reported Chinese pineapple supply is expanding and can now be sold \"almost year-round,\" while demand growth has slowed and weather pressures are pushing down prices in some growing regions.",
+      "lang": "VI",
+      "original_headline": "Không phải sầu riêng, Trung Quốc bội thu với loại quả Việt Nam đang trồng cực nhiều: Sản lượng hơn 2 triệu tấn, có thể bán quanh năm",
+      "country": "Vietnam"
+    },
+    {
+      "url": "https://news.republika.co.id/berita/tqa9qj484/as-masukkan-megaspeed-indonesia-dalam-daftar-hitam-akses-nvidia",
+      "source": "republika.co.id",
+      "kicker": "Chip smuggling",
+      "headline": "US adds Megaspeed Indonesia to trade blacklist over Nvidia chip access",
+      "body_text": "Republika reported the US Commerce Department blacklisted an Indonesia-based Megaspeed International affiliate, accused of \"reexporting\" advanced Nvidia chips to China in violation of export rules.",
+      "lang": "ID",
+      "original_headline": "AS Masukkan Megaspeed Indonesia dalam Daftar Hitam Akses Nvidia",
+      "country": "Indonesia"
+    },
+    {
+      "url": "https://ekonomi.bisnis.com/read/20261219/9/2030919/bps-perkuat-kerja-sama-statistik-dengan-china-dan-negara-asean",
+      "source": "Bisnis.com - Ekonomi",
+      "kicker": "Statistics cooperation",
+      "headline": "BPS strengthens statistical cooperation with China and ASEAN countries",
+      "body_text": "Indonesia's statistics agency BPS signed cooperation agreements with China and other ASEAN counterparts at a Nanning forum to advance statistical modernization, Bisnis.com reported.",
+      "lang": "ID",
+      "original_headline": "BPS Perkuat Kerja Sama Statistik dengan China dan Negara Asean",
+      "country": "Indonesia"
+    },
+    {
+      "url": "https://www.malaysiakini.com/news/916754-journalists-latest-book-revisits-1mdb-chinas-alleged-influence",
+      "source": "Malaysiakini",
+      "kicker": "China influence",
+      "headline": "Journalist's latest book revisits 1MDB, China's alleged influence",
+      "body_text": "Investigative journalist Clare Rewcastle-Brown's new book, \"The China Contract,\" examines how the 1MDB scandal allegedly \"opened the door for China to gain greater influence over Malaysia.\"",
+      "country": "Malaysia"
+    },
+    {
+      "url": "https://cc-times.com/posts/34689",
+      "source": "柬中時報 Cambodia China Times",
+      "kicker": "Drug trafficking",
+      "headline": "Three Chinese nationals arrested in Sihanoukville drug case, over 53kg of drugs seized",
+      "body_text": "Police arrested three Chinese nationals in Sihanoukville after seizing \"53.505 kilograms of drugs,\" with the men facing charges that could bring a life sentence under Cambodia's drug law.",
+      "lang": "ZH",
+      "original_headline": "3名中国人在西港涉贩毒被捕 缴获逾53公斤毒品 罪成恐判终身监禁",
+      "country": "Cambodia"
+    },
+    {
+      "url": "https://www.irrawaddy.com/news/china-briefing/regime-expo-exposes-beijing-friction-conflict-tin-flows-and-more.html",
+      "source": "The Irrawaddy",
+      "kicker": "Investment friction",
+      "headline": "Regime expo exposes Beijing friction, conflict tin flows, and more",
+      "body_text": "Chinese Ambassador Ma Jia told the Myanmar-China trade summit to \"fix the business environment and make trade work,\" as import curbs and power outages push out Chinese-owned firms.",
+      "country": "Myanmar"
+    }
+  ],
+  "sea_party": [
+    {
+      "url": "https://www.ptp.or.th/archives/59382",
+      "source": "พรรคเพื่อไทย",
+      "kicker": "Pheu Thai Party",
+      "headline": "Deputy PM Yotchanan proposes China scan five urgent mines in Shan State, citing scientific evidence of pollution source",
+      "body_text": "Pheu Thai reported Deputy PM Yotchanan Wongsawat asked China's ambassador to check 27 Chinese-invested mining firms in Myanmar, with China's envoy \"agreeing to bring the list and data forward urgently.\"",
+      "lang": "TH",
+      "original_headline": "'ศ.ดร.ยศชนัน' ชงทูตจีนสแกน 5 เหมืองเร่งด่วนรัฐฉาน กางหลักฐานวิทย์มัดต้นตอมลพิษ ทูตจีนรับปากนำรายชื่อและข้อมูลเร่งดำเนินการ",
+      "country": "Thailand"
+    }
+  ],
+  "sea_business": [
+    {
+      "url": "https://www.straitstimes.com/business/china-stocks-lose-their-lustre-as-ai-euphoria-gives-way-to-hard-reality",
+      "source": "The Straits Times",
+      "kicker": "Investors",
+      "headline": "China stocks lose their lustre as AI euphoria gives way to hard reality",
+      "body_text": "Singapore and Hong Kong investors are cutting exposure to Chinese equities, the Straits Times reported, citing \"lacklustre consumption\" and the risk of further curbs on China's access to foreign markets.",
+      "country": "Singapore"
+    }
+  ],
+  "cn_investment": [],
+  "editorials": [
+    {
+      "source": "Inquirer",
+      "country": "Philippines",
+      "kind": "column",
+      "author": null,
+      "headline": "Engaging China, safeguarding sovereignty",
+      "quote": "The issue is not whether the Philippines should engage China but how.",
+      "url": "https://opinion.inquirer.net/197124/engaging-china-safeguarding-sovereignty"
+    },
+    {
+      "source": "Nghiên cứu Quốc tế - Nghiencuuquocte.org",
+      "country": "Vietnam",
+      "kind": "think tank",
+      "author": null,
+      "headline": "Escalating socio-political polarization behind Taiwan's economic achievements",
+      "quote": "Amid mounting pressure from China ahead of 2027, Taiwan's most vulnerable point is no longer economic but its inability to govern effectively through cross-party cooperation.",
+      "original_quote": "Với sức ép dồn dập của Trung Quốc trước thềm năm 2027, yếu tố dễ bị tổn thương nhất của Đài Loan không còn là kinh tế mà là việc hòn đảo này không thể chuyển hóa lợi thế đó thành khả năng quản trị hiệu quả dựa trên sự hợp tác liên đảng.",
+      "lang": "VI",
+      "url": "https://nghiencuuquocte.org/2026/12/19/su-phan-hoa-chinh-tri-xa-hoi-leo-thang-dang-sau-thanh-tich-kinh-te-cua-dai-loan/"
+    }
+  ],
+  "market_indicators": {
+    "hang_seng": {
+      "value": "22,006.64",
+      "change_pct": -0.99,
+      "as_of": "Dec 18"
+    },
+    "sse_composite": {
+      "value": "3,619.74",
+      "change_pct": -0.35,
+      "as_of": "Dec 18"
+    },
+    "brent": {
+      "value": "87.80",
+      "change_pct": 3.56,
+      "as_of": "Dec 18"
+    },
+    "sti": {
+      "value": "4,705.43",
+      "change_pct": -1.5,
+      "as_of": "Dec 18"
+    },
+    "usd_cnh": {
+      "value": "6.7108",
+      "change_pct": -0.03,
+      "as_of": "Dec 18"
+    },
+    "klci": {
+      "value": "1,516.48",
+      "change_pct": -0.47,
+      "as_of": "Dec 18"
+    },
+    "taiex": {
+      "value": "38,437.38",
+      "change_pct": 3.81,
+      "as_of": "Dec 18"
+    },
+    "usd_cny": {
+      "value": "6.7034",
+      "change_pct": 0.38,
+      "as_of": "Dec 19"
+    },
+    "usd_twd": {
+      "value": "33.0710",
+      "change_pct": 0.08,
+      "as_of": "Dec 19"
+    },
+    "usd_hkd": {
+      "value": "7.8352",
+      "change_pct": 0.06,
+      "as_of": "Dec 19"
+    },
+    "usd_sgd": {
+      "value": "1.3024",
+      "change_pct": 0.45,
+      "as_of": "Dec 19"
+    },
+    "usd_idr": {
+      "value": "18405.0000",
+      "change_pct": 0.03,
+      "as_of": "Dec 19"
+    },
+    "usd_thb": {
+      "value": "34.1900",
+      "change_pct": 0.81,
+      "as_of": "Dec 19"
+    },
+    "usd_php": {
+      "value": "64.1700",
+      "change_pct": 0.25,
+      "as_of": "Dec 19"
+    },
+    "usd_myr": {
+      "value": "4.1845",
+      "change_pct": 0.33,
+      "as_of": "Dec 19"
+    },
+    "usd_vnd": {
+      "value": "26045.0000",
+      "change_pct": -0.15,
+      "as_of": "Dec 19"
+    },
+    "usd_lak": {
+      "value": "22481.5000",
+      "change_pct": 2.47,
+      "as_of": "Dec 19"
+    },
+    "usd_khr": {
+      "value": "4059.9360",
+      "change_pct": 2.67,
+      "as_of": "Dec 19"
+    },
+    "usd_mmk": {
+      "value": "2093.6800",
+      "change_pct": 0.0,
+      "as_of": "Dec 19"
+    },
+    "usd_bnd": {
+      "value": "1.3022",
+      "change_pct": 3.47,
+      "as_of": "Dec 19"
+    },
+    "cgb_10y": {
+      "value": "—",
+      "change_pct": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "pboc_lpr": {
+      "lpr_1y": "—",
+      "lpr_5y": "—",
+      "as_of": "",
+      "unavailable": true
+    },
+    "china_cds": {
+      "value": "—",
+      "change_bps": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "gdp_yoy": {
+      "value": "—",
+      "period": "",
+      "source": "",
+      "unavailable": true
+    },
+    "china_macro": {
+      "pmi_mfg": "49.4"
+    }
+  },
+  "story_count": 181,
+  "fx_as_of": "Dec 18",
+  "source_count": 240,
+  "web_url": "https://andysaulim.github.io/Daily-China-Digest/2026-12-19.html",
+  "pdf_url": "https://andysaulim.github.io/Daily-China-Digest/2026-12-19.pdf",
+  "archive_url": "https://andysaulim.github.io/Daily-China-Digest/archive.html",
+  "_word_count": 1577,
+  "audio_url": "https://andysaulim.github.io/Daily-China-Digest/digest_2026-12-19.mp3",
+  "audio_minutes": 8,
+  "listen_url": "https://andysaulim.github.io/Daily-China-Digest/listen/2026-12-19.html?utm_source=email&utm_medium=email&utm_campaign=china-daily-brief&utm_content=listen-bar"
+}

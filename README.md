@@ -14,20 +14,20 @@ GitHub's scheduler is best effort and has deferred or dropped the whole day's sl
 
 | Metric | Value |
 | --- | --- |
-| Last generated | Dec 18, 2026 at 7:13 AM ET |
-| Digest date | Friday, December 18, 2026 |
-| Articles collected | 1707 from 269 sources |
-| Sources cited in digest | 23 |
-| Google News URLs canonicalised | 1485/1572 |
-| Items enriched with article text | 559 |
-| Top stories / official line / local analysis | 3 / 3 / 3 |
-| Coverage lines on top stories / official travel | 0 / 4 |
-| Taiwan / India / Southeast Asia items | 0 / 0 / 11 |
-| Vernacular-source items | 4 |
-| Word count | ~1,232 |
+| Last generated | Dec 19, 2026 at 7:11 AM ET |
+| Digest date | Saturday, December 19, 2026 |
+| Articles collected | 1428 from 240 sources |
+| Sources cited in digest | 21 |
+| Google News URLs canonicalised | 1310/1311 |
+| Items enriched with article text | 541 |
+| Top stories / official line / local analysis | 2 / 1 / 2 |
+| Coverage lines on top stories / official travel | 2 / 5 |
+| Taiwan / India / Southeast Asia items | 0 / 0 / 14 |
+| Vernacular-source items | 6 |
+| Word count | ~1,247 |
 | Validation attempts | 1 |
 | Health alerts | 3 |
-| Estimated model cost | $0.73 |
+| Estimated model cost | $0.66 |
 
 ## How It Works
 
