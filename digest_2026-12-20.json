@@ -1,0 +1,464 @@
+{
+  "digest_date": "Sunday, December 20, 2026",
+  "re_line": "Wang Huning arrives Hanoi for Vietnam-Cambodia tour · China deplores Japan security document revisions · Dune pulled from China over Dalai Lama row",
+  "morning_memo": [
+    "**Wang Huning**, Politburo Standing Committee member and Chinese People's Political Consultative Conference chairman, arrived in Hanoi at noon on Dec 20 to begin a visit through Dec 22, met at the airport by Foreign Minister Le Hoai Trung, per Tuoi Tre and Bao The Gioi & Viet Nam.",
+    "China's Ministry of National Defense said it 'strongly deplored and firmly opposed' Japan's revised national security documents, according to Global Times.",
+    "Several Malaysian cinemas pulled preview screenings of 'Dune: Part Three' after Beijing regulators reportedly flagged a costume inspired by the Dalai Lama as crossing a 'red line', The Star reported."
+  ],
+  "key_stat": {
+    "number": "505",
+    "label": "kilograms of gallium China shipped to the US in November",
+    "context": "China's customs data showed its first gallium shipment to the US since June 2023, following export controls introduced in 2023.",
+    "source": "The Business Times",
+    "url": "https://www.businesstimes.com.sg/companies-markets/energy-commodities/china-records-first-shipment-gallium-us-2023"
+  },
+  "top_stories": [
+    {
+      "url": "https://cebudailynews.inquirer.net/795778/china-opens-visa-free-travel-to-hainan-for-filipinos",
+      "source": "PRC Embassy Manila",
+      "category_tag": "Philippines",
+      "headline": "China Expands Hainan Visa-Free Entry to Cover 81 Countries, Including Philippines",
+      "body": "The Chinese Embassy in Manila reminded Filipinos they may travel to Hainan visa-free for up to *30* days, after Beijing's National Immigration Administration expanded the island's visa-exemption program by 20 countries on Dec 18, Cebu Daily News reported. A separate measure takes effect Feb 1, 2027 allowing eligible travelers to transit through Guangzhou Baiyun International Airport to reach Hainan within 24 hours.",
+      "src_line": "Cebu Daily News",
+      "so_what": "A separate transit measure through Guangzhou takes effect Feb 1, 2027.",
+      "coverage": [
+        {
+          "place": "Philippines",
+          "kind": "press",
+          "source": "Inquirer",
+          "line": "Inquirer reported the Chinese Embassy's reminder that Filipinos qualify for the visa-free Hainan entry policy covering 30-day stays.",
+          "url": "https://globalnation.inquirer.net/353227/chinese-embassy-visa-free-visit-to-hainan-open-to-filipinos"
+        }
+      ]
+    },
+    {
+      "url": "https://tuoitre.vn/chu-tich-chinh-hiep-toan-quoc-trung-quoc-bat-dau-tham-viet-nam-100261220150840323.htm",
+      "source": "Tuổi Trẻ",
+      "category_tag": "Vietnam",
+      "headline": "Wang Huning Arrives in Hanoi to Begin Vietnam, Cambodia Visit",
+      "body": "Wang Huning, member of the Politburo Standing Committee and chairman of the Chinese People's Political Consultative Conference, landed in Hanoi at noon on Dec 20 leading a Chinese Communist Party delegation, Tuoi Tre reported. He was received by Foreign Minister Le Hoai Trung and will travel through Dec 22 before continuing to Cambodia, per Bao The Gioi & Viet Nam.",
+      "src_line": "Tuổi Trẻ",
+      "so_what": null,
+      "coverage": [
+        {
+          "place": "Vietnam",
+          "kind": "press",
+          "source": "Báo Thế giới & Việt Nam (state-linked)",
+          "line": "Báo Thế giới và Việt Nam reported Wang Huning, leading a 'Chinese Communist Party delegation,' arrived in Hanoi to begin his working visit.",
+          "url": "https://baoquocte.vn/chu-tich-chinh-hiep-toan-quoc-trung-quoc-den-ha-noi-bat-dau-tham-va-lam-viec-tai-viet-nam-483853.html",
+          "lang": "VI",
+          "original_headline": "Chủ tịch Chính hiệp toàn quốc Trung Quốc đến Hà Nội, bắt đầu thăm và làm việc tại Việt Nam",
+          "state_linked": true
+        }
+      ],
+      "lang": "VI",
+      "original_headline": "Chủ tịch Chính hiệp toàn quốc Trung Quốc bắt đầu thăm Việt Nam"
+    }
+  ],
+  "official_line": [
+    {
+      "speaker": "Guo Jiakun",
+      "role": "Foreign Ministry spokesperson",
+      "topic": "India's agreements with Canada, US, EU",
+      "statement": "China consistently maintains that all parties should uphold free trade and adhere to multilateralism.",
+      "original_zh": "中方一贯主张各方维护自由贸易、坚持多边主义。",
+      "addressed_to": "India",
+      "context": "A reporter from the Press Trust of India asked about Prime Minister Modi's recent bilateral agreements with Canada, the US and the EU during a Dec 18 briefing.",
+      "source": "外交部发言人 (MOFA presser)",
+      "url": "https://news.sina.cn/2026-12-18/detail-inkepxni1217603.d.html?oid=.kwe&vt=4"
+    },
+    {
+      "speaker": "the Foreign Ministry",
+      "role": "PRC Ministry of Foreign Affairs",
+      "topic": "Trump-Xi dinner discussion of Taiwan",
+      "statement": "Washington does not support the views and actions of the leader of the Taiwan region.",
+      "original_zh": null,
+      "addressed_to": "Taiwan",
+      "context": "China's Foreign Ministry gave its account of the December 15 Trump-Xi dinner at Doral, describing what Trump reportedly told Xi about Taiwan's leader.",
+      "source": "PRC MFA on the region",
+      "url": "https://www.latintimes.com/trump-taiwan-xi-dinner-conflicting-accounts-603136"
+    },
+    {
+      "speaker": "the Chinese Embassy",
+      "role": "Chinese Embassy in Manila",
+      "topic": "Visa-free entry to Hainan for Filipinos",
+      "statement": "Their activities during the transit period are limited to Guangzhou Municipality.",
+      "original_zh": null,
+      "addressed_to": "Philippines",
+      "context": "The embassy reminded Filipinos of Hainan's visa-free entry after China's National Immigration Administration expanded the program to 20 additional countries.",
+      "source": "PRC Embassy Manila",
+      "url": "https://cebudailynews.inquirer.net/795778/china-opens-visa-free-travel-to-hainan-for-filipinos"
+    }
+  ],
+  "prc_visits": [
+    {
+      "direction": "to_region",
+      "official": "Wang Huning",
+      "title": "Politburo Standing Committee member, CPPCC Chairman",
+      "destination": "Vietnam",
+      "dates": "Dec 20-22",
+      "status": "under way",
+      "detail": "Arrived in Hanoi leading a CCP delegation, received by Foreign Minister Le Hoai Trung, before continuing to Cambodia.",
+      "source": "Tuổi Trẻ",
+      "url": "https://tuoitre.vn/chu-tich-chinh-hiep-toan-quoc-trung-quoc-bat-dau-tham-viet-nam-100261220150840323.htm",
+      "first_reported": "2026-12-18"
+    },
+    {
+      "direction": "to_region",
+      "official": "Wang Huning",
+      "title": "Politburo Standing Committee member, CPPCC Chairman",
+      "destination": "Cambodia",
+      "dates": "Dec 22-23",
+      "status": "announced",
+      "detail": "Will lead a CCP delegation to Cambodia at the invitation of the Cambodian People's Party, per the Party's International Department.",
+      "source": "东盟头条",
+      "url": "https://www.aseantop.com/post/37054",
+      "first_reported": "2026-12-18"
+    },
+    {
+      "direction": "to_region",
+      "official": "Zhao Leji",
+      "title": "Chairman of the NPC Standing Committee",
+      "destination": "Indonesia",
+      "dates": "Dec 16-18",
+      "status": "concluded",
+      "detail": "Zhao Leji met Vice President Gibran Rakabuming (referred to as Amran) in Jakarta and held talks with People's Consultative Assembly Speaker Ahmad Muzani and House Speaker Puan Maharani.",
+      "source": "人民日报",
+      "url": "http://paper.people.com.cn/rmrb/pc/content/202612/19/content_30197810.html",
+      "first_reported": "2026-12-20"
+    },
+    {
+      "direction": "to_region",
+      "official": "Lu Shan",
+      "title": "Shanghai Vice Mayor",
+      "destination": "Taiwan",
+      "status": "under way",
+      "detail": "Led a Chinese delegation to Taiwan for a rare bilateral exchange and to attend an annual city forum hosted by the Taipei city government.",
+      "source": "Daily Tribune",
+      "url": "https://tribune.net.ph/2026/12/15/china-taiwan-cross-strait-city-forum",
+      "first_reported": "2026-12-15",
+      "carried": true
+    }
+  ],
+  "calendar_watch": [
+    {
+      "month": "Jan",
+      "day": 1,
+      "headline": "Singapore takes ASEAN chair from the Philippines",
+      "detail": "Singapore assumes the ASEAN chairmanship for 2027, hosting ASEAN-China meetings and South China Sea Code of Conduct talks."
+    },
+    {
+      "month": "Jan",
+      "day": 26,
+      "headline": "India's Republic Day",
+      "detail": "India marks its Republic Day."
+    },
+    {
+      "month": "Feb",
+      "day": 28,
+      "headline": "Taiwan's 228 Peace Memorial Day",
+      "detail": "Taiwan marks the anniversary of the 1947 incident."
+    }
+  ],
+  "taiwan_government": [],
+  "taiwan_press": [],
+  "india_government": [],
+  "india_press": [],
+  "sea_government": [
+    {
+      "url": "https://vnembassy-islamabad.mofa.gov.vn/web/guest/tin-chi-tiet/chi-tiet/bo-truong-bo-ngoai-giao-hai-nuoc-viet-nam-trung-quoc-tien-hanh-trao-doi-chien-luoc-59103-1073.html",
+      "source": "Vietnam MOFA",
+      "kicker": "Vietnam MOFA",
+      "headline": "Vietnam, China Foreign Ministers Hold Strategic Exchange",
+      "body_text": "Foreign Minister Le Hoai Trung held a “strategic exchange” with China's Wang Yi on the sidelines of the 17th bilateral cooperation steering committee session and the first Vietnam-China foreign, defense and security ministerial dialogue.",
+      "country": "Vietnam",
+      "lang": "VI",
+      "original_headline": "Bộ trưởng Bộ Ngoại giao hai nước Việt Nam - Trung Quốc tiến hành trao đổi chiến lược"
+    },
+    {
+      "url": "https://www.mfa.go.th/en/content/dpm-fm-joins-pm-bliat-china-en?page=5d5bd3cb15e39c306002a9ac",
+      "source": "Thai MFA",
+      "kicker": "Thai MFA",
+      "headline": "Thai Deputy PM Joins PM's Bilateral Meeting with Xi Jinping in Shenzhen",
+      "body_text": "Deputy Prime Minister and Foreign Minister Sihasak Phuangketkeow said both sides agreed to advance the “Comprehensive Strategic Cooperative Partnership” and discussed “online scams and cross-border water pollution.”",
+      "country": "Thailand"
+    }
+  ],
+  "sea_press": [
+    {
+      "url": "https://www.manilatimes.net/2026/12/19/news/bi-draws-the-line-against-illegal-pogo-mass-deports-113-chinese/2494757",
+      "source": "The Manila Times",
+      "kicker": "Immigration",
+      "headline": "BI draws the line against illegal POGO, mass deports 113 Chinese",
+      "body_text": "The Bureau of Immigration permanently blacklisted *113* deported Chinese nationals arrested for alleged involvement in illegal offshore gaming operations.",
+      "country": "Philippines"
+    },
+    {
+      "url": "https://cafef.vn/an-do-du-tinh-han-che-xuat-khau-gao-viet-co-co-hoi-188261220152530815.chn",
+      "source": "CafeF",
+      "kicker": "Trade",
+      "headline": "India Weighs Export Limits, Will Vietnamese Rice Benefit?",
+      "body_text": "Vietnam's rice export value to China rose *78.9%* in ten months even as shipments to the Philippines fell 11.4%, according to agriculture ministry data cited in the report.",
+      "country": "Vietnam",
+      "lang": "VI",
+      "original_headline": "Ấn Độ dự tính hạn chế xuất khẩu, gạo Việt có cơ hội?"
+    },
+    {
+      "url": "https://e.vnexpress.net/news/news/crime/three-chinese-nationals-arrested-at-vietnam-airport-over-robbery-in-debt-dispute-5158104.html",
+      "source": "VnExpress International",
+      "kicker": "Crime",
+      "headline": "Three Chinese nationals arrested at Vietnam airport over robbery in debt dispute",
+      "body_text": "Three Chinese men accused of assaulting, detaining and robbing a compatriot over a debt were arrested at Da Nang International Airport as they prepared to fly back to China.",
+      "country": "Vietnam"
+    },
+    {
+      "url": "https://wartaekonomi.co.id/read655966/kunjungan-prabowo-ke-china-hasilkan-peluang-investasi-usd-91-miliar-jauh-di-atas-as",
+      "source": "Warta Ekonomi",
+      "kicker": "Investment",
+      "headline": "Prabowo's China Visit Yields $91 Billion in Investment Opportunities, Far Above the US",
+      "body_text": "Cabinet Secretary Teddy Indra Wijaya said Prabowo's APEC trip to Shenzhen produced “peluang investasi” (investment opportunities) worth *$91 billion*, compared with $3.4 billion from the G20 trip to Miami.",
+      "country": "Indonesia",
+      "lang": "ID",
+      "original_headline": "Kunjungan Prabowo ke China Hasilkan Peluang Investasi USD 91 Miliar, Jauh di Atas AS"
+    },
+    {
+      "url": "https://investortrust.id/business/126174/impor-karpet-china-capai-52-40-kppi-mulai-penyelidikan",
+      "source": "InvestorTrust",
+      "kicker": "Trade",
+      "headline": "Carpet Imports from China Reach 52.40%, KPPI Starts Investigation",
+      "body_text": "Indonesia's Trade Safeguards Committee opened a second-extension safeguard investigation into carpet imports after local producers said China supplied *52.40%* of imports and caused “serious injury.”",
+      "country": "Indonesia",
+      "lang": "ID",
+      "original_headline": "Impor Karpet China Capai 52,40%, KPPI Mulai Penyelidikan"
+    },
+    {
+      "url": "https://news.detik.com/berita/d-8806006/ketua-dpd-bicara-potensi-daerah-untuk-perluas-kerja-sama-indonesia-tiongkok",
+      "source": "Detik",
+      "kicker": "Parliamentary diplomacy",
+      "headline": "DPD Chairman Discusses Regional Potential to Expand Indonesia-China Cooperation",
+      "body_text": "DPD RI Chairman Sultan B Najamudin said Indonesia-China relations have moved beyond “government to government” after meeting NPC Standing Committee Chairman Zhao Leji in Jakarta.",
+      "country": "Indonesia",
+      "lang": "ID",
+      "original_headline": "Ketua DPD Bicara Potensi Daerah untuk Perluas Kerja Sama Indonesia-Tiongkok"
+    },
+    {
+      "url": "https://www.nationthailand.com/health-wellness/40074842",
+      "source": "The Nation",
+      "kicker": "Health",
+      "headline": "Thailand assesses MERS risk as China reports three cases and one death",
+      "body_text": "Thailand's Department of Disease Control said it is monitoring China's first MERS cases in 11 years, reported in Urumqi, and assessed the risk to the Thai public as “low.”",
+      "country": "Thailand"
+    },
+    {
+      "url": "https://burma.irrawaddy.com/news/2026/12/20/418555.html",
+      "source": "Irrawaddy (Burmese)",
+      "kicker": "Border trade",
+      "headline": "Junta Vows to Reopen China Border, But Only a Trickle of Goods Moves",
+      "body_text": "A Muse resident said the Kyinsankyawt and Chinshwehaw gates reopened about a week ago but “we still can't get as many shipments as before, it's just a trickle,” while the Chinese yuan rises and prices climb.",
+      "country": "Myanmar",
+      "lang": "MY",
+      "original_headline": "အာဏာသိမ်းသမ္မတက တရုတ်နယ်စပ်ဖွင့်မည် ပြောပေမယ့် လက်ရှိ တဆွဲတပိုးသာ သယ်နိုင်"
+    }
+  ],
+  "sea_party": [],
+  "sea_business": [
+    {
+      "url": "https://www.prachachat.net/economic/news-2112375",
+      "source": "ประชาชาติธุรกิจ (Prachachat Turakij)",
+      "kicker": "Longan exports",
+      "headline": "Siam Eastern Fruit Pilots Control of Sulfur Residue in Longans",
+      "body_text": "Exporter Siam Eastern Fruit developed a liquid sulfur dioxide drying method to keep longan residue “within the limit” after China tightened inspection of residue in fruit, which had caused container rejections.",
+      "country": "Thailand",
+      "lang": "TH",
+      "original_headline": "สยามอีสเทอร์นฟรุ๊ต นำร่องคุม ‘ซัลเฟอร์’ ตกค้างในลำไย"
+    },
+    {
+      "url": "https://www.antaranews.com/berita/5929571/ekspor-mobil-listrik-mazda-buatan-china-capai-70000-unit",
+      "source": "ANTARA News (state-linked)",
+      "kicker": "Automotive",
+      "headline": "Mazda's China-made electric vehicle exports reach 70,000 units",
+      "body_text": "Changan Mazda, a joint venture between Mazda and China's state-owned Changan Automobile, said it has exported *70,000* new-energy vehicles from China since April 2025.",
+      "country": "Indonesia",
+      "lang": "ID",
+      "original_headline": "Ekspor mobil listrik Mazda buatan China capai 70.000 unit",
+      "state_linked": true
+    },
+    {
+      "url": "https://kadin.id/press-release/kadin-indonesia-datangi-china-ingin-genjot-perdagangan-investasi-2/",
+      "source": "Kadin Indonesia",
+      "kicker": "Chamber of Commerce",
+      "headline": "Kadin Indonesia Visits China, Seeks to Boost Trade and Investment",
+      "body_text": "The Indonesian Chamber of Commerce and Industry said it is pushing to expand trade and investment ties with China.",
+      "country": "Indonesia",
+      "lang": "ID",
+      "original_headline": "Kadin Indonesia Datangi China, Ingin Genjot Perdagangan-Investasi"
+    }
+  ],
+  "cn_investment": [
+    {
+      "url": "https://www.orientaldaily.com.my/news/international/2026/12/20/871718",
+      "source": "東方日報 (Oriental Daily)",
+      "country": "Malaysia",
+      "investor": "Asia-Potash International and Lao Kaiyuan Mining",
+      "project": "Potash processing park near Thakhek, Khammouane province",
+      "amount": "$400 million",
+      "sector": "Mining/fertiliser",
+      "status": "opened",
+      "headline": "Laos Leans on China's Strength to Develop Its Potash Industry",
+      "body_text": "China's Asia-Potash International and Lao Kaiyuan Mining built Laos's first potash processing park, a *$400 million* investment, which opened this month near Thakhek.",
+      "lang": "ZH",
+      "original_headline": "寮国借助中国力量发展钾肥产业"
+    }
+  ],
+  "editorials": [
+    {
+      "source": "Manila Times",
+      "country": "Philippines",
+      "kind": "column",
+      "author": "Rafael P. Tuvera",
+      "headline": "Defending Lazaro's diplomatic approach",
+      "quote": "It concerns the direction of Philippine foreign policy and how the country should deal with Beijing over the South China Sea dispute.",
+      "url": "https://www.manilatimes.net/2026/12/20/opinion/contributors/defending-lazaros-diplomatic-approach/2494807"
+    }
+  ],
+  "market_indicators": {
+    "sse_composite": {
+      "value": "3,619.74",
+      "change_pct": -0.35,
+      "as_of": "Dec 18"
+    },
+    "sti": {
+      "value": "4,705.43",
+      "change_pct": -1.5,
+      "as_of": "Dec 18"
+    },
+    "usd_cnh": {
+      "value": "6.7108",
+      "change_pct": -0.03,
+      "as_of": "Dec 18"
+    },
+    "brent": {
+      "value": "87.80",
+      "change_pct": 5.57,
+      "as_of": "Dec 18"
+    },
+    "taiex": {
+      "value": "38,437.38",
+      "change_pct": 3.81,
+      "as_of": "Dec 18"
+    },
+    "hang_seng": {
+      "value": "22,006.64",
+      "change_pct": -0.99,
+      "as_of": "Dec 18"
+    },
+    "usd_cny": {
+      "value": "6.7034",
+      "change_pct": 0.38,
+      "as_of": "Dec 20"
+    },
+    "klci": {
+      "value": "1,516.48",
+      "change_pct": -0.47,
+      "as_of": "Dec 18"
+    },
+    "usd_hkd": {
+      "value": "7.8352",
+      "change_pct": 0.06,
+      "as_of": "Dec 20"
+    },
+    "usd_sgd": {
+      "value": "1.3024",
+      "change_pct": 0.45,
+      "as_of": "Dec 20"
+    },
+    "usd_twd": {
+      "value": "33.0710",
+      "change_pct": 0.08,
+      "as_of": "Dec 19"
+    },
+    "usd_myr": {
+      "value": "4.1845",
+      "change_pct": 0.33,
+      "as_of": "Dec 20"
+    },
+    "usd_php": {
+      "value": "64.1700",
+      "change_pct": 0.25,
+      "as_of": "Dec 20"
+    },
+    "usd_thb": {
+      "value": "34.1900",
+      "change_pct": 0.81,
+      "as_of": "Dec 19"
+    },
+    "usd_vnd": {
+      "value": "26045.0000",
+      "change_pct": -0.15,
+      "as_of": "Dec 19"
+    },
+    "usd_idr": {
+      "value": "18405.0000",
+      "change_pct": 0.03,
+      "as_of": "Dec 20"
+    },
+    "usd_lak": {
+      "value": "22481.5000",
+      "change_pct": 2.47,
+      "as_of": "Dec 19"
+    },
+    "usd_khr": {
+      "value": "4059.9360",
+      "change_pct": 2.67,
+      "as_of": "Dec 19"
+    },
+    "usd_mmk": {
+      "value": "2093.6800",
+      "change_pct": 0.0,
+      "as_of": "Dec 19"
+    },
+    "usd_bnd": {
+      "value": "1.3022",
+      "change_pct": 3.47,
+      "as_of": "Dec 19"
+    },
+    "cgb_10y": {
+      "value": "—",
+      "change_pct": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "pboc_lpr": {
+      "lpr_1y": "—",
+      "lpr_5y": "—",
+      "as_of": "",
+      "unavailable": true
+    },
+    "china_cds": {
+      "value": "—",
+      "change_bps": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "gdp_yoy": {
+      "value": "—",
+      "period": "",
+      "source": "",
+      "unavailable": true
+    },
+    "china_macro": {
+      "pmi_mfg": "49.4"
+    }
+  },
+  "story_count": 163,
+  "fx_as_of": "Dec 18",
+  "source_count": 223,
+  "web_url": "https://andysaulim.github.io/Daily-China-Digest/2026-12-20.html",
+  "pdf_url": "https://andysaulim.github.io/Daily-China-Digest/2026-12-20.pdf",
+  "archive_url": "https://andysaulim.github.io/Daily-China-Digest/archive.html",
+  "_word_count": 1539,
+  "audio_url": "https://andysaulim.github.io/Daily-China-Digest/digest_2026-12-20.mp3",
+  "audio_minutes": 8,
+  "listen_url": "https://andysaulim.github.io/Daily-China-Digest/listen/2026-12-20.html?utm_source=email&utm_medium=email&utm_campaign=china-daily-brief&utm_content=listen-bar"
+}

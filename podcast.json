@@ -333,5 +333,30 @@
     "transcript": "digest_2026-12-19.vtt",
     "chapters": "digest_2026-12-19.chapters.json",
     "page": "listen/2026-12-19.html"
+  },
+  {
+    "date": "2026-12-20",
+    "title": "China Daily Brief | Sunday, December 20",
+    "summary": "Wang Huning arrives Hanoi for Vietnam-Cambodia tour, China deplores Japan security document revisions, Dune pulled from China over Dalai Lama row.",
+    "file": "digest_2026-12-20.mp3",
+    "bytes": 4050280,
+    "seconds": 506,
+    "script": "assembled",
+    "transcript_text": "digest_2026-12-20.txt",
+    "notes": [
+      {
+        "headline": "China Expands Hainan Visa-Free Entry to Cover 81 Countries, Including Philippines",
+        "source": "PRC Embassy Manila",
+        "url": "https://cebudailynews.inquirer.net/795778/china-opens-visa-free-travel-to-hainan-for-filipinos"
+      },
+      {
+        "headline": "Wang Huning Arrives in Hanoi to Begin Vietnam, Cambodia Visit",
+        "source": "Tuổi Trẻ",
+        "url": "https://tuoitre.vn/chu-tich-chinh-hiep-toan-quoc-trung-quoc-bat-dau-tham-viet-nam-100261220150840323.htm"
+      }
+    ],
+    "transcript": "digest_2026-12-20.vtt",
+    "chapters": "digest_2026-12-20.chapters.json",
+    "page": "listen/2026-12-20.html"
   }
 ]

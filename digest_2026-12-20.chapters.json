@@ -1,0 +1,62 @@
+{
+ "version": "1.2.0",
+ "chapters": [
+  {
+   "startTime": 0.0,
+   "title": "Today's headlines",
+   "endTime": 24.51
+  },
+  {
+   "startTime": 24.51,
+   "title": "The morning memo",
+   "endTime": 67.21
+  },
+  {
+   "startTime": 67.21,
+   "title": "China Expands Hainan Visa-Free Entry to Cover 81 Countries, Including…",
+   "url": "https://cebudailynews.inquirer.net/795778/china-opens-visa-free-travel-to-hainan-for-filipinos",
+   "endTime": 113.58
+  },
+  {
+   "startTime": 113.58,
+   "title": "Wang Huning Arrives in Hanoi to Begin Vietnam, Cambodia Visit",
+   "url": "https://tuoitre.vn/chu-tich-chinh-hiep-toan-quoc-trung-quoc-bat-dau-tham-viet-nam-100261220150840323.htm",
+   "endTime": 152.3
+  },
+  {
+   "startTime": 152.3,
+   "title": "Number of the day",
+   "endTime": 169.59
+  },
+  {
+   "startTime": 169.59,
+   "title": "Visits",
+   "endTime": 211.13
+  },
+  {
+   "startTime": 211.13,
+   "title": "Chinese investment. In Malaysia, Laos Leans…",
+   "endTime": 229.97
+  },
+  {
+   "startTime": 229.97,
+   "title": "Southeast Asia",
+   "endTime": 449.53
+  },
+  {
+   "startTime": 449.53,
+   "title": "What Beijing said",
+   "endTime": 479.93
+  },
+  {
+   "startTime": 479.93,
+   "title": "Coming up",
+   "endTime": 494.42
+  },
+  {
+   "startTime": 494.42,
+   "title": "Close",
+   "endTime": 506.15
+  }
+ ]
+}
