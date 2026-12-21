@@ -1,0 +1,469 @@
+{
+  "digest_date": "Monday, December 21, 2026",
+  "re_line": "Liaoning carrier returns after record two-month Pacific mission · Wang Huning in Hanoi, pledges farm import expansion · MOFA vows retaliation on US chip bill",
+  "morning_memo": [
+    "China's **Liaoning** aircraft carrier completed a record stretch of more than two months of \"far-sea combat training\" and returned to Qingdao, the Chinese Navy said, per Straits Times.",
+    "CPPCC Chairman **Wang Huning** told Vietnam's party chief **To Lam** that China is \"ready to expand imports\" of Vietnamese agricultural goods, Tuoi Tre reported.",
+    "MOFA spokesperson **Guo Jiakun** said China will \"take resolute measures\" after the US Senate passed chip export-control legislation, Vietnam.vn reported from the ministry's briefing."
+  ],
+  "key_stat": {
+    "number": "25%",
+    "label": "Year-on-year rise in Xiamen-Kinmen ferry traffic in 2026",
+    "context": "Passenger traffic on the Xiamen-Kinmen \"small three links\" route topped 2 million for the first time in 2026, up more than 25% year on year, Fujian's transport department said as cited by Sohu.",
+    "source": "Sohu",
+    "url": "https://m.sohu.com/a/1117830300_122219895?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334"
+  },
+  "top_stories": [
+    {
+      "url": "https://www.straitstimes.com/asia/chinas-liaoning-carrier-returns-after-record-two-month-combat-training-mission",
+      "source": "Straits Times",
+      "category_tag": "South China Sea",
+      "headline": "Liaoning Carrier Returns to Qingdao After Record Two-Month Combat Training",
+      "body": "China's Liaoning aircraft carrier completed more than two months of \"far-sea combat training\" and returned to its home port in Qingdao on Monday, the Chinese Navy said, as reported by Straits Times. The outlet noted Beijing wants to strengthen its ability to conduct operations \"farther from its shores,\" with such deployments drawing scrutiny from countries in the region including Japan.",
+      "src_line": "Straits Times",
+      "so_what": null,
+      "coverage": []
+    },
+    {
+      "url": "https://vietnamnet.vn/trung-quoc-luon-uu-tien-phat-trien-quan-he-voi-viet-nam-2587237.html",
+      "source": "VietNamNet",
+      "category_tag": "Vietnam",
+      "headline": "Wang Huning Visits Hanoi, Meets To Lam, Pledges Expanded Farm Imports",
+      "body": "CPPCC Chairman **Wang Huning** met Vietnam's party chief and state president **To Lam** in Hanoi on Dec 21, with both sides hailing the \"good, comprehensive development trend\" of party-to-party ties, VietNamNet reported. Wang also met Prime Minister **Le Minh Hung**, who was quoted by Quan Doi Nhan Dan on the same visit.",
+      "src_line": "VietNamNet (Tiếng Việt)",
+      "so_what": null,
+      "coverage": [
+        {
+          "place": "Vietnam",
+          "kind": "press",
+          "source": "Tuổi Trẻ",
+          "line": "Tuổi Trẻ reported Wang Huning told Vietnamese leaders China is \"ready to expand imports\" of Vietnam's agricultural products.",
+          "url": "https://tuoitre.vn/trung-quoc-san-sang-mo-rong-nhap-khau-cac-nganh-hang-nong-san-cua-viet-nam-100261221144303865.htm",
+          "lang": "VI",
+          "original_headline": "Trung Quốc sẵn sàng mở rộng nhập khẩu các ngành hàng nông sản của Việt Nam"
+        },
+        {
+          "place": "Vietnam",
+          "kind": "government",
+          "source": "Government of Vietnam, via Báo Quân đội nhân dân (state-linked)",
+          "line": "The paper reported Prime Minister Le Minh Hung received CPPCC Chairman Wang Huning at the National Assembly building in Hanoi.",
+          "url": "https://www.qdnd.vn/chinh-tri/tin-tuc/thu-tuong-le-minh-hung-tiep-chu-tich-chinh-hiep-toan-quoc-trung-quoc-vuong-ho-ninh-1070034",
+          "lang": "VI",
+          "original_headline": "Thủ tướng Lê Minh Hưng tiếp Chủ tịch Chính hiệp toàn quốc Trung Quốc Vương Hộ Ninh",
+          "state_linked": true
+        }
+      ],
+      "lang": "VI",
+      "original_headline": "Trung Quốc luôn ưu tiên phát triển quan hệ với Việt Nam"
+    }
+  ],
+  "official_line": [
+    {
+      "speaker": "the spokesperson",
+      "role": "Taiwan Affairs Office spokesperson",
+      "topic": "Xiamen-Kinmen \"small three links\" ferry route",
+      "statement": "The small three links have always been a cross-strait route and have nothing to do with international tourism; the DPP authorities are using this as a pretext to sell the two-states theory, and compatriots on both sides of the strait will not accept it.",
+      "original_zh": "小三通从来就属于两岸之间的航线，跟国际旅游扯不上关系，民进党当局拿这个做由头兜售两国论，两岸同胞都不会答答应。",
+      "addressed_to": "Taiwan",
+      "context": "Taiwan's Mainland Affairs Council had complained the ferry route has drifted from its original purpose as cheap tickets draw tourists treating it as an international trip.",
+      "source": "国台办 (TAO ZH), via 搜狐网",
+      "url": "https://m.sohu.com/a/1117830300_122219895?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334"
+    }
+  ],
+  "prc_visits": [
+    {
+      "direction": "to_region",
+      "official": "Wang Huning",
+      "title": "CPPCC Chairman",
+      "destination": "Vietnam",
+      "dates": "Dec 20-22",
+      "status": "under way",
+      "detail": "Met party chief and state president To Lam and Prime Minister Le Minh Hung in Hanoi, with both sides hailing \"good, comprehensive development\" of ties.",
+      "source": "VietNamNet",
+      "url": "https://vietnamnet.vn/trung-quoc-luon-uu-tien-phat-trien-quan-he-voi-viet-nam-2587237.html",
+      "first_reported": "2026-12-18"
+    },
+    {
+      "direction": "to_region",
+      "official": "Zhao Leji",
+      "title": "Chairman of the NPC Standing Committee",
+      "destination": "Indonesia",
+      "dates": "Dec 16-18",
+      "status": "concluded",
+      "detail": "Met Vice President Gibran Rakabuming Raka (rendered Amran), MPR Speaker Ahmad Muzani and DPD Speaker Nagamuhidin, and held talks with House Speaker Puan Maharani.",
+      "source": "东盟头条",
+      "url": "https://www.aseantop.com/post/37161",
+      "first_reported": "2026-12-21"
+    },
+    {
+      "direction": "to_region",
+      "official": "Wang Huning",
+      "title": "Politburo Standing Committee member, CPPCC Chairman",
+      "destination": "Cambodia",
+      "dates": "Dec 22-23",
+      "status": "announced",
+      "detail": "Will lead a CCP delegation to Cambodia at the invitation of the Cambodian People's Party, per the Party's International Department.",
+      "source": "东盟头条",
+      "url": "https://www.aseantop.com/post/37054",
+      "first_reported": "2026-12-18",
+      "carried": true
+    },
+    {
+      "direction": "to_region",
+      "official": "Lu Shan",
+      "title": "Shanghai Vice Mayor",
+      "destination": "Taiwan",
+      "status": "under way",
+      "detail": "Led a Chinese delegation to Taiwan for a rare bilateral exchange and to attend an annual city forum hosted by the Taipei city government.",
+      "source": "Daily Tribune",
+      "url": "https://tribune.net.ph/2026/12/15/china-taiwan-cross-strait-city-forum",
+      "first_reported": "2026-12-15",
+      "carried": true
+    }
+  ],
+  "calendar_watch": [
+    {
+      "month": "Jan",
+      "day": 1,
+      "headline": "Singapore takes ASEAN chair from the Philippines",
+      "detail": "Singapore assumes the ASEAN chair for its 60th anniversary year and will host the ASEAN-China South China Sea Code of Conduct talks in 2027."
+    },
+    {
+      "month": "Jan",
+      "day": 21,
+      "headline": "Xiamen Xiang'an airport opens, Gaoqi airport closes",
+      "detail": "The new Xiamen Xiang'an airport opens at midnight while the 43-year-old Gaoqi airport closes, with space reserved for future Kinmen links, per the Taiwan Affairs Office account cited by Sohu."
+    }
+  ],
+  "taiwan_government": [],
+  "taiwan_press": [],
+  "india_government": [],
+  "india_press": [],
+  "sea_government": [
+    {
+      "url": "https://www.inquirer.net/499684/tarriela-to-padilla-be-frustrated-with-china-as-you-are-with-malaysia/",
+      "source": "Inquirer.net",
+      "kicker": "Coast Guard spokesperson for the West Philippine Sea Jay Tarriela",
+      "headline": "Tarriela to Padilla: Be frustrated with China as you are with Malaysia",
+      "body_text": "PCG spokesperson Rear Adm. Jay Tarriela told Sen. Robin Padilla he hopes “the intensity of your frustration toward Malaysia is matched by the same level of intensity toward China.”",
+      "country": "Philippines",
+      "relayed": true
+    },
+    {
+      "url": "https://www.mfaic.gov.kh/Media/View/2026-12-21-News-H-E--Dr--CHEUNBORAN-Chanborey-pays-a-working-visit-to-Yunnan-and-Sichuan-Provinces-of-the-People-s-R-14-15-57",
+      "source": "Cambodia MFAIC",
+      "kicker": "Cambodia MFAIC",
+      "headline": "Under Secretary of State pays working visit to Yunnan and Sichuan",
+      "body_text": "Dr Cheunboran Chanborey, Under Secretary of State at MFAIC, led a delegation to Yunnan and Sichuan Dec 14-18, attending the Third Eminent Persons Roundtable on Lancang-Mekong Cooperation.",
+      "country": "Cambodia"
+    },
+    {
+      "url": "https://www.mofa.gov.mm/en/myanmar-ambassador-of-the-peoples-republic-of-china-attends-and-delivers-remarks-at-the-opening-ceremony-of-the-asean-hong-kong-economic-and-trade-center/",
+      "source": "Myanmar MOFA",
+      "kicker": "Myanmar MOFA",
+      "headline": "Myanmar envoy delivers remarks at opening of ASEAN-Hong Kong Economic and Trade Center",
+      "body_text": "Ambassador U Zaw Win Myint said the center serves as “a vital platform to promote trade, investment, industrial connectivity, and supply chain integration” within ASEAN.",
+      "country": "Myanmar"
+    }
+  ],
+  "sea_press": [
+    {
+      "url": "https://bworldonline.com/the-nation/2026/12/21/802547/china-launched-rocket-debris-may-fall-near-palawan-pose-danger-to-ships-and-planes/",
+      "source": "BusinessWorld",
+      "kicker": "Rocket debris",
+      "headline": "China-launched rocket debris may fall near Palawan, pose danger to ships and planes",
+      "body_text": "PhilSA said debris from a Long March 8A rocket launched from Hainan is projected to fall in two zones within Philippine waters, posing “danger and potential risks to ships, aircraft, fishing boats.”",
+      "country": "Philippines"
+    },
+    {
+      "url": "https://globalnation.inquirer.net/353436/ph-cambodia-team-up-on-south-china-sea-security-research",
+      "source": "Inquirer",
+      "kicker": "South China Sea research",
+      "headline": "PH, Cambodia team up on South China Sea security research",
+      "body_text": "The Royal University of Phnom Penh and the University of the Philippines completed a joint research project on maritime security, examining claimant and non-claimant views.",
+      "country": "Philippines"
+    },
+    {
+      "url": "https://tribune.net.ph/2026/12/21/pcg-conducts-medevac-chinese-ship-captain-in-eastern-samar",
+      "source": "Daily Tribune",
+      "kicker": "Coast Guard rescue",
+      "headline": "PCG conducts medevac of Chinese ship captain in Eastern Samar",
+      "body_text": "The Philippine Coast Guard medically evacuated a 52-year-old Chinese ship captain experiencing heart palpitations aboard the Comoros-flagged MV Kang Hua 5 off Eastern Samar.",
+      "country": "Philippines"
+    },
+    {
+      "url": "https://www.kompas.id/artikel/indonesia-konsisten-hak-berdaulat-di-laut-china-selatan?open_from=Tagar_Page",
+      "source": "Kompas.id",
+      "kicker": "South China Sea",
+      "headline": "Indonesia Could Repeat the Philippines' Experience in the South China Sea",
+      "body_text": "A law professor at Universitas Indonesia warned Indonesia risks moving from “accommodative to confrontational” toward China over sovereign rights in the South China Sea.",
+      "country": "Indonesia",
+      "lang": "ID",
+      "original_headline": "Indonesia Konsisten Hak Berdaulat di Laut China Selatan"
+    },
+    {
+      "url": "https://en.antaranews.com/news/450986/bi-hkma-implement-framework-for-local-currency-transactions",
+      "source": "Antara English (state-linked)",
+      "kicker": "Currency framework",
+      "headline": "BI, HKMA implement framework for local currency transactions",
+      "body_text": "Bank Indonesia and the Hong Kong Monetary Authority launched a Local Currency Transaction framework between Indonesia and Hong Kong.",
+      "country": "Indonesia",
+      "state_linked": true
+    },
+    {
+      "url": "https://www.antaranews.com/berita/5931719/barantin-siapkan-eksportir-durian-segar-untuk-pasar-china",
+      "source": "ANTARA News (state-linked)",
+      "kicker": "Durian exports",
+      "headline": "Barantin prepares fresh durian exporters for the China market",
+      "lang": "ID",
+      "original_headline": "Barantin siapkan eksportir durian segar untuk pasar China",
+      "body_text": "Indonesia's quarantine agency Barantin said it is registering exporters of fresh durian after the two countries signed an export protocol on December 14, 2026.",
+      "country": "Indonesia",
+      "state_linked": true
+    },
+    {
+      "url": "https://www.freemalaysiatoday.com/category/nation/2026/12/21/ministry-tells-data-centres-to-avoid-new-deals-with-us-blacklisted-firms",
+      "source": "Free Malaysia Today",
+      "kicker": "Chip export curbs",
+      "headline": "Ministry tells data centres to avoid new deals with US-blacklisted firms",
+      "body_text": "Malaysia's ministry advised data centre operators not to sign new contracts with 47 US-blacklisted entities, nine with local links, over fears advanced AI chips could reach China.",
+      "country": "Malaysia"
+    },
+    {
+      "url": "https://www.nst.com.my/news-cars-bikes-trucks/2026/12/1603652/changan-eyes-malaysian-foothold",
+      "source": "New Straits Times",
+      "kicker": "Chinese automaker",
+      "headline": "Changan eyes Malaysian foothold",
+      "body_text": "Chinese automaker Changan Automobile is courting local partners to build a longer-term presence in Malaysia beyond showroom sales, the paper reported.",
+      "country": "Malaysia"
+    },
+    {
+      "url": "https://www.beritaharian.sg/singapura/pihak-berkuasa-siasat-4-syarikat-berhubung-pemindahan-semikonduktor-canggih-secara-haram",
+      "source": "Berita Harian Singapura",
+      "kicker": "Chip transshipment probe",
+      "headline": "Authorities investigate 4 companies over illegal advanced semiconductor transfers",
+      "lang": "MS",
+      "original_headline": "Pihak berkuasa siasat 4 syarikat berhubung pemindahan semikonduktor canggih secara haram",
+      "body_text": "Singapore's finance ministry said it is investigating Megaspeed and three other firms over suspected illegal transfers of advanced semiconductors through Singapore.",
+      "country": "Singapore"
+    },
+    {
+      "url": "https://www.irrawaddy.com/business/myanmar-regime-still-blocking-chinese-cargos-despite-trade-pledge.html",
+      "source": "The Irrawaddy",
+      "kicker": "Border trade",
+      "headline": "Myanmar Regime Still Blocking Chinese Cargos Despite Trade Pledge",
+      "body_text": "Traders say restrictions and shipment seizures continue at Muse crossings despite Min Aung Hlaing's pledge to expand China trade, with no local talks on restoring border trade.",
+      "country": "Myanmar"
+    },
+    {
+      "url": "https://kpl.gov.la/EN/detail.aspx?id=112484",
+      "source": "KPL (Lao News Agency) (state-linked)",
+      "kicker": "Visa-free travel",
+      "headline": "China adds 20 countries to visa-free programme for Hainan",
+      "body_text": "China announced it added 20 countries, including Laos, to its visa-free entry programme for Hainan, the official Lao news agency reported.",
+      "country": "Laos",
+      "state_linked": true
+    },
+    {
+      "url": "https://en.tatoli.tl/tag/timor-leste-signs-two-mining-cooperation-agreements-with-chinas-guangxi-region/",
+      "source": "TATOLI Agência Noticiosa de Timor-Leste (state-linked)",
+      "kicker": "Mining cooperation",
+      "headline": "Timor-Leste signs two mining cooperation agreements with China's Guangxi region",
+      "body_text": "Timor-Leste signed two mining cooperation agreements with China's Guangxi region, the state news agency reported.",
+      "country": "Timor-Leste",
+      "state_linked": true
+    }
+  ],
+  "sea_party": [
+    {
+      "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/20/dune-screenings-pulled-amid-dalai-lama-furore",
+      "source": "The Star",
+      "kicker": "Dalai Lama controversy",
+      "headline": "'Dune' Screenings Pulled Amid Dalai Lama Furore",
+      "body_text": "Beijing regulators told cinemas a “red line” was crossed over a Dune: Part Three costume inspired by the Dalai Lama, leading to cancelled China previews.",
+      "country": "Malaysia"
+    }
+  ],
+  "sea_business": [],
+  "cn_investment": [
+    {
+      "url": "https://www.khaosodenglish.com/tech/2026/12/21/hisense-opens-4-7-billion-baht-appliance-factory-in-chonburi-eyes-global-exports/",
+      "source": "Khaosod English",
+      "country": "Thailand",
+      "investor": "Hisense",
+      "project": "appliance manufacturing plant, Chonburi",
+      "amount": "4.7 billion baht ($138 million)",
+      "sector": "manufacturing",
+      "status": "opened",
+      "headline": "Hisense opens 4.7-billion-baht appliance factory in Chonburi, eyes global exports",
+      "body_text": "Chinese appliance maker Hisense began production at its 4.7-billion-baht plant in the Amata City Chonburi 2 industrial estate, its largest Southeast Asian base."
+    },
+    {
+      "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/20/laos-bets-on-fertiliser-with-china039s-help",
+      "source": "The Star",
+      "country": "Malaysia",
+      "investor": "Asia-Potash and Lao Kaiyuan Mining",
+      "project": "potash processing park, Thakhek, Laos",
+      "amount": "US$400 million",
+      "sector": "mining",
+      "status": "construction",
+      "headline": "Laos bets on fertiliser, with China's help",
+      "body_text": "Chinese firms Asia-Potash and Lao Kaiyuan Mining lead a potash processing buildout near Thakhek, Laos, part of a sector Beijing dominates through investment."
+    }
+  ],
+  "editorials": [
+    {
+      "source": "Manila Times",
+      "country": "Philippines",
+      "kind": "column",
+      "author": "Antonio Contreras",
+      "headline": "Deterrence without dependency: The Japan option",
+      "quote": "Every water-cannon attack, dangerous maneuver and intimidating patrol is not only hardening Filipino resistance, it is also helping construct the regional security alignment that Beijing repeatedly denounces as an attempt to contain it.",
+      "url": "https://www.manilatimes.net/2026/12/22/opinion/columns/deterrence-without-dependency-the-japan-option/2495344"
+    },
+    {
+      "source": "Nghiên cứu Quốc tế - Nghiencuuquocte.org",
+      "country": "Vietnam",
+      "kind": "think tank",
+      "author": null,
+      "headline": "Philippines and Vietnam move closer on defence, but not in step",
+      "quote": "Mỗi nước có mức độ sẵn sàng chấp nhận rủi ro khác nhau trong việc đối đầu với Trung Quốc.",
+      "original_quote": "Tuy nhiên, thỏa thuận này cũng làm nổi bật những giới hạn trong hợp tác giữa các quốc gia có yêu sách chủ quyền tại Biển Đông, khi mỗi nước có mức độ sẵn sàng chấp nhận rủi ro khác nhau trong việc đối đầu với Trung Quốc.",
+      "lang": "VI",
+      "url": "https://nghiencuuquocte.org/2026/12/21/philippines-va-viet-nam-xich-lai-gan-nhau-ve-quoc-phong-nhung-chua-dong-dieu-ve-chien-luoc/"
+    }
+  ],
+  "market_indicators": {
+    "sti": {
+      "value": "4,774.39",
+      "change_pct": -0.98,
+      "as_of": "Dec 21"
+    },
+    "sse_composite": {
+      "value": "3,624.26",
+      "change_pct": -0.09,
+      "as_of": "Dec 21"
+    },
+    "taiex": {
+      "value": "39,520.69",
+      "change_pct": 9.47,
+      "as_of": "Dec 21"
+    },
+    "usd_cny": {
+      "value": "6.7055",
+      "change_pct": 0.41,
+      "as_of": "Dec 21"
+    },
+    "hang_seng": {
+      "value": "22,214.80",
+      "change_pct": -0.53,
+      "as_of": "Dec 21"
+    },
+    "klci": {
+      "value": "1,509.67",
+      "change_pct": -0.85,
+      "as_of": "Dec 21"
+    },
+    "brent": {
+      "value": "88.55",
+      "change_pct": 2.75,
+      "as_of": "Dec 21"
+    },
+    "usd_cnh": {
+      "value": "6.7094",
+      "change_pct": -0.02,
+      "as_of": "Dec 21"
+    },
+    "usd_sgd": {
+      "value": "1.3011",
+      "change_pct": 0.15,
+      "as_of": "Dec 21"
+    },
+    "usd_idr": {
+      "value": "18426.0000",
+      "change_pct": 0.1,
+      "as_of": "Dec 21"
+    },
+    "usd_thb": {
+      "value": "34.1400",
+      "change_pct": 0.26,
+      "as_of": "Dec 21"
+    },
+    "usd_myr": {
+      "value": "4.1840",
+      "change_pct": 0.33,
+      "as_of": "Dec 21"
+    },
+    "usd_vnd": {
+      "value": "26120.0000",
+      "change_pct": 0.31,
+      "as_of": "Dec 21"
+    },
+    "usd_php": {
+      "value": "64.1520",
+      "change_pct": 0.21,
+      "as_of": "Dec 21"
+    },
+    "usd_twd": {
+      "value": "33.0220",
+      "change_pct": -0.1,
+      "as_of": "Dec 21"
+    },
+    "usd_hkd": {
+      "value": "7.8297",
+      "change_pct": -0.04,
+      "as_of": "Dec 21"
+    },
+    "usd_khr": {
+      "value": "4065.9300",
+      "change_pct": 0.15,
+      "as_of": "Dec 21"
+    },
+    "usd_lak": {
+      "value": "22510.4000",
+      "change_pct": 0.27,
+      "as_of": "Dec 21"
+    },
+    "usd_mmk": {
+      "value": "2093.6800",
+      "change_pct": 0.0,
+      "as_of": "Dec 21"
+    },
+    "usd_bnd": {
+      "value": "1.3009",
+      "change_pct": 3.39,
+      "as_of": "Dec 21"
+    },
+    "cgb_10y": {
+      "value": "—",
+      "change_pct": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "pboc_lpr": {
+      "lpr_1y": "—",
+      "lpr_5y": "—",
+      "as_of": "",
+      "unavailable": true
+    },
+    "china_cds": {
+      "value": "—",
+      "change_bps": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "gdp_yoy": {
+      "value": "—",
+      "period": "",
+      "source": "",
+      "unavailable": true
+    }
+  },
+  "story_count": 181,
+  "fx_as_of": "Dec 21",
+  "source_count": 245,
+  "web_url": "https://andysaulim.github.io/Daily-China-Digest/2026-12-21.html",
+  "pdf_url": "https://andysaulim.github.io/Daily-China-Digest/2026-12-21.pdf",
+  "archive_url": "https://andysaulim.github.io/Daily-China-Digest/archive.html",
+  "_word_count": 1581
+}
