@@ -1,0 +1,454 @@
+{
+  "digest_date": "Tuesday, December 22, 2026",
+  "re_line": "RE: China vows retaliation over US chip export curbs · Wang Huning wraps Vietnam visit, opens Cambodia leg · Zhao Leji's Indonesia visit readout",
+  "morning_memo": [
+    "China's foreign ministry spokesperson **Guo Jiakun** said Beijing will take \"resolute measures to firmly safeguard its sovereignty, security and development interests\" after the US Senate passed chip export control bills, per the Daily Tribune.",
+    "Vietnam's party chief and state president **To Lam** received CPPCC Chairman Wang Huning in Hanoi, with both sides highlighting a \"community with a shared future,\" according to Bao Quan doi nhan dan.",
+    "Cambodia's National Assembly President Khuon Sudary told visiting CPPCC Chairman Wang Huning the trip was a \"historic event\" cementing an \"iron friendship\", per Jian Hua Daily."
+  ],
+  "key_stat": {
+    "number": "35",
+    "label": "Chinese business deals signed at Indonesia-China business forum",
+    "context": "Indonesia's Investment Ministry said 35 business agreements between Indonesian and Chinese companies were signed at the 2026 Indonesia-China Business Forum, projected to absorb more than 30,000 domestic jobs.",
+    "source": "Kementerian Investasi dan Hilirisasi/BKPM",
+    "url": "https://bkpm.go.id/id/info/galeri/forum-bisnis-indonesia-tiongkok-2026"
+  },
+  "top_stories": [
+    {
+      "url": "https://www.idcpc.org.cn/ttxw_2992/wzxw/202612/t20261222_171111.html",
+      "source": "CPC International Department",
+      "category_tag": "Vietnam",
+      "headline": "Wang Huning completes Vietnam visit, meets To Lam and party leadership",
+      "body": "CPPCC Chairman **Wang Huning** led a CCP delegation on a \"formal friendly visit\" to Vietnam Dec 20-22, meeting party chief and president To Lam, Prime Minister Le Minh Hung, and National Assembly Chairman Tran Thanh Man, per the CPC International Department. To Lam said he hoped to \"maintain the positive momentum\" of party and state ties and welcomed China's record trade with Vietnam this year.",
+      "src_line": "CPC International Department",
+      "so_what": null,
+      "coverage": [
+        {
+          "place": "Vietnam",
+          "kind": "government",
+          "source": "Bộ Ngoại giao Việt Nam",
+          "line": "Vietnam's standing secretariat member Tran Cam Tu received Wang Huning, with both sides affirming deepened party ties, per the Vietnamese foreign ministry portal.",
+          "url": "https://vnoffice-taipei.mofa.gov.vn/web/guest/tin-chi-tiet/chi-tiet/thuong-truc-ban-bi-thu-tran-cam-tu-tiep-chu-tich-chinh-hiep-toan-quoc-trung-quoc-vuong-ho-ninh-64118-138.html",
+          "lang": "VI",
+          "original_headline": "Thường trực Ban Bí thư Trần Cẩm Tú tiếp Chủ tịch Chính hiệp toàn quốc Trung Quốc Vương Hộ Ninh"
+        }
+      ],
+      "lang": "ZH",
+      "original_headline": "王沪宁对越南进行正式友好访问"
+    },
+    {
+      "url": "https://www.jianhuadaily.com/20261222/383765",
+      "source": "柬华日报 Jian Hua Daily",
+      "category_tag": "Cambodia",
+      "headline": "Wang Huning opens Cambodia visit, meets parliament president",
+      "body": "National Assembly President Khuon Sudary received CPPCC Chairman **Wang Huning** in Phnom Penh on Dec 22, calling the visit a \"historic event\" that would strengthen the \"iron friendship\" between the two countries, per Jian Hua Daily. Both sides agreed to expand the \"2+2\" strategic dialogue mechanism into a \"3+3\" format covering diplomacy, defense and public security.",
+      "src_line": "柬华日报 Jian Hua Daily",
+      "so_what": null,
+      "coverage": [],
+      "lang": "ZH",
+      "original_headline": "坤淑达薇会见王沪宁 双方重申深化新时代全天候柬中命运共同体建设"
+    }
+  ],
+  "official_line": [
+    {
+      "speaker": "陈斌华 (Chen Binhua)",
+      "role": "Taiwan Affairs Office spokesperson",
+      "topic": "2027 cross-strait economic cooperation plans",
+      "statement": "The mainland side will, in line with its policy direction of expanding consumer demand, help Taiwanese businesspeople participate in different domestic demand markets.",
+      "original_zh": "大陆方面将结合扩大消费需求的政策方向，协助台商参与不同内需市场。",
+      "addressed_to": "Taiwan",
+      "context": "The TAO outlined six work directions for 2027 cross-strait economic cooperation at its Dec 16 regular briefing.",
+      "source": "国台办 (TAO)",
+      "url": "https://www.hkong.cn/2026/1222/81214.shtml"
+    }
+  ],
+  "prc_visits": [
+    {
+      "direction": "to_region",
+      "official": "Zhao Leji",
+      "title": "NPC Standing Committee Chairman",
+      "destination": "Indonesia",
+      "dates": "Dec 16-18",
+      "status": "concluded",
+      "detail": "Met Vice President Amran, MPR Chairman Muzani and DPD Chairman Nagamuddin, and held talks with House Speaker Puan Maharani in Jakarta.",
+      "source": "中国驻印尼大使馆",
+      "url": "https://id.china-embassy.gov.cn/zgyyn/202612/t20261222_12084118.htm",
+      "first_reported": "2026-12-22"
+    },
+    {
+      "direction": "to_region",
+      "official": "Wang Huning",
+      "title": "CPPCC Chairman",
+      "destination": "Vietnam",
+      "dates": "Dec 20-22",
+      "status": "concluded",
+      "detail": "Met party chief and President To Lam, Prime Minister Le Minh Hung, and National Assembly Chairman Tran Thanh Man in Hanoi.",
+      "source": "中共中央对外联络部",
+      "url": "https://www.idcpc.org.cn/ttxw_2992/wzxw/202612/t20261222_171111.html",
+      "first_reported": "2026-12-18"
+    },
+    {
+      "direction": "to_region",
+      "official": "Wang Huning",
+      "title": "CPPCC Chairman",
+      "destination": "Cambodia",
+      "dates": "Dec 22-23",
+      "status": "under way",
+      "detail": "Met National Assembly President Khuon Sudary and Prime Minister Hun Manet in Phnom Penh, agreeing to expand the \"2+2\" dialogue mechanism.",
+      "source": "柬华日报 Jian Hua Daily",
+      "url": "https://www.jianhuadaily.com/20261222/383765",
+      "first_reported": "2026-12-18"
+    }
+  ],
+  "calendar_watch": [
+    {
+      "month": "Jan",
+      "day": 1,
+      "headline": "Singapore takes ASEAN chair from the Philippines",
+      "detail": "Singapore assumes the 2027 ASEAN chairmanship and will host ASEAN-China South China Sea Code of Conduct talks."
+    },
+    {
+      "month": "Feb",
+      "day": 28,
+      "headline": "Taiwan's 228 Peace Memorial Day",
+      "detail": "Taiwan marks the anniversary of the 1947 incident."
+    }
+  ],
+  "taiwan_government": [],
+  "taiwan_press": [],
+  "india_government": [],
+  "india_press": [],
+  "sea_government": [
+    {
+      "url": "https://www.inquirer.net/499788/pcg-administers-emergency-aid-to-chinese-ship-captain/",
+      "source": "Inquirer.net",
+      "kicker": "PH Coast Guard",
+      "headline": "PCG administers emergency aid to Chinese ship captain",
+      "body_text": "The Philippine Coast Guard said it evacuated a 52-year-old Chinese captain complaining of \"heart palpitations\" from the coal-carrying MV Kang Hua off Eastern Samar for medical treatment.",
+      "country": "Philippines",
+      "relayed": true
+    },
+    {
+      "url": "https://thestandard.co/anutin-meets-tea-banh-cambodia-border/",
+      "source": "thestandard.co",
+      "kicker": "Thai Government",
+      "headline": "PM sees positive signal on land-sea border talks after lunch with Cambodian officials",
+      "body_text": "Prime Minister Anutin Charnvirakul said a lunch with Cambodian defense officials was a \"positive signal\" for reviving land and sea border negotiations and that he would meet Hun Manet in China, saying the conflict \"cannot be allowed to drag on.\"",
+      "country": "Thailand",
+      "lang": "TH",
+      "original_headline": "นายกฯ รับร่วมโต๊ะอาหาร ‘เตีย บัญ-เตีย เซ็ยฮา’ สัญญาณบวกฟื้นเจรจาเขตแดนบก-ทะเล เตรียมพบ ‘ฮุน มาเนต’ ที่จีน ย้ำไม่ปล่อยความขัดแย้งยืดเยื้อ",
+      "relayed": true
+    },
+    {
+      "url": "https://www.khaosod.co.th/politics/news_10509869",
+      "source": "ข่าวสด",
+      "kicker": "Thai Government",
+      "headline": "Anutin to fly to China for Dec 28-29 Mekong-Lancang framework meeting",
+      "body_text": "A government spokesperson told the cabinet that Prime Minister Anutin Charnvirakul will attend the Mekong-Lancang Cooperation framework meeting in China on December 28-29 to discuss environmental issues and regional transport links.",
+      "country": "Thailand",
+      "lang": "TH",
+      "original_headline": "อนุทิน เตรียมบินจีน ถกกรอบความร่วมมือแม่น้ำโขง-ล้านช้าง 27-28 ธ.ค.",
+      "relayed": true
+    }
+  ],
+  "sea_press": [
+    {
+      "url": "https://www.gmanetwork.com/news/topstories/regions/1013378/bi-arrests-chinese-man-for-overstaying-illegal-work-in-bohol/story/",
+      "source": "GMA Network",
+      "kicker": "Immigration",
+      "headline": "BI arrests Chinese man for overstaying, illegal work in Bohol",
+      "body_text": "The Bureau of Immigration said it arrested a 42-year-old Chinese national in Bohol whose work visa and Alien Employment Permit had expired, confirming \"unauthorized stay and employment.\"",
+      "country": "Philippines"
+    },
+    {
+      "url": "https://en.antaranews.com/news/451004/ri-to-form-task-force-securing-china-market-access-for-five-fruits",
+      "source": "Antara English (state-linked)",
+      "kicker": "Agriculture trade",
+      "headline": "RI to form task force securing China market access for five fruits",
+      "body_text": "Indonesia's quarantine agency said it plans to form a task force to follow up on talks with Chinese counterparts on market access for five fruit commodities.",
+      "country": "Indonesia",
+      "state_linked": true
+    },
+    {
+      "url": "https://www.cnbcindonesia.com/news/20261222154002-4-796401/perang-dagang-dar-der-dor-lagi-kongres-as-hukum-china",
+      "source": "CNBC Indonesia",
+      "kicker": "US chip law",
+      "headline": "Trade war flares again, US Congress \"punishes\" China",
+      "body_text": "CNBC Indonesia reported Beijing warned it would take \"tegas\" (firm) measures if the US chip export control bill, passed after the Nvidia spying scandal, takes effect.",
+      "country": "Indonesia",
+      "lang": "ID",
+      "original_headline": "Perang Dagang Dar-Der-Dor Lagi, Kongres AS \"Hukum\" China"
+    },
+    {
+      "url": "https://www.freemalaysiatoday.com/category/nation/2026/12/22/macc-hands-over-another-wanted-chinese-national-to-embassy",
+      "source": "Free Malaysia Today",
+      "kicker": "Anti-corruption",
+      "headline": "MACC hands over another wanted Chinese national to embassy",
+      "body_text": "The Malaysian Anti-Corruption Commission said it arrested a Chinese woman wanted by China's National Commission of Supervision and handed her to Chinese embassy officials at KLIA, the suspect's passport having been revoked by Chinese authorities.",
+      "country": "Malaysia"
+    },
+    {
+      "url": "https://www.orientaldaily.com.my/news/international/2026/12/22/872262",
+      "source": "東方日報 Oriental Daily",
+      "kicker": "US sanctions",
+      "headline": "US revokes visas of nine Latin America and Caribbean figures over \"assisting the CCP\"",
+      "body_text": "China's foreign ministry spokesperson Guo Jiakun said Beijing \"firmly opposes\" the US revoking visas of nine figures from Belize, Jamaica, Panama and Trinidad and Tobago accused of serving the Communist Party.",
+      "country": "Malaysia",
+      "lang": "ZH",
+      "original_headline": "涉嫌“协助中共” 美国吊销拉美和加勒比国家9人签证"
+    },
+    {
+      "url": "https://www.straitstimes.com/asia/east-asia/china-sick-pig-scandal-no-pork-from-heilongjiang-shipped-to-singapore-this-year-says-sfa",
+      "source": "Straits Times",
+      "kicker": "Food safety",
+      "headline": "No pork from Heilongjiang shipped to Singapore this year, says SFA",
+      "body_text": "The Singapore Food Agency said it contacted Chinese authorities to confirm none of its approved pork suppliers were affected by the Heilongjiang \"diseased pigs\" probe, noting the province is not accredited to export chilled or frozen pork.",
+      "country": "Singapore"
+    },
+    {
+      "url": "https://www.khaosod.co.th/sports/news_10510132",
+      "source": "ข่าวสด",
+      "kicker": "Athletics",
+      "headline": "Thai sprinter secures berth for 2027 World Athletics Championships in Beijing",
+      "body_text": "Thai runner Puripol Boonson ranked second in the world road-to-Beijing quota, guaranteeing his spot at the 2027 World Athletics Championships in Beijing, Khaosod reported.",
+      "country": "Thailand",
+      "lang": "TH",
+      "original_headline": "ภูริพล รั้งอันดับ 2 การันตีตั๋วกรีฑาชิงแชมป์โลก 2027 ที่ปักกิ่ง"
+    },
+    {
+      "url": "https://laotiantimes.com/2026/12/22/laos-largest-thermal-power-plant-signs-long-term-cooperation-deal-with-four-chinese-companies/",
+      "source": "Laotian Times",
+      "kicker": "Energy cooperation",
+      "headline": "Laos' largest thermal plant signs long-term deal with four Chinese companies",
+      "body_text": "Hongsa Power signed a long-term cooperation agreement with four Chinese engineering firms, including China National Electric Engineering Company, covering maintenance, equipment upgrades and technical training.",
+      "country": "Laos"
+    },
+    {
+      "url": "https://en.tatoli.tl/2026/12/21/govt-to-review-hong-kong-mou-amid-fraud-questions-over-ahketc-co-founder/22/",
+      "source": "Tatoli (Timor-Leste) (state-linked)",
+      "kicker": "Hong Kong MoU",
+      "headline": "Govt to review Hong Kong MoU amid fraud questions over AHKETC co-founder",
+      "body_text": "Foreign Minister Bendito Freitas said the Council of Ministers will review an MoU signed with the ASEAN-Hong Kong Economic and Trade Centre after questions arose over co-founder Liu Chi's past US fraud case.",
+      "country": "Timor-Leste",
+      "state_linked": true
+    }
+  ],
+  "sea_party": [
+    {
+      "url": "https://mccc.my/branch-activity-reports-cn/branch-sabah/%E4%B8%8E%E9%A9%AC%E6%9D%A5%E8%A5%BF%E4%BA%9A%E4%B8%AD%E8%B5%84%E4%BC%81%E4%B8%9A%E6%80%BB%E5%95%86%E4%BC%9A%E6%B2%99%E5%B7%B4%E5%88%86%E4%BC%9A%E8%BF%9B%E8%A1%8C%E4%BA%A4%E6%B5%81%E8%81%94%E8%B0%8A/",
+      "source": "马来西亚-中国总商会",
+      "kicker": "Malaysia-China Chamber",
+      "headline": "Malaysia-China Chamber of Commerce meets Sabah Chinese enterprise association",
+      "body_text": "The Malaysia-China Chamber of Commerce's Sabah branch held an exchange meeting with the Federation of Chinese Enterprises in Sabah to strengthen bilateral trade and investment ties.",
+      "country": "Malaysia",
+      "lang": "ZH",
+      "original_headline": "马来西亚-中国总商会与马来西亚中资企业总商会沙巴分会进行交流联谊"
+    }
+  ],
+  "sea_business": [
+    {
+      "url": "https://money.kompas.com/read/2026/12/21/163754326/kemendag-bidik-kopi-indonesia-tembus-pasar-china-dan-amerika-serikat",
+      "source": "Kompas.com",
+      "kicker": "Trade Ministry",
+      "headline": "Trade ministry targets Indonesian coffee breaking into China and US markets",
+      "body_text": "Deputy Trade Minister Dyah Roro Esti said coffee exports have risen significantly with new demand emerging in China and the US, as the ministry works to expand international market access.",
+      "country": "Indonesia",
+      "lang": "ID",
+      "original_headline": "Kemendag Bidik Kopi Indonesia Tembus Pasar China dan Amerika Serikat"
+    },
+    {
+      "url": "https://www.thairath.co.th/money/economics/global_economics/2979444",
+      "source": "Thairath.co.th",
+      "kicker": "Semiconductor trade",
+      "headline": "US Senate passes major chip export control bill, blocking China at every turn",
+      "body_text": "Thairath reported the US Senate unanimously passed three bills, the AI Overwatch Act, MATCH and Chip Security Act, to close export loopholes to China, with analysts watching for effects on third countries including Thailand.",
+      "country": "Thailand",
+      "lang": "TH",
+      "original_headline": "วุฒิสภาสหรัฐฯ ผ่านร่างคุมส่งออกชิปครั้งใหญ่ คุมตั้งแต่การขาย ผลิต ติดตาม สกัดจีนทุกทาง"
+    },
+    {
+      "url": "https://www.zaobao.com.sg/finance/singapore/story20261220-10175014",
+      "source": "联合早报",
+      "kicker": "Business China",
+      "headline": "Business China president on 20th anniversary: building cross-sector networks for new China ties",
+      "body_text": "Business China president Bee Yen Quek said the group will focus on expanding its network, Singapore-China business cooperation, youth training and AI as it approaches its 20th anniversary.",
+      "country": "Singapore",
+      "lang": "ZH",
+      "original_headline": "迎成立20周年里程碑 通商中国总裁郭碧叶：凝聚跨界人脉 为新中商界再创价值"
+    }
+  ],
+  "cn_investment": [
+    {
+      "url": "https://www.jianhuadaily.com/20261222/383687",
+      "source": "柬华日报",
+      "country": "Cambodia",
+      "investor": "Ningbo business delegation",
+      "project": "Green energy, EV logistics and industrial waste recycling, three new companies",
+      "amount": null,
+      "sector": "Energy/logistics",
+      "status": "announced",
+      "headline": "Ningbo business delegation plans to invest in three emerging sectors in Cambodia",
+      "body_text": "A Ningbo trade delegation told Cambodia's industry minister Han Vandy it plans to set up three companies covering solar/storage systems, EV charging infrastructure and metal waste recycling.",
+      "lang": "ZH",
+      "original_headline": "中国宁波企业计划在柬投资三大新兴领域"
+    },
+    {
+      "url": "https://www.cnbcindonesia.com/news/20261222084804-8-796205/video-ri-hong-kong-resmi-terapkan-transaksi-mata-uang-lokal",
+      "source": "CNBC Indonesia",
+      "country": "Indonesia",
+      "investor": "Hong Kong Monetary Authority / Bank Indonesia",
+      "project": "Local currency transaction framework between rupiah and offshore renminbi",
+      "amount": null,
+      "sector": "Finance",
+      "status": "signed",
+      "headline": "Indonesia and Hong Kong officially implement local currency transaction framework",
+      "body_text": "Bank Indonesia and the Hong Kong Monetary Authority implemented a local currency transaction framework allowing trade and investment settlement in rupiah and offshore renminbi.",
+      "lang": "ID",
+      "original_headline": "Video: RI-Hong Kong Resmi Terapkan Transaksi Mata Uang Lokal"
+    }
+  ],
+  "editorials": [
+    {
+      "url": "https://fulcrum.sg/article/aseanfocus/navigating-crosscurrents-charting-new-waters-the-philippines-and-aseans-future/",
+      "source": "Fulcrum",
+      "country": "Singapore",
+      "kind": "think tank",
+      "author": "Aries A. Arugay",
+      "headline": "Navigating Crosscurrents, Charting New Waters: The Philippines and ASEAN's Future",
+      "quote": "Manila delivered where ASEAN works best: addressing emerging transnational issues and deepening cooperation.",
+      "original_quote": null
+    }
+  ],
+  "market_indicators": {
+    "hang_seng": {
+      "value": "22,230.68",
+      "change_pct": 0.47,
+      "as_of": "Dec 22"
+    },
+    "sse_composite": {
+      "value": "3,603.06",
+      "change_pct": -0.53,
+      "as_of": "Dec 22"
+    },
+    "brent": {
+      "value": "89.71",
+      "change_pct": 0.06,
+      "as_of": "Dec 22"
+    },
+    "usd_cny": {
+      "value": "6.6940",
+      "change_pct": -0.1,
+      "as_of": "Dec 22"
+    },
+    "sti": {
+      "value": "4,784.02",
+      "change_pct": 0.51,
+      "as_of": "Dec 22"
+    },
+    "taiex": {
+      "value": "38,667.49",
+      "change_pct": 4.89,
+      "as_of": "Dec 22"
+    },
+    "usd_cnh": {
+      "value": "6.7084",
+      "change_pct": 0.01,
+      "as_of": "Dec 22"
+    },
+    "usd_hkd": {
+      "value": "7.8336",
+      "change_pct": -0.01,
+      "as_of": "Dec 22"
+    },
+    "usd_myr": {
+      "value": "4.1735",
+      "change_pct": -0.07,
+      "as_of": "Dec 22"
+    },
+    "usd_sgd": {
+      "value": "1.3004",
+      "change_pct": 0.02,
+      "as_of": "Dec 22"
+    },
+    "usd_twd": {
+      "value": "33.1080",
+      "change_pct": 0.01,
+      "as_of": "Dec 22"
+    },
+    "usd_thb": {
+      "value": "34.0400",
+      "change_pct": 0.24,
+      "as_of": "Dec 22"
+    },
+    "usd_idr": {
+      "value": "18430.0000",
+      "change_pct": 0.16,
+      "as_of": "Dec 22"
+    },
+    "usd_php": {
+      "value": "64.1850",
+      "change_pct": 0.63,
+      "as_of": "Dec 22"
+    },
+    "usd_khr": {
+      "value": "4063.9320",
+      "change_pct": 3.48,
+      "as_of": "Dec 22"
+    },
+    "usd_vnd": {
+      "value": "26120.0000",
+      "change_pct": 0.29,
+      "as_of": "Dec 22"
+    },
+    "usd_lak": {
+      "value": "22487.8000",
+      "change_pct": 3.16,
+      "as_of": "Dec 22"
+    },
+    "usd_mmk": {
+      "value": "2093.6800",
+      "change_pct": 0.0,
+      "as_of": "Dec 22"
+    },
+    "usd_bnd": {
+      "value": "1.3002",
+      "change_pct": 3.54,
+      "as_of": "Dec 22"
+    },
+    "klci": {
+      "value": "1,526.32",
+      "change_pct": 0.9,
+      "as_of": "Dec 22"
+    },
+    "cgb_10y": {
+      "value": "—",
+      "change_pct": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "pboc_lpr": {
+      "lpr_1y": "3.00%",
+      "lpr_5y": "3.50%",
+      "as_of": "Dec 22"
+    },
+    "china_cds": {
+      "value": "—",
+      "change_bps": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "gdp_yoy": {
+      "value": "—",
+      "period": "",
+      "source": "",
+      "unavailable": true
+    }
+  },
+  "story_count": 178,
+  "fx_as_of": "Dec 22",
+  "source_count": 240,
+  "web_url": "https://andysaulim.github.io/Daily-China-Digest/2026-12-22.html",
+  "pdf_url": "https://andysaulim.github.io/Daily-China-Digest/2026-12-22.pdf",
+  "archive_url": "https://andysaulim.github.io/Daily-China-Digest/archive.html",
+  "_word_count": 1599
+}

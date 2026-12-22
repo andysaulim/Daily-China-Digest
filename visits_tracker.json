@@ -2,41 +2,16 @@
  "visits": [
   {
    "direction": "to_region",
-   "official": "Lu Shan",
-   "title": "Shanghai Vice Mayor",
-   "destination": "Taiwan",
-   "status": "under way",
-   "detail": "Led a Chinese delegation to Taiwan for a rare bilateral exchange and to attend an annual city forum hosted by the Taipei city government.",
-   "source": "Daily Tribune",
-   "url": "https://tribune.net.ph/2026/12/15/china-taiwan-cross-strait-city-forum",
-   "first_reported": "2026-12-15",
-   "last_reported": "2026-12-17"
-  },
-  {
-   "direction": "to_region",
-   "official": "Wang Huning",
-   "title": "Politburo Standing Committee member, CPPCC Chairman",
-   "destination": "Cambodia",
-   "dates": "Dec 22-23",
-   "status": "announced",
-   "detail": "Will lead a CCP delegation to Cambodia at the invitation of the Cambodian People's Party, per the Party's International Department.",
-   "source": "东盟头条",
-   "url": "https://www.aseantop.com/post/37054",
-   "first_reported": "2026-12-18",
-   "last_reported": "2026-12-20"
-  },
-  {
-   "direction": "to_region",
    "official": "Wang Huning",
    "title": "CPPCC Chairman",
-   "destination": "Vietnam",
-   "dates": "Dec 20-22",
+   "destination": "Cambodia",
+   "dates": "Dec 22-23",
    "status": "under way",
-   "detail": "Met party chief and state president To Lam and Prime Minister Le Minh Hung in Hanoi, with both sides hailing \"good, comprehensive development\" of ties.",
-   "source": "VietNamNet",
-   "url": "https://vietnamnet.vn/trung-quoc-luon-uu-tien-phat-trien-quan-he-voi-viet-nam-2587237.html",
+   "detail": "Met National Assembly President Khuon Sudary and Prime Minister Hun Manet in Phnom Penh, agreeing to expand the \"2+2\" dialogue mechanism.",
+   "source": "柬华日报 Jian Hua Daily",
+   "url": "https://www.jianhuadaily.com/20261222/383765",
    "first_reported": "2026-12-18",
-   "last_reported": "2026-12-21"
+   "last_reported": "2026-12-22"
   }
  ]
 }
