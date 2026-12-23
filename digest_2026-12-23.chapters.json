@@ -1,0 +1,68 @@
+{
+ "version": "1.2.0",
+ "chapters": [
+  {
+   "startTime": 0.0,
+   "title": "Today's headlines",
+   "endTime": 29.68
+  },
+  {
+   "startTime": 29.68,
+   "title": "The morning memo",
+   "endTime": 65.66
+  },
+  {
+   "startTime": 65.66,
+   "title": "TAO slams Tainan's Abe Shinzo memorial statue as \"selling out Taiwan…",
+   "url": "https://global.hk01.com/%E5%8D%B3%E6%97%B6%E4%B8%AD%E5%9B%BD/60425237/%E5%9B%BD%E5%8F%B0%E5%8A%9E%E6%89%B9%E5%8F%B0%E5%8D%97%E8%AE%BE%E7%AB%8B%E5%AE%89%E5%80%8D%E6%99%8B%E4%B8%89%E7%BA%AA%E5%BF%B5%E9%93%9C%E5%83%8F-%E6%96%A5-%E5%AA%9A%E6%97%A5%E5%8D%96%E5%8F%B0-%E6%B3%A8%E5%AE%9A%E5%A4%B1%E8%B4%A5",
+   "endTime": 94.71
+  },
+  {
+   "startTime": 94.71,
+   "title": "Beijing sets Dec 27-29 Lancang-Mekong Leaders' Meeting in Guilin",
+   "url": "https://osaka.china-consulate.gov.cn/fyrth/202612/t20261223_12085110.htm",
+   "endTime": 131.93
+  },
+  {
+   "startTime": 131.93,
+   "title": "China Coast Guard reports patrols near Ren'ai Jiao, Xianbin Jiao",
+   "url": "http://news.fjsen.com/2026-12/23/content_32303348.htm",
+   "endTime": 153.03
+  },
+  {
+   "startTime": 153.03,
+   "title": "Number of the day",
+   "endTime": 177.02
+  },
+  {
+   "startTime": 177.02,
+   "title": "Visits",
+   "endTime": 222.61
+  },
+  {
+   "startTime": 222.61,
+   "title": "Chinese investment. Huakang Clean broke ground…",
+   "endTime": 250.45
+  },
+  {
+   "startTime": 250.45,
+   "title": "Southeast Asia",
+   "endTime": 634.75
+  },
+  {
+   "startTime": 634.75,
+   "title": "What Beijing said",
+   "endTime": 703.13
+  },
+  {
+   "startTime": 703.13,
+   "title": "Coming up",
+   "endTime": 716.28
+  },
+  {
+   "startTime": 716.28,
+   "title": "Close",
+   "endTime": 728.35
+  }
+ ]
+}

@@ -358,5 +358,35 @@
     "transcript": "digest_2026-12-20.vtt",
     "chapters": "digest_2026-12-20.chapters.json",
     "page": "listen/2026-12-20.html"
+  },
+  {
+    "date": "2026-12-23",
+    "title": "China Daily Brief | Wednesday, December 23",
+    "summary": "The Taiwan Affairs Office blasts Tainan Abe statue as \"selling out Taiwan\", Beijing sets December 27 to 29 Lancang-Mekong summit in Guilin, China Coast Guard patrols Ren'ai Jiao, Xianbin Jiao in South China Sea.",
+    "file": "digest_2026-12-23.mp3",
+    "bytes": 5827983,
+    "seconds": 728,
+    "script": "assembled",
+    "transcript_text": "digest_2026-12-23.txt",
+    "notes": [
+      {
+        "headline": "TAO slams Tainan's Abe Shinzo memorial statue as \"selling out Taiwan to flatter Japan\"",
+        "source": "Hong Kong 01 (state-linked)",
+        "url": "https://global.hk01.com/%E5%8D%B3%E6%97%B6%E4%B8%AD%E5%9B%BD/60425237/%E5%9B%BD%E5%8F%B0%E5%8A%9E%E6%89%B9%E5%8F%B0%E5%8D%97%E8%AE%BE%E7%AB%8B%E5%AE%89%E5%80%8D%E6%99%8B%E4%B8%89%E7%BA%AA%E5%BF%B5%E9%93%9C%E5%83%8F-%E6%96%A5-%E5%AA%9A%E6%97%A5%E5%8D%96%E5%8F%B0-%E6%B3%A8%E5%AE%9A%E5%A4%B1%E8%B4%A5"
+      },
+      {
+        "headline": "Beijing sets Dec 27-29 Lancang-Mekong Leaders' Meeting in Guilin",
+        "source": "Chinese Ministry of Foreign Affairs",
+        "url": "https://osaka.china-consulate.gov.cn/fyrth/202612/t20261223_12085110.htm"
+      },
+      {
+        "headline": "China Coast Guard reports patrols near Ren'ai Jiao, Xianbin Jiao",
+        "source": "China Coast Guard (state-linked)",
+        "url": "http://news.fjsen.com/2026-12/23/content_32303348.htm"
+      }
+    ],
+    "transcript": "digest_2026-12-23.vtt",
+    "chapters": "digest_2026-12-23.chapters.json",
+    "page": "listen/2026-12-23.html"
   }
 ]
