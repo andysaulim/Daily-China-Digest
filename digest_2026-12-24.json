@@ -1,0 +1,500 @@
+{
+  "digest_date": "Thursday, December 24, 2026",
+  "re_line": "China claims nine-dash line research rights · Lancang-Mekong summit guest list set, Myanmar chief to attend · US-China trade truce extended six months",
+  "morning_memo": [
+    "The **Manila Times** reports a Washington-based maritime research group found China is asserting a right to conduct \"unauthorized marine scientific research\" throughout its nine-dash line claim, including waters in the Philippines' exclusive economic zone.",
+    "China's commerce ministry confirmed the US-China trade truce extension will run until *July 10, 2027*, while MOFA spokesperson **Guo Jiakun** warned Beijing will \"resolutely counter\" any implementation of the US chip export bill.",
+    "Myanmar's junta announced President **Min Aung Hlaing** will attend the fifth Lancang-Mekong Cooperation Leaders' Meeting in Guilin Dec 27-29, reported by The Irrawaddy amid \"lingering disagreements\" with Beijing over trade route reopenings."
+  ],
+  "key_stat": null,
+  "top_stories": [
+    {
+      "url": "https://www.manilatimes.net/2026/12/24/news/national/china-claims-research-rights-in-west-ph-sea/2496938",
+      "source": "Manila Times",
+      "category_tag": "Philippines",
+      "headline": "China claims marine research rights across nine-dash line, including PH EEZ",
+      "body": "A Washington-based maritime research group found China is asserting a right to conduct unauthorized marine scientific research without the Philippines' permission throughout its nine-dash line claim in the South China Sea, including waters within the country's exclusive economic zone, the Manila Times reported.",
+      "src_line": "Manila Times",
+      "so_what": null,
+      "coverage": []
+    },
+    {
+      "url": "https://www.irrawaddy.com/news/burma/min-aung-hlaing-to-visit-china-again-for-mekong-summit.html",
+      "source": "The Irrawaddy",
+      "category_tag": "Southeast Asia",
+      "headline": "Min Aung Hlaing set to attend Lancang-Mekong summit in Guilin amid trade route dispute",
+      "body": "China's Foreign Ministry announced Myanmar junta chief Min Aung Hlaing will attend the fifth Lancang-Mekong Cooperation Leaders' Meeting in Guilin from Dec 27-29, The Irrawaddy reported, noting lingering disagreements between Beijing and the regime over the reopening of key trade routes through resistance-controlled territory. Premier Li Qiang and Thai PM Anutin Charnvirakul will co-chair the gathering.",
+      "src_line": "The Irrawaddy",
+      "so_what": "The Lancang-Mekong Leaders' Meeting runs Dec 27-29 in Guilin.",
+      "coverage": [
+        {
+          "place": "Laos",
+          "kind": "press",
+          "source": "KPL (Lao News Agency) (state-linked)",
+          "line": "Lao state media reports PM Saleumxay Kommasith will lead a delegation to the summit, calling it the 5th Mekong-Lancang Cooperation Leaders' Summit.",
+          "url": "https://kpl.gov.la/En/detail.aspx?id=112572",
+          "state_linked": true
+        },
+        {
+          "place": "Vietnam",
+          "kind": "government",
+          "source": "Government of Vietnam, via Báo Tuổi Trẻ",
+          "line": "Vietnamese state media reports PM Le Minh Hung will attend the Mekong-Lancang Cooperation summit in China from Dec 27-28.",
+          "url": "https://tuoitre.vn/thu-tuong-le-minh-hung-sap-du-hoi-nghi-cap-cao-hop-tac-mekong-lan-thuong-tai-trung-quoc-100261223205727681.htm",
+          "lang": "VI",
+          "original_headline": "Thủ tướng Lê Minh Hưng sắp dự hội nghị cấp cao Hợp tác Mekong - Lan Thương tại Trung Quốc"
+        }
+      ]
+    }
+  ],
+  "official_line": [
+    {
+      "speaker": "Guo Jiakun",
+      "role": "MOFA Spokesperson",
+      "topic": "Lancang-Mekong Cooperation summit",
+      "statement": "China looks forward to consolidating mutual trust with Mekong countries, building consensus, fostering synergy, and deepening cooperation in areas such as political security, economic and trade connectivity, innovation-driven development, environmental protection and people-to-people exchanges.",
+      "original_zh": null,
+      "addressed_to": "ASEAN",
+      "context": "China's Foreign Ministry announced Premier Li Qiang will co-chair the fifth Lancang-Mekong Cooperation Leaders' Meeting in Guilin Dec 27-29 with Thailand's prime minister.",
+      "source": "MOFA Spokesperson",
+      "url": "https://zm.china-embassy.gov.cn/eng/fyrth/202612/t20261223_12085118.htm"
+    },
+    {
+      "speaker": "陈斌华 (Chen Binhua)",
+      "role": "国台办发言人 (TAO Spokesperson)",
+      "topic": "Taiwan artists facing threats over mainland congress attendance",
+      "statement": "The DPP authorities have gone against the shared aspiration of compatriots on both sides of the strait for exchanges, cooperation, and peaceful development, and this is unpopular. The mainland side welcomes more Taiwan literary and artistic workers to actively participate in the cause of Chinese literature and art, and to work alongside mainland literary and artistic workers to immerse themselves in life and refine their craft.",
+      "original_zh": "民进党当局违背两岸同胞希望交流合作、和平发展的共同愿望，不得人心。大陆方面欢迎更多台湾文艺工作者积极参与中华文艺事业，与大陆文艺工作者一道深入生活、精耕细作。",
+      "addressed_to": "Taiwan",
+      "context": "Taiwan's Mainland Affairs Council threatened to penalize Taiwanese artists attending China's literary and writers' congresses.",
+      "source": "国台办 (TAO ZH)",
+      "url": "https://www.fj.chinanews.com.cn/news/2026/2026-12-24/595848.html"
+    },
+    {
+      "speaker": "Chen Binhua",
+      "role": "Taiwan Affairs Office spokesperson",
+      "topic": "Shanghai-Taipei City Forum preparations",
+      "statement": "Shanghai and Taipei have maintained close communication, continuously overcoming artificially created difficulties and interference to advance preparatory work.",
+      "original_zh": "上海、台北两市一直保持着密切沟通，持续克服人为制造的困难和干扰，努力推进筹备工作。",
+      "addressed_to": "Taiwan",
+      "context": "Asked about setbacks in organizing the 2026 Shanghai-Taipei City Forum held the same day in Taiwan.",
+      "source": "国台办 (TAO ZH)",
+      "url": "https://www.fj.chinanews.com.cn/news/2026/2026-12-24/595848.html"
+    },
+    {
+      "speaker": "Chen Binhua",
+      "role": "Taiwan Affairs Office spokesperson",
+      "topic": "Taiwan's Mainland Affairs Council remarks on cross-strait \"tacit understanding\"",
+      "statement": "The DPP authorities deliberately create the illusion that normal cross-strait exchanges can be conducted without recognizing the '1992 Consensus', which is purely misleading.",
+      "original_zh": "民进党当局蓄意制造不认同\"九二共识\"也能开展两岸正常交流的假象，纯属混淆视听。",
+      "addressed_to": "Taiwan",
+      "context": "Responding to Taiwan's Mainland Affairs Council comments suggesting there is some cross-strait \"tacit understanding\".",
+      "source": "国台办 (TAO ZH)",
+      "url": "https://www.fj.chinanews.com.cn/news/2026/2026-12-24/595848.html"
+    },
+    {
+      "speaker": "Chen Binhua",
+      "role": "Taiwan Affairs Office spokesperson",
+      "topic": "Taiwan's electricity shortages and TSMC overseas plants",
+      "statement": "The structural problems facing Taiwan's economic development can be fully resolved through strengthening cross-strait cooperation and achieving full connectivity wherever possible.",
+      "original_zh": "台湾经济发展面临的结构性问题，完全可以通过加强两岸合作、实现应通尽通获得解决。",
+      "addressed_to": "Taiwan",
+      "context": "Asked about TSMC founder Zhang Zhongmou's comments linking the firm's overseas plants to Taiwan's power shortages.",
+      "source": "国台办 (TAO ZH)",
+      "url": "https://www.fj.chinanews.com.cn/news/2026/2026-12-24/595848.html"
+    }
+  ],
+  "prc_visits": [
+    {
+      "direction": "to_region",
+      "official": "王沪宁 (Wang Huning)",
+      "title": "中共中央政治局常委、全国政协主席 (Politburo Standing Committee member, CPPCC Chairman)",
+      "destination": "Vietnam",
+      "dates": "Dec 20-22",
+      "status": "concluded",
+      "detail": "Wang Huning met Vietnamese Party chief To Lam, PM Le Minh Hung, and National Assembly Chairman Tran Thanh Man in Hanoi, Vietnamese state media reported.",
+      "source": "Báo Tuổi Trẻ",
+      "url": "https://tuoitre.vn/tong-bi-thu-chu-tich-nuoc-to-lam-tiep-chu-tich-chinh-hiep-toan-quoc-trung-quoc-100261221192806173.htm",
+      "first_reported": "2026-12-24"
+    },
+    {
+      "direction": "to_region",
+      "official": "Zhao Leji",
+      "title": "Chairman of China's parliament",
+      "destination": "Indonesia",
+      "dates": "",
+      "status": "concluded",
+      "detail": "Zhao Leji visited an Indonesia-China bilateral forum and stopped at a baby-diaper company's exhibition stand, Kompas reported.",
+      "source": "Biz Kompas",
+      "url": "https://biz.kompas.com/read/2026/12/21/193735528/makuku-pamerkan-popok-comfort-fit-pop-mart-di-forum-indonesia-dan-china",
+      "first_reported": "2026-12-24"
+    },
+    {
+      "direction": "to_region",
+      "official": "Wang Huning",
+      "title": "Member of the CPC Politburo Standing Committee, Chairman of the CPPCC National Committee",
+      "destination": "Cambodia",
+      "dates": "Dec 22-23",
+      "status": "concluded",
+      "detail": "Met King Norodom Sihamoni, Senate President Hun Sen and Prime Minister Hun Manet, both sides hailing “ironclad” friendship and over $20 billion in bilateral trade.",
+      "source": "东盟头条 (ASEAN Toutiao)",
+      "url": "https://www.aseantop.com/post/37264",
+      "first_reported": "2026-12-24"
+    },
+    {
+      "direction": "to_region",
+      "official": "Liu Haixing",
+      "title": "Minister, International Department of the CPC Central Committee",
+      "destination": "Cambodia",
+      "dates": "Dec 23",
+      "status": "concluded",
+      "detail": "Liu Haixing co-presided over the plaque-unveiling of the new Cambodia-China Research Centre for Party and State Governance in Phnom Penh.",
+      "source": "Ministry of Information (Cambodia)",
+      "url": "https://www.information.gov.kh/articles/209481",
+      "first_reported": "2026-12-24"
+    }
+  ],
+  "calendar_watch": [
+    {
+      "month": "Dec",
+      "day": 27,
+      "headline": "Fifth Lancang-Mekong Cooperation Leaders' Meeting opens in Guilin",
+      "detail": "Premier Li Qiang and Thai PM Anutin Charnvirakul co-chair the summit through Dec 29, with leaders of Cambodia, Laos, Myanmar and Vietnam attending."
+    },
+    {
+      "month": "Jan",
+      "day": 1,
+      "headline": "Singapore takes ASEAN chair from the Philippines",
+      "detail": "Singapore begins its 2027 ASEAN chairmanship, hosting ASEAN-China meetings and South China Sea Code of Conduct talks."
+    },
+    {
+      "month": "Jan",
+      "day": 26,
+      "headline": "India's Republic Day",
+      "detail": "India marks Republic Day on Jan 26 2027."
+    },
+    {
+      "month": "Feb",
+      "day": 28,
+      "headline": "Taiwan's 228 Peace Memorial Day",
+      "detail": "Taiwan observes its annual 228 Peace Memorial Day."
+    }
+  ],
+  "taiwan_government": [],
+  "taiwan_press": [],
+  "india_government": [],
+  "india_press": [],
+  "sea_government": [
+    {
+      "url": "https://vnembassy-beijing.mofa.gov.vn/web/guest/tin-chi-tiet/chi-tiet/hoi-thao-khoa-hoc-quoc-te-ve-bien-dong-lan-thu-18-khai-mac-tai-ha-noi-62676-140.html",
+      "source": "Đại sứ quán Việt Nam tại Trung Quốc",
+      "kicker": "Vietnam MOFA",
+      "headline": "18th International Workshop on the South China Sea Opens in Hanoi",
+      "body_text": "Vietnam's foreign ministry reports experts at the 18th international workshop on \"Competition, Connectivity and Cooperation\" discussed how maritime security, energy security and supply chains intersect in the South China Sea.",
+      "country": "Vietnam",
+      "lang": "VI",
+      "original_headline": "Hội thảo khoa học quốc tế về Biển Đông lần thứ 18 khai mạc tại Hà Nội"
+    },
+    {
+      "url": "https://thaiembbeij.org/th/activity/%E0%B9%80%E0%B8%AD%E0%B8%81%E0%B8%AD%E0%B8%B1%E0%B8%84%E0%B8%A3%E0%B8%A3%E0%B8%B2%E0%B8%8A%E0%B8%97%E0%B8%B9%E0%B8%95-%E0%B8%93-%E0%B8%81%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B8%9B%E0%B8%B1%E0%B8%81-80/",
+      "source": "สถานเอกอัครราชทูต ณ กรุงปักกิ่ง",
+      "kicker": "Royal Thai Embassy in Beijing",
+      "headline": "Thai Ambassador in Beijing Signs Convention on International Mediation Organization",
+      "body_text": "Ambassador Chatchai Viriyavejakul signed, on behalf of Thailand's government, the Convention on the Establishment of the International Organization for Mediation at China's foreign ministry, with Thailand to deposit an instrument of accession with Beijing as depositary.",
+      "country": "Thailand",
+      "lang": "TH",
+      "original_headline": "เอกอัครราชทูต ณ กรุงปักกิ่ง ป็นผู้แทนรัฐบาลไทยลงนาม ในอนุสัญญาว่าด้วยการจัดตั้งองค์การเพื่อการไกล่เกลี่ยระหว่างประเทศ"
+    }
+  ],
+  "sea_press": [
+    {
+      "url": "https://www.malaysiakini.com/news/917150-no-extension-of-johor-rare-earth-project-eia-feedback-period-use-current-timeframe-well-says-doe",
+      "source": "Malaysiakini",
+      "kicker": "Rare earth mining",
+      "headline": "No extension of Johor rare earth project EIA feedback period, use current timeframe well, says DOE",
+      "body_text": "Malaysia's Department of Environment said any extension of the public feedback period on the contested Johor rare earth mining project's environmental impact assessment is subject to existing rules.",
+      "country": "Malaysia"
+    },
+    {
+      "url": "http://www.bernama.com/en/news.php?id=2651693",
+      "source": "Bernama (state-linked)",
+      "kicker": "Chip smuggling",
+      "headline": "Singapore To Charge Megaspeed, Cloud Firm At Centre Of Nvidia Chip-Smuggling Scandal",
+      "body_text": "Bernama reports Singapore will charge cloud-computing firm Megaspeed with offences linked to handling criminal proceeds, escalating action against a company accused of helping smuggle advanced Nvidia chips to China.",
+      "country": "Malaysia",
+      "state_linked": true
+    },
+    {
+      "url": "https://www.thaipbsworld.com/world/574725",
+      "source": "Thai PBS World",
+      "kicker": "Mining runoff",
+      "headline": "Thailand acts to curb toxic runoff from rare earth mines in Myanmar",
+      "body_text": "Reports of arsenic-laced tap water and mutated fish have prompted Thailand to seek help from China, \"the main destination for raw ore from the mines,\" in curbing toxic mining runoff from Myanmar and Laos.",
+      "country": "Thailand"
+    },
+    {
+      "url": "https://www.matichon.co.th/politics/news_6025876",
+      "source": "มติชน Matichon",
+      "kicker": "Rail link",
+      "headline": "Anutin discusses drug crackdown with Lao deputy PM, pushes Nong Khai-Vientiane railway linking Thailand-Laos-China",
+      "body_text": "A government spokesperson said the Prime Minister and Lao Deputy PM Thongsavanh Phomvihane discussed joint anti-drug efforts and advancing the rail line meant to connect Thailand, Laos and China.",
+      "country": "Thailand",
+      "lang": "TH",
+      "original_headline": "อนุทิน หารือ รองนายกฯ ลาว ลุยปราบยาเสพติด ดันรถไฟหนองคาย-เวียงจันทน์ เชื่อมไทย-ลาว-จีน"
+    },
+    {
+      "url": "https://kiripost.com/stories/beijing-reaffirms-support-for-cambodias-infrastructure-ambitions-and-agricultural-export-growth",
+      "source": "Kiripost",
+      "kicker": "Infrastructure",
+      "headline": "Beijing Reaffirms Support for Cambodia's Infrastructure Ambitions and Agricultural Export Growth",
+      "body_text": "Kiripost reports China reaffirmed commitment to supporting the Funan Techo projects and expanding Cambodia's agricultural exports, as both sides seek to translate their \"longstanding partnership\" into economic benefits.",
+      "country": "Cambodia"
+    },
+    {
+      "url": "https://kiripost.com/stories/chinas-commerce-ministry-confirms-china-us-trade-truce-will-extend-for-6-months-until-july",
+      "source": "Kiripost",
+      "kicker": "",
+      "headline": "China's Commerce Ministry Confirms China-US Trade Truce Will Extend for 6 Months Until July",
+      "body_text": "Kiripost reports China's Commerce Ministry confirmed the trade truce extension will last until July, following Trump's meeting with Xi Jinping.",
+      "country": "Cambodia"
+    },
+    {
+      "url": "https://www.bnionline.net/en/news/arrest-103-chinese-telecom-scammers-laihka-forest-sparks-suspicions-armed-group-links",
+      "source": "Burma News International",
+      "kicker": "Scam networks",
+      "headline": "Arrest of 103 Chinese Telecom Scammers in Laihka Forest Sparks Suspicions of Armed Group Links",
+      "body_text": "Junta forces detained 103 Chinese nationals running telecom scams in a remote forested part of southern Shan State, with residents saying the suspects \"didn't just walk in\" given the difficulty of reaching the area unaided.",
+      "country": "Myanmar"
+    }
+  ],
+  "sea_party": [
+    {
+      "url": "https://www.cpp.org.kh/en/details/493564",
+      "source": "Cambodian People's Party (EN) (state-linked)",
+      "kicker": "Cambodian People's Party",
+      "headline": "Hun Sen, Wang Huning Welcome Growth in Cambodia-China Economic and Trade Cooperation",
+      "body_text": "CPP spokesperson Chea Thyrith said Senate President Hun Sen told Wang Huning that China \"was Cambodia's most trusted friend\" as bilateral trade exceeded $20 billion in the first 11 months of 2026.",
+      "country": "Cambodia",
+      "state_linked": true
+    }
+  ],
+  "sea_business": [
+    {
+      "url": "https://www.vcci.com.vn/en/news/vcci-va-cccv-thuc-day-ket-noi-thuc-chat-huong-toi-apec-2027",
+      "source": "VCCI (state-linked)",
+      "kicker": "Chamber of commerce",
+      "headline": "VCCI and the Chinese Business Association in Vietnam Push Substantive Connections Toward APEC 2027",
+      "body_text": "VCCI chairman Pham Quang Dung met Chinese Business Association in Vietnam chairman Ton Phong Loi to deepen business-to-business links and \"more substantive investment cooperation\" ahead of APEC 2027.",
+      "country": "Vietnam",
+      "lang": "VI",
+      "original_headline": "VCCI và CCCV thúc đẩy kết nối thực chất, hướng tới APEC 2027",
+      "state_linked": true
+    },
+    {
+      "url": "https://www.orientaldaily.com.my/news/nation/2026/12/22/872301",
+      "source": "马来西亚东方日报",
+      "kicker": "Durian trade",
+      "headline": "Chinese Love Malaysian Fresh Durian: New Ambassador Yao Wen Says Imports Surged 330% in First Nine Months",
+      "body_text": "China's new ambassador Yao Wen said fresh durian imports from Malaysia jumped 330% this year but still fall short of demand, urging Malaysians to \"grow more durians, export more to China.\"",
+      "country": "Malaysia",
+      "lang": "ZH",
+      "original_headline": "中国人爱吃大马榴梿鲜果 姚文：今年首9月进口量激增330%"
+    },
+    {
+      "url": "https://www.khaosod.co.th/technologychaoban/techno-news/article_353764",
+      "source": "ข่าวสด",
+      "kicker": "Sugar exports",
+      "headline": "ACFS, Agriculture Department Push Thai Processed Sugar Back Into Chinese Market, Eyeing 30-Billion-Baht Export Revival",
+      "body_text": "Thailand's National Bureau of Agricultural Commodity and Food Standards is working to restore market access for Thai syrup products in China, projecting a revival worth over 30 billion baht ($885 million) for sugar producers.",
+      "country": "Thailand",
+      "lang": "TH",
+      "original_headline": "มกอช. ผนึก กรมวิชาการเกษตร เร่งดันน้ำตาลแปรรูปไทยคืนตลาดจีน ลุ้นฟื้นส่งออกกว่า 3 หมื่นล้านบาท"
+    }
+  ],
+  "cn_investment": [
+    {
+      "url": "https://www.khaosod.co.th/sentangsedtee/sentang-news/article_333483",
+      "source": "ข่าวสด",
+      "country": "Thailand",
+      "investor": "Hisense",
+      "project": "Hisense Smart Manufacturing Industrial Park, Amata City Chonburi 2",
+      "amount": "4,700 million baht ($139 million)",
+      "sector": "Appliances",
+      "status": "opened",
+      "headline": "Why Thailand? Behind Hisense's 4.7-Billion-Baht Deal for ASEAN's Largest Production Base",
+      "body_text": "Hisense opened a 4,700-million-baht \"Smart Manufacturing Industrial Park\" on 400 rai at Amata City Chonburi 2, producing 2.7 million refrigerators and washing machines yearly for export.",
+      "lang": "TH",
+      "original_headline": "ทำไมต้องไทย? เบื้องหลังดีลยักษ์ 4,700 ล้าน ‘Hisense’ ยักษ์ใหญ่เครื่องใช้ไฟฟ้าจีน เลือกชลบุรีเป็นฐานผลิตใหญ่สุดในอาเซียน ลุยส่งออกทั่วโลก"
+    },
+    {
+      "url": "https://kpl.gov.la/En/detail.aspx?id=112574",
+      "source": "ຂ່າວສານປະເທດລາວ (state-linked)",
+      "country": "Laos",
+      "investor": "China Southern Power Grid",
+      "project": "CSG operations centre groundbreaking, Vientiane",
+      "amount": null,
+      "sector": "Power grid",
+      "status": "construction",
+      "headline": "Laos, China Review Achievements in Power Cooperation",
+      "body_text": "Laos and China Southern Power Grid held a groundbreaking for a CSG operations centre marking the third anniversary of EDL-T and fifth anniversary of the Laos-China Power Investment Company.",
+      "state_linked": true
+    }
+  ],
+  "editorials": [
+    {
+      "source": "联合早报",
+      "country": "Singapore",
+      "kind": "editorial",
+      "author": null,
+      "headline": "Editorial: Growing Anti-Fragile Amid the Chip Control Storm",
+      "quote": "This shows that Singapore has always acted according to law and regulation, and will thoroughly investigate the relevant case to the end.",
+      "original_quote": "这一切显示，新加坡始终是依法依规办事，会对有关案件彻查到底。",
+      "lang": "ZH",
+      "url": "https://www.zaobao.com.sg/forum/editorial/story20261224-10202849"
+    },
+    {
+      "source": "Lee Kuan Yew School of Public Policy",
+      "country": "Singapore",
+      "kind": "think tank",
+      "author": null,
+      "headline": "Managing Peace Without Making Friends: Rethinking Border Engagement Between India and China",
+      "quote": "The decision to extend a mechanism developed during the Ladakh standoff to the eastern sector, without waiting for a crisis on the scale of 2020, suggests a degree of intent on both sides.",
+      "url": "https://lkyspp.nus.edu.sg/cag/publications/center-publications/publication-article/detail/managing-peace-without-making-friends--rethinking-border-engagement-between-india-and-china"
+    }
+  ],
+  "market_indicators": {
+    "sse_composite": {
+      "value": "3,583.72",
+      "change_pct": -0.99,
+      "as_of": "Dec 24"
+    },
+    "taiex": {
+      "value": "38,040.02",
+      "change_pct": -1.03,
+      "as_of": "Dec 24"
+    },
+    "usd_cny": {
+      "value": "6.6685",
+      "change_pct": -0.55,
+      "as_of": "Dec 24"
+    },
+    "hang_seng": {
+      "value": "22,697.41",
+      "change_pct": 3.77,
+      "as_of": "Dec 24"
+    },
+    "brent": {
+      "value": "88.32",
+      "change_pct": -1.89,
+      "as_of": "Dec 24"
+    },
+    "klci": {
+      "value": "1,547.52",
+      "change_pct": 2.05,
+      "as_of": "Dec 24"
+    },
+    "sti": {
+      "value": "4,825.70",
+      "change_pct": 2.94,
+      "as_of": "Dec 24"
+    },
+    "usd_cnh": {
+      "value": "6.6823",
+      "change_pct": -0.38,
+      "as_of": "Dec 24"
+    },
+    "usd_hkd": {
+      "value": "7.8375",
+      "change_pct": 0.04,
+      "as_of": "Dec 24"
+    },
+    "usd_myr": {
+      "value": "4.1550",
+      "change_pct": -0.6,
+      "as_of": "Dec 24"
+    },
+    "usd_thb": {
+      "value": "33.9100",
+      "change_pct": -0.35,
+      "as_of": "Dec 24"
+    },
+    "usd_vnd": {
+      "value": "26060.0000",
+      "change_pct": -0.21,
+      "as_of": "Dec 24"
+    },
+    "usd_sgd": {
+      "value": "1.2991",
+      "change_pct": -0.13,
+      "as_of": "Dec 24"
+    },
+    "usd_twd": {
+      "value": "33.0170",
+      "change_pct": -0.25,
+      "as_of": "Dec 24"
+    },
+    "usd_idr": {
+      "value": "18425.0000",
+      "change_pct": -0.02,
+      "as_of": "Dec 24"
+    },
+    "usd_php": {
+      "value": "64.0670",
+      "change_pct": 0.14,
+      "as_of": "Dec 24"
+    },
+    "usd_khr": {
+      "value": "4064.9310",
+      "change_pct": 0.37,
+      "as_of": "Dec 24"
+    },
+    "usd_lak": {
+      "value": "22487.8000",
+      "change_pct": -0.14,
+      "as_of": "Dec 24"
+    },
+    "usd_mmk": {
+      "value": "2093.6800",
+      "change_pct": 0.0,
+      "as_of": "Dec 24"
+    },
+    "usd_bnd": {
+      "value": "1.2986",
+      "change_pct": 2.91,
+      "as_of": "Dec 24"
+    },
+    "cgb_10y": {
+      "value": "—",
+      "change_pct": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "pboc_lpr": {
+      "lpr_1y": "3.00%",
+      "lpr_5y": "3.50%",
+      "as_of": "Dec 24"
+    },
+    "china_cds": {
+      "value": "—",
+      "change_bps": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "gdp_yoy": {
+      "value": "—",
+      "period": "",
+      "source": "",
+      "unavailable": true
+    }
+  },
+  "story_count": 198,
+  "fx_as_of": "Dec 24",
+  "source_count": 243,
+  "web_url": "https://andysaulim.github.io/Daily-China-Digest/2026-12-24.html",
+  "pdf_url": "https://andysaulim.github.io/Daily-China-Digest/2026-12-24.pdf",
+  "archive_url": "https://andysaulim.github.io/Daily-China-Digest/archive.html",
+  "_word_count": 1885,
+  "audio_url": "https://andysaulim.github.io/Daily-China-Digest/digest_2026-12-24.mp3",
+  "audio_minutes": 9,
+  "listen_url": "https://andysaulim.github.io/Daily-China-Digest/listen/2026-12-24.html?utm_source=email&utm_medium=email&utm_campaign=china-daily-brief&utm_content=listen-bar"
+}

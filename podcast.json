@@ -388,5 +388,30 @@
     "transcript": "digest_2026-12-23.vtt",
     "chapters": "digest_2026-12-23.chapters.json",
     "page": "listen/2026-12-23.html"
+  },
+  {
+    "date": "2026-12-24",
+    "title": "China Daily Brief | Thursday, December 24",
+    "summary": "China claims nine-dash line research rights, Lancang-Mekong summit guest list set, Myanmar chief to attend, U.S.-China trade truce extended six months.",
+    "file": "digest_2026-12-24.mp3",
+    "bytes": 4434619,
+    "seconds": 554,
+    "script": "assembled",
+    "transcript_text": "digest_2026-12-24.txt",
+    "notes": [
+      {
+        "headline": "China claims marine research rights across nine-dash line, including PH EEZ",
+        "source": "Manila Times",
+        "url": "https://www.manilatimes.net/2026/12/24/news/national/china-claims-research-rights-in-west-ph-sea/2496938"
+      },
+      {
+        "headline": "Min Aung Hlaing set to attend Lancang-Mekong summit in Guilin amid trade route dispute",
+        "source": "The Irrawaddy",
+        "url": "https://www.irrawaddy.com/news/burma/min-aung-hlaing-to-visit-china-again-for-mekong-summit.html"
+      }
+    ],
+    "transcript": "digest_2026-12-24.vtt",
+    "chapters": "digest_2026-12-24.chapters.json",
+    "page": "listen/2026-12-24.html"
   }
 ]
