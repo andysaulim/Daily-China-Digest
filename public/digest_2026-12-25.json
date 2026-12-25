@@ -1,0 +1,404 @@
+{
+  "digest_date": "Friday, December 25, 2026",
+  "re_line": "China drills east of Taiwan · Li Qiang to co-chair Mekong summit in Guilin · CCG rescues four Malaysian sailors",
+  "market_indicators": {
+    "usd_cnh": {
+      "value": "6.6841",
+      "change_pct": 0.07,
+      "as_of": "Dec 25"
+    },
+    "brent": {
+      "value": "88.22",
+      "change_pct": -2.64,
+      "as_of": "Dec 24"
+    },
+    "klci": {
+      "value": "1,547.52",
+      "change_pct": 2.05,
+      "as_of": "Dec 24"
+    },
+    "sse_composite": {
+      "value": "3,557.74",
+      "change_pct": -1.84,
+      "as_of": "Dec 25"
+    },
+    "usd_cny": {
+      "value": "6.6702",
+      "change_pct": -0.52,
+      "as_of": "Dec 25"
+    },
+    "sti": {
+      "value": "4,825.70",
+      "change_pct": 2.94,
+      "as_of": "Dec 24"
+    },
+    "hang_seng": {
+      "value": "22,697.41",
+      "change_pct": 3.77,
+      "as_of": "Dec 24"
+    },
+    "taiex": {
+      "value": "38,040.02",
+      "change_pct": -1.03,
+      "as_of": "Dec 24"
+    },
+    "usd_twd": {
+      "value": "32.9890",
+      "change_pct": -0.35,
+      "as_of": "Dec 25"
+    },
+    "usd_myr": {
+      "value": "4.1565",
+      "change_pct": -0.61,
+      "as_of": "Dec 25"
+    },
+    "usd_hkd": {
+      "value": "7.8377",
+      "change_pct": 0.04,
+      "as_of": "Dec 25"
+    },
+    "usd_vnd": {
+      "value": "25990.0000",
+      "change_pct": -0.21,
+      "as_of": "Dec 25"
+    },
+    "usd_sgd": {
+      "value": "1.2987",
+      "change_pct": -0.26,
+      "as_of": "Dec 25"
+    },
+    "usd_idr": {
+      "value": "18425.0000",
+      "change_pct": 0.03,
+      "as_of": "Dec 25"
+    },
+    "usd_thb": {
+      "value": "34.0200",
+      "change_pct": -0.57,
+      "as_of": "Dec 25"
+    },
+    "usd_php": {
+      "value": "64.0450",
+      "change_pct": 0.27,
+      "as_of": "Dec 25"
+    },
+    "usd_bnd": {
+      "value": "1.2986",
+      "change_pct": 2.68,
+      "as_of": "Dec 25"
+    },
+    "usd_mmk": {
+      "value": "2093.6800",
+      "change_pct": 0.0,
+      "as_of": "Dec 25"
+    },
+    "usd_khr": {
+      "value": "4069.7800",
+      "change_pct": 2.93,
+      "as_of": "Dec 25"
+    },
+    "usd_lak": {
+      "value": "22484.0000",
+      "change_pct": 2.38,
+      "as_of": "Dec 25"
+    },
+    "cgb_10y": {
+      "value": "—",
+      "change_pct": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "pboc_lpr": {
+      "lpr_1y": "3.00%",
+      "lpr_5y": "3.50%",
+      "as_of": "Dec 25"
+    },
+    "china_cds": {
+      "value": "—",
+      "change_bps": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "gdp_yoy": {
+      "value": "—",
+      "period": "",
+      "source": "",
+      "unavailable": true
+    }
+  },
+  "morning_memo": [
+    "The Straits Times reported that Taiwan's Maritime and Port Bureau told ships to defy Chinese traffic control orders after China's Ministry of Transport launched a “special law enforcement” operation and rescue drills east of Taiwan on Dec 23.",
+    "BBC Tiếng Việt reported that China's foreign ministry spokesperson said Premier **Li Qiang** and Thai Prime Minister Anutin Charnvirakul will co-chair the fifth Mekong-Lancang Cooperation Leaders' Meeting in Guilin on Dec 27-29, with the leaders of Cambodia, Laos, Myanmar and Vietnam attending.",
+    "Malay Mail reported the China Coast Guard rescued *four* Malaysian sailors from a yacht that lost power about 110 nautical miles northwest of Huangyan Dao after the Malaysian Maritime Enforcement Agency reported the distress call."
+  ],
+  "key_stat": {
+    "number": "144 tonnes",
+    "label": "Gold withdrawn from Shanghai Gold Exchange vaults in November",
+    "context": "Citing Money Metals, Báo Dân trí said withdrawals from the exchange's warehouse system rose 55 percent from October and were 71 percent higher than a year earlier, the highest November reading since 2021.",
+    "source": "Báo Dân trí",
+    "url": "https://dantri.com.vn/kinh-doanh/roi-vang-giay-luc-mua-144-tan-tai-trung-quoc-do-gia-vang-ra-sao-20261225092157708.htm"
+  },
+  "top_stories": [
+    {
+      "url": "https://www.straitstimes.com/asia/east-asia/taiwan-condemns-china-maritime-drills-urges-ships-to-disregard-orders",
+      "source": "Straits Times",
+      "category_tag": "Taiwan",
+      "headline": "Taiwan condemns China maritime drills, urges ships to disregard orders",
+      "body": "China's Ministry of Transport launched a “special law enforcement” operation and rescue drills east of Taiwan on Dec 23, state broadcaster CCTV reported, calling it a necessary response to what Beijing described as unilateral moves by Japan and the Philippines to begin maritime boundary negotiations east of Taiwan. Taiwan's Maritime and Port Bureau rejected China's authority to impose such controls, saying Beijing had no right under the United Nations Convention on the Law of the Sea to exercise “any form of control or jurisdiction” over waters surrounding Taiwan. The bureau accused Beijing of using rescue drills as cover for “fake law enforcement, real expansion of power and real harassment”, the Straits Times reported.",
+      "src_line": "Straits Times",
+      "so_what": null,
+      "coverage": [
+        {
+          "place": "Malaysia",
+          "kind": "press",
+          "source": "New Straits Times",
+          "line": "New Straits Times reported Taiwan “urged ships sailing in waters around the island to defy Chinese maritime traffic control orders” after Beijing launched the operation and drills.",
+          "url": "https://www.nst.com.my/world/world/2026/12/1606120/taiwan-tells-ships-defy-chinas-maritime-control-orders-around-island"
+        }
+      ]
+    },
+    {
+      "url": "https://www.malaymail.com/news/malaysia/2026/12/25/china-coast-guard-saves-four-malaysian-sailors-after-yacht-suffers-electrical-failure/248397",
+      "source": "Malay Mail",
+      "category_tag": "South China Sea",
+      "headline": "China Coast Guard saves four Malaysian sailors after yacht suffers electrical failure",
+      "body": "The China Coast Guard rescued four Malaysian sailors from a distressed yacht near China's Huangyan Dao in the South China Sea on Dec 24, Malay Mail reported, citing Xinhua. The CCG said it received a report at 9.17am from the Malaysian Maritime Enforcement Agency about the Malaysian-registered yacht, which had suffered an “electrical failure” about 110 nautical miles northwest of Huangyan Dao with four Malaysian crew on board.",
+      "src_line": "Malay Mail",
+      "so_what": null,
+      "coverage": []
+    },
+    {
+      "url": "https://www.taipeitimes.com/News/taiwan/archives/2026/12/25/2003870074",
+      "source": "Taipei Times (pan-green)",
+      "category_tag": "Taiwan",
+      "headline": "Beijing renews “one country, two systems” pitch on Macau anniversary; MAC rejects it",
+      "body": "Taiwan Affairs Office spokesperson Zhang Han said on Wednesday that since Macau's “return to the motherland” 27 years ago, the achievements of successfully implementing “one country, two systems” have been plain for all to see, and that Beijing welcomes “Taiwanese compatriots” to discuss a plan for Taiwan. Mainland Affairs Council Deputy Minister and spokesman Liang Wen-chieh said Taiwan would not become another Hong Kong or Macau under the framework. Liang said that under the banner of the National Security Law, so-called free competition among political parties, freedom of speech and other freedoms in Hong Kong have basically vanished, the Taipei Times reported.",
+      "src_line": "Taipei Times (pan-green)",
+      "so_what": null,
+      "coverage": [],
+      "lean": "pan-green"
+    }
+  ],
+  "taiwan_government": [],
+  "taiwan_press": [],
+  "india_government": [],
+  "india_press": [],
+  "sea_government": [
+    {
+      "url": "https://www.khaosod.co.th/politics/news_10513819",
+      "source": "ข่าวสด Khaosod",
+      "kicker": "Thai Government",
+      "headline": "Anutin flies to Hong Kong for year-end blessings, makes a prayer plaque at a famous temple",
+      "body_text": "Khaosod reported the prime minister and interior minister posted a photograph of a carved plaque bearing his title and Chinese surname at Che Kung Temple in Hong Kong on Dec 25, reading “May Che Kung protect and bless”, before travelling to the Mekong-Lancang leaders' meeting in Guilin on Dec 27-29.",
+      "country": "Thailand",
+      "lang": "TH",
+      "original_headline": "อนุทิน บินฮ่องกง มูหนักส่งท้ายปี ทำป้ายขอพรที่วัดดัง เสริมสิริมงคล",
+      "relayed": true
+    },
+    {
+      "url": "https://myanmar-now.org/en/news/myanmar-junta-chief-to-visit-china-amid-border-trade-disagreements/",
+      "source": "Myanmar President Defence Services, via Myanmar Now",
+      "kicker": "Myanmar President Defence Services",
+      "headline": "Myanmar junta chief to visit China amid border trade disagreements",
+      "body_text": "Myanmar Now reported the regime announced Min Aung Hlaing's trip “amid lingering disagreements” with Beijing over reopening key trade routes through territories controlled by ethnic armed groups.",
+      "country": "Myanmar",
+      "relayed": true
+    }
+  ],
+  "sea_press": [
+    {
+      "url": "https://www.jianhuadaily.com/20261225/384326",
+      "source": "柬华日报 Jian Hua Daily",
+      "kicker": "RCEP trade",
+      "headline": "Analysis of the economic development of the 15 countries in the world's largest free trade area",
+      "body_text": "The paper said RCEP members' growth diverged in 2026 while intra-bloc trade remains dominated by intermediate goods and supply-chain exchange, citing Xu Ningning's assessment that “RCEP is turning members' complementary advantages into shared development momentum”.",
+      "country": "Cambodia",
+      "lang": "ZH",
+      "original_headline": "世界上最大的自由贸易区15国经济发展分析"
+    },
+    {
+      "url": "https://english.dvb.no/how-china-exports-its-model-of-controlling-online-information-in-myanmar-cambodia-and-vietnam/",
+      "source": "DVB English",
+      "kicker": "Digital censorship",
+      "headline": "How China exports its model of controlling online information in Myanmar, Cambodia and Vietnam",
+      "body_text": "DVB reported that China “is exporting its model of digital censorship and surveillance across Southeast Asia”, citing RSF, and that leaked documents identified Chinese cybersecurity firm Geedge Networks as a key supplier of monitoring and filtering technology installed in Myanmar's national internet gateways.",
+      "country": "Myanmar"
+    },
+    {
+      "url": "https://mdn.gov.mm/en/52/2026-12-23t1143170630",
+      "source": "Myanmar Digital News",
+      "kicker": "Scam crackdown",
+      "headline": "28 detained in online scam and gambling raid in Laihka",
+      "body_text": "Myanmar Digital News reported 28 people, including 26 Chinese nationals, were arrested near Kam-On Village in Laihka Township, Shan State (South), with 194 mobile phones, 10 Starlink terminals and 31 routers seized; interrogation statements described the Chinese nationals as casual workers from various provinces of China.",
+      "country": "Myanmar"
+    },
+    {
+      "url": "https://kpl.gov.la/En/detail.aspx?id=112584",
+      "source": "KPL (Lao News Agency) (state-linked)",
+      "kicker": "Cultural ties",
+      "headline": "Lao Writers Celebrate Publication of Book Highlighting China-Laos Friendship",
+      "body_text": "KPL said the Lao Writers' Association and the Chinese Embassy held a ceremony at the National Library on Dec 24 for the book “To the Land of the Dragon: Reflecting the Colors and Light of the Era”, with Chinese Ambassador Fang Hong delivering remarks on its significance.",
+      "country": "Laos",
+      "state_linked": true
+    },
+    {
+      "url": "https://kpl.gov.la/detail.aspx?id=112571",
+      "source": "KPL (Lao News Agency) (state-linked)",
+      "kicker": "Chinese-language schools",
+      "headline": "Candlelight Across the Sea: Hechi Teachers Pass the Baton to Chinese-language Schools in ASEAN, 22 Years On",
+      "body_text": "KPL reported that since Nandan County joined the teacher dispatch programme in 2004, Hechi in Guangxi has sent 37 experienced teachers to schools in Laos, Thailand, Cambodia and other countries on assignments lasting between one and four years.",
+      "country": "Laos",
+      "state_linked": true
+    }
+  ],
+  "sea_party": [],
+  "cn_investment": [
+    {
+      "investor": "Bangsheng Space-Time (Guangxi) Technology Co., Ltd.",
+      "project": "Digital environmental monitoring and green development project with Cambodia's Ministry of Environment",
+      "amount": "",
+      "sector": "Environmental technology",
+      "status": "announced",
+      "country": "Cambodia",
+      "url": "https://www.akp.gov.kh/post/detail/390545",
+      "source": "Agence Kampuchea Presse (state-linked)",
+      "headline": "Cambodia, Chinese Tech Firm Strengthen Cooperation on Digital Environmental Monitoring",
+      "body_text": "AKP reported Minister of Environment Eang Sophalleth presided over the Thursday signing at the ministry, after a working meeting with the company's delegation to draw up an implementation plan, describing the two sides as “old friends with good relations”.",
+      "state_linked": true
+    }
+  ],
+  "sea_business": [],
+  "editorials": [
+    {
+      "source": "Bangkok Post",
+      "country": "Thailand",
+      "kind": "column",
+      "author": null,
+      "headline": "US-China conflict beyond Trump-Xi",
+      "quote": "The US-China conflict is structural and long-term, with origins that predate both presidents and drivers beyond their control.",
+      "original_quote": null,
+      "lang": null,
+      "url": "https://www.bangkokpost.com/opinion/opinion/3378356/uschina-conflict-beyond-trumpxi"
+    }
+  ],
+  "official_line": [
+    {
+      "speaker": "Chen Binhua",
+      "role": "Taiwan Affairs Office spokesperson",
+      "topic": "Lai Ching-te's “peace through strength” remarks",
+      "statement": "If “Taiwan independence” separatist forces dare to take reckless risks and touch the red line, we will certainly take resolute measures and deal them a head-on blow.",
+      "original_zh": "如果“台独”分裂势力胆敢铤而走险、触碰红线，我们必将采取断然措施，予以迎头痛击。",
+      "addressed_to": "Taiwan",
+      "context": "A reporter at the TAO's regular briefing asked about Lai Ching-te's remark that “Taiwan must rely on strength to obtain peace and avoid war”.",
+      "source": "国台办 Taiwan Affairs Office, via 中新网福建",
+      "url": "http://www.fj.chinanews.com.cn/news/2026/2026-12-25/595913.html"
+    },
+    {
+      "speaker": "Zhang Han",
+      "role": "Taiwan Affairs Office spokesperson",
+      "topic": "“One country, two systems” and Macau's anniversary",
+      "statement": "“Peaceful unification” and “one country, two systems” are the basic principles for resolving the “Taiwan issue” and the best way to achieve unification.",
+      "original_zh": null,
+      "addressed_to": "Taiwan",
+      "context": "Zhang spoke on Wednesday on the 27th anniversary of Macau's handover, saying Beijing welcomes “Taiwanese compatriots” to discuss the framework's practice and a plan for Taiwan.",
+      "source": "Taiwan Affairs Office, via Taipei Times",
+      "url": "https://www.taipeitimes.com/News/taiwan/archives/2026/12/25/2003870074"
+    },
+    {
+      "speaker": "Zhang Han",
+      "role": "Taiwan Affairs Office spokesperson",
+      "topic": "Online attacks on a Taiwanese host of the Shanghai-Taipei forum",
+      "statement": "As can be seen from Taiwan's public opinion, out of their “Taiwan independence” nature the green camp's online army flanks readily harm Taiwan's people through “crusades” and “witch hunts”, wantonly carrying out personal attacks and bullying intimidation, which people on the island have long detested.",
+      "original_zh": "从台湾舆论可以看出，绿营网军侧翼出于“台独”本性，动辄以“出征”“猎巫”方式伤害台湾民众，肆意进行人身攻击和霸凌恫吓，岛内民众对此早已深恶痛绝。",
+      "addressed_to": "Taiwan",
+      "context": "A reporter at the TAO's Dec 23 briefing asked about attacks on a Taiwanese entertainer invited to host the 2026 Shanghai-Taipei City Forum.",
+      "source": "国台办 Taiwan Affairs Office, via 凤凰网",
+      "url": "https://news.ifeng.com/c/8z5c967licU"
+    },
+    {
+      "speaker": "China Coast Guard",
+      "role": "China Coast Guard, in a release carried by Xinhua",
+      "topic": "Rescue of four Malaysian crew near Huangyan Dao",
+      "statement": "The four crew members are currently in good health and have been safely transferred and settled aboard the “Wanshan”.",
+      "original_zh": "4名船员目前健康状况良好，已安全转移并安置在“万山”舰上。",
+      "addressed_to": "South China Sea claimants",
+      "context": "The CCG said the cutter Wanshan, on law enforcement patrol in the waters of Huangyan Dao, reached the disabled Malaysian-registered yacht at 5.17pm on Dec 24.",
+      "source": "中国海警 China Coast Guard, via Newswav",
+      "url": "https://newswav.com/article/%E4%B8%AD%E5%9B%BD%E6%B5%B7%E8%AD%A6%E5%9C%A8%E5%8D%97%E6%B5%B7%E6%95%91%E8%B5%B74%E5%90%8D%E5%A4%A7%E9%A9%AC%E8%88%B9%E5%91%98-%E5%9D%87%E5%AE%89%E5%85%A8%E8%8E%B7%E8%BD%AC%E7%A7%BB-A2612_8anNsU"
+    },
+    {
+      "speaker": "PLA Southern Theater Command",
+      "role": "Southern Theater Command official Weibo account",
+      "topic": "Mischief Reef fishery facilities in the Nansha Islands",
+      "statement": "In 1994, China built fishery shelter facilities on Mischief Reef in the Nansha Islands, garrisoned by the former Ministry of Agriculture's South China Sea Fisheries Administration and Fishing Port Supervision and Administration Bureau.",
+      "original_zh": "1994年，中国在南沙群岛美济礁修建渔业避风设施，由原农业部南海区渔政渔港监督管理局驻守。",
+      "addressed_to": "South China Sea claimants",
+      "context": "The post was the 359th instalment of the command's “Good Morning, South China Sea” series recounting historical claims in the Nansha Islands.",
+      "source": "南部战区 Southern Theater Command, via 新浪网",
+      "url": "https://www.sina.cn/news/detail/5379906810414147.html"
+    }
+  ],
+  "prc_visits": [
+    {
+      "direction": "to_region",
+      "official": "Wang Huning",
+      "title": "Member of the Standing Committee of the Political Bureau of the CPC Central Committee and Chairman of the CPPCC National Committee",
+      "destination": "Cambodia",
+      "dates": "Dec 22-23",
+      "status": "concluded",
+      "detail": "Departed Techo International Airport after a two-day official friendly visit, seen off by National Assembly President Khuon Sudary.",
+      "source": "Agence Kampuchea Presse (state-linked)",
+      "url": "https://akp.gov.kh/post/detail/390374",
+      "state_linked": true,
+      "first_reported": "2026-12-25"
+    },
+    {
+      "direction": "to_region",
+      "official": "Wang Huning",
+      "title": "CPC Politburo Standing Committee member and CPPCC Chairman",
+      "destination": "Vietnam",
+      "dates": "Dec 20-22",
+      "status": "concluded",
+      "detail": "Led a CPC delegation to Hanoi at the invitation of the Communist Party of Vietnam, meeting General Secretary and State President To Lam and Prime Minister Le Minh Hung.",
+      "source": "Shangbao Indonesia",
+      "url": "https://www.shangbaoindonesia.com/read/2026/12/22/berita-luar-negeri-1797944675",
+      "first_reported": "2026-12-25"
+    },
+    {
+      "direction": "to_region",
+      "official": "Liu Haixing",
+      "title": "Minister of the International Department of the CPC Central Committee",
+      "destination": "Cambodia",
+      "dates": "Dec 23",
+      "status": "concluded",
+      "detail": "Presided with Permanent Deputy Prime Minister Vongsey Vissoth over the plaque-unveiling of the Cambodia-China Research Centre for Party and State Governance in Phnom Penh.",
+      "source": "Ministry of Information (Cambodia)",
+      "url": "https://www.information.gov.kh/articles/209481",
+      "first_reported": "2026-12-25"
+    }
+  ],
+  "calendar_watch": [
+    {
+      "month": "Dec",
+      "day": 27,
+      "headline": "Fifth Mekong-Lancang Cooperation Leaders' Meeting opens in Guilin",
+      "detail": "Li Qiang and Anutin Charnvirakul co-chair the Dec 27-29 meeting, with the leaders of Cambodia, Laos, Myanmar and Vietnam attending at China's invitation."
+    },
+    {
+      "month": "Jan",
+      "day": 1,
+      "headline": "Singapore takes the ASEAN chair from the Philippines",
+      "detail": "Singapore will host the ASEAN-China meetings and the South China Sea Code of Conduct talks during ASEAN's 60th anniversary year."
+    }
+  ],
+  "story_count": 109,
+  "fx_as_of": "Dec 25",
+  "source_count": 224,
+  "web_url": "https://andysaulim.github.io/Daily-China-Digest/2026-12-25.html",
+  "pdf_url": "https://andysaulim.github.io/Daily-China-Digest/2026-12-25.pdf",
+  "archive_url": "https://andysaulim.github.io/Daily-China-Digest/archive.html",
+  "_word_count": 1783,
+  "audio_url": "https://andysaulim.github.io/Daily-China-Digest/digest_2026-12-25.mp3",
+  "audio_minutes": 9,
+  "listen_url": "https://andysaulim.github.io/Daily-China-Digest/listen/2026-12-25.html?utm_source=email&utm_medium=email&utm_campaign=china-daily-brief&utm_content=listen-bar"
+}
