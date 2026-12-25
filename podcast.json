@@ -413,5 +413,35 @@
     "transcript": "digest_2026-12-24.vtt",
     "chapters": "digest_2026-12-24.chapters.json",
     "page": "listen/2026-12-24.html"
+  },
+  {
+    "date": "2026-12-25",
+    "title": "China Daily Brief | Friday, December 25",
+    "summary": "China drills east of Taiwan, Li Qiang to co-chair Mekong summit in Guilin, China Coast Guard rescues four Malaysian sailors.",
+    "file": "digest_2026-12-25.mp3",
+    "bytes": 4447748,
+    "seconds": 555,
+    "script": "assembled",
+    "transcript_text": "digest_2026-12-25.txt",
+    "notes": [
+      {
+        "headline": "Taiwan condemns China maritime drills, urges ships to disregard orders",
+        "source": "Straits Times",
+        "url": "https://www.straitstimes.com/asia/east-asia/taiwan-condemns-china-maritime-drills-urges-ships-to-disregard-orders"
+      },
+      {
+        "headline": "China Coast Guard saves four Malaysian sailors after yacht suffers electrical failure",
+        "source": "Malay Mail",
+        "url": "https://www.malaymail.com/news/malaysia/2026/12/25/china-coast-guard-saves-four-malaysian-sailors-after-yacht-suffers-electrical-failure/248397"
+      },
+      {
+        "headline": "Beijing renews “one country, two systems” pitch on Macau anniversary; MAC rejects it",
+        "source": "Taipei Times (pan-green)",
+        "url": "https://www.taipeitimes.com/News/taiwan/archives/2026/12/25/2003870074"
+      }
+    ],
+    "transcript": "digest_2026-12-25.vtt",
+    "chapters": "digest_2026-12-25.chapters.json",
+    "page": "listen/2026-12-25.html"
   }
 ]

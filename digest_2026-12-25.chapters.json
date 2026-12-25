@@ -1,0 +1,68 @@
+{
+ "version": "1.2.0",
+ "chapters": [
+  {
+   "startTime": 0.0,
+   "title": "Today's headlines",
+   "endTime": 22.86
+  },
+  {
+   "startTime": 22.86,
+   "title": "The morning memo",
+   "endTime": 74.3
+  },
+  {
+   "startTime": 74.3,
+   "title": "Taiwan condemns China maritime drills, urges ships to disregard orders",
+   "url": "https://www.straitstimes.com/asia/east-asia/taiwan-condemns-china-maritime-drills-urges-ships-to-disregard-orders",
+   "endTime": 136.42
+  },
+  {
+   "startTime": 136.42,
+   "title": "China Coast Guard saves four Malaysian sailors after yacht suffers…",
+   "url": "https://www.malaymail.com/news/malaysia/2026/12/25/china-coast-guard-saves-four-malaysian-sailors-after-yacht-suffers-electrical-failure/248397",
+   "endTime": 166.5
+  },
+  {
+   "startTime": 166.5,
+   "title": "Beijing renews “one country, two systems” pitch on Macau anniversary",
+   "url": "https://www.taipeitimes.com/News/taiwan/archives/2026/12/25/2003870074",
+   "endTime": 208.43
+  },
+  {
+   "startTime": 208.43,
+   "title": "Number of the day",
+   "endTime": 230.46
+  },
+  {
+   "startTime": 230.46,
+   "title": "Visits",
+   "endTime": 263.76
+  },
+  {
+   "startTime": 263.76,
+   "title": "Chinese investment. Cambodia, Chinese Tech Firm…",
+   "endTime": 287.8
+  },
+  {
+   "startTime": 287.8,
+   "title": "Southeast Asia",
+   "endTime": 449.28
+  },
+  {
+   "startTime": 449.28,
+   "title": "What Beijing said",
+   "endTime": 530.6
+  },
+  {
+   "startTime": 530.6,
+   "title": "Coming up",
+   "endTime": 543.68
+  },
+  {
+   "startTime": 543.68,
+   "title": "Close",
+   "endTime": 555.81
+  }
+ ]
+}
