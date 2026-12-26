@@ -1,0 +1,429 @@
+{
+  "digest_date": "Saturday, December 26, 2026",
+  "re_line": "RE: Min Aung Hlaing, Hun Manet, Le Minh Hung head to Guilin for MLC summit · China vows countermeasures on US chip bill · Beijing protests Japan over embassy intrusion verdict",
+  "morning_memo": [
+    "Myanmar MOFA announced President **U Min Aung Hlaing** will make a working visit to China Dec 27-29 to attend the 5th Mekong-Lancang Cooperation Leaders' Meeting in Guilin.",
+    "Cambodia's MFAIC confirmed Prime Minister **Hun Manet** will travel to Guilin for the same summit, co-chaired by Premier Li Qiang and Thailand's prime minister.",
+    "China's commerce ministry spokesperson said Washington's planned export-control law 'severely interferes in other countries' sovereignty' and vowed Beijing 'must resolutely take countermeasures.'"
+  ],
+  "key_stat": {
+    "number": "478",
+    "label": "Myawaddy scam-compound arrests reported by China",
+    "context": "Nation Thailand reported Chinese authorities gave a Dec 25 update of 478 arrests in joint operations with Thai and Myanmar police against scam compounds in Myawaddy.",
+    "source": "Nation Thailand",
+    "url": "https://www.nationthailand.com/news/general/40075095"
+  },
+  "top_stories": [
+    {
+      "url": "https://www.nationthailand.com/news/world/40075092",
+      "source": "The Nation",
+      "category_tag": "Southeast Asia",
+      "headline": "China threatens countermeasures over US AI chip export bill",
+      "body": "China's commerce ministry and embassy in Washington pledged 'decisive countermeasures' after US President Trump said he would sign the Export Controls Modernization Act of 2026 restricting China's access to advanced AI chips, Nation Thailand reported. The commerce ministry spokesperson said the US 'will bear full responsibility' for disruption to global supply chains.",
+      "src_line": "The Nation",
+      "so_what": null,
+      "coverage": [
+        {
+          "place": "Malaysia",
+          "kind": "press",
+          "source": "Bernama (state-linked)",
+          "line": "Bernama quoted MOFA spokesperson Guo Jiakun saying 'China will respond with decisive countermeasures' if Washington implements the chip export law.",
+          "url": "https://www.bernama.com/en/news.php?id=2651934",
+          "state_linked": true
+        },
+        {
+          "place": "Indonesia",
+          "kind": "press",
+          "source": "The Jakarta Post",
+          "line": "China's commerce ministry said the bill would \"inevitably cause major upheaval and chaos\" in global supply chains and vowed to \"resolutely take countermeasures\" to safeguard its interests.",
+          "url": "https://www.thejakartapost.com/business/2026/12/26/china-vows-to-retaliate-against-us-chip-export-controls?utm_source=(direct)&utm_medium=home_headlines"
+        }
+      ]
+    },
+    {
+      "url": "https://english.dvb.no/myanmar-regime-leader-to-visit-china-ahead-of-planned-peace-conference/",
+      "source": "DVB English",
+      "category_tag": "Southeast Asia",
+      "headline": "Min Aung Hlaing to visit China Dec 27-29 for Mekong-Lancang summit",
+      "body": "Myanmar's **Min Aung Hlaing** will visit China from Dec 27-29 to attend the 5th Mekong-Lancang Cooperation Leaders' Meeting in Guilin, DVB English reported, his second China trip since his April inauguration as president. He will also meet Hong Kong's chief executive and business representatives, and hold talks with Chinese officials as Naypyidaw prepares a separate peace conference with armed resistance groups.",
+      "src_line": "DVB English",
+      "so_what": "The MLC summit runs Dec 27-29 in Guilin, co-chaired by Premier Li Qiang and Thailand's prime minister.",
+      "coverage": [
+        {
+          "place": "Cambodia",
+          "kind": "press",
+          "source": "Cambodianess",
+          "line": "Cambodianess reported Prime Minister Hun Manet will lead a high-level delegation including the defence and justice ministers to the Guilin summit, Dec 27-29.",
+          "url": "https://cambodianess.com/article/hun-manet-to-attend-the-5th-mekong-lancang-leaders-meeting-in-china"
+        },
+        {
+          "place": "Myanmar",
+          "kind": "government",
+          "source": "Myanmar MOFA",
+          "line": "Myanmar's foreign ministry said President U Min Aung Hlaing will pay a 'working visit' to China and meet Hong Kong's chief executive and business communities.",
+          "url": "https://www.mofa.gov.mm/en/president-of-the-republic-of-the-union-of-myanmar-h-e-u-min-aung-hlaing-to-pay-a-working-visit-to-the-peoples-republic-of-china-to-attend-the-5th-mekong-lancang-cooperation-leaders/"
+        },
+        {
+          "place": "Thailand",
+          "kind": "government",
+          "source": "Thai MFA",
+          "line": "Thailand's foreign ministry said Deputy PM and Foreign Minister Sihasak Phuangketkeow will accompany the prime minister to the Dec 28 MLC leaders' meeting in Guilin.",
+          "url": "https://www.mfa.go.th/en/content/dpmfm-to-join-mlc-leaders-meeting-2026-en?page=5d5bd3da15e39c306002aaf9&menu=5d5bd3cb15e39c306002a9b0"
+        },
+        {
+          "place": "Cambodia",
+          "kind": "government",
+          "source": "Cambodia MFAIC",
+          "line": "Cambodia's MFAIC announced Prime Minister Hun Manet will attend the 5th Mekong-Lancang Cooperation Leaders' Meeting in Guangxi's Guilin City.",
+          "url": "https://www.mfaic.gov.kh/Media/View/2026-12-26-Press-Release-Samdech-Moha-Borvor-Thipadei-HUN-Manet--Prime-Minister-of-the-Kingdom-of-Cambodia--to-attend-the-5th-09-26-17"
+        }
+      ]
+    }
+  ],
+  "official_line": [
+    {
+      "speaker": "张晗",
+      "role": "Taiwan Affairs Office spokesperson",
+      "topic": "Taiwan's 'nine-in-one' local elections",
+      "statement": "No matter how the political landscape on the island changes, it cannot change the direction and trend of cross-strait relations moving forward, nor can it block the historical trend that the motherland must and will be reunified.",
+      "original_zh": "无论岛内政治格局怎么变化，都改变不了两岸关系向前发展的方向和趋势，更阻挡不了祖国必须统一、也必然统一的历史大势。",
+      "addressed_to": "Taiwan",
+      "context": "Taiwan held its 'nine-in-one' local elections on Nov 28, and the TAO spokesperson responded to questions on the results.",
+      "source": "国台办 (TAO ZH)",
+      "url": "https://m.bjnews.com.cn/detail/1795912219129045.html"
+    },
+    {
+      "speaker": "the spokesperson",
+      "role": "China Coast Guard-linked enforcement action report",
+      "topic": "Taiwan east sea enforcement action",
+      "statement": "This is a necessary action taken in response to Japan and the Philippines unilaterally announcing the launch of delimitation negotiations for waters east of Taiwan island, which seriously violates China's territorial sovereignty and maritime rights and interests.",
+      "original_zh": "这是针对日本和菲律宾单方面宣布启动中国台湾岛以东海域划界谈判，严重侵犯中国领土主权和海洋权益采取的必要行动。",
+      "addressed_to": "Taiwan",
+      "context": "China's transport ministry launched a second maritime law enforcement action east of Taiwan island on December 23, with four China Coast Guard vessels also appearing near Kinmen.",
+      "source": "China Coast Guard-linked report (via Sohu)",
+      "url": "https://m.sohu.com/a/1120137172_122157897?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334"
+    }
+  ],
+  "prc_visits": [
+    {
+      "direction": "to_region",
+      "official": "Wang Huning",
+      "title": "Member of the CCP Politburo Standing Committee, Chairman of the CPPCC National Committee",
+      "destination": "Vietnam",
+      "dates": "Dec 20-22",
+      "status": "concluded",
+      "detail": "Led a CCP delegation to Hanoi, meeting To Lam, Le Minh Hung, National Assembly Chairman Tran Thanh Man and Vietnam Fatherland Front chair Bui Thi Minh Hoai.",
+      "source": "People's Daily / Xinhua",
+      "url": "https://finance.sina.cn/2026-12-23/detail-inkfafsx6883126.d.html?vt=4",
+      "first_reported": "2026-12-26"
+    },
+    {
+      "direction": "to_region",
+      "official": "Wang Huning",
+      "title": "Member of the CCP Politburo Standing Committee, Chairman of the CPPCC National Committee",
+      "destination": "Cambodia",
+      "dates": "Dec 22-23",
+      "status": "concluded",
+      "detail": "Led a CCP delegation to Phnom Penh, meeting King Norodom Sihamoni, National Assembly President Khuon Sudary, PM Hun Manet, and holding talks with Hun Sen.",
+      "source": "People's Daily (state-linked)",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/24/content_30199309.html",
+      "first_reported": "2026-12-26"
+    }
+  ],
+  "calendar_watch": [
+    {
+      "month": "Dec",
+      "day": 27,
+      "headline": "5th Mekong-Lancang Cooperation Leaders' Meeting opens in Guilin",
+      "detail": "Premier Li Qiang and Thailand's prime minister co-chair the summit, Dec 27-29, with leaders of Myanmar, Cambodia, Laos and Vietnam attending."
+    },
+    {
+      "month": "Jan",
+      "day": 1,
+      "headline": "Singapore takes ASEAN chair from the Philippines",
+      "detail": "Singapore assumes the ASEAN chair for 2027 and will host ASEAN-China meetings including South China Sea Code of Conduct talks."
+    }
+  ],
+  "taiwan_government": [],
+  "taiwan_press": [],
+  "india_government": [],
+  "india_press": [],
+  "sea_government": [
+    {
+      "url": "https://tribune.net.ph/2026/12/25/nafarrete-checks-phl-defenses-amid-china-tensions",
+      "source": "Daily Tribune",
+      "kicker": "PH Coast Guard",
+      "headline": "Nafarrete checks Phl defenses amid China tensions",
+      "body_text": "AFP chief **Gen. Antonio Nafarrete** inspected military facilities in Balabac, Palawan and Rizal Reef on Christmas Eve amid continuing tensions over competing territorial claims, as the Philippine Navy tracks *48* Chinese vessels in the West Philippine Sea.",
+      "country": "Philippines"
+    },
+    {
+      "url": "https://thestandard.co/anutin-transboundary-pollution-mekong-lancang/",
+      "source": "thestandard.co",
+      "kicker": "Thai Government",
+      "headline": "Anutin to raise transboundary toxins at Mekong-Lancang talks, says China opposes polluting smelting",
+      "body_text": "Before departing for the Mekong-Lancang Cooperation meeting in Guilin, **Anutin Charnvirakul** said Chinese leaders had confirmed China \"does not support mineral smelting industries whose production processes cause pollution\" and that Thailand is tightening controls on precursor chemical exports.",
+      "country": "Thailand",
+      "relayed": true,
+      "lang": "TH",
+      "original_headline": "อนุทินดันปมสารพิษข้ามแดนเข้าวงหารือแม่โขง-ล้านช้าง เผยจีนไม่หนุนถลุงแร่ก่อมลพิษ คุมเข้มส่งออกสารตั้งต้น เร่งหาแหล่งน้ำสำรอง"
+    }
+  ],
+  "sea_press": [
+    {
+      "url": "https://www.rappler.com/philippines/united-states-japan-top-allies-defending-waters-pulse-asia-december-2026-survey/",
+      "source": "Rappler",
+      "kicker": "Public opinion",
+      "headline": "Filipinos pick US, Japan as top allies in defending PH waters, China ranks 9th",
+      "body_text": "A Pulse Asia survey found *76%* of respondents picked the United States as top ally in defending Philippine waters, with China ranking a low 9th at 15%.",
+      "country": "Philippines"
+    },
+    {
+      "url": "https://tuoitre.vn/viet-nam-mang-nhieu-sang-kien-toi-hoi-nghi-mekong-lan-thuong-lan-thu-5-100261226140642168.htm",
+      "source": "Tuổi Trẻ",
+      "kicker": "Mekong-Lancang summit",
+      "headline": "Vietnam brings many initiatives to the 5th Mekong-Lan Thuong Summit",
+      "lang": "VI",
+      "original_headline": "Việt Nam mang nhiều sáng kiến tới Hội nghị Mekong - Lan Thương lần thứ 5",
+      "body_text": "During the trip, Prime Minister **Le Minh Hung** will hold his first direct talks with Chinese Premier Li Qiang and present initiatives at the 5th Mekong-Lancang summit.",
+      "country": "Vietnam"
+    },
+    {
+      "url": "https://trungtamwto.vn/thi-truong-duc/34340-103-trieu-xe-xuat-khau-cuoc-choi-ne-thue-cua-o-to-trung-quoc-tai-dong-nam-a",
+      "source": "Trung tâm WTO và Hội nhập (VCCI) (state-linked)",
+      "kicker": "Auto exports",
+      "headline": "10.3 million vehicles exported: China's tax-avoidance game in Southeast Asia",
+      "lang": "VI",
+      "original_headline": "10,3 triệu xe xuất khẩu: Cuộc chơi né thuế của ô tô Trung Quốc tại Đông Nam Á",
+      "body_text": "China's vehicle exports hit *10.3 million* units in the first 11 months of 2026, up 62.4%, as overcapacity pressure pushes toward local assembly in ASEAN to dodge tariffs.",
+      "country": "Vietnam",
+      "state_linked": true
+    },
+    {
+      "url": "https://www.nationthailand.com/news/general/40075095",
+      "source": "Nation Thailand",
+      "kicker": "Scam crackdown",
+      "headline": "China reports 478 Myawaddy scam arrests in Dec 25 update",
+      "body_text": "China's Ministry of Public Security said police from Thailand, China and Myanmar arrested *478* people on suspicion of telecoms fraud in Myanmar's Myawaddy area and rescued several missing people.",
+      "country": "Thailand"
+    },
+    {
+      "url": "https://www.prachachat.net/politics/news-2116337",
+      "source": "ประชาชาติธุรกิจ",
+      "kicker": "Border diplomacy",
+      "headline": "Looking to talk with 'Hun Manet' in China, seeking to ease conflict, says border crossing still not opening",
+      "lang": "TH",
+      "original_headline": "เล็งคุย ‘ฮุน มาเนต’ ที่จีน หาทางลดขัดแย้ง ย้ำยังไม่เปิดด่าน",
+      "body_text": "**Anutin Charnvirakul** said he sees no possibility yet of reopening the Thai-Cambodian border crossing and is preparing to meet Hun Manet in Guilin to find ways to ease the conflict.",
+      "country": "Thailand"
+    },
+    {
+      "url": "https://www.khaosodenglish.com/politics/2026/12/26/anutin-visits-hong-kong-temple-with-giant-incense-stick/",
+      "source": "Khaosod English",
+      "kicker": "PM travel",
+      "headline": "Anutin visits Hong Kong temple with giant incense stick",
+      "body_text": "Prime Minister Anutin Charnvirakul was seen paying respects at a Hong Kong temple with his wife and son before heading to China for the Mekong-Lancang summit, a video that drew social media attention.",
+      "country": "Thailand"
+    },
+    {
+      "url": "https://thestandard.co/japan-car-parts-imports-surge-china/",
+      "source": "thestandard.co",
+      "kicker": "Auto supply chains",
+      "headline": "Japan's auto parts imports rise 70% in 5 years as makers turn to China",
+      "lang": "TH",
+      "original_headline": "ญี่ปุ่นนำเข้าชิ้นส่วนรถเพิ่ม 70% ใน 5 ปี หลังผู้ผลิตหันพึ่งพาจีน จับตาผลกระทบซัพพลายเออร์ญี่ปุ่น",
+      "body_text": "Japanese auto parts imports from China rose nearly *70%* since 2021 as Japanese carmakers turn to cheaper Chinese components to stay price-competitive, squeezing Japan's own suppliers.",
+      "country": "Thailand"
+    }
+  ],
+  "sea_party": [
+    {
+      "url": "https://bhumjaithai.com/news/128458",
+      "source": "ภูมิใจ ไทย",
+      "kicker": "Bhumjaithai Party",
+      "headline": "PM Anutin reaffirms no border reopening, says China proposed trilateral talks in Guilin",
+      "lang": "TH",
+      "original_headline": "“นายกฯ อนุทิน” ย้ำ ไม่เปิดด่านชายแดน เผยจีนเสนอถกไตรภาคีที่กุ้ยหลิน เดินหน้าเจรจาเขตแดน ยันพบ “เตีย บัน” ตามมารยาทและธรรมเนียมทางการทูต",
+      "body_text": "The Bhumjaithai Party posted **Anutin Charnvirakul**'s year-end remarks confirming China proposed trilateral talks in Guilin on the Thai-Cambodian border issue.",
+      "country": "Thailand"
+    }
+  ],
+  "sea_business": [
+    {
+      "url": "https://www.thestar.com.my/business/business-news/2026/12/25/china-plus-one-gains-nearing-end",
+      "source": "The Star",
+      "kicker": "China Plus One",
+      "headline": "China Plus One gains nearing end",
+      "body_text": "Gains from the \"China Plus One\" strategy are becoming \"increasingly selective\" for Malaysia in 2027 as the US steps up scrutiny of Chinese-linked investments and trade circumvention.",
+      "country": "Malaysia"
+    },
+    {
+      "url": "https://www.khaosod.co.th/economics/news_10513594",
+      "source": "ข่าวสด",
+      "kicker": "Foreign investment",
+      "headline": "11 months: foreign investment up 11%, Singapore leads, Japan and China close behind",
+      "lang": "TH",
+      "original_headline": "11 เดือน ต่างชาติลงทุนเพิ่ม 11% สิงคโปร์ยืนหนึ่ง ญี่ปุ่น-จีน ตามติด",
+      "body_text": "Thailand's Department of Business Development said foreign investment reached *฿344,157 million ($10.1 billion)* over 11 months, with China the third-largest investor at ฿49.2 billion ($1.45 billion).",
+      "country": "Thailand"
+    },
+    {
+      "url": "https://www.posttoday.com/smart-sme/753807",
+      "source": "posttoday",
+      "kicker": "SME trade",
+      "headline": "Thai SMEs depend on two powers: exports to 'US' top 75%, imports from 'China' surge 56.7%",
+      "lang": "TH",
+      "original_headline": "SME ไทยพึ่ง 2 มหาอำนาจ ส่งออก 'สหรัฐฯ' ทะลุ 75% – นำเข้า 'จีน' พุ่ง 56.7%",
+      "body_text": "Thailand's SME office said Chinese imports account for *56.7%* of SME import sourcing, reflecting the country's dependence on Chinese supply chains.",
+      "country": "Thailand"
+    }
+  ],
+  "cn_investment": [],
+  "editorials": [
+    {
+      "url": "https://www.manilatimes.net/2026/12/26/opinion/columns/us-china-relations-and-the-battle-against-a-fractured-world/2497550",
+      "source": "Manila Times",
+      "country": "Philippines",
+      "kind": "column",
+      "author": "Anna Malindog-Uy",
+      "headline": "US-China relations and the battle against a fractured world",
+      "quote": "Despite their strategic rivalry, neither China nor the United States can afford a fundamentally dysfunctional relationship."
+    }
+  ],
+  "market_indicators": {
+    "sti": {
+      "value": "4,825.70",
+      "change_pct": 2.94,
+      "as_of": "Dec 24"
+    },
+    "sse_composite": {
+      "value": "3,557.74",
+      "change_pct": -1.84,
+      "as_of": "Dec 25"
+    },
+    "klci": {
+      "value": "1,547.52",
+      "change_pct": 2.05,
+      "as_of": "Dec 24"
+    },
+    "usd_cny": {
+      "value": "6.6803",
+      "change_pct": -0.37,
+      "as_of": "Dec 26"
+    },
+    "taiex": {
+      "value": "38,040.02",
+      "change_pct": -1.03,
+      "as_of": "Dec 24"
+    },
+    "usd_cnh": {
+      "value": "6.6841",
+      "change_pct": 0.07,
+      "as_of": "Dec 25"
+    },
+    "brent": {
+      "value": "88.22",
+      "change_pct": -2.64,
+      "as_of": "Dec 24"
+    },
+    "hang_seng": {
+      "value": "22,697.41",
+      "change_pct": 3.77,
+      "as_of": "Dec 24"
+    },
+    "usd_hkd": {
+      "value": "7.8377",
+      "change_pct": 0.04,
+      "as_of": "Dec 26"
+    },
+    "usd_twd": {
+      "value": "32.9830",
+      "change_pct": -0.36,
+      "as_of": "Dec 26"
+    },
+    "usd_sgd": {
+      "value": "1.2987",
+      "change_pct": -0.26,
+      "as_of": "Dec 26"
+    },
+    "usd_thb": {
+      "value": "34.0200",
+      "change_pct": -0.57,
+      "as_of": "Dec 26"
+    },
+    "usd_myr": {
+      "value": "4.1550",
+      "change_pct": -0.65,
+      "as_of": "Dec 26"
+    },
+    "usd_idr": {
+      "value": "18347.0000",
+      "change_pct": -0.39,
+      "as_of": "Dec 26"
+    },
+    "usd_vnd": {
+      "value": "25990.0000",
+      "change_pct": -0.21,
+      "as_of": "Dec 26"
+    },
+    "usd_php": {
+      "value": "64.0610",
+      "change_pct": 0.29,
+      "as_of": "Dec 26"
+    },
+    "usd_khr": {
+      "value": "4070.9400",
+      "change_pct": 2.96,
+      "as_of": "Dec 26"
+    },
+    "usd_lak": {
+      "value": "22484.0000",
+      "change_pct": 2.38,
+      "as_of": "Dec 26"
+    },
+    "usd_mmk": {
+      "value": "2093.6800",
+      "change_pct": 0.0,
+      "as_of": "Dec 26"
+    },
+    "usd_bnd": {
+      "value": "1.2984",
+      "change_pct": 2.66,
+      "as_of": "Dec 26"
+    },
+    "cgb_10y": {
+      "value": "—",
+      "change_pct": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "pboc_lpr": {
+      "lpr_1y": "—",
+      "lpr_5y": "—",
+      "as_of": "",
+      "unavailable": true
+    },
+    "china_cds": {
+      "value": "—",
+      "change_bps": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "gdp_yoy": {
+      "value": "—",
+      "period": "",
+      "source": "",
+      "unavailable": true
+    }
+  },
+  "story_count": 143,
+  "fx_as_of": "Dec 26",
+  "source_count": 212,
+  "web_url": "https://andysaulim.github.io/Daily-China-Digest/2026-12-26.html",
+  "pdf_url": "https://andysaulim.github.io/Daily-China-Digest/2026-12-26.pdf",
+  "archive_url": "https://andysaulim.github.io/Daily-China-Digest/archive.html",
+  "_word_count": 1575,
+  "audio_url": "https://andysaulim.github.io/Daily-China-Digest/digest_2026-12-26.mp3",
+  "audio_minutes": 8,
+  "listen_url": "https://andysaulim.github.io/Daily-China-Digest/listen/2026-12-26.html?utm_source=email&utm_medium=email&utm_campaign=china-daily-brief&utm_content=listen-bar"
+}
