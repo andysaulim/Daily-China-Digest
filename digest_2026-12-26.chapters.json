@@ -1,0 +1,57 @@
+{
+ "version": "1.2.0",
+ "chapters": [
+  {
+   "startTime": 0.0,
+   "title": "Today's headlines",
+   "endTime": 27.48
+  },
+  {
+   "startTime": 27.48,
+   "title": "The morning memo",
+   "endTime": 65.28
+  },
+  {
+   "startTime": 65.28,
+   "title": "China threatens countermeasures over US AI chip export bill",
+   "url": "https://www.nationthailand.com/news/world/40075092",
+   "endTime": 119.45
+  },
+  {
+   "startTime": 119.45,
+   "title": "Min Aung Hlaing to visit China Dec 27-29 for Mekong-Lancang summit",
+   "url": "https://english.dvb.no/myanmar-regime-leader-to-visit-china-ahead-of-planned-peace-conference/",
+   "endTime": 175.95
+  },
+  {
+   "startTime": 175.95,
+   "title": "Number of the day",
+   "endTime": 196.1
+  },
+  {
+   "startTime": 196.1,
+   "title": "Visits",
+   "endTime": 222.91
+  },
+  {
+   "startTime": 222.91,
+   "title": "Southeast Asia",
+   "endTime": 440.91
+  },
+  {
+   "startTime": 440.91,
+   "title": "What Beijing said",
+   "endTime": 481.19
+  },
+  {
+   "startTime": 481.19,
+   "title": "Coming up",
+   "endTime": 494.23
+  },
+  {
+   "startTime": 494.23,
+   "title": "Close",
+   "endTime": 506.36
+  }
+ ]
+}

@@ -443,5 +443,30 @@
     "transcript": "digest_2026-12-25.vtt",
     "chapters": "digest_2026-12-25.chapters.json",
     "page": "listen/2026-12-25.html"
+  },
+  {
+    "date": "2026-12-26",
+    "title": "China Daily Brief | Saturday, December 26",
+    "summary": "RE: Min Aung Hlaing, Hun Manet, Le Minh Hung head to Guilin for MLC summit, China vows countermeasures on U.S. chip bill, Beijing protests Japan over embassy intrusion verdict.",
+    "file": "digest_2026-12-26.mp3",
+    "bytes": 4051736,
+    "seconds": 506,
+    "script": "assembled",
+    "transcript_text": "digest_2026-12-26.txt",
+    "notes": [
+      {
+        "headline": "China threatens countermeasures over US AI chip export bill",
+        "source": "The Nation",
+        "url": "https://www.nationthailand.com/news/world/40075092"
+      },
+      {
+        "headline": "Min Aung Hlaing to visit China Dec 27-29 for Mekong-Lancang summit",
+        "source": "DVB English",
+        "url": "https://english.dvb.no/myanmar-regime-leader-to-visit-china-ahead-of-planned-peace-conference/"
+      }
+    ],
+    "transcript": "digest_2026-12-26.vtt",
+    "chapters": "digest_2026-12-26.chapters.json",
+    "page": "listen/2026-12-26.html"
   }
 ]
