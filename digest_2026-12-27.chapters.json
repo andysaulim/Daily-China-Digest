@@ -1,0 +1,58 @@
+{
+ "version": "1.2.0",
+ "chapters": [
+  {
+   "startTime": 0.0,
+   "title": "Today's headlines",
+   "endTime": 26.07
+  },
+  {
+   "startTime": 26.07,
+   "title": "The morning memo",
+   "endTime": 87.6
+  },
+  {
+   "startTime": 87.6,
+   "title": "China hosts fifth Mekong-Lancang leaders' meeting in Guilin",
+   "url": "https://www.khaosodenglish.com/politics/2026/12/27/anutin-arrives-in-china-for-mekong-lancang-summit-myanmar-leader-talks/",
+   "endTime": 172.6
+  },
+  {
+   "startTime": 172.6,
+   "title": "Mainland survey ships' time near Luzon Strait cables up nearly…",
+   "url": "https://www.zaobao.com.sg/news/china/story20261227-10210081",
+   "endTime": 211.1
+  },
+  {
+   "startTime": 211.1,
+   "title": "China Coast Guard detains four Malaysians after 230kg of suspected…",
+   "url": "https://www.malaymail.com/news/malaysia/2026/12/27/remember-the-four-malaysians-rescued-by-china-coast-guard-their-yacht-allegedly-carried-230kg-of-cocaine/248679",
+   "endTime": 277.2
+  },
+  {
+   "startTime": 277.2,
+   "title": "Number of the day",
+   "endTime": 297.59
+  },
+  {
+   "startTime": 297.59,
+   "title": "Southeast Asia",
+   "endTime": 419.95
+  },
+  {
+   "startTime": 419.95,
+   "title": "What Beijing said",
+   "endTime": 451.55
+  },
+  {
+   "startTime": 451.55,
+   "title": "Coming up",
+   "endTime": 461.94
+  },
+  {
+   "startTime": 461.94,
+   "title": "Close",
+   "endTime": 474.1
+  }
+ ]
+}

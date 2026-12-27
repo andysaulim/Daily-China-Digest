@@ -468,5 +468,35 @@
     "transcript": "digest_2026-12-26.vtt",
     "chapters": "digest_2026-12-26.chapters.json",
     "page": "listen/2026-12-26.html"
+  },
+  {
+    "date": "2026-12-27",
+    "title": "China Daily Brief | Sunday, December 27",
+    "summary": "China hosts 5th Mekong-Lancang summit in Guilin, PRC survey ships log 303 hours near Luzon Strait cables, China Coast Guard detains four Malaysians.",
+    "file": "digest_2026-12-27.mp3",
+    "bytes": 3793838,
+    "seconds": 474,
+    "script": "assembled",
+    "transcript_text": "digest_2026-12-27.txt",
+    "notes": [
+      {
+        "headline": "China hosts fifth Mekong-Lancang leaders' meeting in Guilin",
+        "source": "Khaosod English",
+        "url": "https://www.khaosodenglish.com/politics/2026/12/27/anutin-arrives-in-china-for-mekong-lancang-summit-myanmar-leader-talks/"
+      },
+      {
+        "headline": "Mainland survey ships' time near Luzon Strait cables up nearly fivefold in two years",
+        "source": "联合早报 Lianhe Zaobao",
+        "url": "https://www.zaobao.com.sg/news/china/story20261227-10210081"
+      },
+      {
+        "headline": "China Coast Guard detains four Malaysians after 230kg of suspected cocaine found on rescued yacht",
+        "source": "Malay Mail",
+        "url": "https://www.malaymail.com/news/malaysia/2026/12/27/remember-the-four-malaysians-rescued-by-china-coast-guard-their-yacht-allegedly-carried-230kg-of-cocaine/248679"
+      }
+    ],
+    "transcript": "digest_2026-12-27.vtt",
+    "chapters": "digest_2026-12-27.chapters.json",
+    "page": "listen/2026-12-27.html"
   }
 ]
