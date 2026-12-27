@@ -1,0 +1,349 @@
+{
+  "digest_date": "Sunday, December 27, 2026",
+  "re_line": "China hosts 5th Mekong-Lancang summit in Guilin · PRC survey ships log 303 hours near Luzon Strait cables · CCG detains four Malaysians",
+  "market_indicators": {
+    "klci": {
+      "value": "1,547.52",
+      "change_pct": 2.05,
+      "as_of": "Dec 24"
+    },
+    "taiex": {
+      "value": "38,040.02",
+      "change_pct": -1.03,
+      "as_of": "Dec 24"
+    },
+    "sse_composite": {
+      "value": "3,557.74",
+      "change_pct": -1.84,
+      "as_of": "Dec 25"
+    },
+    "hang_seng": {
+      "value": "22,697.41",
+      "change_pct": 3.77,
+      "as_of": "Dec 24"
+    },
+    "brent": {
+      "value": "87.94",
+      "change_pct": -2.95,
+      "as_of": "Dec 24"
+    },
+    "usd_cny": {
+      "value": "6.6803",
+      "change_pct": -0.37,
+      "as_of": "Dec 27"
+    },
+    "sti": {
+      "value": "4,825.70",
+      "change_pct": 2.94,
+      "as_of": "Dec 24"
+    },
+    "usd_cnh": {
+      "value": "6.6841",
+      "change_pct": 0.07,
+      "as_of": "Dec 25"
+    },
+    "usd_hkd": {
+      "value": "7.8377",
+      "change_pct": 0.04,
+      "as_of": "Dec 27"
+    },
+    "usd_sgd": {
+      "value": "1.2987",
+      "change_pct": -0.26,
+      "as_of": "Dec 27"
+    },
+    "usd_vnd": {
+      "value": "25990.0000",
+      "change_pct": -0.21,
+      "as_of": "Dec 27"
+    },
+    "usd_twd": {
+      "value": "32.9830",
+      "change_pct": -0.36,
+      "as_of": "Dec 27"
+    },
+    "usd_thb": {
+      "value": "34.0200",
+      "change_pct": -0.57,
+      "as_of": "Dec 27"
+    },
+    "usd_php": {
+      "value": "64.0610",
+      "change_pct": 0.29,
+      "as_of": "Dec 27"
+    },
+    "usd_idr": {
+      "value": "18347.0000",
+      "change_pct": -0.39,
+      "as_of": "Dec 27"
+    },
+    "usd_myr": {
+      "value": "4.1550",
+      "change_pct": -0.65,
+      "as_of": "Dec 27"
+    },
+    "usd_khr": {
+      "value": "4079.0000",
+      "change_pct": 3.16,
+      "as_of": "Dec 27"
+    },
+    "usd_lak": {
+      "value": "22517.0000",
+      "change_pct": 2.53,
+      "as_of": "Dec 27"
+    },
+    "usd_bnd": {
+      "value": "1.2984",
+      "change_pct": 2.66,
+      "as_of": "Dec 27"
+    },
+    "usd_mmk": {
+      "value": "2093.6800",
+      "change_pct": 0.0,
+      "as_of": "Dec 27"
+    },
+    "cgb_10y": {
+      "value": "—",
+      "change_pct": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "pboc_lpr": {
+      "lpr_1y": "—",
+      "lpr_5y": "—",
+      "as_of": "",
+      "unavailable": true
+    },
+    "china_cds": {
+      "value": "—",
+      "change_bps": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "gdp_yoy": {
+      "value": "—",
+      "period": "",
+      "source": "",
+      "unavailable": true
+    },
+    "china_macro": {
+      "pmi_mfg": "49.3"
+    }
+  },
+  "morning_memo": [
+    "Thai Prime Minister **Anutin Charnvirakul** landed in Guilin at 15:20 local time on Sunday for the fifth Mekong-Lancang Cooperation Leaders' Meeting, which he co-chairs with China through Dec 29, Khaosod English reported, with bilateral talks set with Myanmar's president on cross-border pollution and border security.",
+    "Lianhe Zaobao reported that mainland Chinese survey ships spent *303* hours operating near undersea cables in the Luzon Strait this year, against 53 hours in 2024, citing a Windward analysis of about 860,000 AIS positions reported by Voice of America.",
+    "Malaysian Maritime Enforcement Agency director-general **Mohd Rosli Abdullah** said four Malaysians aged 20 to 28 were detained by Chinese authorities after the China Coast Guard, responding to an engine-failure distress call, found about 230kg of suspected cocaine aboard a Langkawi-registered yacht."
+  ],
+  "key_stat": {
+    "number": "4.9%",
+    "label": "China's industrial profit growth in November",
+    "context": "Profits at industrial firms rose 4.9 per cent in November from a year earlier, slowing sharply from a 20.1 per cent gain in October, data from the National Bureau of Statistics showed on Sunday.",
+    "source": "The Business Times",
+    "url": "https://www.businesstimes.com.sg/international/chinas-industrial-profit-growth-slows-3-month-low-november-demand-stays-weak"
+  },
+  "top_stories": [
+    {
+      "url": "https://www.khaosodenglish.com/politics/2026/12/27/anutin-arrives-in-china-for-mekong-lancang-summit-myanmar-leader-talks/",
+      "source": "Khaosod English",
+      "category_tag": "Southeast Asia",
+      "headline": "China hosts fifth Mekong-Lancang leaders' meeting in Guilin",
+      "body": "Thai Prime Minister **Anutin Charnvirakul** and his delegation arrived at 15:20 local time on Sunday in Guilin, Guangxi Zhuang Autonomous Region, for the fifth Mekong-Lancang Cooperation Leaders' Meeting, which runs from 27 to 29 December, Khaosod English reported. They were welcomed at the airport by Sun Dawei, chairman of the Guangxi Zhuang Autonomous Region's political consultative conference, and Zhang Jianwei, China's ambassador to Thailand. Government spokesman Ekkapop Pianpiset said Anutin would hold bilateral talks with Myanmar's president on Sunday, with discussions expected to cover “cross-border pollution, trade and investment in border areas, and security and safety along the shared border.”",
+      "src_line": "Khaosod English",
+      "so_what": "The leaders' session runs to Dec 29 in Guilin, with Thailand co-chairing alongside China.",
+      "coverage": [
+        {
+          "place": "Vietnam",
+          "kind": "government",
+          "source": "Government of Vietnam, via Báo Tuổi Trẻ",
+          "line": "Báo Tuổi Trẻ reported Prime Minister Le Minh Hung flew from Hanoi to Guilin on Dec 27 at Premier Li Qiang's invitation, with Foreign Minister Le Hoai Trung in the delegation.",
+          "url": "https://tuoitre.vn/thu-tuong-le-minh-hung-bat-dau-chuyen-cong-tac-trung-quoc-dau-tien-100261226234646999.htm",
+          "lang": "VI",
+          "original_headline": "Thủ tướng Lê Minh Hưng bắt đầu chuyến công tác Trung Quốc đầu tiên"
+        },
+        {
+          "place": "Thailand",
+          "kind": "government",
+          "source": "Thai MFA",
+          "line": "The Thai foreign ministry said Sihasak Phuangketkeow accompanies the prime minister to the first in-person MLC leaders' meeting since 2018, where Thailand will raise “the current water pollution crisis” and online scams.",
+          "url": "https://mfa.go.th/en/content/dpmfm-to-join-mlc-leaders-meeting-2026-en?cate=5d5bcb4e15e39c306000683c"
+        },
+        {
+          "place": "Cambodia",
+          "kind": "press",
+          "source": "柬中時報 Cambodia China Times",
+          "line": "柬中時報 reported Hun Manet left for Guilin with a high-level delegation and that China proposed a Cambodia-China-Thailand trilateral meeting to ease Cambodian-Thai border tensions.",
+          "url": "https://cc-times.com/posts/34786",
+          "lang": "ZH",
+          "original_headline": "洪玛耐赴华出席澜湄合作会议 柬泰领导人有望会晤"
+        },
+        {
+          "place": "Myanmar",
+          "kind": "press",
+          "source": "The Irrawaddy",
+          "line": "The Irrawaddy reported Myanmar's military regime joined 37 other countries at the first plenary meeting of the China-led World Artificial Intelligence Cooperation Organization in Shanghai on Dec 19.",
+          "url": "https://www.irrawaddy.com/news/china-briefing/another-chinese-platform-for-myanmars-dictator-joining-beijings-ai-initiative-and-more.html"
+        }
+      ]
+    },
+    {
+      "url": "https://www.zaobao.com.sg/news/china/story20261227-10210081",
+      "source": "联合早报 Lianhe Zaobao",
+      "category_tag": "Taiwan",
+      "headline": "Mainland survey ships' time near Luzon Strait cables up nearly fivefold in two years",
+      "body": "Mainland Chinese research vessels operated near undersea cables in the Luzon Strait for *303* hours this year, up from 53 hours in 2024 and 134 hours last year, while the number of vessels involved rose from three to seven to eleven, 联合早报 reported, citing a Windward report carried by Voice of America that compared about 860,000 AIS positions with the published routes of the cables. The strait, between Taiwan and the northern Philippines, carries more than ten cables handling most data traffic between East Asia and the United States. **Raymond Kuo**, of the RAND Corporation's Taiwan Policy Initiative, told Voice of America in writing that “Beijing has already demonstrated the ability to cut the undersea cables leading to Taiwan,” and could use that to isolate Taiwan in a conflict.",
+      "src_line": "联合早报 Lianhe Zaobao",
+      "so_what": null,
+      "lang": "ZH",
+      "original_headline": "大陆科考船在吕宋海峡海缆附近作业时间两年增近五倍",
+      "coverage": []
+    },
+    {
+      "url": "https://www.malaymail.com/news/malaysia/2026/12/27/remember-the-four-malaysians-rescued-by-china-coast-guard-their-yacht-allegedly-carried-230kg-of-cocaine/248679",
+      "source": "Malay Mail",
+      "category_tag": "Malaysia",
+      "headline": "China Coast Guard detains four Malaysians after 230kg of suspected cocaine found on rescued yacht",
+      "body": "Malaysian Maritime Enforcement Agency director-general Maritime Admiral Datuk **Mohd Rosli Abdullah** said the China Coast Guard located a Langkawi-registered yacht at 5.17pm on Dec 24 after it reported engine failure inside the Hong Kong maritime search and rescue region, and provided technical assistance. The next day the CCG operations centre told the Putrajaya rescue coordination centre that a further inspection had turned up seven packages of suspected cocaine weighing about *230kg*. All four Malaysians aboard, aged between 20 and 28, were detained with the vessel by Chinese authorities, Malay Mail reported.",
+      "src_line": "Malay Mail",
+      "so_what": null,
+      "coverage": [
+        {
+          "place": "Malaysia",
+          "kind": "press",
+          "source": "The Star",
+          "line": "The Star reported the four were the yacht's skipper and three crew members, and that the discovery followed an emergency assistance operation by the China Coast Guard.",
+          "url": "https://www.thestar.com.my/news/nation/2026/12/27/four-msians-held-in-china-after-230kg-of-suspected-cocaine-found-on-yacht"
+        },
+        {
+          "place": "Malaysia",
+          "kind": "press",
+          "source": "Free Malaysia Today",
+          "line": "Free Malaysia Today reported, citing Bernama, that the request for assistance was passed to the Hong Kong rescue centre and the CCG, and that MMEA “was closely monitoring developments in the case.”",
+          "url": "https://www.freemalaysiatoday.com/category/nation/2026/12/27/4-malaysians-held-in-china-after-230kg-cocaine-found-on-yacht"
+        }
+      ]
+    }
+  ],
+  "taiwan_government": [],
+  "taiwan_press": [],
+  "india_government": [],
+  "india_press": [],
+  "sea_government": [
+    {
+      "url": "https://www.qdnd.vn/chinh-tri/tin-tuc/thu-tuong-le-minh-hung-tham-nha-ky-niem-cac-truong-hoc-viet-nam-tai-trung-quoc-1070856",
+      "source": "Báo Quân đội nhân dân (state-linked)",
+      "kicker": "Government of Vietnam",
+      "headline": "PM Le Minh Hung visits the Memorial House of Vietnamese Schools in China",
+      "body_text": "Báo Quân đội nhân dân reported that on the afternoon of Dec 27 the prime minister and the high-level Vietnamese delegation visited the Memorial House of Vietnamese Schools in China in Guilin, after landing at Liangjiang airport that morning.",
+      "country": "Vietnam",
+      "lang": "VI",
+      "original_headline": "Thủ tướng Lê Minh Hưng thăm Nhà kỷ niệm các trường học Việt Nam tại Trung Quốc",
+      "relayed": true,
+      "state_linked": true
+    },
+    {
+      "url": "https://thestandard.co/pm-attends-mlc-china-mine-check/",
+      "source": "thestandard.co",
+      "kicker": "Thai Government",
+      "headline": "PM flies to China for Mekong-Lancang talks; Yotchanan sends list of 33 mines for China to inspect, 16 joint water checkpoints with Laos",
+      "body_text": "thestandard.co reported that Deputy Prime Minister Yotchanan Wongsawat handed China a list of 33 mines for inspection to address toxic contamination in transboundary rivers, aims to negotiate mine by mine, and plans 16 joint water-quality monitoring points with Laos.",
+      "country": "Thailand",
+      "lang": "TH",
+      "original_headline": "นายกฯ บินจีนถกแม่โขง-ล้านช้าง ยศชนันส่งรายชื่อ 33 เหมืองให้จีนตรวจสอบ เล็งเจรจารายเหมือง วางจุดตรวจคุณภาพน้ำร่วมลาว 16 จุด",
+      "relayed": true
+    }
+  ],
+  "sea_press": [
+    {
+      "url": "https://tribune.net.ph/2026/12/26/poll-76-pick-us-china-gets-15",
+      "source": "Daily Tribune",
+      "kicker": "Maritime partners",
+      "headline": "Poll: 76% pick U.S., China gets 15%",
+      "body_text": "Daily Tribune reported that a nationwide survey found three in four Filipinos favour working with the United States in defending the country's maritime interests, while only 15 percent support working with China.",
+      "country": "Philippines"
+    },
+    {
+      "url": "https://www.nationthailand.com/business/economy/40075127",
+      "source": "Nation Thailand",
+      "kicker": "Logistics investment",
+      "headline": "Chinese investment in Thai logistics jumps 124.6% in October",
+      "body_text": "Chinese investment in Thai logistics rose to THB709.2 million ($20.8 million) in October from THB315.7 million ($9.28 million) in September, second only to Singapore; the Commerce Ministry's Trade Policy and Strategy Office linked the surge to interest in using Thailand as a regional supply chain base.",
+      "country": "Thailand"
+    }
+  ],
+  "sea_party": [],
+  "cn_investment": [],
+  "sea_business": [
+    {
+      "url": "https://www.jianhuadaily.com/20261227/384614",
+      "source": "柬华日报 Jian Hua Daily",
+      "kicker": "China-ASEAN business",
+      "headline": "Chinese private enterprises move into ASEAN to develop business opportunities",
+      "body_text": "柬华日报 reported Xu Ningning, long engaged in China-ASEAN economic cooperation, said version 3.0 of the China-ASEAN free trade area extends cooperation from tariff cuts to customs facilitation, standards alignment and supply chain connectivity, and urged firms to strengthen compliance and localized operations.",
+      "country": "Cambodia",
+      "lang": "ZH",
+      "original_headline": "中国民营企业走进东盟经营发展开发商机"
+    }
+  ],
+  "editorials": [
+    {
+      "source": "CELIOS — Center of Economic and Law Studies",
+      "country": "Indonesia",
+      "kind": "think tank",
+      "author": "Muhammad Zulfikar Rakhmat and Bhima Yudhistira Adhinegara",
+      "headline": "Gulf money should join Indonesia's China-led battery boom, on its own terms",
+      "quote": "If Gulf investors wait for perfect conditions, they will arrive as customers of a system others built.",
+      "original_quote": null,
+      "url": "https://celios.co.id/publications/gulf-money-should-join-indonesias-china-led-battery-boom-on-its-own-terms"
+    }
+  ],
+  "official_line": [
+    {
+      "speaker": "Zhang Han",
+      "role": "Taiwan Affairs Office spokesperson",
+      "topic": "Conditions for cross-strait dialogue",
+      "statement": "On the basis of the one-China principle and the 1992 Consensus, the mainland is willing to hold dialogue and consultation with Taiwan's political parties and people from all walks of life on questions concerning the future of the two sides of the strait.",
+      "original_zh": "在一个中国原则和“九二共识”基础上，大陆愿意同台湾各政党、各界人士就两岸未来的问题对话协商",
+      "addressed_to": "Taiwan",
+      "context": "The spokesperson restated the condition at the Taiwan Affairs Office's Dec 23 regular briefing, which the article set against a Dec 16 poll showing 44.2 percent of Taiwan respondents backing an active push for talks.",
+      "source": "Taiwan Affairs Office (via 搜狐网)",
+      "url": "https://m.sohu.com/a/1120333629_122406105?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334"
+    },
+    {
+      "speaker": "China Coast Guard Bureau",
+      "role": "China Coast Guard",
+      "topic": "Water cannon used on Philippine vessel east of Dongsha",
+      "statement": "The China Coast Guard Bureau's position is that the handling involved was legitimate, lawful, professional and standardized.",
+      "original_zh": "中国海警局的说法是，相关处置“正当合法、专业规范”",
+      "addressed_to": "Philippines",
+      "context": "The account concerns a Dec 5 encounter east of Dongsha in which Philippine Coast Guard vessel 9701 approached the Chinese survey ship Tansuo-2 and the coast guard ship Zhongjian used loudhailer warnings, route control and water cannon.",
+      "source": "中国海警 China Coast Guard (via 手机网易网)",
+      "url": "https://www.163.com/dy/article/LF6APFIP0543V0RV.html"
+    }
+  ],
+  "prc_visits": [],
+  "calendar_watch": [
+    {
+      "month": "Jan",
+      "day": 1,
+      "headline": "Singapore takes the ASEAN chair from the Philippines",
+      "detail": "Singapore chairs ASEAN for 2027 and will host the ASEAN-China meetings and South China Sea Code of Conduct talks."
+    },
+    {
+      "month": "Jan",
+      "day": 26,
+      "headline": "India's Republic Day",
+      "detail": "India marks Republic Day on Jan 26, 2027."
+    }
+  ],
+  "story_count": 103,
+  "fx_as_of": "Dec 27",
+  "source_count": 200,
+  "web_url": "https://andysaulim.github.io/Daily-China-Digest/2026-12-27.html",
+  "pdf_url": "https://andysaulim.github.io/Daily-China-Digest/2026-12-27.pdf",
+  "archive_url": "https://andysaulim.github.io/Daily-China-Digest/archive.html",
+  "_word_count": 1475,
+  "audio_url": "https://andysaulim.github.io/Daily-China-Digest/digest_2026-12-27.mp3",
+  "audio_minutes": 8,
+  "listen_url": "https://andysaulim.github.io/Daily-China-Digest/listen/2026-12-27.html?utm_source=email&utm_medium=email&utm_campaign=china-daily-brief&utm_content=listen-bar"
+}
