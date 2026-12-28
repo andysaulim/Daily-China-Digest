@@ -1,0 +1,62 @@
+{
+ "version": "1.2.0",
+ "chapters": [
+  {
+   "startTime": 0.0,
+   "title": "Today's headlines",
+   "endTime": 23.62
+  },
+  {
+   "startTime": 23.62,
+   "title": "The morning memo",
+   "endTime": 68.05
+  },
+  {
+   "startTime": 68.05,
+   "title": "Taiwan Coast Guard counters Chinese vessels broadcasting to ships off…",
+   "url": "https://www.epochtimes.com/gb/26/12/28/n14915229.htm",
+   "endTime": 109.33
+  },
+  {
+   "startTime": 109.33,
+   "title": "Beijing says 'Taiwan is a part of China' after Trump social media post",
+   "url": "https://finance.sina.cn/2026-12-28/detail-inkfsnqk6109095.d.html?vt=4&pos=108&his=0",
+   "endTime": 138.14
+  },
+  {
+   "startTime": 138.14,
+   "title": "Number of the day",
+   "endTime": 162.98
+  },
+  {
+   "startTime": 162.98,
+   "title": "Visits",
+   "endTime": 178.2
+  },
+  {
+   "startTime": 178.2,
+   "title": "Chinese investment. VnExpress reports Beibu Gulf…",
+   "endTime": 195.47
+  },
+  {
+   "startTime": 195.47,
+   "title": "Southeast Asia",
+   "endTime": 433.67
+  },
+  {
+   "startTime": 433.67,
+   "title": "What Beijing said",
+   "endTime": 486.33
+  },
+  {
+   "startTime": 486.33,
+   "title": "Coming up",
+   "endTime": 501.13
+  },
+  {
+   "startTime": 501.13,
+   "title": "Close",
+   "endTime": 513.18
+  }
+ ]
+}

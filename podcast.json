@@ -498,5 +498,30 @@
     "transcript": "digest_2026-12-27.vtt",
     "chapters": "digest_2026-12-27.chapters.json",
     "page": "listen/2026-12-27.html"
+  },
+  {
+    "date": "2026-12-28",
+    "title": "China Daily Brief | Monday, December 28",
+    "summary": "Mekong-Lancang summit in Guilin, Taiwan protests Chinese vessel 'harassment' near east coast, Beijing rejects Trump's Taiwan remarks.",
+    "file": "digest_2026-12-28.mp3",
+    "bytes": 4106515,
+    "seconds": 513,
+    "script": "assembled",
+    "transcript_text": "digest_2026-12-28.txt",
+    "notes": [
+      {
+        "headline": "Taiwan Coast Guard counters Chinese vessels broadcasting to ships off east coast",
+        "source": "The Epoch Times",
+        "url": "https://www.epochtimes.com/gb/26/12/28/n14915229.htm"
+      },
+      {
+        "headline": "Beijing says 'Taiwan is a part of China' after Trump social media post",
+        "source": "Sina Finance",
+        "url": "https://finance.sina.cn/2026-12-28/detail-inkfsnqk6109095.d.html?vt=4&pos=108&his=0"
+      }
+    ],
+    "transcript": "digest_2026-12-28.vtt",
+    "chapters": "digest_2026-12-28.chapters.json",
+    "page": "listen/2026-12-28.html"
   }
 ]
