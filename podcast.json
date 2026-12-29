@@ -523,5 +523,30 @@
     "transcript": "digest_2026-12-28.vtt",
     "chapters": "digest_2026-12-28.chapters.json",
     "page": "listen/2026-12-28.html"
+  },
+  {
+    "date": "2026-12-29",
+    "title": "China Daily Brief | Tuesday, December 29",
+    "summary": "Fujian coast guard patrols off Kinmen, Mekong-Lancang summit wraps in Guilin, Myanmar's Min Aung Hlaing heads to Hong Kong.",
+    "file": "digest_2026-12-29.mp3",
+    "bytes": 5050686,
+    "seconds": 631,
+    "script": "assembled",
+    "transcript_text": "digest_2026-12-29.txt",
+    "notes": [
+      {
+        "headline": "Chinese official vessels near Taiwan up 3.4-fold in 2026, report says",
+        "source": "Radio Free Asia",
+        "url": "https://www.rfa.org/mandarin/yataibaodao/2026/12/29/china-governmentvessel-taiwan/"
+      },
+      {
+        "headline": "Mekong-Lancang leaders wrap 5th summit in Guilin, China",
+        "source": "Cambodia MFAIC",
+        "url": "https://www.mfaic.gov.kh/Media/View/2026-12-29-Press-Release-Outcomes-of-the-5th-Mekong-Lancang-Cooperation-Leaders--Meeting-Guilin-City--Guangxi-Zhuang-Autonomo-11-33-26"
+      }
+    ],
+    "transcript": "digest_2026-12-29.vtt",
+    "chapters": "digest_2026-12-29.chapters.json",
+    "page": "listen/2026-12-29.html"
   }
 ]

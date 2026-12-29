@@ -1,0 +1,535 @@
+{
+  "digest_date": "Tuesday, December 29, 2026",
+  "re_line": "Fujian coast guard patrols off Kinmen · Mekong-Lancang summit wraps in Guilin · Myanmar's Min Aung Hlaing heads to Hong Kong",
+  "morning_memo": [
+    "China's Eastern Theater Command coast guard spokesperson **Zhu Anqing** says a Fujian coast guard flotilla conducted \"常态执法巡查\" (routine law enforcement patrol) near Kinmen on December 29, per the Defense Ministry's own site.",
+    "Cambodia's foreign ministry (MFAIC) published the outcomes of the 5th Mekong-Lancang Cooperation Leaders' Meeting held in Guilin on December 28, co-chaired by Premier Li Qiang and the leaders of all six member countries.",
+    "The Irrawaddy reports Myanmar's **Min Aung Hlaing** will visit Hong Kong on Tuesday and Wednesday after attending the Guilin summit, with the city's chief executive John Lee scheduled to meet him."
+  ],
+  "key_stat": null,
+  "top_stories": [
+    {
+      "url": "https://www.rfa.org/mandarin/yataibaodao/2026/12/29/china-governmentvessel-taiwan/",
+      "source": "Radio Free Asia",
+      "category_tag": "Taiwan",
+      "headline": "Chinese official vessels near Taiwan up 3.4-fold in 2026, report says",
+      "body": "Radio Free Asia reports that Taiwan's Institute for National Defense and Security Research counted *881* Chinese official vessel sorties around Taiwan from January to November 2026, about 3.4 times the same period last year. China's transport ministry announced a second \"海上交通专项执法\" (maritime traffic special law enforcement) operation off Taiwan's east coast from December 23-26, saying it inspected 205 vessels; Taiwan's coast guard says Chinese vessels have repeatedly hailed commercial ships for \"航行信息\" (navigation information) and its own ships have broadcast warnings that China has no jurisdiction in the area.",
+      "src_line": "Radio Free Asia (Mandarin)",
+      "so_what": null,
+      "coverage": [],
+      "lang": "ZH",
+      "original_headline": "压迫第一岛链中國公務船取代軍机、舰成主力– 普通话主页"
+    },
+    {
+      "url": "https://www.mfaic.gov.kh/Media/View/2026-12-29-Press-Release-Outcomes-of-the-5th-Mekong-Lancang-Cooperation-Leaders--Meeting-Guilin-City--Guangxi-Zhuang-Autonomo-11-33-26",
+      "source": "Cambodia MFAIC",
+      "category_tag": "Southeast Asia",
+      "headline": "Mekong-Lancang leaders wrap 5th summit in Guilin, China",
+      "body": "Cambodia's foreign ministry published the outcomes of the 5th Mekong-Lancang Cooperation Leaders' Meeting, held in Guilin on December 28 and co-chaired by Premier Li Qiang with the leaders of all six member states. Thailand's foreign ministry says Deputy Prime Minister and Foreign Minister Sihasak Phuangketkeow accompanied Prime Minister Anutin Charnvirakul to the meeting.",
+      "src_line": "Cambodia MFAIC",
+      "so_what": null,
+      "coverage": [
+        {
+          "place": "Thailand",
+          "kind": "government",
+          "source": "Thai MFA",
+          "line": "Thailand's foreign ministry says Deputy PM Sihasak Phuangketkeow accompanied PM Anutin Charnvirakul to the MLC leaders' meeting in Guilin.",
+          "url": "https://mfa.go.th/en/content/dpmfm-sihasak-pm-mlc-leaders-meeting-2026-en?cate=5d5bcb4e15e39c306000683e"
+        },
+        {
+          "place": "Laos",
+          "kind": "government",
+          "source": "ຂ່າວສານປະເທດລາວ (state-linked)",
+          "line": "Lao state media reports Prime Minister Saleumxay Kommasith and a high-level delegation arrived in Guilin on December 27 to attend the MLC leaders' meeting at Premier Li Qiang's invitation.",
+          "url": "https://kpl.gov.la/En/detail.aspx?id=112606",
+          "state_linked": true
+        },
+        {
+          "place": "Vietnam",
+          "kind": "government",
+          "source": "Tuổi Trẻ",
+          "line": "Vietnam's government reported that Prime Minister Le Minh Hung proposed a “Mekong-Lancang high-quality agricultural supply chain” at the MLC summit in Guilin to boost farm product value and incomes.",
+          "url": "https://tuoitre.vn/thu-tuong-le-minh-hung-de-xuat-chuoi-cung-ung-nong-san-chat-luong-cao-giua-5-nuoc-asean-va-trung-quoc-100261228171041751.htm",
+          "lang": "VI",
+          "original_headline": "Thủ tướng Lê Minh Hưng đề xuất chuỗi cung ứng nông sản chất lượng cao giữa 5 nước ASEAN và Trung Quốc"
+        }
+      ]
+    }
+  ],
+  "official_line": [
+    {
+      "speaker": "Zhu Anqing",
+      "role": "Spokesperson, East China Sea Branch, China Coast Guard",
+      "topic": "Coast guard patrol near Kinmen",
+      "statement": "Fujian coast guard conducted routine law enforcement patrols near Kinmen in accordance with the Coast Guard Law of the People's Republic of China, strengthening enforcement management in relevant waters to safeguard normal navigation and the lawful rights of compatriots on both sides of the strait.",
+      "original_zh": "中国海警局东海分局新闻发言人朱安庆表示，12月29日，福建海警山洲舰编队依据《中华人民共和国海警法》，位金门附近海域开展常态化执法巡查。12月以来，福建海警持续加强有关海域执法管控，有力保障金门海域正常航行和生产作业秩序，切实维护包括台湾同胞在内的两岸民众合法正当权益和生命财产安全。",
+      "addressed_to": "Taiwan",
+      "context": "China's Defense Ministry published the coast guard spokesperson's statement after a Fujian coast guard flotilla patrolled waters near Kinmen on December 29.",
+      "source": "China Ministry of National Defense",
+      "url": "http://www.mod.gov.cn/gfbw/qwfb/yw_214049/16508439.html"
+    },
+    {
+      "speaker": "Wang Yi",
+      "role": "Foreign Minister",
+      "topic": "ASEAN free trade and Belt and Road cooperation",
+      "statement": "We have firmly upheld the multilateral trading system, made progress in free trade negotiations with South Korea, Switzerland and Singapore, and the upgraded protocol for the China-ASEAN Free Trade Area 3.0 has taken effect, making a new contribution to building an open world economy.",
+      "original_zh": "我们坚定维护多边贸易体制，同韩国、瑞士、新加坡等国自贸谈判取得进展，中国—东盟自贸区3.0版升级议定书生效实施，为构建开放型世界经济作出新的贡献。",
+      "addressed_to": "ASEAN",
+      "context": "Wang Yi addressed a symposium on China's 2026 international situation and foreign relations held in Beijing on December 29.",
+      "source": "外交部 (MOFA ZH)",
+      "url": "https://www.fmprc.gov.cn/wjbzhd/202612/t20261229_12087921.shtml"
+    }
+  ],
+  "prc_visits": [],
+  "calendar_watch": [
+    {
+      "month": "Jan",
+      "day": 1,
+      "headline": "Singapore takes ASEAN chair from the Philippines",
+      "detail": "Singapore assumes the ASEAN chair for its 60th anniversary year and will host ASEAN-China meetings and South China Sea Code of Conduct talks in 2027."
+    },
+    {
+      "month": "Jan",
+      "day": 26,
+      "headline": "India's Republic Day",
+      "detail": "India marks Republic Day on January 26, 2027."
+    },
+    {
+      "month": "Feb",
+      "day": 6,
+      "headline": "Lunar New Year",
+      "detail": "Lunar New Year falls on February 6, 2027, per the Hong Kong Observatory calendar."
+    },
+    {
+      "month": "Feb",
+      "day": 28,
+      "headline": "Taiwan's 228 Peace Memorial Day",
+      "detail": "Taiwan observes 228 Peace Memorial Day on February 28, 2027."
+    }
+  ],
+  "taiwan_government": [],
+  "taiwan_press": [],
+  "india_government": [],
+  "india_press": [],
+  "sea_government": [
+    {
+      "url": "https://www.thaipbs.or.th/news/content/574941",
+      "source": "Thai PBS",
+      "kicker": "Thai MFA",
+      "headline": "Sihasak says trilateral talks in China open path to ease Thai-Cambodia border tension",
+      "body_text": "Sihasak Phuangketkeow told reporters the Guilin trilateral talks with China and Cambodia helped ease border tension, but said relations are “not yet normal” and scammer and landmine problems must be tackled, with satellite data needed for demarcation rather than the 1:200,000 map.",
+      "country": "Thailand",
+      "relayed": true,
+      "lang": "TH",
+      "original_headline": "\"สีหศักดิ์\" เผยหารือไตรภาคีที่จีน เปิดช่องลดตึงเครียดชายแดนไทย-กัมพูชา"
+    }
+  ],
+  "sea_press": [
+    {
+      "url": "https://www.gmanetwork.com/news/topstories/nation/1014005/chinese-vessels-in-west-ph-sea-down-to-13-during-istmas-week-afp/story/",
+      "source": "GMA Network",
+      "kicker": "West Philippine Sea",
+      "headline": "Chinese vessels in West PH Sea down to 13 during Christmas week, AFP says",
+      "body_text": "GMA Network reported the AFP detected *13* Chinese warships and coast guard vessels across four West Philippine Sea features from Dec. 22-28, down from 26 the week before.",
+      "country": "Philippines"
+    },
+    {
+      "url": "https://www.abs-cbn.com/news/business/2026/12/29/customs-seizes-p55-49-million-in-vape-products-misdeclared-goods-from-china-1759",
+      "source": "ABS-CBN",
+      "kicker": "Customs",
+      "headline": "Customs seizes P55.49 million in vape products, misdeclared goods from China",
+      "body_text": "ABS-CBN reported the Bureau of Customs seized *P55.49 million* worth of vape products and misdeclared goods in four containers from China after warrants were issued over tariff act violations.",
+      "country": "Philippines"
+    },
+    {
+      "url": "https://tribune.net.ph/2026/12/29/chinese-national-arrested-for-allegedly-posing-as-filipino",
+      "source": "Daily Tribune",
+      "kicker": "Immigration",
+      "headline": "Chinese national arrested for allegedly posing as Filipino",
+      "body_text": "Daily Tribune reported Bureau of Immigration agents arrested a Chinese national in Aurora for “misrepresentation” after he used a fake Filipino license to run a hardware store in violation of retail trade law.",
+      "country": "Philippines"
+    },
+    {
+      "url": "https://cafef.vn/ong-lon-dien-mat-troi-trung-quoc-dung-thu-3-the-gioi-cong-bo-giai-the-cong-ty-tai-viet-nam-sau-chua-day-4-nam-188261229153945449.chn",
+      "source": "CafeF",
+      "kicker": "Solar industry",
+      "headline": "Chinese solar inverter giant Ginlong dissolves its Vietnam company after under 4 years",
+      "body_text": "CafeF reported Ginlong Việt Nam, wholly owned by Ginlong Hong Kong, filed to dissolve after registering with *VND35.25 billion ($1.36 million)* in charter capital in 2023 but never fully launching operations.",
+      "country": "Vietnam",
+      "lang": "VI",
+      "original_headline": "Ông lớn điện mặt trời Trung Quốc đứng thứ 3 thế giới công bố giải thể công ty tại Việt Nam sau chưa đầy 4 năm"
+    },
+    {
+      "url": "https://e.vnexpress.net/news/news/demand-for-chinese-speaking-workers-surges-in-vietnam-accompanied-by-higher-salaries-5161326.html",
+      "source": "VnExpress International",
+      "kicker": "Labor market",
+      "headline": "Demand for Chinese-speaking workers surges in Vietnam, accompanied by higher salaries",
+      "body_text": "VnExpress International reported nearly *18,700* job postings in Vietnam in 2026 sought Chinese-speaking staff, with salaries running 20% higher than comparable roles, outpacing demand for other East Asian languages.",
+      "country": "Vietnam"
+    },
+    {
+      "url": "https://www.malaymail.com/news/malaysia/2026/12/28/police-open-probe-into-drug-syndicate-after-four-malaysians-held-in-china-over-230kg-cocaine-haul/248783",
+      "source": "Malay Mail",
+      "kicker": "Narcotics",
+      "headline": "Police open probe into drug syndicate after four Malaysians held in China over 230kg cocaine haul",
+      "body_text": "Malay Mail reported Bukit Aman's narcotics chief said police opened an investigation after Chinese authorities detained four Malaysians aboard a Langkawi-registered yacht found with *230kg* of suspected cocaine.",
+      "country": "Malaysia"
+    },
+    {
+      "url": "https://www.utusan.com.my/nasional/jenayah/2026/12/pdrm-teliti-keperluan-hantar-pasukan-ke-china/",
+      "source": "Utusan Malaysia",
+      "kicker": "Narcotics investigation",
+      "headline": "Police weighing need to send team to China over drug smuggling case",
+      "body_text": "Utusan Malaysia reported Bukit Aman narcotics director Hussein Omar Khan said police “will send a team to China if necessary” to help investigate the syndicate behind the yacht drug seizure.",
+      "country": "Malaysia",
+      "lang": "MS",
+      "original_headline": "PDRM teliti keperluan hantar pasukan ke China"
+    },
+    {
+      "url": "https://www.businesstimes.com.sg/international/asean/can-malaysia-build-bankable-rare-earth-industry-beyond-lynas",
+      "source": "The Business Times",
+      "kicker": "Rare earths",
+      "headline": "Can Malaysia build a bankable rare earth industry beyond Lynas?",
+      "body_text": "Business Times reported industry observers saying Malaysia needs more mines, refineries and buyers, noting it hosts the “largest rare earth plant outside China” but lacks separation know-how and permits.",
+      "country": "Singapore"
+    },
+    {
+      "url": "https://www.prachachat.net/finance/news-2117271",
+      "source": "ประชาชาติธุรกิจ Prachachat Turakij",
+      "kicker": "Chip export controls",
+      "headline": "Bank of Thailand says US chip export curbs to have limited impact on Thailand",
+      "body_text": "Prachachat reported Bank of Thailand spokesperson Chayawadee Chai-anan saying firms will face added checks to “prove” customers are not in restricted countries, but impact on Thai data center investment linked to China remains limited.",
+      "country": "Thailand",
+      "lang": "TH",
+      "original_headline": "แบงก์ชาติ จับตาสหรัฐคุมส่งออกชิปขั้นสูง ผู้ประกอบการต้องพิสูจน์ฐานลูกค้า มองกระทบไทยไม่มาก"
+    },
+    {
+      "url": "https://kiripost.com/stories/cambodia-acknowledges-chinas-role-in-border-diplomacy-cites-39m-in-development-aid/",
+      "source": "Kiripost",
+      "kicker": "Border diplomacy",
+      "headline": "Cambodia acknowledges China's role in border diplomacy, cites $39M in development aid",
+      "body_text": "Kiripost reported Prime Minister Hun Manet praised Beijing's efforts to facilitate dialogue over the Cambodia-Thailand border dispute and acknowledged Chinese support for *113* development projects under the Mekong-Lancang framework.",
+      "country": "Cambodia"
+    },
+    {
+      "url": "https://myanmar-now.org/mm/news/83386/",
+      "source": "Myanmar Now",
+      "kicker": "Security guarantees",
+      "headline": "China's premier urges Myanmar to guarantee security for Chinese projects and crack down on scams",
+      "body_text": "Myanmar Now reported Premier Li Qiang told Min Aung Hlaing “China supports Chinese companies investing in Myanmar” but urged stronger guarantees for Chinese nationals and projects and a bigger crackdown on online gambling and scams.",
+      "country": "Myanmar",
+      "lang": "MY",
+      "original_headline": "တရုတ်စီမံကိန်းများ လုံခြုံရေးအာမခံပေးရန် စစ်ခေါင်းဆောင်ကိုတရုတ်ဝန်ကြီးချုပ် ပြော"
+    }
+  ],
+  "sea_party": [
+    {
+      "url": "https://www.ptp.or.th/archives/59770",
+      "source": "พรรคเพื่อไทย Pheu Thai Party",
+      "kicker": "Pheu Thai Party",
+      "headline": "Thailand hands Myanmar evidence on 33 mining sites behind cross-border river pollution",
+      "body_text": "Pheu Thai Party's site reported ministers handed Myanmar's Min Aung Hlaing satellite evidence of *33* mining areas linked to arsenic contamination found at “28 times” Thai standard in the Sai River.",
+      "country": "Thailand",
+      "lang": "TH",
+      "original_headline": "‘ไทย’ ส่งหลักฐาน 33 พื้นที่เหมืองให้ ‘เมียนมา’ ชี้ต้นตอมลพิษแม่น้ำกก-สาย"
+    },
+    {
+      "url": "https://umno-online.my/2026/12/29/sesi-penerangan-dan-perbincangan-strategik-bersama-gedi/",
+      "source": "UMNO Online",
+      "kicker": "UMNO",
+      "headline": "Melaka Chief Minister holds strategic talks with China's GEDI in Guangzhou",
+      "body_text": "UMNO Online reported Melaka Chief Minister **Ab Rauf Yusoh** held a briefing and strategic discussion with leadership of China Energy Engineering Group's Guangdong Electric Power Design Institute in Guangzhou.",
+      "country": "Malaysia",
+      "lang": "MS",
+      "original_headline": "Sesi Penerangan Dan Perbincangan Strategik Bersama GEDI"
+    },
+    {
+      "url": "https://dangcongsan.org.vn/ttcp/tin-hoat-dong/thu-tuong-le-minh-hung-hoan-nghenh-tap-doan-yuchai-mo-rong-san-xuat-che-tao-nghien-cuu-phat-trien-tai-viet-nam.html",
+      "source": "dangcongsan.vn (state-linked)",
+      "kicker": "Communist Party of Vietnam",
+      "headline": "PM Le Minh Hung welcomes Chinese engine maker Yuchai's expansion in Vietnam",
+      "body_text": "The Communist Party of Vietnam's portal reported Yuchai's chairman said the firm has supplied over *190,000* engines in Vietnam since 1997, and the PM urged it to expand production tied to technology transfer.",
+      "country": "Vietnam",
+      "lang": "VI",
+      "original_headline": "Thủ tướng Lê Minh Hưng hoan nghênh tập đoàn Yuchai mở rộng sản xuất, chế tạo, nghiên cứu phát triển tại Việt Nam",
+      "state_linked": true
+    },
+    {
+      "url": "https://dangcongsan.vn/caobang/tin-tuc-hoat-dong/hoi-dam-ket-noi-mo-rong-hop-tac-giua-cao-bang-viet-nam-va-bach-sac-quang-tay-trung-quoc-.html",
+      "source": "dangcongsan.vn (state-linked)",
+      "kicker": "Communist Party of Vietnam",
+      "headline": "Cao Bang and Guangxi's Bach Sac hold talks to deepen border cooperation",
+      "body_text": "The Communist Party of Vietnam's portal reported Cao Bang's foreign affairs delegation, led by **Truong The Vinh**, met Bach Sac officials to review 2026 cooperation and discuss trade, border crossings and crime control.",
+      "country": "Vietnam",
+      "lang": "VI",
+      "original_headline": "Hội đàm kết nối, mở rộng hợp tác giữa Cao Bằng (Việt Nam) và Bách Sắc, Quảng Tây (Trung Quốc)",
+      "state_linked": true
+    }
+  ],
+  "sea_business": [
+    {
+      "url": "https://vcci.com.vn/news/quan-he-viet-trung-thuc-day-hop-tac-sau-rong-hon-trong-san-xuat-phat-trien-cong-nghiep-va-ket-noi-chuoi-cung-ung",
+      "source": "VCCI (state-linked)",
+      "kicker": "Vietnam Chamber of Commerce",
+      "headline": "VCCI trade official says Vietnam-China ties to deepen production and supply chain links",
+      "body_text": "VCCI reported trade counselor **Nong Duc Lai** analyzing new growth drivers in Vietnam-China economic cooperation ahead of PM Le Minh Hung's Mekong-Lancang trip, citing momentum from recent CLMV and ACMECS summits.",
+      "country": "Vietnam",
+      "lang": "VI",
+      "original_headline": "Quan hệ Việt-Trung: Thúc đẩy hợp tác sâu rộng hơn trong sản xuất, phát triển công nghiệp và kết nối chuỗi cung ứng",
+      "state_linked": true
+    }
+  ],
+  "cn_investment": [
+    {
+      "url": "https://cc-times.com/posts/34813",
+      "source": "柬中時報 Cambodia China Times",
+      "country": "Cambodia",
+      "investor": "China National Chemical Engineering Corporation (CNCEC)",
+      "project": "Petrochemical industrial park in Cambodia",
+      "amount": null,
+      "sector": "petrochemicals",
+      "status": "announced",
+      "headline": "China's CNCEC proposes petrochemical industrial park in Cambodia",
+      "body_text": "CNCEC chairman Mo Dingge told PM Hun Manet the firm wants to partner with local companies to build a petrochemical park covering refining and fertilizer production.",
+      "lang": "ZH",
+      "original_headline": "中国化学工程拟在柬埔寨建设石化产业园 助力能源产业链布局"
+    },
+    {
+      "url": "https://cc-times.com/posts/34812",
+      "source": "柬中時報 Cambodia China Times",
+      "country": "Cambodia",
+      "investor": "Fuhai (Beijing) Energy Co., Ltd.",
+      "project": "Oil refining and petrochemical project in Cambodia",
+      "amount": null,
+      "sector": "energy",
+      "status": "announced",
+      "headline": "China's Fuhai Energy seeks to invest in Cambodian refining and petrochemicals",
+      "body_text": "Fuhai general manager Zhang Yue told Hun Manet the company wants to partner with local firms on refining, petrochemical and natural gas projects in Cambodia.",
+      "lang": "ZH",
+      "original_headline": "中国富海能源拟赴柬投资炼油及石化产业"
+    },
+    {
+      "url": "https://cc-times.com/posts/34814",
+      "source": "柬中時報 Cambodia China Times",
+      "country": "Cambodia",
+      "investor": "YBN Investment Holding",
+      "project": "Agriculture investment and wholesale produce market, Cambodia",
+      "amount": null,
+      "sector": "agriculture",
+      "status": "announced",
+      "headline": "China's YBN Investment seeks to expand agriculture ties and exports from Cambodia",
+      "body_text": "YBN chairman Zhu Ying Gen told Hun Manet the firm wants to use its produce wholesale network to boost Cambodian agricultural exports to China.",
+      "lang": "ZH",
+      "original_headline": "中国企业拟赴柬投资农业 拓展农产品输华渠道"
+    },
+    {
+      "url": "https://tuoitre.vn/doanh-nghiep-trung-quoc-chi-2-ti-dong-mua-cong-ty-dua-viet-co-doanh-thu-vai-tram-ti-dong-100261228192629593.htm",
+      "source": "Tuổi Trẻ",
+      "country": "Vietnam",
+      "investor": "Huanlejia Food Group",
+      "project": "Acquisition of a Vinh Long coconut products company",
+      "amount": "VND2 billion ($77,012)",
+      "sector": "food processing",
+      "status": "signed",
+      "headline": "Chinese food group Huanlejia buys Vietnamese coconut company for VND2 billion ($77,012)",
+      "body_text": "Tuổi Trẻ reported China's Huanlejia Food Group completed a deal to acquire 100% of a coconut products company in Vinh Long with revenue of hundreds of billions of dong.",
+      "lang": "VI",
+      "original_headline": "Doanh nghiệp Trung Quốc chi 2 tỉ đồng mua công ty dừa Việt có doanh thu vài trăm tỉ đồng"
+    },
+    {
+      "url": "https://www.jianhuadaily.com/20261229/384860",
+      "source": "柬華日報 Jian Hua Daily",
+      "country": "Cambodia",
+      "investor": "Xiongtong Holding Group",
+      "project": "International-standard tourism park combining agriculture and forestry, Cambodia",
+      "amount": null,
+      "sector": "tourism",
+      "status": "announced",
+      "headline": "China's Xiongtong Holding plans tourism park blending farming and forestry in Cambodia",
+      "body_text": "Xiongtong chairman Lin Xiong told Cambodia's tourism minister the group plans an agro-tourism park and will soon sign a memorandum of understanding with Cambodian authorities.",
+      "lang": "ZH",
+      "original_headline": "旅游+农林！中企拟在柬打造国际标准旅游园区"
+    }
+  ],
+  "editorials": [
+    {
+      "source": "iaps.vass.gov.vn",
+      "country": "Vietnam",
+      "kind": "think tank",
+      "author": null,
+      "headline": "5th Mekong-Lancang Cooperation Leaders' Meeting shapes subregional cooperation for a new decade",
+      "quote": "Amid rising geopolitical competition, climate change and growing non-traditional security challenges, the summit not only opens a new stage of cooperation but also requires reforming governance methods and coordinating development interests across the subregion.",
+      "original_quote": "Trong bối cảnh cạnh tranh địa chính trị, biến đổi khí hậu và những thách thức an ninh phi truyền thống ngày càng gia tăng, hội nghị không chỉ mở ra giai đoạn hợp tác mới mà còn đặt ra yêu cầu đổi mới phương thức quản trị và điều phối lợi ích phát triển trong toàn tiểu vùng.",
+      "lang": "VI",
+      "url": "https://iaps.vass.gov.vn/nghien-cuu-asean/hoi-nghi-cap-cao-mekong-lan-thuong-lan-thu-5-dinh-hinh-chuong-trinh-hop-tac-tieu-vung-trong-thap-ky-588071"
+    },
+    {
+      "source": "CELIOS — Center of Economic and Law Studies",
+      "country": "Indonesia",
+      "kind": "think tank",
+      "author": "Muhammad Zulfikar Rakhmat, Yeta Purnama",
+      "headline": "Cheap Chinese Goods Are Hurting Indonesian Factories. Who Is Speaking for the Workers?",
+      "quote": "We argue that if Indonesia protects its industries, it must also protect the people who work in them.",
+      "url": "https://celios.co.id/publications/cheap-chinese-goods-are-hurting-indonesian-factories-who-is-speaking-for-the-workers"
+    },
+    {
+      "source": "Nghiên cứu Biển đông",
+      "country": "Vietnam",
+      "kind": "think tank",
+      "author": null,
+      "headline": "Zhuhai Airshow 2026: China's defense weapons, equipment and industrial capacity",
+      "quote": "China's defense industry has achieved a higher degree of self-reliance, gradually meeting the requirements of new military doctrines.",
+      "original_quote": "Ngành công nghiệp quốc phòng Trung Quốc đã đạt mức tự chủ cao hơn, từng bước đáp ứng yêu cầu của các học thuyết quân sự mới.",
+      "lang": "VI",
+      "url": "https://nghiencuubiendong.vn/trien-lam-hang-khong-chu-hai-2026-vu-khi-trang-bi-va-nang-luc-cong-nghiep-quoc-phong-cua-trung-quoc.57013.anews"
+    },
+    {
+      "source": "Fulcrum",
+      "country": "Singapore",
+      "kind": "think tank",
+      "author": null,
+      "headline": "From Promise to Peril? The Hidden Risks in Malaysia's Mine-to-Magnet Rare Earth Push",
+      "quote": "But the country lacks both the technology and massive capital requirements needed to meet this mine-to-magnet ambition.",
+      "url": "https://fulcrum.sg/article/commentaries/2026-top-10-from-promise-to-peril-the-hidden-risks-in-malaysias-mine-to-magnet-rare-earth-push-2/"
+    }
+  ],
+  "market_indicators": {
+    "usd_cny": {
+      "value": "6.6608",
+      "change_pct": -0.66,
+      "as_of": "Dec 29"
+    },
+    "usd_cnh": {
+      "value": "6.6740",
+      "change_pct": -0.11,
+      "as_of": "Dec 29"
+    },
+    "klci": {
+      "value": "1,576.49",
+      "change_pct": 3.29,
+      "as_of": "Dec 29"
+    },
+    "brent": {
+      "value": "88.51",
+      "change_pct": -2.36,
+      "as_of": "Dec 29"
+    },
+    "taiex": {
+      "value": "38,774.44",
+      "change_pct": 0.28,
+      "as_of": "Dec 29"
+    },
+    "hang_seng": {
+      "value": "22,496.09",
+      "change_pct": 1.27,
+      "as_of": "Dec 29"
+    },
+    "sse_composite": {
+      "value": "3,562.50",
+      "change_pct": -0.45,
+      "as_of": "Dec 29"
+    },
+    "sti": {
+      "value": "4,889.53",
+      "change_pct": 2.41,
+      "as_of": "Dec 29"
+    },
+    "usd_hkd": {
+      "value": "7.8370",
+      "change_pct": 0.04,
+      "as_of": "Dec 29"
+    },
+    "usd_sgd": {
+      "value": "1.3000",
+      "change_pct": -0.04,
+      "as_of": "Dec 29"
+    },
+    "usd_twd": {
+      "value": "33.0390",
+      "change_pct": -0.12,
+      "as_of": "Dec 29"
+    },
+    "usd_thb": {
+      "value": "33.9500",
+      "change_pct": -0.26,
+      "as_of": "Dec 29"
+    },
+    "usd_vnd": {
+      "value": "25970.0000",
+      "change_pct": -0.5,
+      "as_of": "Dec 29"
+    },
+    "usd_idr": {
+      "value": "18460.0000",
+      "change_pct": 0.32,
+      "as_of": "Dec 29"
+    },
+    "usd_myr": {
+      "value": "4.1570",
+      "change_pct": -0.36,
+      "as_of": "Dec 29"
+    },
+    "usd_php": {
+      "value": "64.2830",
+      "change_pct": 0.24,
+      "as_of": "Dec 29"
+    },
+    "usd_khr": {
+      "value": "4074.9210",
+      "change_pct": 3.44,
+      "as_of": "Dec 29"
+    },
+    "usd_mmk": {
+      "value": "2093.6800",
+      "change_pct": 0.0,
+      "as_of": "Dec 29"
+    },
+    "usd_lak": {
+      "value": "22477.7000",
+      "change_pct": 2.73,
+      "as_of": "Dec 29"
+    },
+    "usd_bnd": {
+      "value": "1.2998",
+      "change_pct": 3.29,
+      "as_of": "Dec 29"
+    },
+    "cgb_10y": {
+      "value": "—",
+      "change_pct": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "pboc_lpr": {
+      "lpr_1y": "—",
+      "lpr_5y": "—",
+      "as_of": "",
+      "unavailable": true
+    },
+    "china_cds": {
+      "value": "—",
+      "change_bps": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "gdp_yoy": {
+      "value": "—",
+      "period": "",
+      "source": "",
+      "unavailable": true
+    },
+    "china_macro": {
+      "pmi_mfg": "49.3"
+    }
+  },
+  "story_count": 199,
+  "fx_as_of": "Dec 29",
+  "source_count": 248,
+  "web_url": "https://andysaulim.github.io/Daily-China-Digest/2026-12-29.html",
+  "pdf_url": "https://andysaulim.github.io/Daily-China-Digest/2026-12-29.pdf",
+  "archive_url": "https://andysaulim.github.io/Daily-China-Digest/archive.html",
+  "_word_count": 2246,
+  "audio_url": "https://andysaulim.github.io/Daily-China-Digest/digest_2026-12-29.mp3",
+  "audio_minutes": 11,
+  "listen_url": "https://andysaulim.github.io/Daily-China-Digest/listen/2026-12-29.html?utm_source=email&utm_medium=email&utm_campaign=china-daily-brief&utm_content=listen-bar"
+}

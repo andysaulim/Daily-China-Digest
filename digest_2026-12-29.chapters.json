@@ -1,0 +1,52 @@
+{
+ "version": "1.2.0",
+ "chapters": [
+  {
+   "startTime": 0.0,
+   "title": "Today's headlines",
+   "endTime": 22.29
+  },
+  {
+   "startTime": 22.29,
+   "title": "The morning memo",
+   "endTime": 62.71
+  },
+  {
+   "startTime": 62.71,
+   "title": "Chinese official vessels near Taiwan up 3.4-fold in 2026, report says",
+   "url": "https://www.rfa.org/mandarin/yataibaodao/2026/12/29/china-governmentvessel-taiwan/",
+   "endTime": 106.14
+  },
+  {
+   "startTime": 106.14,
+   "title": "Mekong-Lancang leaders wrap 5th summit in Guilin, China",
+   "url": "https://www.mfaic.gov.kh/Media/View/2026-12-29-Press-Release-Outcomes-of-the-5th-Mekong-Lancang-Cooperation-Leaders--Meeting-Guilin-City--Guangxi-Zhuang-Autonomo-11-33-26",
+   "endTime": 153.87
+  },
+  {
+   "startTime": 153.87,
+   "title": "Chinese investment. In Cambodia, CNCEC chairman…",
+   "endTime": 215.45
+  },
+  {
+   "startTime": 215.45,
+   "title": "Southeast Asia",
+   "endTime": 556.42
+  },
+  {
+   "startTime": 556.42,
+   "title": "What Beijing said",
+   "endTime": 601.66
+  },
+  {
+   "startTime": 601.66,
+   "title": "Coming up",
+   "endTime": 619.09
+  },
+  {
+   "startTime": 619.09,
+   "title": "Close",
+   "endTime": 631.22
+  }
+ ]
+}
