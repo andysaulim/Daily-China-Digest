@@ -1,0 +1,68 @@
+{
+ "version": "1.2.0",
+ "chapters": [
+  {
+   "startTime": 0.0,
+   "title": "Today's headlines",
+   "endTime": 27.8
+  },
+  {
+   "startTime": 27.8,
+   "title": "The morning memo",
+   "endTime": 70.03
+  },
+  {
+   "startTime": 70.03,
+   "title": "TAO says Taiwan 'betrayed its own interests' by backing US chip…",
+   "url": "https://www.cnbeta.com.tw/articles/tech/1593326.htm",
+   "endTime": 101.62
+  },
+  {
+   "startTime": 101.62,
+   "title": "China Coast Guard patrols waters east of Taiwan, cites 'routine'…",
+   "url": "http://www.mod.gov.cn/gfbw/qwfb/yw_214049/16508626.html",
+   "endTime": 123.44
+  },
+  {
+   "startTime": 123.44,
+   "title": "PLA Southern Theater Command runs year's final readiness patrol at…",
+   "url": "https://www.zaochenbao.com/news/china/202612/3088022.html",
+   "endTime": 151.26
+  },
+  {
+   "startTime": 151.26,
+   "title": "Number of the day",
+   "endTime": 180.1
+  },
+  {
+   "startTime": 180.1,
+   "title": "Visits",
+   "endTime": 192.83
+  },
+  {
+   "startTime": 192.83,
+   "title": "Chinese investment. China National Chemical Engineering…",
+   "endTime": 284.98
+  },
+  {
+   "startTime": 284.98,
+   "title": "Southeast Asia",
+   "endTime": 488.11
+  },
+  {
+   "startTime": 488.11,
+   "title": "What Beijing said",
+   "endTime": 574.51
+  },
+  {
+   "startTime": 574.51,
+   "title": "Coming up",
+   "endTime": 581.24
+  },
+  {
+   "startTime": 581.24,
+   "title": "Close",
+   "endTime": 593.35
+  }
+ ]
+}

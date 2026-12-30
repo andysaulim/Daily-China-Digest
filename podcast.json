@@ -548,5 +548,35 @@
     "transcript": "digest_2026-12-29.vtt",
     "chapters": "digest_2026-12-29.chapters.json",
     "page": "listen/2026-12-29.html"
+  },
+  {
+    "date": "2026-12-30",
+    "title": "China Daily Brief | Wednesday, December 30",
+    "summary": "The Taiwan Affairs Office blasts Taiwan chip-bill stance, People's Liberation Army, China Coast Guard patrol Huangyan Dao and waters east of Taiwan, Li Qiang holds Mekong-Lancang bilaterals.",
+    "file": "digest_2026-12-30.mp3",
+    "bytes": 4748126,
+    "seconds": 593,
+    "script": "assembled",
+    "transcript_text": "digest_2026-12-30.txt",
+    "notes": [
+      {
+        "headline": "TAO says Taiwan 'betrayed its own interests' by backing US chip export bill",
+        "source": "cnBeta.COM",
+        "url": "https://www.cnbeta.com.tw/articles/tech/1593326.htm"
+      },
+      {
+        "headline": "China Coast Guard patrols waters east of Taiwan, cites 'routine' enforcement",
+        "source": "China Ministry of National Defense",
+        "url": "http://www.mod.gov.cn/gfbw/qwfb/yw_214049/16508626.html"
+      },
+      {
+        "headline": "PLA Southern Theater Command runs year's final readiness patrol at Huangyan Dao",
+        "source": "Zaochenbao",
+        "url": "https://www.zaochenbao.com/news/china/202612/3088022.html"
+      }
+    ],
+    "transcript": "digest_2026-12-30.vtt",
+    "chapters": "digest_2026-12-30.chapters.json",
+    "page": "listen/2026-12-30.html"
   }
 ]
