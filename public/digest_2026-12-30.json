@@ -1,0 +1,485 @@
+{
+  "digest_date": "Wednesday, December 30, 2026",
+  "re_line": "TAO blasts Taiwan chip-bill stance · PLA, CCG patrol Huangyan Dao and waters east of Taiwan · Li Qiang holds Mekong-Lancang bilaterals",
+  "morning_memo": [
+    "The **Taiwan Affairs Office** spokesperson **Zhu Fenglian** said the “one-China principle” is the political basis of China-US relations after Washington reportedly called Taiwan part of China in a message to lawmakers.",
+    "The PLA Southern Theater Command conducted a year-end “readiness patrol” in the territorial waters and airspace around Huangyan Dao, which it called China's “inherent territory,” its WeChat account said.",
+    "China Coast Guard spokesperson **Jiang Lue** said a CCGS Sanmen-led task group carried out “routine law-enforcement patrols” in waters east of Taiwan on December 30 under China's Coast Guard Law."
+  ],
+  "key_stat": {
+    "number": "NT$949.5 billion",
+    "label": "Taiwan's 2026 defense budget cited in US China Military Power report",
+    "context": "Taiwan's 2026 defense budget rose to NT$949.5 billion ($28.7 billion), prioritizing unmanned systems, according to the Pentagon's China Military Power Report covered by HK01.",
+    "source": "HK01",
+    "url": "https://global.hk01.com/%E5%8D%B3%E6%97%B6%E5%9B%BD%E9%99%85/60427338/%E7%BE%8E%E5%9B%BD%E5%8F%91%E5%B8%83%E4%B8%AD%E5%9B%BD%E5%86%9B%E5%8A%9B%E6%8A%A5%E5%91%8A-%E6%8C%87%E5%8C%97%E4%BA%AC%E6%9C%AA%E6%94%B9%E5%AF%B9%E5%8F%B0%E6%96%B9%E9%92%88-2027%E5%BB%BA%E4%B8%89%E5%A4%A7%E6%88%98%E7%95%A5%E8%83%BD%E5%8A%9B",
+    "number_usd": "$28.7 billion"
+  },
+  "top_stories": [
+    {
+      "url": "https://www.cnbeta.com.tw/articles/tech/1593326.htm",
+      "source": "cnBeta.COM",
+      "category_tag": "Taiwan",
+      "headline": "TAO says Taiwan 'betrayed its own interests' by backing US chip export bill",
+      "body": "Taiwan Affairs Office spokesperson **Zhu Fenglian** said a US bill restricting China's access to advanced AI chips will “inevitably” affect Taiwan's semiconductor supply chain, and accused Taipei of “selling out Taiwan's industrial interests” by endorsing it rather than opposing it, according to cnBeta.COM. She said the DPP's stance stems from its pursuit of “taiwan independence” “by whatever means” and currying favor with Washington.",
+      "src_line": "cnBeta.COM",
+      "so_what": null,
+      "coverage": [],
+      "lang": "ZH",
+      "original_headline": "中国国台办指责台湾迎合美国芯片出口管制法案“背弃自身利益”"
+    },
+    {
+      "url": "http://www.mod.gov.cn/gfbw/qwfb/yw_214049/16508626.html",
+      "source": "China Ministry of National Defense",
+      "category_tag": "Taiwan",
+      "headline": "China Coast Guard patrols waters east of Taiwan, cites 'routine' enforcement",
+      "body": "China Coast Guard spokesperson **Jiang Lue** said a CCGS Sanmen-led task group conducted “routine law-enforcement patrols” east of Taiwan on December 30 under the Coast Guard Law, and that the CCG has “strengthened law-enforcement and management” of the area since the start of December, per the Ministry of National Defense.",
+      "src_line": "Ministry of National Defense (China)",
+      "so_what": null,
+      "coverage": [],
+      "lang": "ZH",
+      "original_headline": "中国海警位中国台湾岛以东海域依法开展常态化执法巡查"
+    },
+    {
+      "url": "https://www.zaochenbao.com/news/china/202612/3088022.html",
+      "source": "Zaochenbao",
+      "category_tag": "Philippines",
+      "headline": "PLA Southern Theater Command runs year's final readiness patrol at Huangyan Dao",
+      "body": "The PLA Southern Theater Command said it conducted a “readiness patrol” in the territorial waters and airspace around Huangyan Dao (Scarborough Shoal) on December 30, its last of 2026, saying forces have “continuously strengthened” patrol and watch operations around the feature since early December to “effectively respond to all kinds of rights-infringing and provocative acts,” per Zaochenbao.",
+      "src_line": "Zaochenbao",
+      "so_what": null,
+      "coverage": [],
+      "lang": "ZH",
+      "original_headline": "中国军方在黄岩岛开展战备警巡 今年最后一次"
+    }
+  ],
+  "official_line": [
+    {
+      "speaker": "Zhu Fenglian",
+      "role": "Taiwan Affairs Office spokesperson",
+      "topic": "Response to Trump's remarks on Taiwan",
+      "statement": "The one-China principle is the political foundation of China-US relations, and the claim that one can 'rely on foreign forces to seek independence' is wishful thinking.",
+      "original_zh": "一个中国原则是中美关系的政治基础；…有关事实也再次证明，‘台独’是绝路，‘倚外谋独’是痴心妄想。",
+      "addressed_to": "Taiwan",
+      "context": "The statement came after US media reported Trump told Republican lawmakers that Taiwan is viewed as part of China.",
+      "source": "联合早报 (Lianhe Zaobao)",
+      "url": "https://www.zaobao.com.sg/news/china/story20261230-10225070"
+    },
+    {
+      "speaker": "Zhu Fenglian",
+      "role": "Taiwan Affairs Office spokesperson",
+      "topic": "Taiwan's stance on the US chip export control bill",
+      "statement": "This is entirely a result of the DPP authorities using every means to seek Taiwan independence, currying favor with the US, and selling out Taiwan's industrial interests.",
+      "original_zh": "这完全是出于其不择手段谋求“台独”、迎合美国、出卖台湾产业利益。",
+      "addressed_to": "Taiwan",
+      "context": "The remarks followed a US bill restricting China's access to advanced AI chips that Beijing says will also hit Taiwan's semiconductor supply chain.",
+      "source": "cnBeta.COM",
+      "url": "https://www.cnbeta.com.tw/articles/tech/1593326.htm"
+    },
+    {
+      "speaker": "Jiang Lue",
+      "role": "China Coast Guard spokesperson",
+      "topic": "CCG patrol east of Taiwan",
+      "statement": "On December 30, the CCG task group led by CCGS Sanmen conducted routine law-enforcement patrols in the waters east of China's Taiwan Island in accordance with laws including the Coast Guard Law of the People's Republic of China.",
+      "original_zh": null,
+      "addressed_to": "Taiwan",
+      "context": "The Ministry of National Defense announced the patrol as part of what it called stepped-up enforcement since early December.",
+      "source": "Ministry of National Defense (China)",
+      "url": "http://www.mod.gov.cn/gfbw/qwfb/yw_214049/16508626.html"
+    },
+    {
+      "speaker": "PLA Southern Theater Command",
+      "role": "Theater command statement",
+      "topic": "Readiness patrol at Huangyan Dao",
+      "statement": "Since December, theater command forces have organized sea and air forces to continuously strengthen patrol and vigilance around the waters of Huangyan Dao, further tightening control of the relevant sea and air space, effectively responding to all kinds of rights-infringing and provocative acts, and resolutely safeguarding national sovereignty and security.",
+      "original_zh": "战区部队组织海空兵力持续加强黄岩岛领海周边海空域巡逻警戒，进一步强化有关海空域管控力度，有力有效应对各类侵权挑衅行径，坚决捍卫国家主权安全，坚定维护南中国海地区和平稳定。",
+      "addressed_to": "Philippines",
+      "context": "The Southern Theater Command described it as the year's last readiness patrol around the shoal, which the Philippines calls Scarborough Shoal.",
+      "source": "Zaochenbao",
+      "url": "https://www.zaochenbao.com/news/china/202612/3088022.html"
+    },
+    {
+      "speaker": "Wang Yi",
+      "role": "Foreign Minister",
+      "topic": "China's neighbourhood diplomacy and relations with India",
+      "statement": "Committed to amity and friendship, we have worked with various countries to build a beautiful neighbourhood. President Xi Jinping made three visits to neighbouring countries this year.",
+      "original_zh": null,
+      "addressed_to": "India",
+      "context": "Wang Yi addressed the 2026 Symposium on the International Situation and China's Foreign Relations, saying India-China relations continued to improve and advance in 2026.",
+      "source": "PRC Embassy New Delhi",
+      "url": "https://www.freepressjournal.in/world/india-china-relations-continued-to-improve-and-advance-in-2026-says-chinese-fm-wang-yi-highlights-neighbourhood-diplomacy"
+    }
+  ],
+  "prc_visits": [
+    {
+      "direction": "to_region",
+      "official": "Liu Hongjian",
+      "title": "Yunnan Provincial Party Deputy Secretary",
+      "destination": "Malaysia",
+      "dates": "",
+      "status": "concluded",
+      "detail": "Witnessed Kuching South's signing of a five-year sister-city agreement with Kunming covering trade, education and tourism cooperation.",
+      "source": "马来西亚东方日报",
+      "url": "https://www.orientaldaily.com.my/news/east-malaysia/2026/12/30/873917",
+      "first_reported": "2026-12-30"
+    }
+  ],
+  "calendar_watch": [
+    {
+      "month": "Jan",
+      "day": 1,
+      "headline": "Singapore takes ASEAN chair from the Philippines",
+      "detail": "Singapore begins its ASEAN chairmanship for 2027, during which it will host ASEAN-China meetings and South China Sea Code of Conduct talks."
+    }
+  ],
+  "taiwan_government": [],
+  "taiwan_press": [],
+  "india_government": [],
+  "india_press": [],
+  "sea_government": [
+    {
+      "url": "https://www.inquirer.net/500347/pcg-rebuts-chinese-think-tanks-spying-claims-vs-filipino-fishers/",
+      "source": "Inquirer.net",
+      "kicker": "PH Coast Guard",
+      "headline": "PCG rebuts Chinese think tank's spying claims vs Filipino fishers",
+      "body_text": "PCG spokesperson **Jay Tarriela** rejected a Chinese think tank's claim that Filipino fishers in a livelihood program gather intelligence, saying its report \"offers no evidence: no name, no boat, no document, just another lie.\"",
+      "country": "Philippines",
+      "relayed": true
+    },
+    {
+      "url": "https://www.manilatimes.net/2026/12/30/news/national/afp-logs-fewer-chinese-ships/2498662",
+      "source": "The Manila Times",
+      "kicker": "PH AFP Navy",
+      "headline": "AFP logs fewer Chinese ships",
+      "body_text": "The AFP said only *13* Chinese warships and coast guard vessels were detected across four West Philippine Sea features during the Christmas season, down from a prior monitoring period.",
+      "country": "Philippines",
+      "relayed": true
+    },
+    {
+      "url": "https://www.mfa.go.th/en/content/thai-cambodia-china-trilateral-meeting-mlc-2026?page=5d5bd3da15e39c306002aaf9&menu=5d5bd3cb15e39c306002a9b0",
+      "source": "Thai MFA",
+      "kicker": "Thai MFA",
+      "headline": "Trilateral meeting between Thailand, China and Cambodia on sidelines of 5th MLC Leaders' Meeting",
+      "body_text": "Thailand's **Anutin Charnvirakul** joined a trilateral meeting with China's Li Qiang and Cambodia's Hun Manet in Guilin, thanking China for its \"constructive role\" in providing the occasion for further Thai-Cambodia dialogue.",
+      "country": "Thailand"
+    }
+  ],
+  "sea_press": [
+    {
+      "url": "https://www.nst.com.my/opinion/letters/2026/12/1609231/strategic-payoff-concluding-code-conduct-2027",
+      "source": "New Straits Times",
+      "kicker": "Code of Conduct",
+      "headline": "Strategic payoff of concluding the Code of Conduct in 2027",
+      "body_text": "A letter notes that recent cooperation between the Malaysian Maritime Enforcement Agency and the China Coast Guard \"underscores the practical value of maritime cooperation amid geopolitical differences.\"",
+      "country": "Malaysia"
+    },
+    {
+      "url": "https://www.orientaldaily.com.my/news/east-malaysia/2026/12/30/873917",
+      "source": "马来西亚东方日报",
+      "kicker": "City ties",
+      "headline": "Kuching South and Kunming sign sister-city agreement, deepening cooperation in seven areas",
+      "body_text": "Kuching South mayor **Dato' Wee Hong Seng** signed a five-year sister-city agreement with Kunming's mayor, witnessed by Yunnan's deputy party secretary, covering trade, education and tourism.",
+      "lang": "ZH",
+      "original_headline": "晋南市与昆明签友好城市协议 深化经贸文化等七大领域合作",
+      "country": "Malaysia"
+    },
+    {
+      "url": "https://www.8world.com/southeast-asia/indonesia-says-it-does-not-reexport-nvidia-chips-3385566",
+      "source": "8world",
+      "kicker": "Chip controls",
+      "headline": "Indonesia says Nvidia chips used for local data centers, not resold to other countries",
+      "body_text": "Indonesia's coordinating minister **Airlangga Hartarto** said local data centers use Nvidia chips for domestic operations, after the US blacklisted Megaspeed's Indonesian unit over chip smuggling to China.",
+      "lang": "ZH",
+      "original_headline": "印尼称英伟达晶片用于当地数据中心 非转售他国",
+      "country": "Singapore"
+    },
+    {
+      "url": "https://english.dvb.no/thailand-hands-myanmar-report-on-33-sites-tied-to-river-pollution/",
+      "source": "DVB English",
+      "kicker": "River pollution",
+      "headline": "Thailand hands Myanmar report on 33 sites tied to river pollution",
+      "body_text": "Thai PM **Anutin Charnvirakul** presented Myanmar's Min Aung Hlaing a report identifying 33 mining sites and proposed suspending operations suspected of causing cross-border river pollution, mostly rare earth mines exported to China.",
+      "country": "Myanmar"
+    },
+    {
+      "url": "https://www.gnlm.com.mm/myanmar-china-economic-corridor-development-gains-momentum/",
+      "source": "Global New Light of Myanmar (state-linked)",
+      "kicker": "Economic corridor",
+      "headline": "Myanmar-China Economic Corridor Development Gains Momentum",
+      "body_text": "Premier **Li Qiang** told Myanmar's president China supports Myanmar's efforts to ensure \"perpetuation of sovereignty\" and urged progress on the China-Myanmar Economic Corridor during talks in Guilin.",
+      "country": "Myanmar",
+      "state_linked": true
+    },
+    {
+      "url": "https://kpl.gov.la/En/detail.aspx?id=112655",
+      "source": "KPL (Lao News Agency) (state-linked)",
+      "kicker": "Mekong patrol",
+      "headline": "Laos, China, Myanmar and Thailand Mark 15 Years of Mekong Patrol Cooperation",
+      "body_text": "Brig. Gen. **Ounkham Sivenongsack** said the four-country mechanism has deployed over *22,000* personnel and 1,100 patrol vessels since 2011, with no cargo ship hijackings reported since it began.",
+      "country": "Laos",
+      "state_linked": true
+    },
+    {
+      "url": "https://kpl.gov.la/en/detail.aspx?id=112652",
+      "source": "KPL (Lao News Agency) (state-linked)",
+      "kicker": "",
+      "headline": "Laos and China Pledge to Deepen Bilateral Cooperation",
+      "body_text": "KPL reported Lao PM Saleumxay Kommasith and Li Qiang “pledged to deepen bilateral cooperation” in their first meeting since Saleumxay took office.",
+      "country": "Laos",
+      "state_linked": true
+    }
+  ],
+  "sea_party": [
+    {
+      "url": "https://umno-online.my/2026/12/28/melaka-terus-perkukuh-pelaburan-strategik-pastikan-rakyat-nikmati-manfaat/",
+      "source": "UMNO Online",
+      "kicker": "UMNO / Barisan Nasional",
+      "headline": "Melaka Continues to Strengthen Strategic Investment, Ensures People Enjoy the Benefits",
+      "body_text": "Melaka Chief Minister **Ab Rauf Yusoh** led a state delegation to meet China General Nuclear Power Corporation and Edra Power Holdings leadership in Shenzhen, saying investment must let residents \"enjoy the benefits.\"",
+      "lang": "MS",
+      "original_headline": "Melaka Terus Perkukuh Pelaburan Strategik, Pastikan Rakyat Nikmati Manfaat",
+      "country": "Malaysia"
+    }
+  ],
+  "sea_business": [
+    {
+      "url": "https://www.malaymail.com/news/money/2026/12/29/off-the-blacklist-but-not-out-of-the-woods-chinas-biggest-memory-chipmaker-cxmt-faces-fresh-us-restrictions/248869",
+      "source": "Malay Mail",
+      "kicker": "Chip sector",
+      "headline": "Off the blacklist, but not out of the woods: CXMT faces fresh US restrictions",
+      "body_text": "The US Department of Defence removed China's largest memory chipmaker CXMT from its military-linked companies list, though the firm still faces separate export restrictions.",
+      "country": "Malaysia"
+    }
+  ],
+  "cn_investment": [
+    {
+      "url": "https://pressocm.gov.kh/en/archives/129856",
+      "source": "MFAIC / Press and Quick Reaction Unit",
+      "country": "Cambodia",
+      "investor": "China National Chemical Engineering Group Corporation",
+      "project": "Petrochemical processing park in Cambodia",
+      "amount": null,
+      "sector": "petrochemicals",
+      "status": "announced",
+      "headline": "China National Chemical Engineering Group Expresses Interest in Investing in Cambodia's Petrochemical Industry",
+      "body_text": "Chairman **Mo Dingge** told PM Hun Manet the firm wants to build a petrochemical park in Cambodia covering processing and fertiliser production.",
+      "lang": "KM",
+      "original_headline": "China National Chemical Engineering Group Corporation Expresses Interest in Investing in Cambodia’s Petrochemical Industry | អង្គភាព​ព័ត៌មាន​ និងប្រតិកម្មរហ័ស"
+    },
+    {
+      "url": "https://pressocm.gov.kh/en/archives/129853",
+      "source": "Press and Quick Reaction Unit, Office of the Council of Ministers",
+      "country": "Cambodia",
+      "investor": "Fuhai (Beijing) Energy Co., Ltd.",
+      "project": "Oil refining and gas sector investment in Cambodia",
+      "amount": null,
+      "sector": "energy",
+      "status": "announced",
+      "headline": "Fuhai (Beijing) Energy Co., Ltd. Expresses Interest in Investing in Cambodia's Oil Refining and Gas Sectors",
+      "body_text": "The company expressed interest in investing in Cambodia's oil refining and gas sectors, the Council of Ministers press unit said."
+    },
+    {
+      "url": "https://www.bharian.com.my/bisnes/korporat/2026/12/1782594/cgn-berhasrat-tambah-pelaburan-baharu-lebih-rm5-bilion-di-melaka",
+      "source": "Berita Harian",
+      "country": "Malaysia",
+      "investor": "China General Nuclear Power Corporation (CGN)",
+      "project": "New power generation capacity in Melaka",
+      "amount": "RM5 billion ($1.2 billion)",
+      "sector": "energy",
+      "status": "announced",
+      "headline": "CGN wants to add over RM5 billion ($1.2 billion) in new investment in Melaka",
+      "body_text": "CGN, parent of Edra Power Holdings, said it wants to invest more than *RM5 billion ($1.2 billion)* in new power generation capacity in Melaka.",
+      "lang": "MS",
+      "original_headline": "CGN berhasrat tambah pelaburan baharu lebih RM5 bilion di Melaka"
+    },
+    {
+      "url": "https://www.thansettakij.com/economy/676884",
+      "source": "ฐานเศรษฐกิจ Thansettakij",
+      "country": "Thailand",
+      "investor": "Hisense",
+      "project": "Electronics manufacturing plant in Amata City, Chonburi",
+      "amount": "4,700 million baht ($138 million)",
+      "sector": "electronics manufacturing",
+      "status": "construction",
+      "headline": "Chinese capital stakes claim in Thailand: Hisense pours 4.7 billion baht ($138 million) into 400-rai factory",
+      "body_text": "Hisense will invest *4,700 million baht ($138 million)* to build a 400-rai plant in Amata City Chonburi, its largest Southeast Asia production base, targeting over 9 million units a year.",
+      "lang": "TH",
+      "original_headline": "ทุนจีนปักหมุดไทย ไฮเซนส์ทุ่ม 4,700 ล้านปั้นโรงงาน 400 ไร่ ดันกำลังผลิตทะลุ 9 ล้านเครื่อง"
+    },
+    {
+      "url": "https://www.posttoday.com/smart-sme/753986",
+      "source": "posttoday",
+      "country": "Thailand",
+      "investor": "Dongfeng Motor",
+      "project": "EV assembly plant in Thailand",
+      "amount": null,
+      "sector": "automotive",
+      "status": "announced",
+      "headline": "Industry Minister courts Dongfeng to set up EV production base in Thailand",
+      "body_text": "Industry Minister **Varawut Silpa-archa** met Dongfeng and AI Mobility executives on plans for an EV assembly plant, with the first domestically built car expected in Q4 2027.",
+      "lang": "TH",
+      "original_headline": "วราวุธดึง ผู้ผลิตยานยนต์รายใหญ่จีน ตั้งฐานผลิต EV ในไทย ดันรถคันแรกปลายปี70"
+    },
+    {
+      "url": "https://www.irrawaddy.com/news/burma/regime-china-renew-kyaukphyu-port-agreements-despite-rakhine-war.html",
+      "source": "The Irrawaddy",
+      "country": "Myanmar",
+      "investor": "CITIC",
+      "project": "Kyaukphyu deep-sea port extension",
+      "amount": null,
+      "sector": "port infrastructure",
+      "status": "signed",
+      "headline": "Regime, China Renew Kyaukphyu Port Agreements Despite Rakhine War",
+      "body_text": "Myanmar and CITIC officials signed agreements extending the implementation period for the Kyaukphyu deep-sea port, though no new construction timetable was announced."
+    }
+  ],
+  "editorials": [
+    {
+      "source": "Manila Times",
+      "country": "Philippines",
+      "kind": "column",
+      "author": null,
+      "headline": "When the hacker is a machine",
+      "quote": "In October, cybersecurity firm CrowdStrike reported that a China-linked espionage group had compromised telecommunications providers in the Philippines, the United States and Belgium.",
+      "url": "https://www.manilatimes.net/2026/12/30/opinion/columns/when-the-hacker-is-a-machine/2498773"
+    }
+  ],
+  "market_indicators": {
+    "brent": {
+      "value": "84.95",
+      "change_pct": -6.29,
+      "as_of": "Dec 30"
+    },
+    "taiex": {
+      "value": "39,075.91",
+      "change_pct": 4.84,
+      "as_of": "Dec 30"
+    },
+    "hang_seng": {
+      "value": "22,723.81",
+      "change_pct": 2.22,
+      "as_of": "Dec 30"
+    },
+    "sti": {
+      "value": "4,858.02",
+      "change_pct": 1.55,
+      "as_of": "Dec 30"
+    },
+    "usd_cny": {
+      "value": "6.6519",
+      "change_pct": -0.79,
+      "as_of": "Dec 30"
+    },
+    "sse_composite": {
+      "value": "3,583.57",
+      "change_pct": -0.0,
+      "as_of": "Dec 30"
+    },
+    "klci": {
+      "value": "1,582.98",
+      "change_pct": 3.01,
+      "as_of": "Dec 30"
+    },
+    "usd_cnh": {
+      "value": "6.6595",
+      "change_pct": -0.14,
+      "as_of": "Dec 30"
+    },
+    "usd_twd": {
+      "value": "33.0770",
+      "change_pct": 0.07,
+      "as_of": "Dec 30"
+    },
+    "usd_hkd": {
+      "value": "7.8411",
+      "change_pct": 0.06,
+      "as_of": "Dec 30"
+    },
+    "usd_thb": {
+      "value": "33.9600",
+      "change_pct": -0.24,
+      "as_of": "Dec 30"
+    },
+    "usd_sgd": {
+      "value": "1.3018",
+      "change_pct": 0.05,
+      "as_of": "Dec 30"
+    },
+    "usd_php": {
+      "value": "64.2560",
+      "change_pct": 0.42,
+      "as_of": "Dec 30"
+    },
+    "usd_myr": {
+      "value": "4.1695",
+      "change_pct": 0.06,
+      "as_of": "Dec 30"
+    },
+    "usd_idr": {
+      "value": "18480.0000",
+      "change_pct": 0.17,
+      "as_of": "Dec 30"
+    },
+    "usd_vnd": {
+      "value": "25950.0000",
+      "change_pct": -0.42,
+      "as_of": "Dec 30"
+    },
+    "usd_bnd": {
+      "value": "1.3016",
+      "change_pct": 3.27,
+      "as_of": "Dec 30"
+    },
+    "usd_mmk": {
+      "value": "2093.6800",
+      "change_pct": 0.0,
+      "as_of": "Dec 30"
+    },
+    "usd_lak": {
+      "value": "22480.6000",
+      "change_pct": 2.64,
+      "as_of": "Dec 30"
+    },
+    "usd_khr": {
+      "value": "4067.8520",
+      "change_pct": 3.16,
+      "as_of": "Dec 30"
+    },
+    "cgb_10y": {
+      "value": "—",
+      "change_pct": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "pboc_lpr": {
+      "lpr_1y": "—",
+      "lpr_5y": "—",
+      "as_of": "",
+      "unavailable": true
+    },
+    "china_cds": {
+      "value": "—",
+      "change_bps": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "gdp_yoy": {
+      "value": "—",
+      "period": "",
+      "source": "",
+      "unavailable": true
+    },
+    "china_macro": {
+      "pmi_mfg": "49.3"
+    }
+  },
+  "story_count": 190,
+  "fx_as_of": "Dec 30",
+  "source_count": 256,
+  "web_url": "https://andysaulim.github.io/Daily-China-Digest/2026-12-30.html",
+  "pdf_url": "https://andysaulim.github.io/Daily-China-Digest/2026-12-30.pdf",
+  "archive_url": "https://andysaulim.github.io/Daily-China-Digest/archive.html",
+  "_word_count": 1863,
+  "audio_url": "https://andysaulim.github.io/Daily-China-Digest/digest_2026-12-30.mp3",
+  "audio_minutes": 10,
+  "listen_url": "https://andysaulim.github.io/Daily-China-Digest/listen/2026-12-30.html?utm_source=email&utm_medium=email&utm_campaign=china-daily-brief&utm_content=listen-bar"
+}
