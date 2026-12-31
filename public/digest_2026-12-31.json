@@ -1,0 +1,509 @@
+{
+  "digest_date": "Thursday, December 31, 2026",
+  "re_line": "RE: Fujian Coast Guard patrols off Kinmen · Hong Kong hosts Myanmar's Min Aung Hlaing · PCG rebuts Chinese think tank spying claims",
+  "morning_memo": [
+    "Taiwan Affairs Office spokesperson **Zhu Fenglian** said China's maritime enforcement patrol east of Taiwan from Dec 23-26 was a \"righteous act\" to defend sovereignty, per Xinhua.",
+    "The Philippines' Armed Forces said only *13* Chinese warships and coast guard vessels were detected at four West Philippine Sea features over the Christmas season, per The Manila Times.",
+    "Hong Kong Chief Executive **John Lee** met Myanmar President Min Aung Hlaing at Government House on Dec 30 and proposed closer law enforcement cooperation against cross-border scams, per Channel NewsAsia."
+  ],
+  "key_stat": {
+    "number": "232",
+    "label": "MOFA regular press briefings held by China in 2026",
+    "context": "Spokesperson Mao Ning said the Chinese foreign ministry held 232 regular press conferences this year and answered more than 2,000 questions.",
+    "source": "China MOFA spokesperson Mao Ning",
+    "url": "https://c.m.163.com/news/a/LFGC3I5O0001899O.html?spss=backflow-index-hotlist"
+  },
+  "top_stories": [
+    {
+      "url": "https://www.news.cn/tw/20261230/43695bb446df4ff9ba247c4718cc50ec/c.html",
+      "source": "Xinhua",
+      "category_tag": "Taiwan",
+      "headline": "TAO calls maritime patrol east of Taiwan a 'righteous act', rejects 'expansionism' charge",
+      "body": "Taiwan Affairs Office spokesperson **Zhu Fenglian** said China's transport ministry ran a second special maritime traffic enforcement action east of Taiwan from Dec 23-26, calling it a \"正义之举\" (righteous act) necessary after Japan and the Philippines unilaterally declared \"delimitation negotiations\" in the area. She said Taiwan's ruling party's claim the action was \"expansionism\" was \"黑白\" distortion meant to stir cross-strait confrontation, per Xinhua.",
+      "src_line": "Xinhua",
+      "so_what": null,
+      "coverage": [],
+      "lang": "ZH",
+      "original_headline": "国台办：台湾岛以东海域海上交通专项执法行动是正义之举"
+    },
+    {
+      "url": "https://www.gnlm.com.mm/president-u-min-aung-hlaings-china-visit-secures-mlc-2-0-agreements-bilateral-deals-and-hong-kong-investment-pledges/",
+      "source": "Global New Light of Myanmar (state-linked)",
+      "category_tag": "Southeast Asia",
+      "headline": "Hong Kong's John Lee meets Myanmar's Min Aung Hlaing, pledges scam crackdown cooperation",
+      "body": "Myanmar President Min Aung Hlaing concluded a working visit to China including Guilin and Hong Kong, where Chief Executive **John Lee** proposed the two sides step up law enforcement cooperation to combat cross-boundary fraud, per Channel NewsAsia. The Global New Light of Myanmar said the trip secured Lancang-Mekong Cooperation agreements and Hong Kong investment pledges.",
+      "src_line": "Global New Light of Myanmar (state-linked)",
+      "so_what": null,
+      "coverage": [
+        {
+          "place": "Cambodia",
+          "kind": "press",
+          "source": "គណបក្សប្រជាជនកម្ពុជា (state-linked)",
+          "line": "PM Hun Manet met Premier Li Qiang in Guilin, with Li reaffirming China's commitment to “further strengthen and deepen bilateral ties” and continued support for Cambodia's development.",
+          "url": "https://www.cpp.org.kh/en/details/494341",
+          "state_linked": true
+        },
+        {
+          "place": "Cambodia",
+          "kind": "press",
+          "source": "Kiripost",
+          "line": "Kiripost reported Chinese investors expressed interest in Cambodia's tourism, agriculture, petrochemical, oil refining and gas sectors during the 5th Mekong-Lancang Cooperation Leaders' Meeting in China.",
+          "url": "https://kiripost.com/stories/chinese-investors-eye-opportunities-in-cambodias-key-sectors"
+        }
+      ],
+      "state_linked": true
+    }
+  ],
+  "official_line": [
+    {
+      "speaker": "Zhu Fenglian",
+      "role": "Taiwan Affairs Office spokesperson",
+      "topic": "Maritime patrol east of Taiwan",
+      "statement": "Taiwan is an inseparable part of Chinese territory. The special maritime traffic enforcement action is a righteous act to defend national territorial sovereignty and maritime rights and interests, and a necessary response to Japan and the Philippines unilaterally announcing 'delimitation negotiations' in that sea area.",
+      "original_zh": "台湾是中国领土不可分割的一部分...是捍卫国家领土主权和海洋权益、全面履行海上行政执法管辖权、保障船舶航行安全的正义之举，也是针对日本、菲律宾单方面宣布启动该海域'划界谈判'、严重侵犯中国领土主权和海洋权益的必要行动。",
+      "addressed_to": "Taiwan",
+      "context": "China's transport ministry ran a second special maritime enforcement action east of Taiwan from Dec 23-26, prompting Taiwan's ruling party to call it expansionism.",
+      "source": "Xinhua",
+      "url": "https://www.news.cn/tw/20261230/43695bb446df4ff9ba247c4718cc50ec/c.html"
+    },
+    {
+      "speaker": "Zhu Anqing",
+      "role": "China Coast Guard East China Sea Bureau spokesperson",
+      "topic": "Fujian Coast Guard patrol near Kinmen",
+      "statement": "On December 29, the Fujian Coast Guard's Shanzhou vessel formation carried out routine law enforcement patrols near Kinmen waters in accordance with the Coast Guard Law, continuing to safeguard normal navigation and the lawful rights of people across the strait, including Taiwan compatriots.",
+      "original_zh": "12月29日，福建海警山洲舰编队依据《中华人民共和国海警法》，位金门附近海域开展常态化执法巡查。12月以来，福建海警持续加强有关海域执法管控，有力保障金门海域正常航行和生产作业秩序，切实维护包括台湾同胞在内的两岸民众合法正当权益和生命财产安全。",
+      "addressed_to": "Taiwan",
+      "context": "The statement followed the Fujian Coast Guard's patrol near Kinmen on Dec 29.",
+      "source": "中新网福建",
+      "url": "http://www.fj.chinanews.com.cn/news/2026/2026-12-31/596237.html"
+    },
+    {
+      "speaker": "PLA Southern Theater Command",
+      "role": "Southern Theater Command statement",
+      "topic": "Huangyan Dao readiness patrol",
+      "statement": "On December 30, the Southern Theater Command organized naval and air forces to carry out a combat readiness patrol in the territorial waters, airspace and surrounding areas of China's Huangyan Dao, which is China's inherent territory, effectively countering all forms of infringement and provocation and resolutely defending national sovereignty and security.",
+      "original_zh": "12月30日，中国人民解放军南部战区组织海空兵力位中国黄岩岛领海领空及周边海空域开展战备警巡。黄岩岛是中国固有领土。...有力有效应对各类侵权挑衅行径，坚决捍卫国家主权安全，坚定维护南海地区和平稳定。",
+      "addressed_to": "South China Sea claimants",
+      "context": "The Southern Theater Command announced the patrol on Dec 30 as its year-end readiness operation around Scarborough Shoal.",
+      "source": "新浪军事",
+      "url": "https://mil.sina.cn/2026-12-30/detail-inkfwqeq0895983.d.html?vt=4"
+    },
+    {
+      "speaker": "Wang Yi",
+      "role": "Chinese Foreign Minister",
+      "topic": "China-India relations in 2026",
+      "statement": "Committed to amity and friendship, we have worked with various countries to build a beautiful neighbourhood. President Xi Jinping made three visits to neighbouring countries this year.",
+      "original_zh": null,
+      "addressed_to": "India",
+      "context": "Wang Yi reviewed China's neighbourhood diplomacy at the 2026 Symposium on the International Situation and China's Foreign Relations, noting that India-China relations continued to improve and advance in 2026.",
+      "source": "PRC Embassy New Delhi",
+      "url": "https://www.freepressjournal.in/world/india-china-relations-continued-to-improve-and-advance-in-2026-says-chinese-fm-wang-yi-highlights-neighbourhood-diplomacy"
+    }
+  ],
+  "prc_visits": [
+    {
+      "direction": "to_region",
+      "official": "Li Qiang (李强)",
+      "title": "Premier of the State Council",
+      "destination": "Thailand",
+      "dates": "Nov 13-15",
+      "status": "concluded",
+      "detail": "Li Qiang visited Thailand as a guest of the government at the invitation of Prime Minister Anutin Charnvirakul to advance the “comprehensive strategic cooperative partnership”.",
+      "source": "Thai MFA",
+      "url": "https://mfa.go.th/th/content/cpmth?page=5d5bd3c915e39c306002a907&menu=5d5bd3c915e39c306002a909",
+      "first_reported": "2026-12-31"
+    },
+    {
+      "direction": "to_region",
+      "official": "Wang Huning",
+      "title": "CPPCC Chairman, Politburo Standing Committee",
+      "destination": "Vietnam",
+      "dates": "Dec 20-22",
+      "status": "concluded",
+      "detail": "Wang Huning led a Communist Party of China delegation to Hanoi, meeting General Secretary and President To Lam at Party Central Committee headquarters.",
+      "source": "dangcongsan.vn (state-linked)",
+      "url": "https://dangcongsan.org.vn/tbt/photos/-anh-tong-bi-thu-chu-tich-nuoc-to-lam-tiep-chu-tich-chinh-hiep-toan-quoc-trung-quoc-vuong-ho-ninh2.html?categoryId=1902812",
+      "state_linked": true,
+      "first_reported": "2026-12-31"
+    }
+  ],
+  "calendar_watch": [
+    {
+      "month": "Jan",
+      "day": 1,
+      "headline": "Singapore takes ASEAN chair for 2027",
+      "detail": "Singapore assumes the ASEAN chair from the Philippines and will host 2027 ASEAN-China and South China Sea Code of Conduct talks."
+    },
+    {
+      "month": "Jan",
+      "day": 26,
+      "headline": "India's Republic Day",
+      "detail": "India marks Republic Day."
+    },
+    {
+      "month": "Feb",
+      "day": 6,
+      "headline": "Lunar New Year",
+      "detail": "Lunar New Year, per the Hong Kong Observatory calendar."
+    },
+    {
+      "month": "Feb",
+      "day": 28,
+      "headline": "Taiwan's 228 Peace Memorial Day",
+      "detail": "Taiwan marks the 228 Peace Memorial Day."
+    }
+  ],
+  "taiwan_government": [],
+  "taiwan_press": [],
+  "india_government": [],
+  "india_press": [],
+  "sea_government": [
+    {
+      "url": "https://mfa.go.th/en/content/pmpmliqiang-eng?page=5d5bd3da15e39c306002aaf9&menu=5d5bd3dd15e39c306002ab1d",
+      "source": "Thai MFA",
+      "kicker": "Thai MFA",
+      "headline": "Thailand, China Agree to 2+2 Ministerial Dialogue on Security",
+      "body_text": "Deputy Prime Minister and Foreign Minister **Sihasak Phuangketkeow** attended the bilateral meeting between Thailand's PM and China's Premier Li Qiang, announcing a new Thailand-China 2+2 Ministerial Dialogue on Security and agreeing to “enhance cooperation in combating transnational crime, particularly online scam operations.”",
+      "country": "Thailand"
+    },
+    {
+      "url": "https://mfa.go.th/en/content/thxiamen-eng",
+      "source": "Thai MFA",
+      "kicker": "Thai MFA",
+      "headline": "Thailand, China Deepen Thailand-Fujian Cooperation",
+      "body_text": "Deputy Prime Minister and Foreign Minister **Sihasak Phuangketkeow** joined the PM in meeting Fujian's Communist Party Secretary Zhao Long, agreeing to promote cooperation in “agricultural trade, investment, research and development in clean energy, and tourism.”",
+      "country": "Thailand"
+    },
+    {
+      "url": "https://mfa.go.th/th/content/cpmth?page=5d5bd3c915e39c306002a907&menu=5d5bd3c915e39c306002a909",
+      "source": "Thai MFA",
+      "kicker": "Thai MFA",
+      "headline": "Chinese Premier Scheduled for Official Visit to Thailand",
+      "body_text": "The Thai Foreign Ministry announced Premier Li Qiang's official visit as a guest of the Thai government, calling it an opportunity to advance the “comprehensive strategic cooperative partnership” between the two countries.",
+      "lang": "TH",
+      "original_headline": "นายกรัฐมนตรีสาธารณรัฐประชาชนจีนมีกำหนดเดินทางเยือนประเทศไทยอย่างเป็นทางการ",
+      "country": "Thailand"
+    }
+  ],
+  "sea_press": [
+    {
+      "url": "https://www.philstar.com/headlines/2026/12/31/2580123/china-claims-pinoy-fisherfolk-spies-hit",
+      "source": "Philstar.com",
+      "kicker": "Fisherfolk spying claim",
+      "headline": "China claims of Pinoy fisherfolk spies hit",
+      "body_text": "The Philippine Coast Guard denounced claims by a Chinese think tank's report that the Kadiwa livelihood program uses Filipino fishermen for “intelligence collection”, with Rep. Leila de Lima calling the accusation unacceptable.",
+      "country": "Philippines"
+    },
+    {
+      "url": "https://www.philstar.com/pilipino-star-ngayon/bansa/2026/12/31/2580186/panoorin-marcos-ipinagmalaking-natupad-ang-mga-pangako-sa-taumbayan",
+      "source": "Philstar.com",
+      "kicker": "Year-end address",
+      "headline": "Watch: Marcos Touts Fulfilled Campaign Promises",
+      "body_text": "President Marcos delivered a year-end address at Rizal Park touting fulfilled campaign promises, saying “hindi natin naipako ang ating mga pangako” (we did not abandon our promises).",
+      "lang": "TL",
+      "original_headline": "PANOORIN: Marcos, ipinagmalaking natupad ang mga pangako sa taumbayan",
+      "country": "Philippines"
+    },
+    {
+      "url": "https://oto.detik.com/mobil/d-8821913/mobil-china-makin-banyak-di-indonesia-toyota-bilang-gini",
+      "source": "detikOto",
+      "kicker": "Chinese EVs",
+      "headline": "More Chinese Cars Flood Indonesia, Toyota Says This",
+      "body_text": "Detik reported Chinese automakers are gaining ground in Indonesia with cheap electric vehicles exempt from odd-even rules and taxes, while Toyota said it welcomes the new entrants.",
+      "lang": "ID",
+      "original_headline": "Mobil China Makin Banyak di Indonesia, Toyota Bilang Gini",
+      "country": "Indonesia"
+    },
+    {
+      "url": "https://www.cnbcindonesia.com/news/20261231102650-4-798696/14-warga-china-diamankan-gasak-tambang-emas-di-nabire-ri",
+      "source": "CNBC Indonesia",
+      "kicker": "Illegal gold mining",
+      "headline": "14 Chinese Nationals Detained for Illegal Gold Mining in Nabire, Indonesia",
+      "body_text": "A forest security task force detained 14 Chinese nationals suspected of unlicensed gold mining in Nabire, Papua, seizing 12 units of heavy equipment and four trucks used in the operation.",
+      "lang": "ID",
+      "original_headline": "14 Warga China Diamankan, Gasak Tambang Emas di Nabire RI",
+      "country": "Indonesia"
+    },
+    {
+      "url": "https://www.malaymail.com/news/money/2026/12/31/trump-signs-law-banning-chinese-cars-in-us-until-at-least-2042/249109",
+      "source": "Malay Mail",
+      "kicker": "US car ban",
+      "headline": "Trump signs law banning Chinese cars in US until at least 2042",
+      "body_text": "Malay Mail reported Beijing expressed “strong dissatisfaction” after Trump signed the Connected Vehicle Security Act of 2026 barring Chinese automobiles and linked technology from the US market for at least 15 years.",
+      "country": "Malaysia"
+    },
+    {
+      "url": "https://www.utusan.com.my/nasional/2026/12/meningkatkan-mutu-pengangkutan-awam-keutamaan-2027/",
+      "source": "Utusan Malaysia",
+      "kicker": "ECRL rail project",
+      "headline": "Improving Public Transport Quality a Priority for 2027",
+      "body_text": "Transport Minister Anthony Loke said renegotiation of the ECRL project “reduced costs” and required the main Chinese contractor to hold equity in the operating company to share operational risk.",
+      "lang": "MS",
+      "original_headline": "Meningkatkan mutu pengangkutan awam keutamaan 2027",
+      "country": "Malaysia"
+    },
+    {
+      "url": "https://www.khaosod.co.th/economics/news_10518410",
+      "source": "ข่าวสด Khaosod",
+      "kicker": "Durian export standards",
+      "headline": "Thailand Overhauls Durian Export Standards for China, Tightens Orchard-to-Packhouse Controls",
+      "body_text": "Khaosod reported the Department of Agricultural Extension is upgrading GAP-GMP standards under a revised protocol signed with China's customs agency (GACC) to reduce the risk of import suspensions or quarantine holds.",
+      "lang": "TH",
+      "original_headline": "ไทยยกเครื่องมาตรฐานทุเรียนส่งออกจีน คุมเข้มสวน–ล้ง สกัดเสี่ยงถูกกักด่าน",
+      "country": "Thailand"
+    },
+    {
+      "url": "https://english.dvb.no/powerful-rebel-armies-sit-out-myanmars-preliminary-peace-talks/",
+      "source": "DVB English",
+      "kicker": "Border ethnic armies",
+      "headline": "Powerful Rebel Armies Sit Out Myanmar's Preliminary Peace Talks",
+      "body_text": "The Kachin Independence Army, which controls territory near Myanmar's border with China including rare earths deposits, said it was not formally invited to the military-led peace process.",
+      "country": "Myanmar"
+    },
+    {
+      "url": "https://kpl.gov.la/En/detail.aspx?id=112671",
+      "source": "KPL (Lao News Agency) (state-linked)",
+      "kicker": "Belt and Road forum",
+      "headline": "Laos-China Economic Cooperation Gains Momentum at 3rd Belt and Road Forum",
+      "body_text": "Officials at a Vientiane forum highlighted the Laos-China Railway as “a vital gateway driving trade, investment, tourism and cultural exchange” and launched a new investor platform, marking 65 years of diplomatic ties.",
+      "country": "Laos",
+      "state_linked": true
+    }
+  ],
+  "sea_party": [
+    {
+      "url": "https://dangcongsan.org.vn/tbt/photos/-anh-tong-bi-thu-chu-tich-nuoc-to-lam-tiep-chu-tich-chinh-hiep-toan-quoc-trung-quoc-vuong-ho-ninh2.html?categoryId=1902812",
+      "source": "dangcongsan.vn (state-linked)",
+      "kicker": "Communist Party of Vietnam",
+      "headline": "Party Chief To Lam Receives CPPCC Chairman Wang Huning",
+      "body_text": "General Secretary and President **To Lam** received Wang Huning, who led a Communist Party of China delegation visiting Vietnam, at Party Central Committee headquarters.",
+      "lang": "VI",
+      "original_headline": "[Ảnh] Tổng Bí thư, Chủ tịch nước Tô Lâm tiếp Chủ tịch Chính hiệp toàn quốc Trung Quốc Vương Hộ Ninh",
+      "country": "Vietnam",
+      "state_linked": true
+    }
+  ],
+  "sea_business": [
+    {
+      "url": "https://www.khaosod.co.th/crime/news_10518174",
+      "source": "ข่าวสด Khaosod",
+      "kicker": "Nominee company crackdown",
+      "headline": "Police Chief Launches 'Operation Cut the Source', Nabs Suspect in Chinese-Backed Nominee Firms",
+      "body_text": "Thai police uncovered a network of over 200 registered companies suspected of using a stolen Thai ID to open shell firms backing Chinese capital and cross-border money laundering.",
+      "lang": "TH",
+      "original_headline": "ผบ.ตร.เปิดเกม 'Operation Cut the Source' รวบผู้ต้องหาสวมบัตรประชาชน เปิดบริษัทหนุนทุนจีน",
+      "country": "Thailand"
+    },
+    {
+      "url": "https://www.orientaldaily.com.my/news/south/2026/12/30/873824",
+      "source": "马来西亚东方日报",
+      "kicker": "CGN / Edra",
+      "headline": "Melaka Government Visits Chinese Energy Firms, Edra Proposes RM6 ($1.44) Billion Investment",
+      "body_text": "Melaka's Chief Minister met China General Nuclear Power Group leadership in Shenzhen, who proposed eight energy development initiatives spanning generation, gas infrastructure and renewables.",
+      "lang": "ZH",
+      "original_headline": "甲州政府拜访中国能源企业 埃德拉提60亿发展投资建议",
+      "country": "Malaysia"
+    },
+    {
+      "url": "https://bworldonline.com/the-nation/2026/12/29/803829/chinese-national-nabbed-in-aurora-over-fake-identity/",
+      "source": "BusinessWorld Online",
+      "kicker": "Fake identity fraud",
+      "headline": "Chinese National Nabbed in Aurora Over Fake Identity",
+      "body_text": "The Bureau of Immigration arrested a Chinese national who posed as a Filipino businessman and owned a hardware store in Aurora, charging him with misrepresentation and unauthorized employment.",
+      "country": "Philippines"
+    }
+  ],
+  "cn_investment": [
+    {
+      "url": "https://www.nst.com.my/business/corporate/2026/12/1609304/china-general-nuclear-power-group-add-over-rm5bil-new?source=widget",
+      "source": "NST Online",
+      "country": "Malaysia",
+      "investor": "China General Nuclear Power Corporation (CGN)",
+      "project": "Power generation capacity expansion in Melaka via Edra Power Holdings",
+      "amount": "RM5 billion ($1.2 billion)",
+      "sector": "energy",
+      "status": "announced",
+      "headline": "China General Nuclear Power Group to Add Over RM5 ($1.20)bil in New Investments in Melaka",
+      "body_text": "CGN, owner of Edra Power Holdings based in Masjid Tanah, plans to invest more than RM5 billion ($1.2 billion) to increase Melaka's power generation capacity."
+    }
+  ],
+  "editorials": [
+    {
+      "source": "PhilStar",
+      "country": "Philippines",
+      "kind": "column",
+      "author": null,
+      "headline": "Philippines-China relations in 2027",
+      "quote": "These competing narratives reflect incompatible claims of jurisdiction. They also reveal a classic security dilemma: measures that one side considers defensive are perceived by the other as threatening.",
+      "url": "https://www.philstar.com/opinion/2026/12/31/2580052/philippines-china-relations-2027"
+    },
+    {
+      "source": "iaps.vass.gov.vn",
+      "country": "Vietnam",
+      "kind": "think tank",
+      "author": null,
+      "headline": "Chinese CPPCC Chairman Wang Huning's Visit to Vietnam: Boosting Theoretical Exchange, Sharing Governance Experience and Promoting Bilateral Cooperation",
+      "quote": "Trong cuộc hội kiến chiều 21/12/2026, Tổng Bí thư, Chủ tịch nước Tô Lâm nhấn mạnh đây là minh chứng cho sự coi trọng và ưu tiên của Trung Quốc đối với quan hệ Việt Nam - Trung Quốc.",
+      "original_quote": "Trong cuộc hội kiến chiều 21/12/2026, Tổng Bí thư, Chủ tịch nước Tô Lâm nhấn mạnh đây là minh chứng cho sự coi trọng và ưu tiên của Trung Quốc đối với quan hệ Việt Nam - Trung Quốc.",
+      "lang": "VI",
+      "url": "https://iaps.vass.gov.vn/nghien-cuu-trung-quoc/chuyen-tham-viet-nam-cua-chu-tich-chinh-hiep-trung-quoc-vuong-ho-ninh-day-manh-trao-doi-ly-luan-chi-588269"
+    },
+    {
+      "source": "The Jakarta Post",
+      "country": "Indonesia",
+      "kind": "column",
+      "author": null,
+      "headline": "Every conflict has a Sino-US dimension: Cuba is no exception",
+      "quote": "A defining characteristic of contemporary international relations is that virtually every major conflict can acquire a Sino-United States dimension, even when neither Beijing nor Washington is directly responsible for its origins.",
+      "url": "https://www.thejakartapost.com/opinion/2026/12/30/every-conflict-has-a-sino-us-dimension-cuba-is-no-exception?utm_source=(direct)&utm_medium=home_opinion"
+    },
+    {
+      "source": "Manila Times",
+      "country": "Philippines",
+      "kind": "column",
+      "author": null,
+      "headline": "After record sleaze, Marcos may well bring war",
+      "quote": "President Ferdinand Marcos Jr.'s deepening military alignment with the United States risks turning our country into a big-power battleground, like World War II, if Washington and Beijing clash over Taiwan.",
+      "url": "https://www.manilatimes.net/2026/12/31/opinion/columns/after-record-sleaze-marcos-may-well-bring-war/2499229"
+    }
+  ],
+  "market_indicators": {
+    "sti": {
+      "value": "4,846.56",
+      "change_pct": 0.84,
+      "as_of": "Dec 31"
+    },
+    "klci": {
+      "value": "1,601.16",
+      "change_pct": 3.47,
+      "as_of": "Dec 31"
+    },
+    "usd_cny": {
+      "value": "6.6527",
+      "change_pct": -0.78,
+      "as_of": "Dec 31"
+    },
+    "taiex": {
+      "value": "38,835.27",
+      "change_pct": 2.09,
+      "as_of": "Dec 31"
+    },
+    "brent": {
+      "value": "89.42",
+      "change_pct": -0.81,
+      "as_of": "Dec 31"
+    },
+    "sse_composite": {
+      "value": "3,610.97",
+      "change_pct": 1.5,
+      "as_of": "Dec 31"
+    },
+    "hang_seng": {
+      "value": "22,773.48",
+      "change_pct": 0.8,
+      "as_of": "Dec 31"
+    },
+    "usd_cnh": {
+      "value": "6.6687",
+      "change_pct": 0.15,
+      "as_of": "Dec 31"
+    },
+    "usd_twd": {
+      "value": "33.1090",
+      "change_pct": 0.38,
+      "as_of": "Dec 31"
+    },
+    "usd_idr": {
+      "value": "18418.0000",
+      "change_pct": 0.03,
+      "as_of": "Dec 31"
+    },
+    "usd_sgd": {
+      "value": "1.3026",
+      "change_pct": 0.26,
+      "as_of": "Dec 31"
+    },
+    "usd_hkd": {
+      "value": "7.8421",
+      "change_pct": 0.05,
+      "as_of": "Dec 31"
+    },
+    "usd_vnd": {
+      "value": "25935.0000",
+      "change_pct": -0.21,
+      "as_of": "Dec 31"
+    },
+    "usd_myr": {
+      "value": "4.1770",
+      "change_pct": 0.51,
+      "as_of": "Dec 31"
+    },
+    "usd_php": {
+      "value": "64.2910",
+      "change_pct": 0.55,
+      "as_of": "Dec 31"
+    },
+    "usd_thb": {
+      "value": "34.0800",
+      "change_pct": 0.54,
+      "as_of": "Dec 31"
+    },
+    "usd_lak": {
+      "value": "22480.6000",
+      "change_pct": 2.72,
+      "as_of": "Dec 31"
+    },
+    "usd_mmk": {
+      "value": "2093.6800",
+      "change_pct": 0.0,
+      "as_of": "Dec 31"
+    },
+    "usd_khr": {
+      "value": "4067.8520",
+      "change_pct": 3.14,
+      "as_of": "Dec 31"
+    },
+    "usd_bnd": {
+      "value": "1.3025",
+      "change_pct": 3.57,
+      "as_of": "Dec 31"
+    },
+    "cgb_10y": {
+      "value": "—",
+      "change_pct": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "pboc_lpr": {
+      "lpr_1y": "—",
+      "lpr_5y": "—",
+      "as_of": "",
+      "unavailable": true
+    },
+    "china_cds": {
+      "value": "—",
+      "change_bps": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "gdp_yoy": {
+      "value": "—",
+      "period": "",
+      "source": "",
+      "unavailable": true
+    },
+    "china_macro": {
+      "pmi_mfg": "49.5"
+    }
+  },
+  "story_count": 139,
+  "fx_as_of": "Dec 31",
+  "source_count": 248,
+  "web_url": "https://andysaulim.github.io/Daily-China-Digest/2026-12-31.html",
+  "pdf_url": "https://andysaulim.github.io/Daily-China-Digest/2026-12-31.pdf",
+  "archive_url": "https://andysaulim.github.io/Daily-China-Digest/archive.html",
+  "_word_count": 1935,
+  "audio_url": "https://andysaulim.github.io/Daily-China-Digest/digest_2026-12-31.mp3",
+  "audio_minutes": 11,
+  "listen_url": "https://andysaulim.github.io/Daily-China-Digest/listen/2026-12-31.html?utm_source=email&utm_medium=email&utm_campaign=china-daily-brief&utm_content=listen-bar"
+}
