@@ -578,5 +578,30 @@
     "transcript": "digest_2026-12-30.vtt",
     "chapters": "digest_2026-12-30.chapters.json",
     "page": "listen/2026-12-30.html"
+  },
+  {
+    "date": "2026-12-31",
+    "title": "China Daily Brief | Thursday, December 31",
+    "summary": "RE: Fujian Coast Guard patrols off Kinmen, Hong Kong hosts Myanmar's Min Aung Hlaing, Philippine Coast Guard rebuts Chinese think tank spying claims.",
+    "file": "digest_2026-12-31.mp3",
+    "bytes": 5219595,
+    "seconds": 652,
+    "script": "assembled",
+    "transcript_text": "digest_2026-12-31.txt",
+    "notes": [
+      {
+        "headline": "TAO calls maritime patrol east of Taiwan a 'righteous act', rejects 'expansionism' charge",
+        "source": "Xinhua",
+        "url": "https://www.news.cn/tw/20261230/43695bb446df4ff9ba247c4718cc50ec/c.html"
+      },
+      {
+        "headline": "Hong Kong's John Lee meets Myanmar's Min Aung Hlaing, pledges scam crackdown cooperation",
+        "source": "Global New Light of Myanmar (state-linked)",
+        "url": "https://www.gnlm.com.mm/president-u-min-aung-hlaings-china-visit-secures-mlc-2-0-agreements-bilateral-deals-and-hong-kong-investment-pledges/"
+      }
+    ],
+    "transcript": "digest_2026-12-31.vtt",
+    "chapters": "digest_2026-12-31.chapters.json",
+    "page": "listen/2026-12-31.html"
   }
 ]

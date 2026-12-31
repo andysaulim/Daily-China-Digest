@@ -1,0 +1,62 @@
+{
+ "version": "1.2.0",
+ "chapters": [
+  {
+   "startTime": 0.0,
+   "title": "Today's headlines",
+   "endTime": 24.68
+  },
+  {
+   "startTime": 24.68,
+   "title": "The morning memo",
+   "endTime": 64.47
+  },
+  {
+   "startTime": 64.47,
+   "title": "TAO calls maritime patrol east of Taiwan a 'righteous act', rejects…",
+   "url": "https://www.news.cn/tw/20261230/43695bb446df4ff9ba247c4718cc50ec/c.html",
+   "endTime": 97.05
+  },
+  {
+   "startTime": 97.05,
+   "title": "Hong Kong's John Lee meets Myanmar's Min Aung Hlaing, pledges scam…",
+   "url": "https://www.gnlm.com.mm/president-u-min-aung-hlaings-china-visit-secures-mlc-2-0-agreements-bilateral-deals-and-hong-kong-investment-pledges/",
+   "endTime": 149.76
+  },
+  {
+   "startTime": 149.76,
+   "title": "Number of the day",
+   "endTime": 168.59
+  },
+  {
+   "startTime": 168.59,
+   "title": "Visits",
+   "endTime": 192.2
+  },
+  {
+   "startTime": 192.2,
+   "title": "Chinese investment. In Malaysia, CGN, owner…",
+   "endTime": 208.37
+  },
+  {
+   "startTime": 208.37,
+   "title": "Southeast Asia",
+   "endTime": 534.51
+  },
+  {
+   "startTime": 534.51,
+   "title": "What Beijing said",
+   "endTime": 622.56
+  },
+  {
+   "startTime": 622.56,
+   "title": "Coming up",
+   "endTime": 640.15
+  },
+  {
+   "startTime": 640.15,
+   "title": "Close",
+   "endTime": 652.3
+  }
+ ]
+}
