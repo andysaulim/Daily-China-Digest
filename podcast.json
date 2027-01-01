@@ -603,5 +603,30 @@
     "transcript": "digest_2026-12-31.vtt",
     "chapters": "digest_2026-12-31.chapters.json",
     "page": "listen/2026-12-31.html"
+  },
+  {
+    "date": "2027-01-01",
+    "title": "China Daily Brief | Friday, January 1",
+    "summary": "The Philippine Coast Guard rejects China's Panatag claim, China Coast Guard patrols east of Taiwan, Xi's New Year call for reunification.",
+    "file": "digest_2027-01-01.mp3",
+    "bytes": 3674619,
+    "seconds": 459,
+    "script": "assembled",
+    "transcript_text": "digest_2027-01-01.txt",
+    "notes": [
+      {
+        "headline": "Xi Jinping calls on people in Taiwan to join the 'process of national reunification'",
+        "source": "TodayPress.tv",
+        "url": "https://todaypress.tv/en/world/xi-jinping-issues-new-year-appeal-on-taiwan"
+      },
+      {
+        "headline": "China's Defence Ministry reasserts claim over Zangnan, rejects India's assertions",
+        "source": "The Daily CPEC",
+        "url": "https://thedailycpec.com/china-zangnan-claim-india-territorial-assertions/"
+      }
+    ],
+    "transcript": "digest_2027-01-01.vtt",
+    "chapters": "digest_2027-01-01.chapters.json",
+    "page": "listen/2027-01-01.html"
   }
 ]

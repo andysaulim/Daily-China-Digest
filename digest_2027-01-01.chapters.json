@@ -1,0 +1,52 @@
+{
+ "version": "1.2.0",
+ "chapters": [
+  {
+   "startTime": 0.0,
+   "title": "Today's headlines",
+   "endTime": 23.05
+  },
+  {
+   "startTime": 23.05,
+   "title": "The morning memo",
+   "endTime": 70.07
+  },
+  {
+   "startTime": 70.07,
+   "title": "Xi Jinping calls on people in Taiwan to join the 'process of national…",
+   "url": "https://todaypress.tv/en/world/xi-jinping-issues-new-year-appeal-on-taiwan",
+   "endTime": 95.61
+  },
+  {
+   "startTime": 95.61,
+   "title": "China's Defence Ministry reasserts claim over Zangnan, rejects…",
+   "url": "https://thedailycpec.com/china-zangnan-claim-india-territorial-assertions/",
+   "endTime": 127.16
+  },
+  {
+   "startTime": 127.16,
+   "title": "Number of the day",
+   "endTime": 148.15
+  },
+  {
+   "startTime": 148.15,
+   "title": "Southeast Asia",
+   "endTime": 394.57
+  },
+  {
+   "startTime": 394.57,
+   "title": "What Beijing said",
+   "endTime": 434.84
+  },
+  {
+   "startTime": 434.84,
+   "title": "Coming up",
+   "endTime": 447.4
+  },
+  {
+   "startTime": 447.4,
+   "title": "Close",
+   "endTime": 459.21
+  }
+ ]
+}
