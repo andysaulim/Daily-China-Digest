@@ -383,7 +383,9 @@ jobs:
           echo "::warning::state push failed after 4 attempts; this run's feed health was not recorded"
 
       - name: Send failure alert
-        if: failure() && steps.guard.outputs.should_run == 'true'
+        # cancelled() too: on Dec 21 2026 a run killed at the 60-minute job limit
+        # counted as cancelled, not failed, and no alert went out.
+        if: (failure() || cancelled()) && steps.guard.outputs.should_run == 'true'
         env:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASS: ${{ secrets.GMAIL_APP_PASS }}

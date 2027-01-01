@@ -3191,10 +3191,37 @@ _BROWSER_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
 _throttled_gnews = 0
 
 
+# Wall-clock cap on feed collection. On Dec 21 2026 Google News read-timed-out
+# on request after request; with three tries a feed, collection ran past the
+# job's 60-minute limit, GitHub cancelled the run, and the 7 AM issue went out
+# at 3:10 PM from a later slot. Past the deadline every further feed request
+# is skipped, so the run goes on with what it has and the validation gates
+# decide whether that is enough to send.
+COLLECT_TIME_BUDGET_S = float(os.environ.get("COLLECT_TIME_BUDGET", "1500"))
+_collect_deadline: float | None = None
+_budget_skipped = 0
+
+
+class CollectionBudgetExceeded(Exception):
+    """Raised instead of a request once the collection deadline has passed."""
+
+
+def _start_collection_clock() -> None:
+    global _collect_deadline, _budget_skipped
+    _collect_deadline = time.monotonic() + COLLECT_TIME_BUDGET_S
+    _budget_skipped = 0
+
+
+def _past_deadline() -> bool:
+    return _collect_deadline is not None and time.monotonic() > _collect_deadline
+
+
 def _http_get(url: str, ua: str, is_gn: bool):
     """One request. Google News goes through a narrow gate: a feed is now a
     list of candidates, so a single worker may hit a publisher and then Google,
     and the old two-pool split could no longer keep the Google side narrow."""
+    if _past_deadline():
+        raise CollectionBudgetExceeded(url)
     if not is_gn:
         return requests.get(url, timeout=REQUEST_TIMEOUT, headers={**HEADERS, "User-Agent": ua})
     with _GNEWS_SLOTS:
@@ -3215,9 +3242,12 @@ def _parse_feed(url: str) -> list:
     well-formed empty channel is a search with no results (a vernacular paper
     with no China story in two days), and retrying it only burns the quota.
     """
-    global _throttled_gnews
+    global _throttled_gnews, _budget_skipped
     is_gn = _is_gn(url)
     for attempt in range(3):
+        if _past_deadline():
+            _budget_skipped += 1
+            return []
         try:
             ua = _BROWSER_UA if (is_gn and attempt > 0) else HEADERS["User-Agent"]
             resp = _http_get(url, ua, is_gn)
@@ -3245,6 +3275,9 @@ def _parse_feed(url: str) -> list:
                 time.sleep(2 * (attempt + 1))
                 continue
             print(f"  ⚠ Feed error (after 3 tries): {e}")
+            return []
+        except CollectionBudgetExceeded:
+            _budget_skipped += 1
             return []
         except Exception as e:
             print(f"  ⚠ Feed error: {e}")
@@ -4232,6 +4265,7 @@ def collect_all() -> dict:
     print("=" * 60)
 
     t0 = time.time()
+    _start_collection_clock()
 
     print("\n🔍 Taiwan, India, Southeast Asia and the wires (press 24h, government 48h)...")
     tier1 = _collect_tier1()
@@ -4258,6 +4292,9 @@ def collect_all() -> dict:
 
     elapsed = time.time() - t0
     print(f"\n⏱ Collection completed in {elapsed:.1f}s")
+    if _budget_skipped:
+        print(f"  ⚠ Collection time budget ({COLLECT_TIME_BUDGET_S:.0f}s) reached: "
+              f"{_budget_skipped} feed request(s) skipped")
 
     feed_report = _update_feed_health(_source_health)
 
