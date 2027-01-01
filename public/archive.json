@@ -1,5 +1,15 @@
 [
   {
+    "date": "2027-01-01",
+    "filename": "2027-01-01.html",
+    "re_line": "PCG rejects China's Panatag claim \u00b7 CCG patrols east of Taiwan \u00b7 Xi's New Year call for reunification",
+    "top_stories": 2,
+    "regional_items": 12,
+    "word_count": 1204,
+    "sources": 226,
+    "pdf": true
+  },
+  {
     "date": "2026-12-31",
     "filename": "2026-12-31.html",
     "re_line": "RE: Fujian Coast Guard patrols off Kinmen \u00b7 Hong Kong hosts Myanmar's Min Aung Hlaing \u00b7 PCG rebuts Chinese think tank spying claims",

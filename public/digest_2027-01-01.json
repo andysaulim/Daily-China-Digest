@@ -1,0 +1,367 @@
+{
+  "digest_date": "Friday, January 1, 2027",
+  "re_line": "PCG rejects China's Panatag claim · CCG patrols east of Taiwan · Xi's New Year call for reunification",
+  "market_indicators": {
+    "taiex": {
+      "value": "38,835.27",
+      "change_pct": 2.09,
+      "as_of": "Dec 31"
+    },
+    "brent": {
+      "value": "90.26",
+      "change_pct": 0.12,
+      "as_of": "Dec 31"
+    },
+    "hang_seng": {
+      "value": "22,773.48",
+      "change_pct": 0.8,
+      "as_of": "Dec 31"
+    },
+    "usd_cnh": {
+      "value": "6.6670",
+      "change_pct": 0.0,
+      "as_of": "Jan 01"
+    },
+    "sse_composite": {
+      "value": "3,610.97",
+      "change_pct": 1.5,
+      "as_of": "Dec 31"
+    },
+    "klci": {
+      "value": "1,601.16",
+      "change_pct": 3.47,
+      "as_of": "Dec 31"
+    },
+    "usd_cny": {
+      "value": "6.6543",
+      "change_pct": -0.76,
+      "as_of": "Jan 01"
+    },
+    "sti": {
+      "value": "4,846.56",
+      "change_pct": 0.84,
+      "as_of": "Dec 31"
+    },
+    "usd_hkd": {
+      "value": "7.8431",
+      "change_pct": 0.07,
+      "as_of": "Jan 01"
+    },
+    "usd_twd": {
+      "value": "33.1140",
+      "change_pct": 0.39,
+      "as_of": "Dec 31"
+    },
+    "usd_sgd": {
+      "value": "1.3041",
+      "change_pct": 0.38,
+      "as_of": "Jan 01"
+    },
+    "usd_idr": {
+      "value": "18418.0000",
+      "change_pct": 0.03,
+      "as_of": "Jan 01"
+    },
+    "usd_thb": {
+      "value": "34.0900",
+      "change_pct": 0.57,
+      "as_of": "Dec 31"
+    },
+    "usd_php": {
+      "value": "64.2470",
+      "change_pct": 0.48,
+      "as_of": "Jan 01"
+    },
+    "usd_vnd": {
+      "value": "26005.0000",
+      "change_pct": 0.06,
+      "as_of": "Dec 31"
+    },
+    "usd_myr": {
+      "value": "4.1770",
+      "change_pct": 0.51,
+      "as_of": "Jan 01"
+    },
+    "usd_lak": {
+      "value": "22535.0000",
+      "change_pct": 2.97,
+      "as_of": "Dec 31"
+    },
+    "usd_khr": {
+      "value": "4077.0000",
+      "change_pct": 3.37,
+      "as_of": "Dec 31"
+    },
+    "usd_bnd": {
+      "value": "1.3039",
+      "change_pct": 3.68,
+      "as_of": "Dec 31"
+    },
+    "usd_mmk": {
+      "value": "2093.6800",
+      "change_pct": 0.0,
+      "as_of": "Dec 31"
+    },
+    "cgb_10y": {
+      "value": "—",
+      "change_pct": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "pboc_lpr": {
+      "lpr_1y": "—",
+      "lpr_5y": "—",
+      "as_of": "",
+      "unavailable": true
+    },
+    "china_cds": {
+      "value": "—",
+      "change_bps": 0,
+      "as_of": "",
+      "unavailable": true
+    },
+    "gdp_yoy": {
+      "value": "—",
+      "period": "",
+      "source": "",
+      "unavailable": true
+    },
+    "china_macro": {
+      "pmi_mfg": "49.5"
+    }
+  },
+  "morning_memo": [
+    "Philippine Coast Guard spokesperson for the West Philippine Sea Rear Admiral **Jay Tarriela**, in a New Year message addressed to Chinese Ambassador Jing Quan, said “Stop the lies. There is no ‘territorial sea of China’ at Bajo de Masinloc,” Inquirer.net reported.",
+    "**Xi Jinping** used his New Year address to ask more people in Taiwan to contribute to “the peaceful development of relations across the Taiwan Strait and the process of national reunification,” TodayPress.tv reported.",
+    "Singapore's Ministry of Foreign Affairs said Chinese authorities informed it that *19* of the 52 Singaporeans detained in Guangxi since July 2026 for suspected pyramid-selling activities have been released from detention."
+  ],
+  "key_stat": {
+    "number": "US$12B",
+    "label": "Country Garden offshore debt payments suspended",
+    "context": "The developer said in a Thursday stock exchange filing that it would suspend principal, redemption and interest payments on at least nine offshore debt obligations with an original principal of more than US$12 billion.",
+    "source": "The Business Times",
+    "url": "https://www.businesstimes.com.sg/property/chinas-country-garden-suspends-payments-more-us12-billion-offshore-debt"
+  },
+  "top_stories": [
+    {
+      "url": "https://todaypress.tv/en/world/xi-jinping-issues-new-year-appeal-on-taiwan",
+      "source": "TodayPress.tv",
+      "category_tag": "Taiwan",
+      "headline": "Xi Jinping calls on people in Taiwan to join the 'process of national reunification'",
+      "body": "Chinese President **Xi Jinping** called on the people of Taiwan to take part in the process of reunification with China in his New Year address, TodayPress.tv reported, citing foreign media. He said Beijing hoped that more people in Taiwan would contribute to the peaceful development of relations across the Taiwan Strait and the process of national reunification.",
+      "src_line": "TodayPress.tv",
+      "so_what": null,
+      "coverage": []
+    },
+    {
+      "url": "https://thedailycpec.com/china-zangnan-claim-india-territorial-assertions/",
+      "source": "The Daily CPEC",
+      "category_tag": "India",
+      "headline": "China's Defence Ministry reasserts claim over Zangnan, rejects India's assertions",
+      "body": "Chinese Defence Ministry spokesperson **Zhang Xiaogang** said “the Zangnan region is Chinese territory,” responding to media inquiries on the region and on relations between the two countries' militaries. Zhang said China and India maintained communication through diplomatic and military channels during 2026 and expressed hope that India would work with China in the same direction and implement the important consensus reached by the leaders of the two countries, The Daily CPEC reported.",
+      "src_line": "The Daily CPEC",
+      "so_what": null,
+      "coverage": []
+    }
+  ],
+  "taiwan_government": [],
+  "taiwan_press": [],
+  "india_government": [],
+  "india_press": [],
+  "sea_government": [
+    {
+      "url": "https://www.mfa.gov.sg/newsroom/press-statements-transcripts-and-photos/mfa-spokesperson-s-comments-in-response-to-media-queries-on-singapore-citizens-detained-in-guangxi--china--1-january-2027/",
+      "source": "Ministry of Foreign Affairs Singapore",
+      "kicker": "Singapore MFA",
+      "headline": "MFA Spokesperson's Comments on Singapore Citizens Detained in Guangxi, China",
+      "body_text": "The spokesperson said *19* of the 52 Singaporeans detained in Guangxi since July 2026 for suspected pyramid-selling activities “were released upon the conclusion of investigations,” and MFA will continue consular assistance to the remaining detainees.",
+      "country": "Singapore"
+    }
+  ],
+  "sea_press": [
+    {
+      "url": "https://tribune.net.ph/2026/12/31/beijing-blockade-could-derail-manilas-evacuation-master-plan",
+      "source": "Daily Tribune",
+      "kicker": "Taiwan contingency",
+      "headline": "Beijing blockade could derail Manila's evacuation master plan",
+      "body_text": "Daily Tribune reported that what the Pentagon calls a “Joint Blockade Campaign” would complicate evacuating more than *180,000* Filipino workers from Taiwan, citing the Pentagon's 2026 China Military Power Report on intensified PLA maritime and air patrols.",
+      "country": "Philippines"
+    },
+    {
+      "url": "https://cafef.vn/hang-xe-trung-quoc-dang-ban-tai-viet-nam-chuan-bi-dua-cong-nghe-dinh-cua-chop-len-xe-dien-bat-tay-voi-doi-thu-cua-tesla-mo-ra-cuoc-choi-moi-khien-ca-nganh-o-to-chu-y-188270101182401262.chn",
+      "source": "CafeF",
+      "kicker": "Electric vehicles",
+      "headline": "Chinese carmaker selling in Vietnam to put ‘best of the best’ tech in EVs, teaming with a Tesla rival",
+      "body_text": "CafeF reported that Geely, whose Lynk & Co brand is sold in Vietnam, plans to launch its first battery-swap electric model in 2027 following a charging and battery-swap technology agreement signed with Nio on Sept. 28.",
+      "country": "Vietnam",
+      "lang": "VI",
+      "original_headline": "Hãng xe Trung Quốc đang bán tại Việt Nam chuẩn bị đưa công nghệ 'đỉnh của chóp' lên xe điện: Bắt tay với đối thủ của Tesla, mở ra cuộc chơi mới khiến cả ngành ô tô chú ý"
+    },
+    {
+      "url": "https://thanhnien.vn/xe-phev-va-erev-tai-viet-nam-trung-quoc-di-truoc-mot-buoc-185261230174555048.htm",
+      "source": "Báo Thanh Niên",
+      "kicker": "Auto market",
+      "headline": "PHEV and EREV cars in Vietnam: is China one step ahead?",
+      "body_text": "Thanh Nien reported that after the wave of pure electric and self-charging hybrids, Vietnam's 2026 car market saw “the landing of a series of PHEV and EREV models,” helped by price, consumer taste and policy.",
+      "country": "Vietnam",
+      "lang": "VI",
+      "original_headline": "Xe PHEV và EREV tại Việt Nam: Trung Quốc đi trước một bước?"
+    },
+    {
+      "url": "https://www.beritaharian.sg/singapura/19-52-warga-spura-yang-ditahan-di-guangxi-dakwaan-penjualan-piramid-telah-dibebaskan",
+      "source": "Berita Harian Singapura",
+      "kicker": "Detentions in Guangxi",
+      "headline": "19 of 52 Singaporeans detained in Guangxi over alleged pyramid selling have been released",
+      "body_text": "Berita Harian reported that Chinese authorities told Singapore's MFA the 19 were freed after investigations into their alleged offences “telah dimuktamadkan,” and will be allowed to leave China once legal requirements are met.",
+      "country": "Singapore",
+      "lang": "MS",
+      "original_headline": "19 daripada 52 warga S’pura yang ditahan di Guangxi atas dakwaan penjualan piramid telah dibebaskan"
+    },
+    {
+      "url": "https://www.matichon.co.th/economy/news_6033967",
+      "source": "Matichon",
+      "kicker": "Tourism data",
+      "headline": "AIS reveals 2027 countdown night insights: 5G data up 560%, foreign roaming up 26.61%, Chinese tourists top internet users in Thailand",
+      "body_text": "Matichon reported that Advanced Info Service released connectivity insights for Thais and foreign visitors on Jan. 1, with foreign roaming up 26.61 per cent and Chinese tourists the largest users of data in Thailand.",
+      "country": "Thailand",
+      "lang": "TH",
+      "original_headline": "AIS เปิดอินไซต์คืนเคานต์ดาวน์ 2027 ดาต้า 5G พุ่ง 560% โรมมิ่งต่างชาติเพิ่ม 26.61% จีนครองแชมป์นักท่องเที่ยวใช้เน็ตสูงสุดในไทย"
+    },
+    {
+      "url": "https://www.jianhuadaily.com/20270101/385211",
+      "source": "Jian Hua Daily",
+      "kicker": "Condolences",
+      "headline": "Ambassador Wang Wenbin pays respects to Prince Hor Namhong: remembering his contribution to China-Cambodia relations",
+      "body_text": "Jian Hua Daily reported Chinese Ambassador Wang Wenbin went on Jan. 1 to mourn the late former deputy prime minister and foreign minister, writing on Facebook that Beijing would “always remember his contribution to strengthening China-Cambodia relations.”",
+      "country": "Cambodia",
+      "lang": "ZH",
+      "original_headline": "汪文斌大使吊唁何南丰亲王：铭记其为中柬关系所作贡献"
+    },
+    {
+      "url": "https://akp.gov.kh/post/detail/391128",
+      "source": "Agence Kampuchea Presse (state-linked)",
+      "kicker": "Infrastructure",
+      "headline": "Photos of the Week: Cambodia-China Friendship Mekong Kratie Bridge",
+      "body_text": "AKP said the 1,761-metre bridge with more than 31 kilometres of connecting roads links Bos Leav and Prek Prasab communes in Kratie province and will be inaugurated on Jan. 5, 2027, presided over by Prime Minister Hun Manet.",
+      "country": "Cambodia",
+      "state_linked": true
+    },
+    {
+      "url": "https://kpl.gov.la/en/detail.aspx?id=112677",
+      "source": "ຂ່າວສານປະເທດລາວ (state-linked)",
+      "kicker": "Health cooperation",
+      "headline": "Lao-Chinese Hospital Donates First Aid Equipment to 10 Rescue Units in Vientiane",
+      "body_text": "KPL reported the Lao-Chinese Li Changyong Hospital handed basic first aid equipment to 10 Vientiane rescue units on Dec. 30; the hospital is the fourth branch of the Li Changyong network in China and its first in Laos.",
+      "country": "Laos",
+      "state_linked": true
+    }
+  ],
+  "sea_party": [
+    {
+      "url": "https://dangcongsan.vn/laichau/xay-dung-dang/toa-dam-giao-luu-dai-bieu-thanh-nien-ba-nuoc-viet-nam-trung-quoc-lao.html",
+      "source": "dangcongsan.vn (state-linked)",
+      "kicker": "Communist Party of Vietnam",
+      "headline": "Exchange seminar of youth delegates from Vietnam, China and Laos",
+      "body_text": "The Communist Party of Vietnam's online newspaper reported that youth delegates of the three countries met on the afternoon of Jan. 1 at the Party School of Jiangcheng, Pu'er city, Yunnan, sharing experience on border economic cooperation, startups, tourism and training.",
+      "country": "Vietnam",
+      "lang": "VI",
+      "original_headline": "Tọa đàm giao lưu đại biểu thanh niên ba nước Việt Nam – Trung Quốc – Lào",
+      "state_linked": true
+    }
+  ],
+  "cn_investment": [],
+  "sea_business": [
+    {
+      "url": "https://www.jianhuadaily.com/20270101/385218",
+      "source": "Jian Hua Daily",
+      "kicker": "China-ASEAN Business",
+      "headline": "Analysis of the top ten news items in China-ASEAN economic and trade cooperation in 2026",
+      "body_text": "Jian Hua Daily quoted China-ASEAN chief business expert Xu Ningning saying cooperation “showed strong resilience,” noting the ACFTA 3.0 upgrade protocol took effect on Dec. 1, 2026 and urging consensus be turned into practical results for the 2027 AI cooperation year.",
+      "country": "Cambodia",
+      "lang": "ZH",
+      "original_headline": "2026年中国与东盟经贸合作十大新闻分析"
+    },
+    {
+      "url": "https://www.gnlm.com.mm/rice-export-contracts-worth-over-us64-million-signed-at-the-myanmar-china-expo-2026/",
+      "source": "Global New Light Of Myanmar (state-linked)",
+      "kicker": "Myanmar Rice Federation",
+      "headline": "Rice export contracts worth over US$64 million signed at the Myanmar-China Expo 2026",
+      "body_text": "The Myanmar Rice Federation signed agreements to export 178,600 metric tons of rice worth US$64.873 million between 21 Myanmar rice companies and Chinese companies at the Nay Pyi Taw expo held Dec. 15 to 21.",
+      "country": "Myanmar",
+      "state_linked": true
+    }
+  ],
+  "editorials": [
+    {
+      "source": "Viện Kinh tế Việt Nam và Thế giới",
+      "country": "Vietnam",
+      "kind": "think tank",
+      "author": "Phạm Gia Túc",
+      "headline": "Vietnam and APEC building a shared prosperous future",
+      "quote": "On 19 November 2026, in Shenzhen, China, Comrade General Secretary and State President To Lam officially took over the role of host of APEC Year 2027.",
+      "original_quote": "Ngày 19/11/2026, tại Thâm Quyến, Trung Quốc, Đồng chí Tổng Bí thư, Chủ tịch nước Tô Lâm đã chính thức tiếp nhận vai trò Chủ nhà Năm APEC 2027.",
+      "lang": "VI",
+      "url": "https://ivawe.vass.gov.vn/nghi-quyet-so-57-nq-tw-chuyen-doi-so/viet-nam-cung-apec-kien-tao-tuong-lai-thinh-vuong-chung-588344"
+    }
+  ],
+  "official_line": [
+    {
+      "speaker": "Zhu Fenglian",
+      "role": "Taiwan Affairs Office spokesperson",
+      "topic": "New Year greetings to Taiwan compatriots",
+      "statement": "We welcome Taiwan compatriots to come to the mainland more often in the new year to walk around and see things, to have more reunions and more joy.",
+      "original_zh": "欢迎台湾乡亲在新的一年多来大陆走走看看，多团圆，多喜乐。",
+      "addressed_to": "Taiwan",
+      "context": "Zhu delivered the greeting in Mandarin, Hokkien and Hakka at the Taiwan Affairs Office's regular press briefing on Dec. 30.",
+      "source": "中国青年网 (Taiwan Affairs Office)",
+      "url": "https://news.youth.cn/jsxw/202612/t20261231_17042808.htm"
+    },
+    {
+      "speaker": "Yu Jing",
+      "role": "Spokesperson of the Chinese Embassy in India",
+      "topic": "India-China railway freight cooperation",
+      "statement": "Glad to see India has become the world's second-largest freight-carrying railway by tonnage in FY2025-26.",
+      "original_zh": null,
+      "addressed_to": "India",
+      "context": "Yu posted a comparison of Indian and Chinese railway freight volumes on X, adding there was “real room for China-India cooperation in rail logistics and freight efficiency.”",
+      "source": "thepublicworld.com",
+      "url": "https://thepublicworld.com/archives/122488"
+    },
+    {
+      "speaker": "Yu Jing",
+      "role": "Spokesperson of the Chinese Embassy in India",
+      "topic": "New Year video message to India",
+      "statement": "As we welcome the Year of the Sheep in 2027, we embrace an ancient Chinese wisdom: true strength lies in gentleness, and harmony brings lasting happiness.",
+      "original_zh": null,
+      "addressed_to": "India",
+      "context": "The embassy spokesperson posted the video message on X as China entered 2027, ANI reported.",
+      "source": "Big News Network.com",
+      "url": "https://www.bignewsnetwork.com/news/279536881/chinese-embassy-spokesperson-echoes-president-xi-calls-for-harmony-in-new-year-message"
+    }
+  ],
+  "prc_visits": [],
+  "calendar_watch": [
+    {
+      "month": "Jan",
+      "day": 5,
+      "headline": "Cambodia-China Friendship Mekong Kratie Bridge inauguration",
+      "detail": "Agence Kampuchea Presse said the bridge will be officially inaugurated under the presidency of Prime Minister Hun Manet."
+    },
+    {
+      "month": "Jan",
+      "day": 5,
+      "headline": "Myanmar President Min Aung Hlaing visits Hong Kong",
+      "detail": "The Star reported Min Aung Hlaing will visit Hong Kong on Tuesday and Wednesday after meeting Chinese and other Southeast Asian leaders in Guilin."
+    }
+  ],
+  "story_count": 114,
+  "fx_as_of": "Jan 01",
+  "source_count": 226,
+  "web_url": "https://andysaulim.github.io/Daily-China-Digest/2027-01-01.html",
+  "pdf_url": "https://andysaulim.github.io/Daily-China-Digest/2027-01-01.pdf",
+  "archive_url": "https://andysaulim.github.io/Daily-China-Digest/archive.html",
+  "_word_count": 1525,
+  "audio_url": "https://andysaulim.github.io/Daily-China-Digest/digest_2027-01-01.mp3",
+  "audio_minutes": 8,
+  "listen_url": "https://andysaulim.github.io/Daily-China-Digest/listen/2027-01-01.html?utm_source=email&utm_medium=email&utm_campaign=china-daily-brief&utm_content=listen-bar"
+}
